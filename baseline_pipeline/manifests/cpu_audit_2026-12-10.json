@@ -1,0 +1,356 @@
+{
+  "date_beijing": "2026-12-10",
+  "strict50": {
+    "run_id": "stage2c-strict50-1202-v1",
+    "verified_members": 25,
+    "shared_document_multiset_symmetric_difference": {
+      "replay": 0,
+      "graph_pathfinding": 0,
+      "finite_automaton_execution": 0
+    },
+    "math_problems_shared": 709,
+    "arms": {
+      "B2": {
+        "packed_tokens": 50000000,
+        "unique_math_problems": 715,
+        "env_mask_tokens": 0,
+        "clean_math_capacity": {
+          "clean_docs_le_640": 10450,
+          "clean_document_tokens_le_640": 5686510,
+          "clean_docs_le_768": 12656,
+          "clean_document_tokens_le_768": 7353814
+        }
+      },
+      "Ours-Raw": {
+        "packed_tokens": 50000000,
+        "unique_math_problems": 709,
+        "env_mask_tokens": 200964,
+        "clean_math_capacity": {
+          "clean_docs_le_640": 11848,
+          "clean_document_tokens_le_640": 6425014,
+          "clean_docs_le_768": 14923,
+          "clean_document_tokens_le_768": 8759402
+        }
+      }
+    }
+  },
+  "public_overlap": {
+    "inputs": {
+      "MATH500": {
+        "field": "problem",
+        "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+        "rows": 500
+      },
+      "GSM8K_test": {
+        "field": "question",
+        "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "rows": 1319
+      },
+      "AIME2024": {
+        "field": "problem",
+        "sha256": "c65b5dfd1148e81fff9617a8aac7cb9a93cb4ee8ab87e5e030e46ae93a97d524",
+        "rows": 30
+      },
+      "B2_50M_math": {
+        "field": "prompt",
+        "sha256": "7a9a0b3eedad47e8464aa1874dbf1514b65fc341408241e1c99491ab237c1bd1",
+        "rows": 715
+      },
+      "OursRaw_50M_math": {
+        "field": "prompt",
+        "sha256": "2a7503d665717f0ce548cb9c541735f3b085225d548a5c2fcd96747c388faddd",
+        "rows": 709
+      },
+      "SharedReplay50M": {
+        "field": "text",
+        "sha256": "0d4b4acc927b40ec583577bfe0221608e7c94d435729be03cabc6bd44bd554f3",
+        "rows": 15443
+      },
+      "OrderedRL": {
+        "field": "prompt",
+        "sha256": "2d8a81f9e47e6f0794745763f8cbe7054bb0851e554653d780905c7d8dbfdbb4",
+        "rows": 24597
+      },
+      "OSACandidate": {
+        "field": "problem",
+        "sha256": "4a1ba2be77a7cda435c5aec96112533e3b019ee5e9e42d95200d95f987dc5686",
+        "rows": 200
+      }
+    },
+    "min_benchmark_13gram_coverage": 0.5,
+    "matching_source_rows": {
+      "B2_50M_math vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "B2_50M_math vs GSM8K_test": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "B2_50M_math vs AIME2024": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OursRaw_50M_math vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OursRaw_50M_math vs GSM8K_test": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OursRaw_50M_math vs AIME2024": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "SharedReplay50M vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "SharedReplay50M vs GSM8K_test": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "SharedReplay50M vs AIME2024": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OrderedRL vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OrderedRL vs GSM8K_test": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OrderedRL vs AIME2024": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs GSM8K_test": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs AIME2024": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      }
+    }
+  },
+  "holdout_overlap": {
+    "inputs": {
+      "MathHoldout241": {
+        "field": "prompt",
+        "sha256": "658a1db5703baaadbff53845c7a513d75fa2ef966b39389617943921db7fc2f1",
+        "rows": 241
+      },
+      "RCHoldout500": {
+        "field": "prompt",
+        "sha256": "9d8c88fa3c8ccfc27806d6eed42405105e26846386dd0418d983c380da21baa2",
+        "rows": 500
+      },
+      "MATH500": {
+        "field": "problem",
+        "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+        "rows": 500
+      },
+      "FrozenMath715": {
+        "field": "problem",
+        "sha256": "6e6e0fc95084941ee3d3c7caf9998c20a9801ffa53af1e163addb4beec6007dc",
+        "rows": 715
+      },
+      "OrderedRL": {
+        "field": "prompt",
+        "sha256": "2d8a81f9e47e6f0794745763f8cbe7054bb0851e554653d780905c7d8dbfdbb4",
+        "rows": 24597
+      },
+      "OSACandidate": {
+        "field": "problem",
+        "sha256": "4a1ba2be77a7cda435c5aec96112533e3b019ee5e9e42d95200d95f987dc5686",
+        "rows": 200
+      }
+    },
+    "min_benchmark_13gram_coverage": 0.5,
+    "matching_source_rows": {
+      "FrozenMath715 vs MathHoldout241": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 663,
+        "benchmark_coverage": 162
+      },
+      "FrozenMath715 vs RCHoldout500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "FrozenMath715 vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OrderedRL vs MathHoldout241": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 12757,
+        "benchmark_coverage": 2376
+      },
+      "OrderedRL vs RCHoldout500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 9596,
+        "benchmark_coverage": 0
+      },
+      "OrderedRL vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs MathHoldout241": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs RCHoldout500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs MATH500": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      }
+    }
+  },
+  "osa_isolation": {
+    "inputs": {
+      "FrozenMath715": {
+        "field": "problem",
+        "sha256": "6e6e0fc95084941ee3d3c7caf9998c20a9801ffa53af1e163addb4beec6007dc",
+        "rows": 715
+      },
+      "OursRaw_50M_math": {
+        "field": "prompt",
+        "sha256": "2a7503d665717f0ce548cb9c541735f3b085225d548a5c2fcd96747c388faddd",
+        "rows": 709
+      },
+      "B2_50M_math": {
+        "field": "prompt",
+        "sha256": "7a9a0b3eedad47e8464aa1874dbf1514b65fc341408241e1c99491ab237c1bd1",
+        "rows": 715
+      },
+      "OrderedRL": {
+        "field": "prompt",
+        "sha256": "2d8a81f9e47e6f0794745763f8cbe7054bb0851e554653d780905c7d8dbfdbb4",
+        "rows": 24597
+      },
+      "OSACandidate": {
+        "field": "problem",
+        "sha256": "4a1ba2be77a7cda435c5aec96112533e3b019ee5e9e42d95200d95f987dc5686",
+        "rows": 200
+      },
+      "OSADev": {
+        "field": "problem",
+        "sha256": "93fb5c2f1420548247834427dd534d9898bdc7a64bbe9222a0e0f5e19dff8e9b",
+        "rows": 8
+      }
+    },
+    "min_benchmark_13gram_coverage": 0.5,
+    "matching_source_rows": {
+      "OSACandidate vs FrozenMath715": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs OursRaw_50M_math": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs B2_50M_math": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSACandidate vs OrderedRL": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSADev vs FrozenMath715": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSADev vs OursRaw_50M_math": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSADev vs B2_50M_math": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      },
+      "OSADev vs OrderedRL": {
+        "normalized_exact": 0,
+        "template_hash": 0,
+        "any_13gram": 0,
+        "benchmark_coverage": 0
+      }
+    }
+  },
+  "limitations": [
+    "Public benchmarks have no template hashes. Exact and 13-gram matches are the comparable columns.",
+    "Internal 13-gram matches are candidate overlaps, including parameterized prompt similarities.",
+    "Math-Combined source version and full 200M training corpora were not available for this audit.",
+    "OSA uses eight parameterized templates in the 100-mother candidate panel. Human review and live model scores are pending."
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "seed": 42,
+  "tokens": 720000,
+  "optimizer_steps": 66,
+  "seq_len": 1024,
+  "grad_accum": 12,
+  "panel_sha": "04b3bc0ed4d621367cb0bd52c2940cf398e6112e3f71a5790e5f8761383b0b52",
+  "training_problem_ids": [
+    "menv2_A_094_ca0b85cf",
+    "menv2_A_681_c917947f",
+    "menv2_A_523_b4dbe1b8",
+    "menv2_A_481_b10abde8",
+    "menv2_A_289_9592b702",
+    "menv2_A_567_2cdd48f0",
+    "menv2_A_049_317fba99",
+    "menv2_A_516_d9382d57",
+    "menv2_A_843_ba582d54",
+    "menv2_A_757_fe6b1151",
+    "menv2_A_074_6a448494",
+    "menv2_A_157_fedbcb51",
+    "menv2_A_538_d1b679a5",
+    "menv2_A_608_a3d2ec7f",
+    "menv2_A_542_b66a45aa",
+    "menv2_A_858_4e03d78f",
+    "menv2_A_560_d9cc3d69",
+    "menv2_A_914_354815ab",
+    "menv2_A_036_9a4d933e",
+    "menv2_A_363_88bb5b5c",
+    "menv2_A_909_8839770d",
+    "menv2_A_219_b76cfe3e",
+    "menv2_A_494_91f95918",
+    "menv2_A_537_ac504854",
+    "menv2_A_207_f82de885",
+    "menv2_A_037_62c58012",
+    "menv2_A_759_b5d06524",
+    "menv2_A_479_1328905c",
+    "menv2_A_271_b5c57a60",
+    "menv2_A_236_205acb02",
+    "menv2_A_053_4bab0426",
+    "menv2_A_253_6a53fdf0",
+    "menv2_A_919_1b40f3f7",
+    "menv2_B_627_1bcb0630",
+    "menv2_B_113_f5b3c813",
+    "menv2_B_383_537b9991",
+    "menv2_B_045_01ac0048",
+    "menv2_B_556_50f724b5",
+    "menv2_B_216_f5411530",
+    "menv2_B_078_83c2c7e4",
+    "menv2_B_560_e4e03623",
+    "menv2_B_260_8f0697fe",
+    "menv2_B_509_c84b87f6",
+    "menv2_B_674_22eb8d57",
+    "menv2_B_291_092a3516",
+    "menv2_B_939_7343b5eb",
+    "menv2_B_898_2c34d659",
+    "menv2_B_356_092ae893",
+    "menv2_B_408_ec6cb58c",
+    "menv2_B_505_808aa3b9",
+    "menv2_B_641_1daa0b44",
+    "menv2_B_131_1d3efc97",
+    "menv2_B_883_d349c41f",
+    "menv2_B_419_248c4b61",
+    "menv2_B_089_2a97b5b9",
+    "menv2_B_273_efcef5dd",
+    "menv2_B_819_f0ca9de4",
+    "menv2_B_748_91ee569c",
+    "menv2_B_461_c1112eae",
+    "menv2_B_121_a4f7e887",
+    "menv2_B_954_b97969c9",
+    "menv2_B_521_ea664fa7",
+    "menv2_B_696_b7868978",
+    "menv2_B_799_eb1f7a73",
+    "menv2_B_783_ffb16982",
+    "menv2_B_021_b3547b6f",
+    "menv2_C_467_c8435ff4",
+    "menv2_C_155_07cb326d",
+    "menv2_C_587_7cfbe1cb",
+    "menv2_C_578_964a3752",
+    "menv2_C_059_6daee9bc",
+    "menv2_C_921_d9cceda8",
+    "menv2_C_355_cfa5976e",
+    "menv2_C_699_405cffdf",
+    "menv2_C_029_3c5641db",
+    "menv2_C_083_421e9b4a",
+    "menv2_C_458_cb9de660",
+    "menv2_C_692_ede69542",
+    "menv2_C_932_f3b071aa",
+    "menv2_C_401_69986312",
+    "menv2_C_596_c7c8eec2",
+    "menv2_C_623_9bd6e11a",
+    "menv2_C_660_dee5a90a",
+    "menv2_C_969_33ca0aad",
+    "menv2_C_494_2a7fa564",
+    "menv2_C_459_c57a4f3a",
+    "menv2_C_151_6ed061ec",
+    "menv2_C_511_76c1080d",
+    "menv2_C_574_3f18c715",
+    "menv2_C_746_2fe8c4c9",
+    "menv2_C_859_38fdbfbf",
+    "menv2_C_317_ad9fccaa",
+    "menv2_C_738_074270c8",
+    "menv2_C_890_23dfc44e",
+    "menv2_C_221_7974ec3b",
+    "menv2_C_249_96c73b26",
+    "menv2_C_137_2bf5bc0c",
+    "menv2_C_675_734e1e0f",
+    "menv2_C_167_6b4fdda2",
+    "menv2_C_157_5931a233"
+  ],
+  "replay_tokens": 154800,
+  "symbolic_tokens": 180000,
+  "math_tokens": 385200,
+  "arms": {
+    "Ours-Raw-3": {
+      "schedule": "three",
+      "rows_per_slab": 132,
+      "slabs": [
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        }
+      ],
+      "train_math_docs": 631,
+      "math_documents_sha": "b7bc4cbb9a2a8e13881b48e60ecff7275a141ead72dd61b7a7b536761790523f"
+    },
+    "Ours-Curated-2": {
+      "schedule": "two",
+      "rows_per_slab": 132,
+      "slabs": [
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        }
+      ],
+      "train_math_docs": 720,
+      "math_documents_sha": "f1414a9be9646c234fefd26104c86eb6c3b169c6f815083f4c8c48dc57076236"
+    },
+    "Ours-Curated-3": {
+      "schedule": "three",
+      "rows_per_slab": 132,
+      "slabs": [
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        }
+      ],
+      "train_math_docs": 720,
+      "math_documents_sha": "f1414a9be9646c234fefd26104c86eb6c3b169c6f815083f4c8c48dc57076236"
+    },
+    "B2-Clean-3": {
+      "schedule": "three",
+      "rows_per_slab": 132,
+      "slabs": [
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 9600,
+          "symbolic": 30000,
+          "math": 80400
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 25800,
+          "symbolic": 30000,
+          "math": 64200
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        },
+        {
+          "replay": 42000,
+          "symbolic": 30000,
+          "math": 48000
+        }
+      ],
+      "train_math_docs": 742,
+      "math_documents_sha": "f145a11a8026fb0c65f055697e975f7b0c0487ce0ddbcc6f3d34b1fa5e5bde3f"
+    }
+  }
+}
