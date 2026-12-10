@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CHANGELOG_PATH = PROJECT_ROOT / "CHANGELOG.md"
 MAX_FILE_SIZE_MB = 50
 SHANGHAI_TIMEZONE = timezone(timedelta(hours=8))
-TARGET_URL = "https://github.com/YYholitel/Meta-scaling-verifier-"
+TARGET_URL = "https://github.com/YYholitel/LLM_midtraining_generator-"
 
 
 def run_git(args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:

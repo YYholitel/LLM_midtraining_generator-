@@ -38,8 +38,12 @@ from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 from menv_v2.schemas import ProblemSpec
 from menv_v2.verifier import MathVerifier
 from pruning_pipeline.extractors import extract_final_answer
-from sources.automaton_source import OpeningCoreAutomatonSource
-from sources.opening_core_adapter import OpeningCoreGraphSource
+try:
+    from sources.automaton_source import OpeningCoreAutomatonSource
+    from sources.opening_core_adapter import OpeningCoreGraphSource
+except ModuleNotFoundError:
+    OpeningCoreAutomatonSource = None  # type: ignore[assignment]
+    OpeningCoreGraphSource = None  # type: ignore[assignment]
 from train_pipeline.dataset_and_mask import PROJECT_ROOT, resolve_midtrain_data_root
 from train_pipeline.run_midtrain import _load_causal_lm_compat, probe_cluster_frameworks, verify_all_arms_cpu
 
@@ -125,6 +129,10 @@ def _score_rl_rollout_deterministic(
         return bool(vrec.is_outcome_correct)
 
     if dom in ("graph_pathfinding", "finite_automaton_execution"):
+        if graph_source is None or auto_source is None:
+            raise ImportError(
+                f"Symbolic domain {dom!r} requires optional package `reasoning_core` to be installed."
+            )
         ext = extract_final_answer(response_text, dom, prompt=prompt_txt)
         if ext.error_tag != "OK" or ext.answer is None:
             return False
@@ -216,10 +224,175 @@ def _vllm_rollout_group(
     return [str(choice["text"]) for choice in data["choices"]]
 
 
-def _generate_rollout_group_hf_or_fsdp(
+DAPO_STOP_STRINGS: Tuple[str, ...] = ("\n\nProblem:", "\nProblem:")
+
+
+def _dapo_cosine_lr(
+    actual_update_step: int,
+    total_updates: int,
+    peak_lr: float,
+    min_lr: float,
+    warmup_updates: int = 15,
+) -> float:
+    """Cosine LR schedule keyed by actual optimizer update step (matching lihy handoff spec)."""
+    if warmup_updates > 0 and actual_update_step < warmup_updates:
+        return peak_lr * float(actual_update_step + 1) / float(warmup_updates)
+    if actual_update_step >= total_updates:
+        return min_lr
+    denom = max(1, total_updates - warmup_updates)
+    progress = float(actual_update_step - warmup_updates) / float(denom)
+    progress = min(1.0, max(0.0, progress))
+    return min_lr + 0.5 * (peak_lr - min_lr) * (1.0 + math.cos(math.pi * progress))
+
+
+class CpuEmaTracker:
+    """Lightweight CPU EMA shadow parameter tracker (`decay=0.99`)."""
+
+    def __init__(self, model: Any, decay: float = 0.99) -> None:
+        if not (0.0 < decay < 1.0):
+            raise ValueError(f"EMA decay must be in (0, 1), got {decay}")
+        self.decay = float(decay)
+        self.shadow: Dict[str, torch.Tensor] = {
+            name: param.detach().to(device="cpu", dtype=torch.float32).clone()
+            for name, param in model.named_parameters()
+            if param.requires_grad
+        }
+
+    @torch.no_grad()
+    def update(self, model: Any) -> None:
+        one_minus = 1.0 - self.decay
+        for name, param in model.named_parameters():
+            if not param.requires_grad or name not in self.shadow:
+                continue
+            p_cpu = param.detach().to(device="cpu", dtype=torch.float32)
+            self.shadow[name].mul_(self.decay).add_(p_cpu, alpha=one_minus)
+
+    def state_dict(self) -> Dict[str, Any]:
+        return {"decay": self.decay, "shadow": self.shadow}
+
+    def load_state_dict(self, state: Dict[str, Any]) -> None:
+        self.decay = float(state["decay"])
+        self.shadow = {k: v.to(device="cpu", dtype=torch.float32).clone() for k, v in state["shadow"].items()}
+
+
+def _sync_weights_to_vllm(
+    vllm_urls: Sequence[str],
+    ckpt_dir: Path,
+    sync_mode: str,
+    timeout_sec: float = 60.0,
+) -> Dict[str, Any]:
+    """Synchronize updated policy weights to live vLLM rollout endpoints.
+
+    Supported explicit modes:
+      - `http_reload_ckpt`: POST `{"checkpoint_dir": str(ckpt_dir)}` to `<base>/reload_weights`
+        on each configured vLLM server (custom reloadable vLLM worker).
+      - `allow_stale_for_ablation`: explicitly opted-in off-policy ablation (logged in telemetry).
+    """
+    if sync_mode == "allow_stale_for_ablation":
+        return {"mode": sync_mode, "synced": False, "warning": "explicit_stale_vllm_ablation"}
+    if sync_mode != "http_reload_ckpt":
+        raise ValueError(
+            f"Unsupported vllm_weight_sync_mode={sync_mode!r}. Use 'http_reload_ckpt' or 'allow_stale_for_ablation'."
+        )
+    synced_urls: List[str] = []
+    for base_url in vllm_urls:
+        url = f"{base_url.rstrip('/')}/reload_weights"
+        payload = json.dumps({"checkpoint_dir": str(ckpt_dir.resolve())}).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "Authorization": "Bearer EMPTY"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            if resp.status >= 400:
+                raise RuntimeError(f"vLLM weight sync failed at {url} with HTTP {resp.status}")
+        synced_urls.append(url)
+    return {"mode": sync_mode, "synced": True, "synced_urls": synced_urls, "checkpoint_dir": str(ckpt_dir)}
+
+
+def _save_dapo_full_checkpoint(
+    save_dir: Path,
+    model: Any,
+    optimizer: torch.optim.Optimizer,
+    tokenizer: Any,
+    *,
+    ema: Optional[CpuEmaTracker],
+    state_meta: Dict[str, Any],
+    use_fsdp: bool,
+    rank: int,
+    is_distributed: bool,
+) -> Path:
+    """Save full resumable DAPO checkpoint (HF weights + optimizer + EMA + RNG + cursor/counters)."""
+    _save_hf_checkpoint(
+        model,
+        tokenizer,
+        save_dir,
+        use_fsdp=use_fsdp,
+        rank=rank,
+        is_distributed=is_distributed,
+    )
+    trainer_state_dir = save_dir / "trainer_state"
+    if rank == 0:
+        trainer_state_dir.mkdir(parents=True, exist_ok=True)
+    if is_distributed and dist.is_initialized():
+        dist.barrier()
+
+    rng_payload: Dict[str, Any] = {
+        "python": random.getstate(),
+        "numpy": np.random.get_state(),
+        "torch_cpu": torch.get_rng_state(),
+        "torch_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+    }
+    rank_payload: Dict[str, Any] = {
+        "rank": rank,
+        "optimizer_state_dict": optimizer.state_dict(),
+        "ema_state_dict": ema.state_dict() if ema is not None else None,
+        "rng": rng_payload,
+        "meta": dict(state_meta),
+    }
+    torch.save(rank_payload, trainer_state_dir / f"rank_{rank:04d}.pt")
+    if rank == 0:
+        (save_dir / "dapo_resume_meta.json").write_text(
+            json.dumps(state_meta, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+    if is_distributed and dist.is_initialized():
+        dist.barrier()
+    return save_dir
+
+
+def _load_dapo_full_checkpoint(
+    resume_dir: Path,
+    model: Any,
+    optimizer: torch.optim.Optimizer,
+    *,
+    ema: Optional[CpuEmaTracker],
+    rank: int,
+) -> Dict[str, Any]:
+    """Restore optimizer, EMA, RNG, prompt cursor, and step/token counters from a DAPO checkpoint."""
+    rank_file = resume_dir / "trainer_state" / f"rank_{rank:04d}.pt"
+    if not rank_file.exists():
+        raise FileNotFoundError(f"Resumable DAPO rank state missing: {rank_file}")
+    payload = torch.load(rank_file, map_location="cpu", weights_only=False)
+    optimizer.load_state_dict(payload["optimizer_state_dict"])
+    if ema is not None and payload.get("ema_state_dict") is not None:
+        ema.load_state_dict(payload["ema_state_dict"])
+    rng = payload.get("rng") or {}
+    if "python" in rng:
+        random.setstate(rng["python"])
+    if "numpy" in rng:
+        np.random.set_state(rng["numpy"])
+    if "torch_cpu" in rng:
+        torch.set_rng_state(rng["torch_cpu"])
+    if torch.cuda.is_available() and rng.get("torch_cuda") is not None:
+        torch.cuda.set_rng_state_all(rng["torch_cuda"])
+    return dict(payload.get("meta") or {})
+
+
+def _generate_rollout_groups_batched_hf_or_fsdp(
     model: Any,
     tokenizer: Any,
-    prompt_text: str,
+    prompt_texts: Sequence[str],
     *,
     group_size: int,
     max_response_length: int,
@@ -228,10 +401,20 @@ def _generate_rollout_group_hf_or_fsdp(
     device: torch.device,
     use_fsdp: bool,
     do_sample: bool = True,
-) -> Tuple[List[List[int]], List[str], int]:
-    """Generate `group_size` rollouts directly from the live HF/FSDP policy model."""
-    enc = tokenizer(prompt_text, return_tensors="pt", add_special_tokens=False).to(device)
-    prompt_len = int(enc["input_ids"].shape[1])
+) -> List[Tuple[List[List[int]], List[str], int]]:
+    """Generate `len(prompt_texts) * group_size` rollouts in ONE `FSDP.summon_full_params` call
+    with proper `stop_strings` (`\\n\\nProblem:`, `\\nProblem:`) to avoid wasting tokens.
+    """
+    if not prompt_texts:
+        return []
+    enc = tokenizer(
+        list(prompt_texts),
+        return_tensors="pt",
+        padding=True,
+        add_special_tokens=False,
+    ).to(device)
+    padded_prompt_len = int(enc["input_ids"].shape[1])
+    per_prompt_lens = enc["attention_mask"].sum(dim=1).tolist()
 
     gen_kwargs: Dict[str, Any] = {
         "max_new_tokens": max_response_length,
@@ -240,6 +423,8 @@ def _generate_rollout_group_hf_or_fsdp(
         "pad_token_id": tokenizer.pad_token_id,
         "eos_token_id": tokenizer.eos_token_id,
         "use_cache": True,
+        "stop_strings": list(DAPO_STOP_STRINGS),
+        "tokenizer": tokenizer,
     }
     if do_sample and temperature > 0.0:
         gen_kwargs["temperature"] = temperature
@@ -258,26 +443,71 @@ def _generate_rollout_group_hf_or_fsdp(
         ctx = nullcontext()
 
     with torch.inference_mode(), ctx:
-        out_ids = raw_mod.generate(**enc, **gen_kwargs)
+        try:
+            out_ids = raw_mod.generate(**enc, **gen_kwargs)
+        except TypeError:
+            # Fallback if an older transformers build rejects `stop_strings`
+            gen_kwargs.pop("stop_strings", None)
+            gen_kwargs.pop("tokenizer", None)
+            out_ids = raw_mod.generate(**enc, **gen_kwargs)
 
     if was_training:
         model.train()
         if hasattr(raw_mod, "gradient_checkpointing_enable"):
             raw_mod.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
-    full_seqs: List[List[int]] = []
-    resp_texts: List[str] = []
     pad_id = tokenizer.pad_token_id
-    for i in range(out_ids.shape[0]):
-        seq = out_ids[i].tolist()
-        # Strip trailing pad tokens from response tail while preserving prompt
-        while len(seq) > prompt_len + 1 and seq[-1] == pad_id:
-            seq.pop()
-        resp_ids = seq[prompt_len:]
-        resp_texts.append(tokenizer.decode(resp_ids, skip_special_tokens=True))
-        full_seqs.append(seq)
+    grouped_results: List[Tuple[List[List[int]], List[str], int]] = []
+    for p_idx, true_plen in enumerate(per_prompt_lens):
+        # Left-padding means real prompt tokens live at [padded_prompt_len - true_plen : padded_prompt_len]
+        left_pad = padded_prompt_len - int(true_plen)
+        full_seqs: List[List[int]] = []
+        resp_texts: List[str] = []
+        for g_idx in range(group_size):
+            row_ids = out_ids[p_idx * group_size + g_idx].tolist()
+            unpadded_prompt = row_ids[left_pad:padded_prompt_len]
+            resp_ids = row_ids[padded_prompt_len:]
+            while len(resp_ids) > 1 and resp_ids[-1] == pad_id:
+                resp_ids.pop()
+            decoded = tokenizer.decode(resp_ids, skip_special_tokens=True)
+            for stop_s in DAPO_STOP_STRINGS:
+                cut = decoded.find(stop_s)
+                if cut != -1:
+                    decoded = decoded[:cut]
+                    resp_ids = tokenizer.encode(decoded, add_special_tokens=False) or resp_ids[:1]
+            full_seqs.append(unpadded_prompt + resp_ids)
+            resp_texts.append(decoded)
+        grouped_results.append((full_seqs, resp_texts, len(unpadded_prompt)))
 
-    return full_seqs, resp_texts, prompt_len
+    return grouped_results
+
+
+def _generate_rollout_group_hf_or_fsdp(
+    model: Any,
+    tokenizer: Any,
+    prompt_text: str,
+    *,
+    group_size: int,
+    max_response_length: int,
+    temperature: float,
+    top_p: float,
+    device: torch.device,
+    use_fsdp: bool,
+    do_sample: bool = True,
+) -> Tuple[List[List[int]], List[str], int]:
+    """Single-prompt wrapper delegating to `_generate_rollout_groups_batched_hf_or_fsdp`."""
+    return _generate_rollout_groups_batched_hf_or_fsdp(
+        model,
+        tokenizer,
+        [prompt_text],
+        group_size=group_size,
+        max_response_length=max_response_length,
+        temperature=temperature,
+        top_p=top_p,
+        device=device,
+        use_fsdp=use_fsdp,
+        do_sample=do_sample,
+    )[0]
 
 
 def _evaluate_probe_accuracy(
@@ -391,19 +621,37 @@ def run_distributed_dapo(
     target_effective_batch_groups: Optional[int] = None,
     max_response_length: Optional[int] = None,
     policy_micro_batch_size: int = 4,
+    rollout_prompt_batch_size: int = 4,
     ppo_epochs: int = 1,
     eval_every: int = 25,
-    save_every: int = 100,
+    save_every: int = 50,
     zero_step_eval_size: int = 32,
     vllm_api_base: str = "",
+    vllm_weight_sync_mode: str = "none",
+    min_lr: float = 1e-7,
+    warmup_updates: int = 15,
+    ema_decay: float = 0.99,
+    enable_ema: bool = True,
+    resume_from_checkpoint: Optional[Path] = None,
     backend: str = "auto",
     eval_dev_states_after_rl: bool = True,
     seed: int = 42,
     tiny_smoke_model: bool = False,
 ) -> Dict[str, Any]:
-    """Full Executable PyTorch FSDP + 300-Step DAPO Training Loop for TI-ONE 2x8 H20."""
+    """Full Executable PyTorch FSDP + 300-Step DAPO Training Loop with Cosine LR, CPU EMA,
+    Batched FSDP Rollout, Cross-Rank Micro-Batch Sync, Stale-vLLM Guard, and Full Resume.
+    """
     t_start = time.perf_counter()
     cfg = load_dapo_config()
+
+    # Fail-fast guard: NEVER allow silent off-policy training on frozen vLLM weights
+    vllm_urls = [u.strip() for u in vllm_api_base.split(",") if u.strip()]
+    if vllm_urls and vllm_weight_sync_mode == "none":
+        raise ValueError(
+            "Passing --vllm_api_base without --vllm_weight_sync_mode is forbidden because vLLM would "
+            "silently sample from frozen initial weights. Set --vllm_weight_sync_mode=http_reload_ckpt "
+            "(for reloadable vLLM workers) or --vllm_weight_sync_mode=allow_stale_for_ablation."
+        )
 
     eff_group_size = int(group_size or cfg["rollout"]["group_size_G"])
     eff_target_groups = int(
@@ -464,9 +712,9 @@ def run_distributed_dapo(
     train_prompts = all_prompts[probe_cnt:] if len(all_prompts) > probe_cnt else list(all_prompts)
 
     # 3. Load Tokenizer & Policy Model (PyTorch FSDP / DDP / single-device)
-    ckpt_dir = Path(ckpt_path)
-    if not ckpt_dir.exists() and (PROJECT_ROOT / ckpt_path).exists():
-        ckpt_dir = PROJECT_ROOT / ckpt_path
+    ckpt_dir = Path(resume_from_checkpoint) if resume_from_checkpoint is not None else Path(ckpt_path)
+    if not ckpt_dir.exists() and (PROJECT_ROOT / str(ckpt_dir)).exists():
+        ckpt_dir = PROJECT_ROOT / str(ckpt_dir)
 
     tokenizer = AutoTokenizer.from_pretrained(str(ckpt_dir), trust_remote_code=True)
     tokenizer.padding_side = "left"
@@ -484,7 +732,12 @@ def run_distributed_dapo(
         qwen_cfg.num_key_value_heads = 2
         qwen_cfg.head_dim = 32
         qwen_cfg._attn_implementation = "eager"
-        model = AutoModelForCausalLM.from_config(qwen_cfg).to(device=device, dtype=dtype)
+        if resume_from_checkpoint is not None and (ckpt_dir / "model.safetensors").exists() or (
+            resume_from_checkpoint is not None and (ckpt_dir / "pytorch_model.bin").exists()
+        ):
+            model = _load_causal_lm_compat(str(ckpt_dir), dtype=dtype, attn_implementation="eager").to(device)
+        else:
+            model = AutoModelForCausalLM.from_config(qwen_cfg).to(device=device, dtype=dtype)
     else:
         model = _load_causal_lm_compat(
             str(ckpt_dir),
@@ -518,49 +771,27 @@ def run_distributed_dapo(
         model = DDP(model, device_ids=[local_rank] if device.type == "cuda" else None)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    ema = CpuEmaTracker(model, decay=ema_decay) if enable_ema else None
 
-    # Optional vLLM rollout endpoints
-    vllm_urls = [u.strip() for u in vllm_api_base.split(",") if u.strip()]
+    # Optional vLLM rollout endpoints (already validated against vllm_weight_sync_mode above)
     vllm_api_cycle = itertools.cycle(vllm_urls) if vllm_urls else None
     vllm_model_name = ckpt_dir.name
 
     math_verifier = MathVerifier(timeout_sec=2.0)
-    graph_source = OpeningCoreGraphSource()
-    auto_source = OpeningCoreAutomatonSource()
+    graph_source = OpeningCoreGraphSource() if OpeningCoreGraphSource is not None else None
+    auto_source = OpeningCoreAutomatonSource() if OpeningCoreAutomatonSource is not None else None
 
     if rank == 0:
         print(
             f"[DAPO Start] arm={arm} | ckpt={ckpt_dir} | backend={'FSDP' if use_fsdp else eff_backend} | "
             f"world_size={world_size} | steps={steps} | G={eff_group_size} | "
             f"target_groups={eff_target_groups} | clip=[{1.0 - eps_low:.2f}, {1.0 + eps_high:.2f}] | "
+            f"lr={lr:.1e}->{min_lr:.1e} (warmup={warmup_updates}) | ema={ema_decay if enable_ema else 'off'} | "
             f"budget={rollout_token_budget:,} | prompts={len(train_prompts)} train / {len(probe_prompts)} probe",
             flush=True,
         )
 
-    # 4. Step-0 Baseline Capability Evaluation (`zero_step_baseline_accuracy`)
-    zero_step_acc, z_corr, z_tot = _evaluate_probe_accuracy(
-        model,
-        tokenizer,
-        probe_prompts,
-        max_response_length=eff_max_resp_len,
-        device=device,
-        use_fsdp=use_fsdp,
-        is_distributed=is_distributed,
-        rank=rank,
-        world_size=world_size,
-        math_verifier=math_verifier,
-        graph_source=graph_source,
-        auto_source=auto_source,
-        vllm_api_cycle=vllm_api_cycle,
-        vllm_model_name=vllm_model_name,
-    )
-    if rank == 0:
-        print(
-            f"[DAPO Step 0] zero_step_baseline_accuracy={zero_step_acc:.4f} ({z_corr}/{z_tot})",
-            flush=True,
-        )
-
-    # 5. Main 300-Step DAPO Training Loop
+    # 5. Main DAPO State (restored cleanly if `resume_from_checkpoint` is provided)
     local_target_groups = max(1, math.ceil(eff_target_groups / world_size))
     ds_buffer = DynamicSamplingBuffer(
         target_effective_batch_groups=local_target_groups,
@@ -574,53 +805,113 @@ def run_distributed_dapo(
         rank_prompts = list(train_prompts)
     prompt_cursor = 0
     prompt_epoch = 0
-
     cumulative_rollout_tokens = 0
-    cumulative_gen_tokens_to_target: Optional[int] = 0 if zero_step_acc >= target_accuracy else None
-    latest_eval_acc = zero_step_acc
+    actual_update_steps = 0
+    rollout_step = 0
+    cumulative_gen_tokens_to_target: Optional[int] = None
     step_logs_path = out_dir / f"dapo_step_logs_{arm}.jsonl"
-    steps_completed = 0
 
-    for step in range(1, steps + 1):
+    if resume_from_checkpoint is not None:
+        restored = _load_dapo_full_checkpoint(
+            Path(resume_from_checkpoint), model, optimizer, ema=ema, rank=rank
+        )
+        prompt_cursor = int(restored.get("prompt_cursor", 0))
+        prompt_epoch = int(restored.get("prompt_epoch", 0))
+        cumulative_rollout_tokens = int(restored.get("cumulative_rollout_tokens", 0))
+        actual_update_steps = int(restored.get("actual_update_steps", 0))
+        rollout_step = int(restored.get("rollout_step", 0))
+        zero_step_acc = float(restored.get("zero_step_baseline_accuracy", 0.0))
+        latest_eval_acc = float(restored.get("latest_eval_acc", zero_step_acc))
+        cumulative_gen_tokens_to_target = restored.get("cumulative_gen_tokens_to_target")
+        if "ds_buffer_stats" in restored:
+            ds_buffer.stats.update({k: int(v) for k, v in restored["ds_buffer_stats"].items()})
+        if rank == 0:
+            print(
+                f"[DAPO Resume] resumed from {resume_from_checkpoint} at actual_update_steps={actual_update_steps}, "
+                f"rollout_step={rollout_step}, cum_tokens={cumulative_rollout_tokens:,}",
+                flush=True,
+            )
+    else:
+        # 4. Step-0 Baseline Capability Evaluation (`zero_step_baseline_accuracy`)
+        zero_step_acc, z_corr, z_tot = _evaluate_probe_accuracy(
+            model,
+            tokenizer,
+            probe_prompts,
+            max_response_length=eff_max_resp_len,
+            device=device,
+            use_fsdp=use_fsdp,
+            is_distributed=is_distributed,
+            rank=rank,
+            world_size=world_size,
+            math_verifier=math_verifier,
+            graph_source=graph_source,
+            auto_source=auto_source,
+            vllm_api_cycle=vllm_api_cycle,
+            vllm_model_name=vllm_model_name,
+        )
+        latest_eval_acc = zero_step_acc
+        if zero_step_acc >= target_accuracy:
+            cumulative_gen_tokens_to_target = 0
+        if rank == 0:
+            print(
+                f"[DAPO Step 0] zero_step_baseline_accuracy={zero_step_acc:.4f} ({z_corr}/{z_tot})",
+                flush=True,
+            )
+
+    steps_completed = actual_update_steps
+    eff_rollout_batch = max(1, min(int(rollout_prompt_batch_size), local_target_groups))
+    vllm_sync_count = 0
+
+    while actual_update_steps < steps and cumulative_rollout_tokens < rollout_token_budget:
+        rollout_step += 1
         step_t0 = time.perf_counter()
         step_local_rollout_tokens = 0
         step_local_rollouts = 0
         step_local_correct = 0
+        step_local_overlong = 0
+        step_local_shaped_rewards: List[float] = []
         fallback_groups: List[Tuple[List[RolloutSample], np.ndarray]] = []
         sampling_rounds = 0
         max_sampling_rounds = max(local_target_groups * 8, 8)
 
-        # 5a. Dynamic Sampling Asynchronous Replenishment until local_target_groups ready
+        # 5a. Dynamic Sampling Asynchronous Replenishment (batched prompts per FSDP summon!)
         while not ds_buffer.is_batch_ready() and sampling_rounds < max_sampling_rounds:
-            sampling_rounds += 1
-            if prompt_cursor >= len(rank_prompts):
-                prompt_epoch += 1
-                rng.shuffle(rank_prompts)
-                prompt_cursor = 0
-            prow = rank_prompts[prompt_cursor]
-            prompt_cursor += 1
-            ptxt = _format_rl_prompt(prow)
-            pid = str(prow["rl_prompt_id"])
+            need_groups = max(1, local_target_groups - len(ds_buffer.active_groups))
+            batch_n = min(eff_rollout_batch, need_groups, max_sampling_rounds - sampling_rounds)
+            batch_prows: List[Dict[str, Any]] = []
+            batch_ptxts: List[str] = []
+            for _ in range(batch_n):
+                if prompt_cursor >= len(rank_prompts):
+                    prompt_epoch += 1
+                    rng.shuffle(rank_prompts)
+                    prompt_cursor = 0
+                prow = rank_prompts[prompt_cursor]
+                prompt_cursor += 1
+                batch_prows.append(prow)
+                batch_ptxts.append(_format_rl_prompt(prow))
+            sampling_rounds += batch_n
 
             if vllm_api_cycle is not None:
-                resp_texts = _vllm_rollout_group(
-                    vllm_api_cycle,
-                    vllm_model_name,
-                    ptxt,
-                    group_size=eff_group_size,
-                    max_response_length=eff_max_resp_len,
-                    temperature=temperature,
-                    top_p=top_p,
-                    seed=seed + step * 1000 + sampling_rounds,
-                )
-                p_ids = tokenizer.encode(ptxt, add_special_tokens=False)
-                prompt_len = len(p_ids)
-                full_seqs = [p_ids + tokenizer.encode(rt, add_special_tokens=False) for rt in resp_texts]
+                batched_gens: List[Tuple[List[List[int]], List[str], int]] = []
+                for b_i, ptxt in enumerate(batch_ptxts):
+                    resp_texts = _vllm_rollout_group(
+                        vllm_api_cycle,
+                        vllm_model_name,
+                        ptxt,
+                        group_size=eff_group_size,
+                        max_response_length=eff_max_resp_len,
+                        temperature=temperature,
+                        top_p=top_p,
+                        seed=seed + rollout_step * 1000 + sampling_rounds + b_i,
+                    )
+                    p_ids = tokenizer.encode(ptxt, add_special_tokens=False)
+                    full_seqs = [p_ids + tokenizer.encode(rt, add_special_tokens=False) for rt in resp_texts]
+                    batched_gens.append((full_seqs, resp_texts, len(p_ids)))
             else:
-                full_seqs, resp_texts, prompt_len = _generate_rollout_group_hf_or_fsdp(
+                batched_gens = _generate_rollout_groups_batched_hf_or_fsdp(
                     model,
                     tokenizer,
-                    ptxt,
+                    batch_ptxts,
                     group_size=eff_group_size,
                     max_response_length=eff_max_resp_len,
                     temperature=temperature,
@@ -630,78 +921,136 @@ def run_distributed_dapo(
                     do_sample=True,
                 )
 
-            # Build padded batch [G, max_L] to compute reference old_logprobs in one no_grad pass
-            max_seq_l = max(len(s) for s in full_seqs)
-            pad_id = tokenizer.pad_token_id
-            seq_tensor = torch.full((len(full_seqs), max_seq_l), pad_id, dtype=torch.long, device=device)
-            attn_tensor = torch.zeros((len(full_seqs), max_seq_l), dtype=torch.long, device=device)
-            for gi, seq in enumerate(full_seqs):
-                seq_tensor[gi, : len(seq)] = torch.tensor(seq, dtype=torch.long, device=device)
-                attn_tensor[gi, : len(seq)] = 1
+            for prow, (full_seqs, resp_texts, prompt_len) in zip(batch_prows, batched_gens):
+                pid = str(prow["rl_prompt_id"])
+                max_seq_l = max(len(s) for s in full_seqs)
+                pad_id = tokenizer.pad_token_id
+                seq_tensor = torch.full((len(full_seqs), max_seq_l), pad_id, dtype=torch.long, device=device)
+                attn_tensor = torch.zeros((len(full_seqs), max_seq_l), dtype=torch.long, device=device)
+                for gi, seq in enumerate(full_seqs):
+                    seq_tensor[gi, : len(seq)] = torch.tensor(seq, dtype=torch.long, device=device)
+                    attn_tensor[gi, : len(seq)] = 1
 
-            model.eval()
-            with torch.no_grad():
-                old_logits = model(input_ids=seq_tensor, attention_mask=attn_tensor, use_cache=False).logits
-                old_lps_all = compute_sequence_token_logprobs_torch(old_logits, seq_tensor).detach()
+                model.eval()
+                with torch.no_grad():
+                    old_logits = model(input_ids=seq_tensor, attention_mask=attn_tensor, use_cache=False).logits
+                    old_lps_all = compute_sequence_token_logprobs_torch(old_logits, seq_tensor).detach()
 
-            # Score each rollout deterministically + Overlong Reward Shaping + env_obs Loss Mask
-            group_samples: List[RolloutSample] = []
-            for gi, (seq, rtxt) in enumerate(zip(full_seqs, resp_texts)):
-                resp_tok_len = max(1, len(seq) - prompt_len)
-                step_local_rollout_tokens += resp_tok_len
-                step_local_rollouts += 1
+                group_samples: List[RolloutSample] = []
+                for gi, (seq, rtxt) in enumerate(zip(full_seqs, resp_texts)):
+                    resp_tok_len = max(1, len(seq) - prompt_len)
+                    step_local_rollout_tokens += resp_tok_len
+                    step_local_rollouts += 1
+                    if resp_tok_len > (overlong_max_len - overlong_buf_len):
+                        step_local_overlong += 1
 
-                if tiny_smoke_model:
-                    # In tiny random-weight CPU smoke mode, inject deterministic non-zero variance
-                    is_corr = (gi % 2 == 0)
-                else:
-                    is_corr = _score_rl_rollout_deterministic(
-                        prow, rtxt, math_verifier, graph_source, auto_source
+                    if tiny_smoke_model:
+                        is_corr = (gi % 2 == 0)
+                    else:
+                        is_corr = _score_rl_rollout_deterministic(
+                            prow, rtxt, math_verifier, graph_source, auto_source
+                        )
+                    if is_corr:
+                        step_local_correct += 1
+
+                    base_r = 1.0 if is_corr else 0.0
+                    shaped_r = apply_overlong_shaped_reward(
+                        base_r,
+                        resp_tok_len,
+                        max_length=overlong_max_len,
+                        soft_buffer_length=overlong_buf_len,
+                        max_penalty=overlong_penalty,
                     )
-                if is_corr:
-                    step_local_correct += 1
+                    step_local_shaped_rewards.append(shaped_r)
 
-                base_r = 1.0 if is_corr else 0.0
-                shaped_r = apply_overlong_shaped_reward(
-                    base_r,
-                    resp_tok_len,
-                    max_length=overlong_max_len,
-                    soft_buffer_length=overlong_buf_len,
-                    max_penalty=overlong_penalty,
-                )
+                    shift_len = len(seq) - 1
+                    t_mask = np.zeros(shift_len, dtype=np.float32)
+                    resp_start_shift = max(0, prompt_len - 1)
+                    t_mask[resp_start_shift:shift_len] = 1.0
 
-                shift_len = len(seq) - 1
-                t_mask = np.zeros(shift_len, dtype=np.float32)
-                # Active response tokens start at shifted index `prompt_len - 1`
-                resp_start_shift = max(0, prompt_len - 1)
-                t_mask[resp_start_shift:shift_len] = 1.0
+                    env_spans = _find_env_obs_token_spans(rtxt, tokenizer, prompt_len, shift_len)
+                    for sp_s, sp_e in env_spans:
+                        t_mask[sp_s:sp_e] = 0.0
 
-                # Mask any env_obs spans inside the response
-                env_spans = _find_env_obs_token_spans(rtxt, tokenizer, prompt_len, shift_len)
-                for sp_s, sp_e in env_spans:
-                    t_mask[sp_s:sp_e] = 0.0
-
-                olp_np = old_lps_all[gi, :shift_len].cpu().float().numpy()
-                group_samples.append(
-                    RolloutSample(
-                        prompt_id=pid,
-                        rollout_idx=gi,
-                        outcome_correct=is_corr,
-                        base_reward=base_r,
-                        shaped_reward=shaped_r,
-                        logprobs=olp_np.copy(),
-                        old_logprobs=olp_np,
-                        token_loss_mask=t_mask,
-                        env_obs_spans=env_spans,
-                        input_ids=seq,
-                        prompt_len=prompt_len,
+                    olp_np = old_lps_all[gi, :shift_len].cpu().float().numpy()
+                    group_samples.append(
+                        RolloutSample(
+                            prompt_id=pid,
+                            rollout_idx=gi,
+                            outcome_correct=is_corr,
+                            base_reward=base_r,
+                            shaped_reward=shaped_r,
+                            logprobs=olp_np.copy(),
+                            old_logprobs=olp_np,
+                            token_loss_mask=t_mask,
+                            env_obs_spans=env_spans,
+                            input_ids=seq,
+                            prompt_len=prompt_len,
+                        )
                     )
-                )
 
-            accepted = ds_buffer.push_group(group_samples)
-            if not accepted and len(fallback_groups) < local_target_groups:
-                # Keep zero-advantage fallback strictly to prevent FSDP cross-rank deadlock if max_rounds hit
-                fallback_groups.append((group_samples, np.zeros(len(group_samples), dtype=np.float64)))
+                accepted = ds_buffer.push_group(group_samples)
+                if not accepted and len(fallback_groups) < local_target_groups:
+                    fallback_groups.append((group_samples, np.zeros(len(group_samples), dtype=np.float64)))
+
+        # Cross-rank synchronization: verify global valid groups before entering FSDP backward
+        local_valid_groups = len(ds_buffer.active_groups)
+        if is_distributed and dist.is_initialized():
+            t_vg = torch.tensor([local_valid_groups], dtype=torch.long, device=device)
+            dist.all_reduce(t_vg, op=dist.ReduceOp.SUM)
+            global_valid_groups = int(t_vg.item())
+        else:
+            global_valid_groups = local_valid_groups
+
+        # All-Reduce Global Rollout Token Counter & Step Accuracy
+        if is_distributed and dist.is_initialized():
+            t_sync = torch.tensor(
+                [step_local_rollout_tokens, step_local_correct, step_local_rollouts, step_local_overlong],
+                dtype=torch.long,
+                device=device,
+            )
+            dist.all_reduce(t_sync, op=dist.ReduceOp.SUM)
+            global_step_tokens = int(t_sync[0].item())
+            global_step_correct = int(t_sync[1].item())
+            global_step_rollouts = int(t_sync[2].item())
+            global_step_overlong = int(t_sync[3].item())
+        else:
+            global_step_tokens = step_local_rollout_tokens
+            global_step_correct = step_local_correct
+            global_step_rollouts = step_local_rollouts
+            global_step_overlong = step_local_overlong
+
+        cumulative_rollout_tokens += global_step_tokens
+        rollout_acc = float(global_step_correct) / float(max(global_step_rollouts, 1))
+        overlong_rate = float(global_step_overlong) / float(max(global_step_rollouts, 1))
+        mean_shaped_reward = float(np.mean(step_local_shaped_rewards)) if step_local_shaped_rewards else 0.0
+
+        # Skip update honestly if ZERO valid groups across all ranks (never fabricate loss/grad_norm!)
+        if global_valid_groups == 0:
+            skip_log = {
+                "rollout_step": rollout_step,
+                "step": actual_update_steps,
+                "actual_update_steps": actual_update_steps,
+                "arm": arm,
+                "skipped": True,
+                "skip_reason": "zero_valid_groups_globally",
+                "pg_loss": None,
+                "grad_norm": None,
+                "policy_entropy": None,
+                "lr": None,
+                "mean_shaped_reward": round(mean_shaped_reward, 6),
+                "overlong_rate": round(overlong_rate, 4),
+                "rollout_pass_rate": round(rollout_acc, 4),
+                "probe_eval_accuracy": None,
+                "step_rollout_tokens": global_step_tokens,
+                "cumulative_rollout_tokens": cumulative_rollout_tokens,
+                "dynamic_sampling_stats": dict(ds_buffer.stats),
+                "step_elapsed_sec": round(time.perf_counter() - step_t0, 2),
+            }
+            if rank == 0:
+                with step_logs_path.open("a", encoding="utf-8", newline="\n") as lf:
+                    lf.write(json.dumps(skip_log, ensure_ascii=False) + "\n")
+            continue
 
         if ds_buffer.is_batch_ready():
             effective_batch = ds_buffer.pop_effective_batch()
@@ -711,13 +1060,37 @@ def run_distributed_dapo(
             while len(effective_batch) < local_target_groups and fallback_groups:
                 effective_batch.append(fallback_groups.pop(0))
 
-        # Flatten effective batch into trajectory list for micro-batched token-level PG update
         flat_samples: List[Tuple[RolloutSample, float]] = [
             (s, float(a)) for grp, advs in effective_batch for s, a in zip(grp, advs)
         ]
+
+        # Ensure EVERY rank runs the EXACT same number of FSDP micro-batches to prevent collective deadlock
+        local_num_mbs = max(1, math.ceil(len(flat_samples) / max(1, policy_micro_batch_size)))
+        if is_distributed and dist.is_initialized():
+            t_mbs = torch.tensor([local_num_mbs], dtype=torch.long, device=device)
+            dist.all_reduce(t_mbs, op=dist.ReduceOp.MAX)
+            global_num_mbs = int(t_mbs.item())
+        else:
+            global_num_mbs = local_num_mbs
+
+        while len(flat_samples) < global_num_mbs * policy_micro_batch_size and flat_samples:
+            # Pad with zero-advantage clone of first sample so FSDP backward count matches with 0 gradient contribution
+            flat_samples.append((flat_samples[0][0], 0.0))
+
         total_step_active_tokens = max(
             1.0, sum(float(np.sum(s.token_loss_mask)) for s, _ in flat_samples)
         )
+
+        # Apply cosine LR schedule keyed by actual_update_steps
+        lr_now = _dapo_cosine_lr(
+            actual_update_steps,
+            total_updates=steps,
+            peak_lr=lr,
+            min_lr=min_lr,
+            warmup_updates=warmup_updates,
+        )
+        for pg in optimizer.param_groups:
+            pg["lr"] = lr_now
 
         # 5b. Policy Gradient Update (Clip-Higher [0.80, 1.28], Token-Level Loss, Env-Obs Mask)
         model.train()
@@ -725,12 +1098,15 @@ def run_distributed_dapo(
         last_grad_norm = 0.0
         step_clipped_upper = 0
         step_clipped_lower = 0
+        step_entropy_sum = 0.0
+        step_entropy_toks = 0.0
 
         for _ in range(ppo_epochs):
             optimizer.zero_grad()
             epoch_loss_accum = 0.0
 
-            for mb_start in range(0, len(flat_samples), policy_micro_batch_size):
+            for mb_idx in range(global_num_mbs):
+                mb_start = mb_idx * policy_micro_batch_size
                 mb = flat_samples[mb_start : mb_start + policy_micro_batch_size]
                 max_l = max(len(s.input_ids or []) for s, _ in mb)
                 pad_id = tokenizer.pad_token_id
@@ -752,6 +1128,13 @@ def run_distributed_dapo(
                 logits = model(input_ids=mb_ids, attention_mask=mb_attn, use_cache=False).logits
                 new_lp = compute_sequence_token_logprobs_torch(logits, mb_ids)
 
+                with torch.no_grad():
+                    shift_logp = torch.log_softmax(logits[:, :-1, :].float(), dim=-1)
+                    tok_ent = -(shift_logp.exp() * shift_logp).sum(dim=-1)
+                    m_float = mb_mask.float()
+                    step_entropy_sum += float((tok_ent * m_float).sum().item())
+                    step_entropy_toks += float(m_float.sum().item())
+
                 mb_loss, mb_metrics = compute_dapo_token_level_pg_loss_torch(
                     new_lp,
                     mb_old_lp,
@@ -761,7 +1144,6 @@ def run_distributed_dapo(
                     eps_high=eps_high,
                 )
 
-                # Weight by micro-batch active token fraction so sum equals exact Token-Level PG Loss
                 mb_weight = float(mb_metrics["total_active_tokens"]) / total_step_active_tokens
                 scaled_loss = mb_loss * mb_weight
                 scaled_loss.backward()
@@ -778,31 +1160,32 @@ def run_distributed_dapo(
                 )
             optimizer.step()
             optimizer.zero_grad()
+            if ema is not None:
+                ema.update(model)
             last_pg_loss = epoch_loss_accum
 
-        steps_completed = step
+        actual_update_steps += 1
+        steps_completed = actual_update_steps
+        policy_entropy = round(step_entropy_sum / max(step_entropy_toks, 1.0), 6)
 
-        # 5c. All-Reduce Global Rollout Token Counter & Step Accuracy
-        if is_distributed and dist.is_initialized():
-            t_sync = torch.tensor(
-                [step_local_rollout_tokens, step_local_correct, step_local_rollouts],
-                dtype=torch.long,
-                device=device,
+        # Sync updated weights to live vLLM rollout endpoints if enabled
+        if vllm_urls and vllm_weight_sync_mode == "http_reload_ckpt":
+            sync_dir = out_dir / "_vllm_live_sync_ckpt"
+            _save_hf_checkpoint(
+                model, tokenizer, sync_dir, use_fsdp=use_fsdp, rank=rank, is_distributed=is_distributed
             )
-            dist.all_reduce(t_sync, op=dist.ReduceOp.SUM)
-            global_step_tokens = int(t_sync[0].item())
-            global_step_correct = int(t_sync[1].item())
-            global_step_rollouts = int(t_sync[2].item())
-        else:
-            global_step_tokens = step_local_rollout_tokens
-            global_step_correct = step_local_correct
-            global_step_rollouts = step_local_rollouts
-
-        cumulative_rollout_tokens += global_step_tokens
-        rollout_acc = float(global_step_correct) / float(max(global_step_rollouts, 1))
+            if rank == 0:
+                _sync_weights_to_vllm(vllm_urls, sync_dir, vllm_weight_sync_mode)
+            if is_distributed and dist.is_initialized():
+                dist.barrier()
+            vllm_sync_count += 1
 
         # 5d. Periodic Probe Evaluation & Target-Threshold Token Tracking
-        did_eval = (step % eval_every == 0) or (step == steps) or (cumulative_rollout_tokens >= rollout_token_budget)
+        did_eval = (
+            (actual_update_steps % eval_every == 0)
+            or (actual_update_steps == steps)
+            or (cumulative_rollout_tokens >= rollout_token_budget)
+        )
         if did_eval:
             latest_eval_acc, _, _ = _evaluate_probe_accuracy(
                 model,
@@ -824,10 +1207,18 @@ def run_distributed_dapo(
                 cumulative_gen_tokens_to_target = cumulative_rollout_tokens
 
         step_log = {
-            "step": step,
+            "rollout_step": rollout_step,
+            "step": actual_update_steps,
+            "actual_update_steps": actual_update_steps,
             "arm": arm,
+            "skipped": False,
+            "skip_reason": None,
             "pg_loss": round(last_pg_loss, 6),
             "grad_norm": round(last_grad_norm, 6),
+            "policy_entropy": policy_entropy,
+            "lr": lr_now,
+            "mean_shaped_reward": round(mean_shaped_reward, 6),
+            "overlong_rate": round(overlong_rate, 4),
             "rollout_pass_rate": round(rollout_acc, 4),
             "probe_eval_accuracy": round(latest_eval_acc, 4) if did_eval else None,
             "step_rollout_tokens": global_step_tokens,
@@ -841,17 +1232,32 @@ def run_distributed_dapo(
             with step_logs_path.open("a", encoding="utf-8", newline="\n") as lf:
                 lf.write(json.dumps(step_log, ensure_ascii=False) + "\n")
             print(
-                f"  [DAPO step {step}/{steps}] pg_loss={last_pg_loss:.4f} | grad_norm={last_grad_norm:.4f} | "
-                f"rollout_acc={rollout_acc:.3f} | cum_tokens={cumulative_rollout_tokens:,}/{rollout_token_budget:,} | "
-                f"filtered(all_corr={ds_buffer.stats['filtered_all_correct']}, all_wrong={ds_buffer.stats['filtered_all_wrong']})",
+                f"  [DAPO update {actual_update_steps}/{steps} (round {rollout_step})] "
+                f"pg_loss={last_pg_loss:.4f} | grad_norm={last_grad_norm:.4f} | ent={policy_entropy:.3f} | "
+                f"lr={lr_now:.2e} | rollout_acc={rollout_acc:.3f} | "
+                f"cum_tokens={cumulative_rollout_tokens:,}/{rollout_token_budget:,}",
                 flush=True,
             )
 
-        if save_every > 0 and step % save_every == 0 and step < steps:
-            _save_hf_checkpoint(
+        if save_every > 0 and actual_update_steps % save_every == 0 and actual_update_steps < steps:
+            _save_dapo_full_checkpoint(
+                out_dir / f"full_step_{actual_update_steps:04d}",
                 model,
+                optimizer,
                 tokenizer,
-                out_dir / f"ckpt_step_{step:04d}",
+                ema=ema,
+                state_meta={
+                    "arm": arm,
+                    "actual_update_steps": actual_update_steps,
+                    "rollout_step": rollout_step,
+                    "prompt_cursor": prompt_cursor,
+                    "prompt_epoch": prompt_epoch,
+                    "cumulative_rollout_tokens": cumulative_rollout_tokens,
+                    "zero_step_baseline_accuracy": zero_step_acc,
+                    "latest_eval_acc": latest_eval_acc,
+                    "cumulative_gen_tokens_to_target": cumulative_gen_tokens_to_target,
+                    "ds_buffer_stats": dict(ds_buffer.stats),
+                },
                 use_fsdp=use_fsdp,
                 rank=rank,
                 is_distributed=is_distributed,
@@ -860,17 +1266,31 @@ def run_distributed_dapo(
         if cumulative_rollout_tokens >= rollout_token_budget:
             if rank == 0:
                 print(
-                    f"[DAPO] Reached rollout_token_budget ({cumulative_rollout_tokens:,} >= {rollout_token_budget:,}) at step {step}.",
+                    f"[DAPO] Reached rollout_token_budget ({cumulative_rollout_tokens:,} >= {rollout_token_budget:,}) at update {actual_update_steps}.",
                     flush=True,
                 )
             break
 
-    # 6. Save Final HuggingFace Checkpoint & Write 3-Field Efficiency Telemetry Ledger
+    # 6. Save Final Resumable HuggingFace Checkpoint & Write 3-Field Efficiency Telemetry Ledger
     final_ckpt_dir = out_dir / "ckpt_final"
-    _save_hf_checkpoint(
-        model,
-        tokenizer,
+    _save_dapo_full_checkpoint(
         final_ckpt_dir,
+        model,
+        optimizer,
+        tokenizer,
+        ema=ema,
+        state_meta={
+            "arm": arm,
+            "actual_update_steps": actual_update_steps,
+            "rollout_step": rollout_step,
+            "prompt_cursor": prompt_cursor,
+            "prompt_epoch": prompt_epoch,
+            "cumulative_rollout_tokens": cumulative_rollout_tokens,
+            "zero_step_baseline_accuracy": zero_step_acc,
+            "latest_eval_acc": latest_eval_acc,
+            "cumulative_gen_tokens_to_target": cumulative_gen_tokens_to_target,
+            "ds_buffer_stats": dict(ds_buffer.stats),
+        },
         use_fsdp=use_fsdp,
         rank=rank,
         is_distributed=is_distributed,
@@ -885,7 +1305,13 @@ def run_distributed_dapo(
         target_accuracy_threshold=target_accuracy,
         extra_metrics={
             "steps_completed": steps_completed,
+            "actual_update_steps": actual_update_steps,
+            "rollout_steps_total": rollout_step,
             "cumulative_rollout_tokens_used": cumulative_rollout_tokens,
+            "vllm_weight_sync_mode": vllm_weight_sync_mode if vllm_urls else "in_process_fsdp",
+            "vllm_sync_count": vllm_sync_count,
+            "ema_enabled": enable_ema,
+            "ema_decay": ema_decay if enable_ema else None,
             "final_ckpt_dir": str(final_ckpt_dir),
             "step_logs_path": str(step_logs_path),
             "dynamic_sampling_stats": dict(ds_buffer.stats),
@@ -1209,7 +1635,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--ckpt_path", type=str, default="models/Qwen3-1.7B-Base")
     parser.add_argument("--rl_prompts_path", type=Path, default=None)
     parser.add_argument("--vllm_api_base", type=str, default="", help="Optional vLLM rollout server URLs")
+    parser.add_argument(
+        "--vllm_weight_sync_mode",
+        type=str,
+        default="none",
+        choices=["none", "http_reload_ckpt", "allow_stale_for_ablation"],
+        help="Required when --vllm_api_base is set to prevent silent stale-weight rollouts",
+    )
     parser.add_argument("--output_dir", type=Path, default=None)
+    parser.add_argument("--resume_from_checkpoint", type=Path, default=None, help="Resume full DAPO state from checkpoint dir")
     parser.add_argument("--backend", type=str, default="auto", choices=["auto", "fsdp", "ddp"])
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rollout_token_budget", type=int, default=50_000_000)
@@ -1218,9 +1652,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--target_effective_batch_groups", type=int, default=None)
     parser.add_argument("--max_response_length", type=int, default=None)
     parser.add_argument("--policy_micro_batch_size", type=int, default=4)
+    parser.add_argument("--rollout_prompt_batch_size", type=int, default=4, help="Prompts generated per FSDP summon")
     parser.add_argument("--ppo_epochs", type=int, default=1)
+    parser.add_argument("--min_lr", type=float, default=1e-7)
+    parser.add_argument("--warmup_updates", type=int, default=15)
+    parser.add_argument("--ema_decay", type=float, default=0.99)
+    parser.add_argument("--no_ema", action="store_true", help="Disable CPU EMA tracking")
     parser.add_argument("--eval_every", type=int, default=25)
-    parser.add_argument("--save_every", type=int, default=100)
+    parser.add_argument("--save_every", type=int, default=50)
     parser.add_argument("--zero_step_eval_size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--eval_dev_states_after_rl", action="store_true", default=True)
@@ -1324,11 +1763,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         target_effective_batch_groups=args.target_effective_batch_groups,
         max_response_length=args.max_response_length,
         policy_micro_batch_size=args.policy_micro_batch_size,
+        rollout_prompt_batch_size=args.rollout_prompt_batch_size,
         ppo_epochs=args.ppo_epochs,
         eval_every=args.eval_every,
         save_every=args.save_every,
         zero_step_eval_size=args.zero_step_eval_size,
         vllm_api_base=args.vllm_api_base,
+        vllm_weight_sync_mode=args.vllm_weight_sync_mode,
+        min_lr=args.min_lr,
+        warmup_updates=args.warmup_updates,
+        ema_decay=args.ema_decay,
+        enable_ema=not args.no_ema,
+        resume_from_checkpoint=args.resume_from_checkpoint,
         backend=args.backend,
         eval_dev_states_after_rl=args.eval_dev_states_after_rl,
         seed=args.seed,

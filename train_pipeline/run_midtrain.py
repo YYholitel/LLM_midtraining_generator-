@@ -43,6 +43,7 @@ from .dataset_and_mask import (
     IGNORE_INDEX,
     PROJECT_ROOT,
     TRAIN_ROOT,
+    LazyPackedParquetDataset,
     PackedParquetDataset,
     collate_packed_batch,
     load_and_validate_parquet_shards,
@@ -338,6 +339,8 @@ def run_distributed_midtrain(
     shard_dir_override: Optional[Path] = None,
     config_path: Optional[Path] = None,
     seed: Optional[int] = None,
+    lazy_dataset: bool = True,
+    use_flash_varlen: bool = False,
 ) -> Dict[str, Any]:
     """Train and checkpoint at optimizer boundaries using global non-padding token counts."""
     for name, value in (
@@ -393,16 +396,18 @@ def run_distributed_midtrain(
             flush=True,
         )
 
+    probe = probe_cluster_frameworks()
+    use_fa2 = bool(use_flash_varlen and device.type == "cuda" and probe.get("flash_attn_version") is not None)
+    attn_impl = "flash_attention_2" if use_fa2 else ("sdpa" if device.type == "cuda" else "eager")
     tokenizer = AutoTokenizer.from_pretrained(str(base_model_dir), trust_remote_code=True)
     model = _load_causal_lm_compat(
         str(base_model_dir),
         dtype=dtype,
-        attn_implementation="sdpa" if device.type == "cuda" else "eager",
+        attn_implementation=attn_impl,
     ).to(device)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
     # Wrap with PyTorch FSDP on multi-GPU
-    probe = probe_cluster_frameworks()
     eff_backend = probe["selected_backend"] if backend == "auto" else backend
     use_fsdp = bool(is_distributed and world_size > 1 and eff_backend in ("fsdp", "pytorch_fsdp"))
     if use_fsdp:
@@ -425,12 +430,22 @@ def run_distributed_midtrain(
         from torch.nn.parallel import DistributedDataParallel as DDP
         model = DDP(model, device_ids=[local_rank] if device.type == "cuda" else None)
 
-    dataset = PackedParquetDataset(
-        shard_dir,
-        max_seq_len=int(hp["seq_len"]),
-        pad_token_id=int(hp["eos_token_id"]),
-        attn_dtype=dtype,
-    )
+    if lazy_dataset:
+        dataset: Any = LazyPackedParquetDataset(
+            shard_dir,
+            max_seq_len=int(hp["seq_len"]),
+            pad_token_id=int(hp["eos_token_id"]),
+            attn_dtype=dtype,
+            return_4d_mask=not use_fa2,
+        )
+    else:
+        dataset = PackedParquetDataset(
+            shard_dir,
+            max_seq_len=int(hp["seq_len"]),
+            pad_token_id=int(hp["eos_token_id"]),
+            attn_dtype=dtype,
+            return_4d_mask=not use_fa2,
+        )
     micro_bs = int(hp["micro_batch_size_per_gpu"])
     grad_accum = int(hp["gradient_accumulation_steps"])
     if ordered_shards:
@@ -440,7 +455,12 @@ def run_distributed_midtrain(
 
         shards = shard_dir / "shards" if (shard_dir / "shards").is_dir() else shard_dir
         update_rows = world_size * micro_bs * grad_accum
-        if any(row["valid_token_len"] > int(hp["seq_len"]) for row in dataset.rows):
+        max_row_len = (
+            dataset.max_valid_token_len()
+            if isinstance(dataset, LazyPackedParquetDataset)
+            else max((row["valid_token_len"] for row in dataset.rows), default=0)
+        )
+        if max_row_len > int(hp["seq_len"]):
             raise ValueError("Ordered corpus contains rows longer than the configured sequence length")
         for path in sorted(shards.glob("*.parquet")):
             rows = pq.ParquetFile(path).metadata.num_rows
@@ -456,7 +476,12 @@ def run_distributed_midtrain(
     if continue_from_50m is not None:
         if len(dataset) % (world_size * micro_bs):
             raise ValueError("Continuation rows must divide evenly across ranks and micro-batches")
-        if sum(row["valid_token_len"] for row in dataset.rows) != 150_000_000:
+        total_toks = (
+            dataset.total_valid_tokens()
+            if isinstance(dataset, LazyPackedParquetDataset)
+            else sum(row["valid_token_len"] for row in dataset.rows)
+        )
+        if total_toks != 150_000_000:
             raise ValueError("Continuation has to consume exactly 150M non-padding tokens")
     batch_sampler = ResumableBatchSampler(sampler, micro_bs, drop_last=False)
     total_batches = len(batch_sampler)
@@ -742,6 +767,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--shard_dir", type=Path, help="Explicit packed shard directory for training")
     parser.add_argument("--config", type=Path, help="Mid-training YAML override for the training loop")
     parser.add_argument("--seed", type=int, help="Set sampler and training RNG seeds")
+    parser.add_argument("--eager_dataset", action="store_true", help="Disable lazy Parquet loading and preload all rows in RAM")
+    parser.add_argument("--use_flash_varlen", action="store_true", help="Use FlashAttention-2 cu_seqlens varlen path when flash_attn is installed")
     parser.add_argument("--smoke_1step", action="store_true", help="Run 1-step PyTorch CausalLM smoke test")
     parser.add_argument("--use_real_weights", action="store_true", help="Load full 1.7B weights in --smoke_1step")
     parser.add_argument("--dryrun_cpu", action="store_true", help="Run pure-CPU forward/mask dry-run")
@@ -792,6 +819,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         shard_dir_override=args.shard_dir,
         config_path=args.config,
         seed=args.seed,
+        lazy_dataset=not args.eager_dataset,
+        use_flash_varlen=args.use_flash_varlen,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return 0 if res.get("pass") else 1

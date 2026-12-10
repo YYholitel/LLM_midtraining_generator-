@@ -2,6 +2,26 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-10 23:59:53+08:00] 修复仓库工程缺陷并升级生成、打包、中训与 DAPO 后端
+
+1. 移除坏 LFS 规则并写入真实 Qwen3-1.7B/4B tokenizer.json，修复开箱 git clone 404 失败；2. pack_shards.py 升级为 O(N) 分桶 Best-Fit（30k 文档 18M tokens 0.50s，利用率 99.19%），decontaminate.py 升级为 8-char 稀有锚点倒排索引（10k 黑名单 0.029s，50/50 零漏检）；3. generate_h20_pools.py 修复 accepted_trajectories 拼写错误、实装 ThreadPoolExecutor 并发客户端、真两段式 256-token 剪枝与诚实 token 记账、真实二轮纠错修复及单母题重复上限，去除在线静态伪模板硬拼；4. train_pipeline 新增 LazyPackedParquetDataset 惰性分片 LRU 加载、目标 dtype 直接分配 4D 掩码及 FlashAttention-2 varlen 路径；5. rl_pipeline/run_dapo.py 增加防陈旧 vLLM 快速失败门禁与权重重载钩子、批量 FSDP Rollout + stop strings、Cosine LR、CPU EMA、完整断点续训及跨 rank micro-batch 同步保护；6. 新增 tests/test_framework_upgrades.py（6/6 PASS），并通过 baseline_pipeline（6/6）、corpus_v1 干跑、train_pipeline 1-step 冒烟与 rl_pipeline 1-step 冒烟。
+
+- **Changed files:**
+  - `M` `.agents/rules/git-sync.md`
+  - `M` `AGENTS.md`
+  - `M` `corpus_v1/decontaminate.py`
+  - `M` `corpus_v1/generate_h20_pools.py`
+  - `M` `corpus_v1/pack_shards.py`
+  - `D` `models/Qwen3-1.7B-Base/.gitattributes`
+  - `M` `models/Qwen3-1.7B-Base/tokenizer.json`
+  - `D` `models/Qwen3-4B-Base/.gitattributes`
+  - `M` `models/Qwen3-4B-Base/tokenizer.json`
+  - `M` `rl_pipeline/run_dapo.py`
+  - `M` `scripts/git_sync.py`
+  - `A` `tests/test_framework_upgrades.py`
+  - `M` `train_pipeline/dataset_and_mask.py`
+  - `M` `train_pipeline/run_midtrain.py`
+
 ## [2026-12-10 23:28:21+08:00] 区分代码同步和数据发布仓库
 
 把生成数据与清单的发布目标设为 LLM_midtraining_generator- 的 main。根据远端有无提交选择首次全量或增量，记录北京时间和源提交，校验文件与远端 SHA。

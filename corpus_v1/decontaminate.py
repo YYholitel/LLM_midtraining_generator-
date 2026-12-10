@@ -83,9 +83,38 @@ class Decontaminator:
         self.blacklist_hashes: Dict[str, Tuple[str, str]] = {}
         self.blacklist_ngrams: Dict[Tuple[str, ...], Tuple[str, str]] = {}
         self.blacklist_bodies: Dict[str, Tuple[str, str]] = {}
+        self._body_anchor_index: Dict[str, List[str]] = {}
+        self._body_anchor_len: int = 8
         self.source_counts: Dict[str, int] = {}
         self._ngram_doc_freq: Counter[Tuple[str, ...]] = Counter()
         self._pending_ngram_owners: Dict[Tuple[str, ...], Tuple[str, str]] = {}
+
+    def _rebuild_body_anchor_index(self) -> None:
+        """Build a lossless 8-char rarest-anchor inverted index over `blacklist_bodies` (len >= 12).
+
+        If `bl_body` is a substring of `core_body`, its chosen 8-char anchor substring MUST
+        appear in `core_body`, guaranteeing 0% false negatives while turning O(|B|) scans into O(|text|).
+        """
+        alen = self._body_anchor_len
+        bodies = [b for b in self.blacklist_bodies if len(b) >= 12]
+        if not bodies:
+            self._body_anchor_index = {}
+            return
+        df: Counter[str] = Counter()
+        cand_slices: Dict[str, List[str]] = {}
+        for b in bodies:
+            stride = max(1, (len(b) - alen) // 6)
+            slices = list(dict.fromkeys(b[i : i + alen] for i in range(0, len(b) - alen + 1, stride)))
+            slices.append(b[-alen:])
+            slices = list(dict.fromkeys(slices))
+            cand_slices[b] = slices
+            for s in slices:
+                df[s] += 1
+        index: Dict[str, List[str]] = defaultdict(list)
+        for b, slices in cand_slices.items():
+            rarest = min(slices, key=lambda s: df[s])
+            index[rarest].append(b)
+        self._body_anchor_index = dict(index)
 
     def register_blacklist_jsonl(
         self,
@@ -140,6 +169,7 @@ class Decontaminator:
             for ng, owner in self._pending_ngram_owners.items()
             if self._ngram_doc_freq[ng] == 1
         }
+        self._rebuild_body_anchor_index()
         self.source_counts[src] = count
         return count
 
@@ -174,18 +204,43 @@ class Decontaminator:
 
         for txt in candidate_texts:
             core_body = extract_core_problem_body(txt).lower()
-            for bl_body, (src, item_id) in self.blacklist_bodies.items():
-                if len(bl_body) >= 12 and bl_body in core_body:
-                    return True, {
-                        "doc_id": rec.doc_id,
-                        "branch": rec.branch,
-                        "domain": rec.domain,
-                        "reason": "13gram_or_core_body_overlap",
-                        "matched_blacklist": src,
-                        "matched_eval_id": item_id,
-                        "sample_overlap": bl_body[:120],
-                        "matched_13gram": bl_body[:120],
-                    }
+            if self._body_anchor_index and len(core_body) >= self._body_anchor_len:
+                alen = self._body_anchor_len
+                seen_candidates: Set[str] = set()
+                anchor_idx = self._body_anchor_index
+                for pos in range(len(core_body) - alen + 1):
+                    cands = anchor_idx.get(core_body[pos : pos + alen])
+                    if cands is None:
+                        continue
+                    for bl_body in cands:
+                        if bl_body in seen_candidates:
+                            continue
+                        seen_candidates.add(bl_body)
+                        if bl_body in core_body:
+                            src, item_id = self.blacklist_bodies[bl_body]
+                            return True, {
+                                "doc_id": rec.doc_id,
+                                "branch": rec.branch,
+                                "domain": rec.domain,
+                                "reason": "13gram_or_core_body_overlap",
+                                "matched_blacklist": src,
+                                "matched_eval_id": item_id,
+                                "sample_overlap": bl_body[:120],
+                                "matched_13gram": bl_body[:120],
+                            }
+            elif self.blacklist_bodies:
+                for bl_body, (src, item_id) in self.blacklist_bodies.items():
+                    if len(bl_body) >= 12 and bl_body in core_body:
+                        return True, {
+                            "doc_id": rec.doc_id,
+                            "branch": rec.branch,
+                            "domain": rec.domain,
+                            "reason": "13gram_or_core_body_overlap",
+                            "matched_blacklist": src,
+                            "matched_eval_id": item_id,
+                            "sample_overlap": bl_body[:120],
+                            "matched_13gram": bl_body[:120],
+                        }
 
             cand_ngrams = extract_13grams(txt, n=self.ngram_size)
             for ng in cand_ngrams:

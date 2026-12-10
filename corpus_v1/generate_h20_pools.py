@@ -26,6 +26,7 @@ import sys
 import time
 import urllib.request
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 
@@ -37,10 +38,22 @@ from menv_v2.generators import generate_all_families
 from menv_v2.schemas import ProblemSpec
 from menv_v2.verifier import MathVerifier
 from pruning_pipeline.extractors import extract_final_answer
-from pruning_pipeline.pruner import Pruner, check_circuit_breaker, linear_probabilities
-from sources.automaton_source import OpeningCoreAutomatonSource
-from sources.automaton_source import gold_answer as automaton_gold_answer
-from sources.opening_core_adapter import OpeningCoreGraphSource, _parse_prompt
+from pruning_pipeline.pruner import (
+    Pruner,
+    check_circuit_breaker,
+    encode_text,
+    linear_probabilities,
+    pool_batch,
+)
+try:
+    from sources.automaton_source import OpeningCoreAutomatonSource
+    from sources.automaton_source import gold_answer as automaton_gold_answer
+    from sources.opening_core_adapter import OpeningCoreGraphSource, _parse_prompt
+except ModuleNotFoundError:
+    OpeningCoreAutomatonSource = None  # type: ignore[assignment]
+    automaton_gold_answer = None  # type: ignore[assignment]
+    OpeningCoreGraphSource = None  # type: ignore[assignment]
+    _parse_prompt = None  # type: ignore[assignment]
 
 from .clean_and_dedup import truncate_env_observations
 from .decontaminate import MATH_HOLDOUT_241_PATH, RC_HOLDOUT_500_PATH
@@ -81,6 +94,7 @@ NEUTRAL_SELF_VERIFY_CHECKS: Dict[str, str] = {
 
 def load_and_verify_pruner_freeze_manifest(
     manifest_path: Path = FREEZE_MANIFEST_PATH,
+    device: str = "cpu",
 ) -> Tuple[Dict[str, Any], Pruner]:
     """Read-only load and cryptographic verification of `pruner_v1_freeze_manifest.json`."""
     if not manifest_path.exists():
@@ -108,13 +122,53 @@ def load_and_verify_pruner_freeze_manifest(
             f"pruning_head_v1.npz SHA-256 mismatch: expected {math_cfg['head_sha256']}, got {actual_sha}"
         )
 
+    eff_device = device
+    if eff_device == "auto":
+        try:
+            import torch
+            eff_device = "cuda" if torch.cuda.is_available() else "cpu"
+        except Exception:
+            eff_device = "cpu"
+
     # Instantiate frozen Pruner (lazy backbone loading: loads only .npz weights on init)
     pruner = Pruner(
         model_path=PROJECT_ROOT / "models" / math_cfg["backbone"],
         head_path=head_path,
-        device="cpu",
+        device=eff_device,
     )
     return manifest, pruner
+
+
+def score_math_prefixes_batch(
+    pruner: Pruner,
+    pairs: Sequence[Tuple[str, str]],
+    batch_size: int = 32,
+) -> List[Dict[str, Any]]:
+    """Batch-score `(prompt, prefix_text)` pairs using the frozen Pruner backbone & linear head.
+
+    Runs a single batched forward pass per `batch_size` items instead of 1-by-1 CPU calls.
+    """
+    if not pairs:
+        return []
+    tokenizer, model = pruner._get_backbone()
+    results: List[Dict[str, Any]] = []
+    for start in range(0, len(pairs), batch_size):
+        chunk = pairs[start : start + batch_size]
+        encodings = [encode_text(tokenizer, p, txt) for p, txt in chunk]
+        feats = pool_batch(model, tokenizer, encodings, slots=(pruner.prune_node,))[:, 0, :]
+        scores = linear_probabilities(feats, pruner.mean, pruner.scale, pruner.weights, pruner.bias)
+        for (_, sol_ids), sc in zip(encodings, scores):
+            s_val = float(sc)
+            results.append(
+                {
+                    "decision": "prune" if s_val < pruner.threshold else "keep",
+                    "score": s_val,
+                    "threshold": float(pruner.threshold),
+                    "node": int(pruner.prune_node),
+                    "prefix_tokens": len(sol_ids),
+                }
+            )
+    return results
 
 
 def _load_holdout_hashes() -> Set[str]:
@@ -131,8 +185,19 @@ def _load_holdout_hashes() -> Set[str]:
     return hashes
 
 
+@dataclass
+class CompletionResult:
+    """Detailed completion response with honest API token accounting."""
+
+    text: str
+    completion_tokens: int
+    finish_reason: str
+
+
 class OpenAICompatiblePoolClient:
     """Round-robin concurrent client for vLLM / SGLang OpenAI-compatible `/v1/completions` endpoints."""
+
+    DEFAULT_STOP: Tuple[str, ...] = ("\n\nProblem:", "\nProblem:", "<|endoftext|>", "<|im_end|>")
 
     def __init__(
         self,
@@ -140,12 +205,74 @@ class OpenAICompatiblePoolClient:
         model_name: str = "Qwen3-1.7B-Base",
         api_key: str = "EMPTY",
         timeout_sec: float = 60.0,
+        max_workers: int = 32,
+        max_retries: int = 3,
     ) -> None:
         self.api_bases = [u.rstrip("/") for u in api_bases if u.strip()]
         self.model_name = model_name
         self.api_key = api_key
         self.timeout_sec = timeout_sec
-        self._cycle = itertools.cycle(self.api_bases) if self.api_bases else None
+        self.max_workers = max(1, int(max_workers))
+        self.max_retries = max(1, int(max_retries))
+        self._rr_counter = itertools.count()
+
+    def _next_base(self) -> str:
+        if not self.api_bases:
+            raise RuntimeError("No API base URLs configured for live completion")
+        return self.api_bases[next(self._rr_counter) % len(self.api_bases)]
+
+    def complete_one_detailed(
+        self,
+        prompt: str,
+        max_tokens: int,
+        temperature: float = 0.6,
+        top_p: float = 0.95,
+        seed: int = 42,
+        stop: Optional[Sequence[str]] = None,
+    ) -> CompletionResult:
+        stop_list = list(self.DEFAULT_STOP if stop is None else stop)
+        last_err: Optional[Exception] = None
+        for attempt in range(self.max_retries):
+            base_url = self._next_base()
+            url = f"{base_url}/completions"
+            payload = json.dumps(
+                {
+                    "model": self.model_name,
+                    "prompt": prompt,
+                    "max_tokens": int(max_tokens),
+                    "temperature": float(temperature),
+                    "top_p": float(top_p),
+                    "seed": int(seed),
+                    "stop": stop_list,
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {self.api_key}",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                choice = body["choices"][0]
+                text = str(choice.get("text") or "")
+                finish_reason = str(choice.get("finish_reason") or "stop")
+                usage = body.get("usage") or {}
+                comp_toks = int(usage.get("completion_tokens") or 0)
+                return CompletionResult(
+                    text=text,
+                    completion_tokens=comp_toks,
+                    finish_reason=finish_reason,
+                )
+            except Exception as exc:
+                last_err = exc
+                if attempt + 1 < self.max_retries:
+                    time.sleep(min(2.0**attempt * 0.5, 4.0))
+        raise RuntimeError(f"Completion request failed after {self.max_retries} retries: {last_err}") from last_err
 
     def complete_one(
         self,
@@ -154,33 +281,258 @@ class OpenAICompatiblePoolClient:
         temperature: float = 0.6,
         top_p: float = 0.95,
         seed: int = 42,
+        stop: Optional[Sequence[str]] = None,
     ) -> str:
-        if not self._cycle:
-            raise RuntimeError("No API base URLs configured for live completion")
-        base_url = next(self._cycle)
-        url = f"{base_url}/completions"
-        payload = json.dumps(
+        return self.complete_one_detailed(
+            prompt=prompt,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            top_p=top_p,
+            seed=seed,
+            stop=stop,
+        ).text
+
+    def complete_batch(
+        self,
+        requests: Sequence[Dict[str, Any]],
+        max_workers: Optional[int] = None,
+    ) -> List[CompletionResult]:
+        """Execute a batch of completion requests concurrently while preserving input order."""
+        if not requests:
+            return []
+        workers = min(len(requests), max_workers or self.max_workers)
+        results: List[Optional[CompletionResult]] = [None] * len(requests)
+
+        def _worker(idx_req: Tuple[int, Dict[str, Any]]) -> Tuple[int, CompletionResult]:
+            idx, r = idx_req
+            res = self.complete_one_detailed(
+                prompt=str(r["prompt"]),
+                max_tokens=int(r["max_tokens"]),
+                temperature=float(r.get("temperature", 0.6)),
+                top_p=float(r.get("top_p", 0.95)),
+                seed=int(r.get("seed", 42)),
+                stop=r.get("stop"),
+            )
+            return idx, res
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            for idx, res in pool.map(_worker, enumerate(requests)):
+                results[idx] = res
+        return [r for r in results if r is not None]
+
+
+def generate_two_stage_math_batch(
+    client: OpenAICompatiblePoolClient,
+    pruner: Pruner,
+    tokenizer: Qwen3CpuTokenizer,
+    prompts: Sequence[str],
+    *,
+    prune_node: int = 256,
+    max_total_tokens: int = 1024,
+    temperature: float = 0.6,
+    top_p: float = 0.95,
+    base_seed: int = 42,
+    score_fn: Optional[Any] = None,
+    collect_b2_unpruned_for_pruned: bool = False,
+) -> List[Dict[str, Any]]:
+    """TRUE Two-Stage Early-Pruning Math Generation.
+
+    Stage 1: Concurrently generate `prune_node` (256) prefix tokens for every prompt.
+    Stage 2: Batch-score prefixes with frozen Pruner (`score_math_prefixes_batch` or `score_fn`).
+    Stage 3: Continue ONLY kept & unfinished prefixes for the remaining `max_total_tokens - prune_node` tokens.
+
+    Honest accounting:
+      - `actual_generated_tokens` = real Stage-1 tokens + real Stage-2 continuation tokens (for kept items).
+      - Pruned items NEVER consume Stage-2 continuation tokens unless `collect_b2_unpruned_for_pruned=True`
+        (in which case B2 continuation tokens are tracked separately in `b2_control_tokens`).
+    """
+    if not prompts:
+        return []
+    rem_tokens = max(1, int(max_total_tokens) - int(prune_node))
+
+    def _count_toks(res: CompletionResult) -> int:
+        if res.completion_tokens > 0:
+            return res.completion_tokens
+        return len(tokenizer.tokenizer.encode(res.text, add_special_tokens=False).ids)
+
+    # Stage 1: Concurrent prefix generation (max_tokens = prune_node = 256)
+    stage1_reqs = [
+        {
+            "prompt": f"Problem:\n{p}\n\nSolution:\n",
+            "max_tokens": prune_node,
+            "temperature": temperature,
+            "top_p": top_p,
+            "seed": base_seed + i,
+        }
+        for i, p in enumerate(prompts)
+    ]
+    stage1_res = client.complete_batch(stage1_reqs)
+
+    # Stage 2: Batched Pruner scoring on 256-token prefixes
+    pairs = [(p, r.text) for p, r in zip(prompts, stage1_res)]
+    if score_fn is not None:
+        prune_scores = list(score_fn(pairs))
+    else:
+        prune_scores = score_math_prefixes_batch(pruner, pairs)
+
+    # Stage 3: Continue ONLY kept & unfinished prefixes (true GPU token savings!)
+    keep_cont_indices: List[int] = []
+    keep_cont_reqs: List[Dict[str, Any]] = []
+    b2_cont_indices: List[int] = []
+    b2_cont_reqs: List[Dict[str, Any]] = []
+
+    for i, (p, s1, ps) in enumerate(zip(prompts, stage1_res, prune_scores)):
+        needs_cont = s1.finish_reason == "length"
+        if ps["decision"] == "keep" and needs_cont:
+            keep_cont_indices.append(i)
+            keep_cont_reqs.append(
+                {
+                    "prompt": f"Problem:\n{p}\n\nSolution:\n{s1.text}",
+                    "max_tokens": rem_tokens,
+                    "temperature": temperature,
+                    "top_p": top_p,
+                    "seed": base_seed + 100_000 + i,
+                }
+            )
+        elif ps["decision"] == "prune" and needs_cont and collect_b2_unpruned_for_pruned:
+            b2_cont_indices.append(i)
+            b2_cont_reqs.append(
+                {
+                    "prompt": f"Problem:\n{p}\n\nSolution:\n{s1.text}",
+                    "max_tokens": rem_tokens,
+                    "temperature": temperature,
+                    "top_p": top_p,
+                    "seed": base_seed + 200_000 + i,
+                }
+            )
+
+    keep_cont_res = client.complete_batch(keep_cont_reqs) if keep_cont_reqs else []
+    keep_cont_map = dict(zip(keep_cont_indices, keep_cont_res))
+
+    b2_cont_res = client.complete_batch(b2_cont_reqs) if b2_cont_reqs else []
+    b2_cont_map = dict(zip(b2_cont_indices, b2_cont_res))
+
+    outputs: List[Dict[str, Any]] = []
+    for i, (s1, ps) in enumerate(zip(stage1_res, prune_scores)):
+        s1_toks = _count_toks(s1)
+        if ps["decision"] == "keep":
+            s2 = keep_cont_map.get(i)
+            s2_toks = _count_toks(s2) if s2 is not None else 0
+            full_text = s1.text + (s2.text if s2 is not None else "")
+            actual_gen = s1_toks + s2_toks
+            b2_text = full_text
+            b2_toks = actual_gen
+        else:
+            full_text = s1.text
+            actual_gen = s1_toks  # TRUE early stop: Stage 2 was never run for Ours!
+            b2_s2 = b2_cont_map.get(i)
+            b2_s2_toks = _count_toks(b2_s2) if b2_s2 is not None else 0
+            b2_text = s1.text + (b2_s2.text if b2_s2 is not None else "")
+            b2_toks = s1_toks + b2_s2_toks
+
+        outputs.append(
             {
-                "model": self.model_name,
-                "prompt": prompt,
-                "max_tokens": max_tokens,
-                "temperature": temperature,
-                "top_p": top_p,
-                "seed": seed,
+                "decision": ps["decision"],
+                "score": float(ps["score"]),
+                "prefix_text": s1.text,
+                "solution_text": full_text,
+                "b2_solution_text": b2_text,
+                "stage1_tokens": s1_toks,
+                "actual_generated_tokens": actual_gen,
+                "b2_generated_tokens": b2_toks,
+                "true_tokens_saved": max(0, b2_toks - actual_gen),
             }
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            url,
-            data=payload,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key}",
-            },
-            method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_sec) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        return str(body["choices"][0]["text"])
+    return outputs
+
+
+def generate_two_stage_symbolic_batch(
+    client: OpenAICompatiblePoolClient,
+    tokenizer: Qwen3CpuTokenizer,
+    domain: str,
+    prompts: Sequence[str],
+    *,
+    prefix_tokens: int = 256,
+    max_total_tokens: int = 640,
+    temperature: float = 0.6,
+    top_p: float = 0.95,
+    base_seed: int = 42,
+) -> List[Dict[str, Any]]:
+    """TRUE Two-Stage CPU Circuit-Breaker Generation for symbolic domains.
+
+    Stage 1 generates `prefix_tokens` (256), immediately checks repetition loops via CPU
+    `check_circuit_breaker`, and ONLY continues clean unfinished prefixes up to `max_total_tokens`.
+    """
+    if not prompts:
+        return []
+    rem_tokens = max(1, int(max_total_tokens) - int(prefix_tokens))
+
+    def _count_toks(res: CompletionResult) -> int:
+        if res.completion_tokens > 0:
+            return res.completion_tokens
+        return len(tokenizer.tokenizer.encode(res.text, add_special_tokens=False).ids)
+
+    s1_reqs = [
+        {
+            "prompt": f"Problem:\n{p}\n\nSolution:\n",
+            "max_tokens": min(prefix_tokens, max_total_tokens),
+            "temperature": temperature,
+            "top_p": top_p,
+            "seed": base_seed + i,
+        }
+        for i, p in enumerate(prompts)
+    ]
+    s1_res = client.complete_batch(s1_reqs)
+
+    cont_indices: List[int] = []
+    cont_reqs: List[Dict[str, Any]] = []
+    s1_cb: List[Dict[str, Any]] = []
+    for i, (p, r) in enumerate(zip(prompts, s1_res)):
+        cb = check_circuit_breaker(r.text, domain, max_tokens=max_total_tokens)
+        s1_cb.append(cb)
+        if cb["decision"] == "keep" and r.finish_reason == "length" and rem_tokens > 0:
+            cont_indices.append(i)
+            cont_reqs.append(
+                {
+                    "prompt": f"Problem:\n{p}\n\nSolution:\n{r.text}",
+                    "max_tokens": rem_tokens,
+                    "temperature": temperature,
+                    "top_p": top_p,
+                    "seed": base_seed + 100_000 + i,
+                }
+            )
+
+    cont_res = client.complete_batch(cont_reqs) if cont_reqs else []
+    cont_map = dict(zip(cont_indices, cont_res))
+
+    outputs: List[Dict[str, Any]] = []
+    for i, (r1, cb1) in enumerate(zip(s1_res, s1_cb)):
+        t1 = _count_toks(r1)
+        if cb1["decision"] == "prune":
+            outputs.append(
+                {
+                    "decision": "prune",
+                    "reason": cb1["reason"],
+                    "solution_text": r1.text,
+                    "actual_generated_tokens": t1,
+                    "early_stopped_at_stage1": True,
+                }
+            )
+            continue
+        r2 = cont_map.get(i)
+        t2 = _count_toks(r2) if r2 is not None else 0
+        full_txt = r1.text + (r2.text if r2 is not None else "")
+        cb_final = check_circuit_breaker(full_txt, domain, max_tokens=max_total_tokens)
+        outputs.append(
+            {
+                "decision": cb_final["decision"],
+                "reason": cb_final["reason"],
+                "solution_text": full_txt,
+                "actual_generated_tokens": t1 + t2,
+                "early_stopped_at_stage1": False,
+            }
+        )
+    return outputs
 
 
 def _infer_step_origin(sol_text: str, branch: str, has_repair_prompt: bool = False) -> str:
@@ -292,11 +644,18 @@ def generate_h20_pools(
     rl_seed: int = 900001,
     fast_pilot: bool = False,
     mock: bool = False,
+    pruner_device: str = "auto",
+    max_workers: int = 32,
+    max_trajectories_per_template: int = 4,
+    enable_live_repair: bool = True,
+    collect_b2_unpruned: bool = False,
 ) -> Dict[str, Any]:
     """Generate training branch pools, `b2_native` pool, `rl_prompts` pool, and cost ledger."""
     t0 = time.perf_counter()
     if abs(symbolic_difficulty - 0.10) > 1e-9:
         raise ValueError(f"Symbolic domain difficulty is locked to 0.10, got {symbolic_difficulty}")
+    if max_trajectories_per_template < 1:
+        raise ValueError("max_trajectories_per_template must be >= 1")
 
     resolved_root = resolve_data_root(data_root)
     raw_pools_dir = resolved_root / "raw_pools"
@@ -306,7 +665,8 @@ def generate_h20_pools(
         d.mkdir(parents=True, exist_ok=True)
 
     # 1. Read-only bind frozen Pruner manifest & CPU tokenizer
-    freeze_manifest, pruner = load_and_verify_pruner_freeze_manifest()
+    eff_pruner_device = "cpu" if mock else pruner_device
+    freeze_manifest, pruner = load_and_verify_pruner_freeze_manifest(device=eff_pruner_device)
     tokenizer = Qwen3CpuTokenizer(tokenizer_path=DEFAULT_TOKENIZER_PATH)
     holdout_hashes = _load_holdout_hashes()
 
@@ -372,10 +732,38 @@ def generate_h20_pools(
     b2_native_records: List[CorpusRecord] = []
 
     cost_stats: Dict[str, Counter[str]] = defaultdict(Counter)
+    template_traj_counts: Counter[str] = Counter()
+    template_cap_skipped = 0
     rng = random.Random(train_seed)
-    client = OpenAICompatiblePoolClient(api_bases or []) if not mock else None
+    client = OpenAICompatiblePoolClient(api_bases or [], max_workers=max_workers) if not mock else None
+
+    def _can_accept_template(th: str) -> bool:
+        nonlocal template_cap_skipped
+        if mock:
+            return True
+        if template_traj_counts[th] >= max_trajectories_per_template:
+            template_cap_skipped += 1
+            return False
+        template_traj_counts[th] += 1
+        return True
 
     # --- 3a. Math Trajectories ---
+    live_math_outputs: List[Dict[str, Any]] = []
+    if not mock:
+        assert client is not None
+        live_math_outputs = generate_two_stage_math_batch(
+            client,
+            pruner,
+            tokenizer,
+            [p.prompt for p in math_probs],
+            prune_node=int(freeze_manifest["math"]["prune_node"]),
+            max_total_tokens=1024,
+            base_seed=train_seed,
+            collect_b2_unpruned_for_pruned=collect_b2_unpruned,
+        )
+
+    live_failed_math: List[Tuple[int, ProblemSpec, str, float]] = []
+
     for idx, prob in enumerate(math_probs):
         # Every 5th sample in mock mode simulates an early-prunable bad trajectory
         is_mock_bad = mock and (idx % 5 == 4)
@@ -398,15 +786,24 @@ def generate_h20_pools(
                     linear_probabilities(high_vec, pruner.mean, pruner.scale, pruner.weights, pruner.bias)
                 )
             prune_decision = "prune" if p_score < pruner.threshold else "keep"
+            b2_sol_text = sol_text
+            actual_gen_toks = None
+            b2_gen_toks = None
+            true_saved_toks = None
         else:
-            assert client is not None
-            sol_text = client.complete_one(prob.prompt, max_tokens=1024, seed=train_seed + idx)
-            p_res = pruner(prob.prompt, sol_text, domain="math")
-            prune_decision = p_res["decision"]
-            p_score = float(p_res["score"])
+            out_row = live_math_outputs[idx]
+            sol_text = str(out_row["solution_text"])
+            b2_sol_text = str(out_row["b2_solution_text"])
+            prune_decision = str(out_row["decision"])
+            p_score = float(out_row["score"])
+            actual_gen_toks = int(out_row["actual_generated_tokens"])
+            b2_gen_toks = int(out_row["b2_generated_tokens"])
+            true_saved_toks = int(out_row["true_tokens_saved"])
 
         full_doc_text = f"Problem:\n{prob.prompt}\n\nSolution:\n{sol_text}"
         full_tok_len = len(tokenizer.tokenizer.encode(full_doc_text, add_special_tokens=False).ids) + 1
+        b2_doc_text = f"Problem:\n{prob.prompt}\n\nSolution:\n{b2_sol_text}"
+        b2_tok_len = len(tokenizer.tokenizer.encode(b2_doc_text, add_special_tokens=False).ids) + 1
 
         # Always save unpruned trajectory into b2_native control pool
         b2_native_records.append(
@@ -417,32 +814,65 @@ def generate_h20_pools(
                 branch="branch_solve",
                 difficulty=0.6,
                 template_hash=prob.template_hash,
-                sha256=compute_normalized_sha256(full_doc_text),
-                token_len=full_tok_len,
-                text=full_doc_text,
+                sha256=compute_normalized_sha256(b2_doc_text),
+                token_len=b2_tok_len,
+                text=b2_doc_text,
                 meta={"prompt": prob.prompt},
             )
         )
         cost_stats["math"]["total_candidates"] += 1
-        cost_stats["math"]["b2_native_tokens"] += full_tok_len
+        cost_stats["math"]["b2_native_tokens"] += (b2_gen_toks if b2_gen_toks is not None else b2_tok_len)
 
         if prune_decision == "prune":
             # Pruned at 256-token checkpoint!
             cost_stats["math"]["pruned_at_256"] += 1
-            cost_stats["math"]["actual_consumed_tokens"] += min(256, full_tok_len)
-            cost_stats["math"]["tokens_saved_by_pruner"] += max(0, full_tok_len - 256)
+            if actual_gen_toks is not None:
+                cost_stats["math"]["actual_consumed_tokens"] += actual_gen_toks
+                cost_stats["math"]["tokens_saved_by_pruner"] += int(true_saved_toks or 0)
+            else:
+                cost_stats["math"]["actual_consumed_tokens"] += min(256, full_tok_len)
+                cost_stats["math"]["tokens_saved_by_pruner"] += max(0, full_tok_len - 256)
             continue
 
-        cost_stats["math"]["actual_consumed_tokens"] += full_tok_len
+        cost_stats["math"]["actual_consumed_tokens"] += (actual_gen_toks if actual_gen_toks is not None else full_tok_len)
         vrec = math_verifier.verify(prob, sol_text, model_ckpt="pool_gen", stop_reason="stop")
         if not vrec.is_outcome_correct:
             cost_stats["math"]["solver_rejected"] += 1
+            if not mock and enable_live_repair:
+                live_failed_math.append((idx, prob, sol_text, p_score))
             continue
 
-        cost_stats["math"]["accepted_ trajectories"] += 1
+        if not _can_accept_template(prob.template_hash):
+            continue
+
+        cost_stats["math"]["accepted_trajectories"] += 1
         cost_stats["math"]["accepted_effective_tokens"] += full_tok_len
 
-        # Route into target synthetic branches (distinct problems or distinct trajectory structures per branch)
+        # In live mode, keep clean verified solutions in `branch_solve` without injecting
+        # synthetic static boilerplate templates or post-answer static check strings!
+        if not mock:
+            s_orig = _infer_step_origin(sol_text, "branch_solve", has_repair_prompt=False)
+            branch_records["branch_solve"].append(
+                CorpusRecord(
+                    doc_id=f"solve_math_{prob.problem_id}_{idx:04d}",
+                    source="menv_v2_pruned_verified",
+                    domain=f"math_{prob.family}",
+                    branch="branch_solve",
+                    difficulty=0.6,
+                    template_hash=prob.template_hash,
+                    sha256=compute_normalized_sha256(full_doc_text),
+                    token_len=full_tok_len,
+                    text=full_doc_text,
+                    step_origin=s_orig,
+                    env_feedback_events=_build_env_feedback_events(
+                        s_orig, None, "spontaneous_derivation_verify", "PASS", vrec.decision
+                    ),
+                    meta={"prompt": prob.prompt, "pruner_score": round(p_score, 4)},
+                )
+            )
+            continue
+
+        # Mock mode preserves all 4 branch fixtures for Step 3D mask/packing verification
         if fast_pilot:
             target_b = "branch_solve" if (idx % 2 == 0) else "branch_self_verify"
         else:
@@ -541,6 +971,75 @@ def generate_h20_pools(
                 )
             )
 
+    # --- 3a-ii. Genuine 2-Turn Self-Verification Repair on Live Failed Math Trajectories ---
+    live_repair_attempted = 0
+    live_repair_succeeded = 0
+    if not mock and enable_live_repair and live_failed_math:
+        assert client is not None
+        repair_reqs: List[Dict[str, Any]] = []
+        for idx, prob, failed_sol, _ in live_failed_math:
+            chk = NEUTRAL_SELF_VERIFY_CHECKS.get(prob.family, NEUTRAL_SELF_VERIFY_CHECKS["domain_constrained_eq"])
+            repair_prompt = (
+                f"Problem:\n{prob.prompt}\n\n"
+                f"Initial Attempt:\n{failed_sol}\n\n"
+                f"{chk}\n\n"
+                f"Revised Solution:\n"
+            )
+            repair_reqs.append(
+                {
+                    "prompt": repair_prompt,
+                    "max_tokens": 1024,
+                    "temperature": 0.6,
+                    "top_p": 0.95,
+                    "seed": train_seed + 500_000 + idx,
+                }
+            )
+        live_repair_attempted = len(repair_reqs)
+        repair_results = client.complete_batch(repair_reqs)
+        for (idx, prob, failed_sol, p_score), rep_res in zip(live_failed_math, repair_results):
+            rep_toks = (
+                rep_res.completion_tokens
+                if rep_res.completion_tokens > 0
+                else len(tokenizer.tokenizer.encode(rep_res.text, add_special_tokens=False).ids)
+            )
+            cost_stats["math"]["actual_consumed_tokens"] += rep_toks
+            cost_stats["math"]["repair_attempted"] += 1
+            vrec2 = math_verifier.verify(prob, rep_res.text, model_ckpt="pool_gen_repair", stop_reason=rep_res.finish_reason)
+            if not vrec2.is_outcome_correct:
+                cost_stats["math"]["repair_rejected"] += 1
+                continue
+            if not _can_accept_template(prob.template_hash):
+                continue
+            live_repair_succeeded += 1
+            cost_stats["math"]["repair_succeeded"] += 1
+            cost_stats["math"]["accepted_trajectories"] += 1
+            # Clean natural self-correction trajectory (no static English instruction appended after \boxed)
+            repaired_doc = (
+                f"Problem:\n{prob.prompt}\n\n"
+                f"Solution:\n{failed_sol}\n\n"
+                f"Wait, let me double-check the derivation and constraints.\n{rep_res.text}"
+            )
+            rep_doc_len = len(tokenizer.tokenizer.encode(repaired_doc, add_special_tokens=False).ids) + 1
+            cost_stats["math"]["accepted_effective_tokens"] += rep_doc_len
+            branch_records["branch_self_verify"].append(
+                CorpusRecord(
+                    doc_id=f"sv_live_repair_{prob.problem_id}_{idx:04d}",
+                    source="menv_v2_live_2turn_repair",
+                    domain=f"math_{prob.family}",
+                    branch="branch_self_verify",
+                    difficulty=0.70,
+                    template_hash=prob.template_hash,
+                    sha256=compute_normalized_sha256(repaired_doc),
+                    token_len=rep_doc_len,
+                    text=repaired_doc,
+                    step_origin="prompt_guided",
+                    env_feedback_events=_build_env_feedback_events(
+                        "prompt_guided", None, "live_2turn_self_repair", "PASS", vrec2.decision
+                    ),
+                    meta={"prompt": prob.prompt, "pruner_score": round(p_score, 4), "two_turn_repair": True},
+                )
+            )
+
     # Distribute the 724 real repaired candidates across active synthetic branches & `b2_native`
     # so every synthetic branch has a deep unique token pool without cross-branch near-duplicate collisions
     for r_idx, row in enumerate(real_repaired_rows):
@@ -566,6 +1065,32 @@ def generate_h20_pools(
                 meta={"prompt": prompt},
             )
         )
+
+        # In live mode, NEVER wrap clean repaired math solutions in fake static boilerplate
+        # or post-answer `Action: verify_derivation` fences! Route cleanly to `branch_solve`.
+        if not mock:
+            if not _can_accept_template(th):
+                continue
+            s_orig = _infer_step_origin(sol, "branch_solve", has_repair_prompt=False)
+            branch_records["branch_solve"].append(
+                CorpusRecord(
+                    doc_id=f"solve_repaired_{pid}_{r_idx:04d}",
+                    source="repaired_train_candidates_724",
+                    domain=f"math_{fam}",
+                    branch="branch_solve",
+                    difficulty=0.6,
+                    template_hash=th,
+                    sha256=compute_normalized_sha256(base_txt),
+                    token_len=base_tlen,
+                    text=base_txt,
+                    step_origin=s_orig,
+                    env_feedback_events=_build_env_feedback_events(
+                        s_orig, None, "solve_verification", "PASS"
+                    ),
+                    meta={"prompt": prompt},
+                )
+            )
+            continue
 
         if fast_pilot:
             b_choice = "branch_solve" if (r_idx % 5 < 3) else "branch_self_verify"
@@ -687,6 +1212,19 @@ def generate_h20_pools(
         ("finite_automaton_execution", auto_tasks, 512),
     ]
     for dom, tasks, max_tok_limit in symbolic_batches:
+        live_sym_outputs: List[Dict[str, Any]] = []
+        if not mock:
+            assert client is not None
+            live_sym_outputs = generate_two_stage_symbolic_batch(
+                client,
+                tokenizer,
+                dom,
+                [t["prompt"] for t in tasks],
+                prefix_tokens=256,
+                max_total_tokens=max_tok_limit,
+                base_seed=train_seed + (10000 if dom == "graph_pathfinding" else 20000),
+            )
+
         for idx, task in enumerate(tasks):
             prompt = task["prompt"]
             th = task["template_hash"]
@@ -717,10 +1255,18 @@ def generate_h20_pools(
                             f"and intersecting with the accepting set gives the exact result {gold_str}.\n"
                             f"Final Answer: \\boxed{{{gold_str}}}"
                         )
+                live_sym_actual_toks = None
+                cb_res = check_circuit_breaker(sol_text, dom, max_tokens=max_tok_limit)
             else:
-                assert client is not None
-                sol_text = client.complete_one(prompt, max_tokens=max_tok_limit, seed=train_seed + idx)
+                sym_row = live_sym_outputs[idx]
+                sol_text = str(sym_row["solution_text"])
                 gold_str = ""
+                live_sym_actual_toks = int(sym_row["actual_generated_tokens"])
+                cb_res = {
+                    "decision": str(sym_row["decision"]),
+                    "reason": sym_row.get("reason"),
+                    "tokens": live_sym_actual_toks,
+                }
 
             full_doc_text = f"Problem:\n{prompt}\n\nSolution:\n{sol_text}"
             full_tok_len = len(tokenizer.tokenizer.encode(full_doc_text, add_special_tokens=False).ids) + 1
@@ -740,17 +1286,25 @@ def generate_h20_pools(
                 )
             )
             cost_stats[dom]["total_candidates"] += 1
-            cost_stats[dom]["b2_native_tokens"] += full_tok_len
+            cost_stats[dom]["b2_native_tokens"] += (
+                live_sym_actual_toks if live_sym_actual_toks is not None else full_tok_len
+            )
 
             # Step 1: Zero-backbone CPU circuit breaker (640 for graph, 512 for automaton)
-            cb_res = check_circuit_breaker(sol_text, dom, max_tokens=max_tok_limit)
             if cb_res["decision"] == "prune":
                 cost_stats[dom]["circuit_breaker_pruned"] += 1
-                cost_stats[dom]["actual_consumed_tokens"] += min(cb_res["tokens"], max_tok_limit)
-                cost_stats[dom]["tokens_saved_by_pruner"] += max(0, full_tok_len - cb_res["tokens"])
+                if live_sym_actual_toks is not None:
+                    cost_stats[dom]["actual_consumed_tokens"] += live_sym_actual_toks
+                    if live_sym_outputs[idx].get("early_stopped_at_stage1"):
+                        cost_stats[dom]["tokens_saved_by_pruner"] += max(0, max_tok_limit - live_sym_actual_toks)
+                else:
+                    cost_stats[dom]["actual_consumed_tokens"] += min(cb_res["tokens"], max_tok_limit)
+                    cost_stats[dom]["tokens_saved_by_pruner"] += max(0, full_tok_len - cb_res["tokens"])
                 continue
 
-            cost_stats[dom]["actual_consumed_tokens"] += full_tok_len
+            cost_stats[dom]["actual_consumed_tokens"] += (
+                live_sym_actual_toks if live_sym_actual_toks is not None else full_tok_len
+            )
 
             # Step 2: Canonical answer extractor (`pruning_pipeline/extractors.py`)
             ext = extract_final_answer(sol_text, dom, prompt=prompt)
@@ -766,6 +1320,9 @@ def generate_h20_pools(
 
             if not v_res.get("accept"):
                 cost_stats[dom]["solver_rejected"] += 1
+                continue
+
+            if not _can_accept_template(th):
                 continue
 
             cost_stats[dom]["accepted_trajectories"] += 1
@@ -786,40 +1343,42 @@ def generate_h20_pools(
                 )
             )
 
-            sv_text = f"{full_doc_text}\n\n{NEUTRAL_SELF_VERIFY_CHECKS[dom]}"
-            sv_tlen = len(tokenizer.tokenizer.encode(sv_text, add_special_tokens=False).ids) + 1
-            branch_records["branch_self_verify"].append(
-                CorpusRecord(
-                    doc_id=f"sv_{dom}_{idx:04d}",
-                    source="opening_core_self_verify",
-                    domain=dom,
-                    branch="branch_self_verify",
-                    difficulty=symbolic_difficulty,
-                    template_hash=th,
-                    sha256=compute_normalized_sha256(sv_text),
-                    token_len=sv_tlen,
-                    text=sv_text,
-                    meta={"prompt": prompt, "neutral_check": True},
-                )
-            )
-
-            if not fast_pilot:
-                decomp_text = _build_decomp_trajectory(dom, prompt, ext.answer, idx)
-                decomp_tlen = len(tokenizer.tokenizer.encode(decomp_text, add_special_tokens=False).ids) + 1
-                branch_records["branch_decomp"].append(
+            # Only emit mock-mode static self_verify/decomp fixtures; live mode keeps clean verified trajectories!
+            if mock:
+                sv_text = f"{full_doc_text}\n\n{NEUTRAL_SELF_VERIFY_CHECKS[dom]}"
+                sv_tlen = len(tokenizer.tokenizer.encode(sv_text, add_special_tokens=False).ids) + 1
+                branch_records["branch_self_verify"].append(
                     CorpusRecord(
-                        doc_id=f"decomp_{dom}_{idx:04d}",
-                        source="opening_core_decomp",
+                        doc_id=f"sv_{dom}_{idx:04d}",
+                        source="opening_core_self_verify",
                         domain=dom,
-                        branch="branch_decomp",
+                        branch="branch_self_verify",
                         difficulty=symbolic_difficulty,
                         template_hash=th,
-                        sha256=compute_normalized_sha256(decomp_text),
-                        token_len=decomp_tlen,
-                        text=decomp_text,
-                        meta={"prompt": prompt},
+                        sha256=compute_normalized_sha256(sv_text),
+                        token_len=sv_tlen,
+                        text=sv_text,
+                        meta={"prompt": prompt, "neutral_check": True},
                     )
                 )
+
+                if not fast_pilot:
+                    decomp_text = _build_decomp_trajectory(dom, prompt, ext.answer, idx)
+                    decomp_tlen = len(tokenizer.tokenizer.encode(decomp_text, add_special_tokens=False).ids) + 1
+                    branch_records["branch_decomp"].append(
+                        CorpusRecord(
+                            doc_id=f"decomp_{dom}_{idx:04d}",
+                            source="opening_core_decomp",
+                            domain=dom,
+                            branch="branch_decomp",
+                            difficulty=symbolic_difficulty,
+                            template_hash=th,
+                            sha256=compute_normalized_sha256(decomp_text),
+                            token_len=decomp_tlen,
+                            text=decomp_text,
+                            meta={"prompt": prompt},
+                        )
+                    )
 
     # 4. Write branch raw pools & b2_native pool to `$MIDTRAIN_DATA_ROOT/raw_pools/`
     written_pools: Dict[str, Dict[str, Any]] = {}
@@ -949,6 +1508,12 @@ def generate_h20_pools(
     cost_report = {
         "pruner_version": freeze_manifest["version"],
         "pruner_head_sha256": freeze_manifest["math"]["head_sha256"],
+        "pruner_device": eff_pruner_device,
+        "two_stage_early_pruning_enabled": not mock,
+        "max_trajectories_per_template": max_trajectories_per_template,
+        "template_cap_skipped": template_cap_skipped,
+        "live_repair_attempted": live_repair_attempted,
+        "live_repair_succeeded": live_repair_succeeded,
         "symbolic_difficulty_locked": symbolic_difficulty,
         "fast_pilot_mode": fast_pilot,
         "mock_mode": mock,
@@ -999,6 +1564,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--rl_seed", type=int, default=900001)
     parser.add_argument("--fast_pilot", action="store_true", help="Enable solve + self_verify + replay first")
     parser.add_argument("--mock", action="store_true", help="Pure-CPU mock mode")
+    parser.add_argument("--pruner_device", type=str, default="auto", help="Device for frozen Pruner backbone (auto/cuda/cpu)")
+    parser.add_argument("--max_workers", type=int, default=32, help="Concurrent HTTP workers for vLLM/SGLang pool client")
+    parser.add_argument("--max_trajectories_per_template", type=int, default=4, help="Hard diversity cap per template_hash")
+    parser.add_argument("--no_live_repair", action="store_true", help="Disable 2-turn repair on failed live math rollouts")
+    parser.add_argument("--collect_b2_unpruned", action="store_true", help="Also complete pruned prefixes to measure exact B2 baseline tokens")
     args = parser.parse_args(argv)
 
     api_bases = [u.strip() for u in args.api_base.split(",") if u.strip()]
@@ -1014,6 +1584,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         rl_seed=args.rl_seed,
         fast_pilot=args.fast_pilot,
         mock=args.mock,
+        pruner_device=args.pruner_device,
+        max_workers=args.max_workers,
+        max_trajectories_per_template=args.max_trajectories_per_template,
+        enable_live_repair=not args.no_live_repair,
+        collect_b2_unpruned=args.collect_b2_unpruned,
     )
     print(
         f"[GenerateH20Pools] pruner={report['pruner_version']} | "

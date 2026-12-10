@@ -10,6 +10,7 @@ Includes Step 3D Hard Checks:
 
 from __future__ import annotations
 
+import bisect
 import json
 import random
 import time
@@ -283,20 +284,25 @@ def pack_sequences_best_fit(
         ordered_items.extend(win)
 
     bins: List[Dict[str, Any]] = []
+    # O(N log(min(S, B))) capacity-bucketed Best-Fit index:
+    # Maps remaining capacity `rem` -> list of bin indices with exactly `rem` free tokens.
+    # Because `rem` is bounded by [1, seq_len], `active_rems` has at most `seq_len` entries!
+    rem_buckets: Dict[int, List[int]] = defaultdict(list)
+    active_rems: List[int] = []
 
     for rec, tids, ospans in ordered_items:
         dlen = len(tids)
-        best_bin_idx: Optional[int] = None
-        best_rem = seq_len + 1
-        for b_idx, b in enumerate(bins):
-            rem = seq_len - b["valid_token_len"]
-            if dlen <= rem < best_rem:
-                best_rem = rem
-                best_bin_idx = b_idx
-                if rem == dlen:
-                    break
-
-        if best_bin_idx is None:
+        pos = bisect.bisect_left(active_rems, dlen)
+        if pos < len(active_rems):
+            best_rem = active_rems[pos]
+            bucket = rem_buckets[best_rem]
+            best_bin_idx = bucket.pop()
+            if not bucket:
+                del rem_buckets[best_rem]
+                active_rems.pop(pos)
+            target_bin = bins[best_bin_idx]
+        else:
+            best_bin_idx = len(bins)
             new_bin: Dict[str, Any] = {
                 "input_ids": [],
                 "cu_seqlens": [0],
@@ -308,8 +314,6 @@ def pack_sequences_best_fit(
             }
             bins.append(new_bin)
             target_bin = new_bin
-        else:
-            target_bin = bins[best_bin_idx]
 
         offset = target_bin["valid_token_len"]
         new_end = offset + dlen
@@ -321,6 +325,12 @@ def pack_sequences_best_fit(
         for sp_s, sp_e in ospans:
             target_bin["loss_mask_spans"].append([offset + sp_s, offset + sp_e])
         target_bin["valid_token_len"] = new_end
+
+        new_rem = seq_len - new_end
+        if new_rem > 0:
+            if new_rem not in rem_buckets:
+                bisect.insort(active_rems, new_rem)
+            rem_buckets[new_rem].append(best_bin_idx)
 
     packed_rows: List[Dict[str, Any]] = []
     consistent_count = 0
