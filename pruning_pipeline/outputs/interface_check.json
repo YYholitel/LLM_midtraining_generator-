@@ -1,0 +1,70 @@
+{
+  "gpu_ids": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "n": 697,
+  "elapsed_sec": 27.197037955978885,
+  "full": {
+    "overall": {
+      "n": 697,
+      "tp": 494,
+      "fp": 34,
+      "fn": 53,
+      "tn": 116,
+      "precision": 0.9356060606060606,
+      "fnr": 0.09689213893967093,
+      "auroc": 0.9256550883607557
+    },
+    "A": {
+      "n": 259,
+      "tp": 140,
+      "fp": 9,
+      "fn": 30,
+      "tn": 80,
+      "precision": 0.9395973154362416,
+      "fnr": 0.17647058823529413,
+      "auroc": 0.9479180436219432
+    },
+    "B": {
+      "n": 214,
+      "tp": 175,
+      "fp": 10,
+      "fn": 11,
+      "tn": 18,
+      "precision": 0.9459459459459459,
+      "fnr": 0.05913978494623656,
+      "auroc": 0.9120583717357912
+    },
+    "C": {
+      "n": 224,
+      "tp": 179,
+      "fp": 15,
+      "fn": 12,
+      "tn": 18,
+      "precision": 0.9226804123711341,
+      "fnr": 0.06282722513089005,
+      "auroc": 0.8405521180390291
+    }
+  },
+  "working_point": {
+    "node": 256,
+    "threshold": 0.25,
+    "n_eligible": 680,
+    "n_pruned": 78,
+    "false_pruned": 23,
+    "eligible_accepted": 531,
+    "total_accepted": 547,
+    "tokens_saved": 35273,
+    "tokens_total": 406652,
+    "token_savings_rate": 0.08674001357426006,
+    "safe_token_savings_rate": 0.07005498558964422,
+    "false_prune_rate": 0.04331450094161959,
+    "false_prune_rate_all_accepts": 0.04204753199268738
+  },
+  "node_decision_changes": 2,
+  "node_retokenized_rows": 0,
+  "end_to_end_sec": 651.8486385345459
+}

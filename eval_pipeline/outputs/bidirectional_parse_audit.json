@@ -1,0 +1,207 @@
+{
+  "verifier_version": "verifier_v1.0",
+  "zero_gpu_rerun": true,
+  "forward_dataset_audit": {
+    "dataset_path": "eval_pipeline\\outputs\\dataset_in_domain_60_seed7777.jsonl",
+    "total_problems": 60,
+    "unique_template_hashes": 60,
+    "duplicate_hashes": 0,
+    "gold_parse_ok": 60,
+    "gold_parse_rate": 1.0,
+    "certificate_strong_accept": 60,
+    "certificate_strong_accept_rate": 1.0,
+    "failures": []
+  },
+  "reverse_output_audit": {
+    "per_budget": [
+      {
+        "file": "eval_pipeline\\outputs\\b0_in_domain_smoke60_budget1024.jsonl",
+        "budget": 1024,
+        "total": 60,
+        "equiv_count": 43,
+        "equiv_rate": 0.7167,
+        "equiv_wilson_95": [
+          0.5923,
+          0.8149
+        ],
+        "old_inflated_faithful_count": 40,
+        "strict_process_faithful_count": 28,
+        "strict_process_faithful_rate": 0.4667,
+        "strict_process_faithful_wilson_95": [
+          0.3463,
+          0.5911
+        ],
+        "soft_accept_count": 13,
+        "soft_accept_rate": 0.2167,
+        "decision_distribution": {
+          "STRONG_ACCEPT": 28,
+          "SOFT_ACCEPT": 13,
+          "PROCESS_REJECT": 2,
+          "MATH_REJECT": 13,
+          "INFRA_REJECT": 4
+        },
+        "grade_distribution": {
+          "EQUIV": 43,
+          "PARTIAL": 1,
+          "EXTRA": 0,
+          "EMPTY": 0,
+          "WRONG": 12,
+          "FORMAT_FAIL": 1,
+          "TRUNCATED": 3
+        },
+        "parse_mode_distribution": {
+          "strict": 55,
+          "fallback_warn": 2,
+          "truncated": 3,
+          "fail": 0
+        },
+        "grade_or_parse_changes": [
+          {
+            "problem_id": "menv2_B_000_41ef7f89",
+            "old_parse_mode": "fallback_warn",
+            "new_parse_mode": "fallback_warn",
+            "old_grade": "FORMAT_FAIL",
+            "new_grade": "EQUIV",
+            "new_extracted_ans": "x = 2"
+          },
+          {
+            "problem_id": "menv2_B_014_04d5ea34",
+            "old_parse_mode": "strict",
+            "new_parse_mode": "strict",
+            "old_grade": "FORMAT_FAIL",
+            "new_grade": "WRONG",
+            "new_extracted_ans": "\\left\\{ \\frac{13 + \\sqrt{449}}{2}, \\frac{13 - \\sqrt{449}}{2} \\right\\}"
+          }
+        ],
+        "parse_anomalies": [
+          {
+            "problem_id": "menv2_A_013_60893355",
+            "family": "transcendental_sub_integral",
+            "parse_mode": "fallback_warn",
+            "outcome_grade": "FORMAT_FAIL",
+            "decision": "INFRA_REJECT",
+            "extracted_ans": "\\int \\left(- 4 x - 8\\right)\\sin\\left(x^{2} + 4 x - 1\\right) \\, dx",
+            "error_detail": {
+              "layer1": {
+                "warning": "missing_boxed_or_final_answer_used_last_math_line"
+              },
+              "layer2": {
+                "stage": "layer2_integral_parse",
+                "error": "parse_failed(cleaned='\\\\int (- 4 x - 8)sin(x**(2) + 4 x - 1)   dx'): TokenError: ('unexpected character after line continuation character', (1, 43))"
+              }
+            }
+          },
+          {
+            "problem_id": "menv2_B_000_41ef7f89",
+            "family": "domain_constrained_eq",
+            "parse_mode": "fallback_warn",
+            "outcome_grade": "EQUIV",
+            "decision": "SOFT_ACCEPT",
+            "extracted_ans": "x = 2",
+            "error_detail": {
+              "layer1": {
+                "warning": "missing_boxed_or_final_answer_used_last_math_line"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "file": "eval_pipeline\\outputs\\b0_in_domain_smoke60_budget2048.jsonl",
+        "budget": 2048,
+        "total": 60,
+        "equiv_count": 44,
+        "equiv_rate": 0.7333,
+        "equiv_wilson_95": [
+          0.6099,
+          0.8287
+        ],
+        "old_inflated_faithful_count": 43,
+        "strict_process_faithful_count": 29,
+        "strict_process_faithful_rate": 0.4833,
+        "strict_process_faithful_wilson_95": [
+          0.3618,
+          0.6069
+        ],
+        "soft_accept_count": 14,
+        "soft_accept_rate": 0.2333,
+        "decision_distribution": {
+          "STRONG_ACCEPT": 29,
+          "SOFT_ACCEPT": 14,
+          "PROCESS_REJECT": 1,
+          "MATH_REJECT": 14,
+          "INFRA_REJECT": 2
+        },
+        "grade_distribution": {
+          "EQUIV": 44,
+          "PARTIAL": 0,
+          "EXTRA": 0,
+          "EMPTY": 2,
+          "WRONG": 12,
+          "FORMAT_FAIL": 0,
+          "TRUNCATED": 2
+        },
+        "parse_mode_distribution": {
+          "strict": 56,
+          "fallback_warn": 2,
+          "truncated": 2,
+          "fail": 0
+        },
+        "grade_or_parse_changes": [
+          {
+            "problem_id": "menv2_B_009_978fa817",
+            "old_parse_mode": "fallback_warn",
+            "new_parse_mode": "fallback_warn",
+            "old_grade": "FORMAT_FAIL",
+            "new_grade": "WRONG",
+            "new_extracted_ans": "x \\in \\{3, -2, 5\\}"
+          }
+        ],
+        "parse_anomalies": [
+          {
+            "problem_id": "menv2_A_008_0df1babe",
+            "family": "transcendental_sub_integral",
+            "parse_mode": "fallback_warn",
+            "outcome_grade": "EQUIV",
+            "decision": "STRONG_ACCEPT",
+            "extracted_ans": "\\int \\left(9 x^{2} - 4\\right)\\left(3 x^{3} - 4 x - 5\\right)^{5} \\, dx = \\frac{\\left(3 x^{3} - 4 x - 5\\right)^{6}}{6} + C",
+            "error_detail": {
+              "layer1": {
+                "warning": "missing_boxed_or_final_answer_used_last_math_line"
+              }
+            }
+          },
+          {
+            "problem_id": "menv2_B_009_978fa817",
+            "family": "domain_constrained_eq",
+            "parse_mode": "fallback_warn",
+            "outcome_grade": "WRONG",
+            "decision": "MATH_REJECT",
+            "extracted_ans": "x \\in \\{3, -2, 5\\}",
+            "error_detail": {
+              "layer1": {
+                "warning": "missing_boxed_or_final_answer_used_last_math_line"
+              },
+              "layer2": {
+                "pred_set": [
+                  "3",
+                  "-2",
+                  "5"
+                ],
+                "gold_set": [
+                  "4",
+                  "5"
+                ],
+                "matched_count": 1,
+                "extra_preds": [
+                  "3",
+                  "-2"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

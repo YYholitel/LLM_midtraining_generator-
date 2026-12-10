@@ -1,0 +1,260 @@
+{
+  "sources": [
+    {
+      "file": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\b0_in_domain_smoke60_budget1024.jsonl",
+      "rows": 60,
+      "added": 60,
+      "duplicates": 0
+    },
+    {
+      "file": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\b0_in_domain_smoke60_budget2048.jsonl",
+      "rows": 60,
+      "added": 60,
+      "duplicates": 0
+    },
+    {
+      "file": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\skip_exp\\remote_b0\\b0_in_domain_smoke60_budget1024.jsonl",
+      "rows": 60,
+      "added": 0,
+      "duplicates": 60
+    },
+    {
+      "file": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\skip_exp\\remote_b0\\b0_in_domain_smoke60_budget2048.jsonl",
+      "rows": 60,
+      "added": 0,
+      "duplicates": 60
+    }
+  ],
+  "counts": [
+    {
+      "budget": 1024,
+      "endpoint": "MATH_REJECT",
+      "Gate_SKIP": {
+        "errors": 4,
+        "n": 15,
+        "rate": 0.26666666666666666,
+        "ci": [
+          0.109,
+          0.5195
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 15
+        },
+        "grades": {
+          "EQUIV": 11,
+          "WRONG": 4
+        }
+      },
+      "Gate_PASS": {
+        "errors": 9,
+        "n": 41,
+        "rate": 0.21951219512195122,
+        "ci": [
+          0.12,
+          0.3671
+        ],
+        "gate_statuses": {
+          "PASS": 41
+        },
+        "grades": {
+          "EQUIV": 32,
+          "WRONG": 8,
+          "PARTIAL": 1
+        }
+      },
+      "fisher_p": 0.7300932355790716
+    },
+    {
+      "budget": 1024,
+      "endpoint": "Family B EXTRA/PARTIAL",
+      "Gate_SKIP": {
+        "errors": 0,
+        "n": 10,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2775
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 10
+        },
+        "grades": {
+          "EQUIV": 7,
+          "WRONG": 3
+        }
+      },
+      "Gate_PASS": {
+        "errors": 1,
+        "n": 9,
+        "rate": 0.1111111111111111,
+        "ci": [
+          0.0199,
+          0.435
+        ],
+        "gate_statuses": {
+          "PASS": 9
+        },
+        "grades": {
+          "EQUIV": 6,
+          "WRONG": 2,
+          "PARTIAL": 1
+        }
+      },
+      "fisher_p": 0.47368421052631576
+    },
+    {
+      "budget": 2048,
+      "endpoint": "MATH_REJECT",
+      "Gate_SKIP": {
+        "errors": 5,
+        "n": 16,
+        "rate": 0.3125,
+        "ci": [
+          0.1416,
+          0.556
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 16
+        },
+        "grades": {
+          "EQUIV": 11,
+          "WRONG": 5
+        }
+      },
+      "Gate_PASS": {
+        "errors": 8,
+        "n": 41,
+        "rate": 0.1951219512195122,
+        "ci": [
+          0.1023,
+          0.3401
+        ],
+        "gate_statuses": {
+          "PASS": 41
+        },
+        "grades": {
+          "EQUIV": 33,
+          "WRONG": 7,
+          "EMPTY": 1
+        }
+      },
+      "fisher_p": 0.48313400983360666
+    },
+    {
+      "budget": 2048,
+      "endpoint": "Family B EXTRA/PARTIAL",
+      "Gate_SKIP": {
+        "errors": 0,
+        "n": 9,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2991
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 9
+        },
+        "grades": {
+          "WRONG": 1,
+          "EQUIV": 8
+        }
+      },
+      "Gate_PASS": {
+        "errors": 0,
+        "n": 9,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.2991
+        ],
+        "gate_statuses": {
+          "PASS": 9
+        },
+        "grades": {
+          "EMPTY": 1,
+          "EQUIV": 6,
+          "WRONG": 2
+        }
+      },
+      "fisher_p": 1.0
+    },
+    {
+      "budget": "合并",
+      "endpoint": "MATH_REJECT",
+      "Gate_SKIP": {
+        "errors": 9,
+        "n": 31,
+        "rate": 0.2903225806451613,
+        "ci": [
+          0.161,
+          0.4659
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 31
+        },
+        "grades": {
+          "EQUIV": 22,
+          "WRONG": 9
+        }
+      },
+      "Gate_PASS": {
+        "errors": 17,
+        "n": 82,
+        "rate": 0.2073170731707317,
+        "ci": [
+          0.1337,
+          0.3072
+        ],
+        "gate_statuses": {
+          "PASS": 82
+        },
+        "grades": {
+          "EQUIV": 65,
+          "WRONG": 15,
+          "PARTIAL": 1,
+          "EMPTY": 1
+        }
+      },
+      "fisher_p": 0.4525124029897213
+    },
+    {
+      "budget": "合并",
+      "endpoint": "Family B EXTRA/PARTIAL",
+      "Gate_SKIP": {
+        "errors": 0,
+        "n": 19,
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.1682
+        ],
+        "gate_statuses": {
+          "NOT_FOUND": 19
+        },
+        "grades": {
+          "EQUIV": 15,
+          "WRONG": 4
+        }
+      },
+      "Gate_PASS": {
+        "errors": 1,
+        "n": 18,
+        "rate": 0.05555555555555555,
+        "ci": [
+          0.0099,
+          0.2576
+        ],
+        "gate_statuses": {
+          "PASS": 18
+        },
+        "grades": {
+          "EQUIV": 12,
+          "WRONG": 4,
+          "PARTIAL": 1,
+          "EMPTY": 1
+        }
+      },
+      "fisher_p": 0.4864864864864865
+    }
+  ]
+}

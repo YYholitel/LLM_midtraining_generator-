@@ -1,0 +1,22 @@
+{
+  "status": "candidate_not_released",
+  "native_oracles_unchanged": true,
+  "unvalidated_routes_kept": {
+    "graph_pathfinding": 200,
+    "finite_automaton_execution": 200
+  },
+  "math_candidate": {
+    "node": 256,
+    "threshold": 0.264473514193962,
+    "false_pruned": 23,
+    "eligible_positive": 531,
+    "false_prune_rate": 0.04331450094161959,
+    "token_savings_rate": 0.09002537796445118
+  },
+  "official_release_gates": {
+    "expected": 4,
+    "definitions_available": 0,
+    "verified": 0,
+    "status": "missing_gate_definitions"
+  }
+}

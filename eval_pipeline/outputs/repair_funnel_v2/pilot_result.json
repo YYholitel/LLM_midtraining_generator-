@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "lower_wilson_95": 0.9154806357094745,
+  "family_a_rate": 0.9655172413793104,
+  "arms": {
+    "旧版 1.7B k=1": {
+      "accepted": 1,
+      "families": {
+        "C": 1
+      },
+      "infra": 12
+    },
+    "干净 1.7B 第 1 个样本": {
+      "accepted": 41,
+      "families": {
+        "A": 14,
+        "B": 15,
+        "C": 12
+      },
+      "infra": 1
+    },
+    "干净 1.7B k=4": {
+      "accepted": 74,
+      "families": {
+        "A": 37,
+        "B": 20,
+        "C": 17
+      },
+      "infra": 0
+    },
+    "干净 1.7B k=4 + 4B k=4": {
+      "accepted": 97,
+      "families": {
+        "A": 56,
+        "B": 23,
+        "C": 18
+      },
+      "infra": 0
+    }
+  }
+}

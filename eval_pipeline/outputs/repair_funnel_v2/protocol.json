@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "budget": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "cue": "Let's",
+  "pilot_counts": {
+    "A": 58,
+    "B": 24,
+    "C": 18
+  },
+  "k_small": 4,
+  "k_fallback": 4,
+  "pilot_gate": {
+    "overall_min_rate": 0.15,
+    "family_a_min_rate": 0.1,
+    "wilson_lower_bound_must_exceed": 0.01
+  },
+  "prompt_packet_sha256": {
+    "clean_all.jsonl": "4c035d0f1454327a907c7a568fc51169893ce30fce68bb62dd82085e18de5b71",
+    "clean_pilot.jsonl": "dfadcd4706c8a7ec169ea0efc01af162c1e9cd307e8dfa109fa815eac3815319"
+  },
+  "reference_prompt_packet_sha256": {
+    "clean_all.jsonl": "a671d4392e19a94dd8d88fd6f02103d18eda9475fff4066f65afa3ccb74323b6",
+    "clean_pilot.jsonl": "970d1d537e7871326e72cbef5df4ea5e88f7a2d44761a1530ac72846dee61b08"
+  },
+  "neutral_prompt_correction": "neutral_empty46/refresh.json"
+}

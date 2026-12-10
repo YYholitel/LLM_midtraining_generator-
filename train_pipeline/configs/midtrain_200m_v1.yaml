@@ -1,0 +1,61 @@
+# Mid-Training 200M Pilot & Scaling Configuration (TI-ONE 2x8 H20 = 16 GPUs)
+config_version: "midtrain_v1.1"
+
+student_base: "models/Qwen3-1.7B-Base"
+scaling_base: "models/Qwen3-8B-Base"
+
+cluster_topology:
+  platform: "TI-ONE"
+  nnodes: 2
+  nproc_per_node: 8
+  world_size: 16
+  distributed_backend_priority: ["fsdp", "deepspeed", "ddp"]
+  fsdp_sharding_strategy: "FULL_SHARD"  # ZeRO-3 equivalent in PyTorch native FSDP
+
+# Shared locked hyperparameters across all active mid-training arms (B2, Polya-adapted, Ours)
+shared_hyperparameters:
+  seq_len: 4096
+  alt_seq_len: 8192
+  precision: "bf16"
+  global_batch_tokens: 1048576  # 16 GPUs * 2 micro_batch * 8 grad_accum * 4096 seq_len = 1,048,576 tokens/step
+  micro_batch_size_per_gpu: 2
+  gradient_accumulation_steps: 8
+  optimizer: "adamw_torch"
+  learning_rate: 2.0e-5
+  min_learning_rate: 2.0e-6
+  lr_scheduler: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.1
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  max_grad_norm: 1.0
+  eos_token_id: 151643
+  intra_doc_attention_mask: true  # 4D block-diagonal causal mask + per-doc RoPE position_ids reset
+  mask_doc_start_tokens: true     # First token of each packed doc has label=-100 (loss_mask=0)
+  mask_env_obs_spans: true        # loss_mask_spans from env_obs_spans have label=-100 (loss_mask=0)
+
+arms:
+  B0:
+    arm_id: "B0"
+    description: "No-Mid baseline (skips mid-training, evaluates base model & goes directly to DAPO)"
+    skip_midtrain: true
+    token_budget: 0
+    shard_dir_template: null
+  B2:
+    arm_id: "B2"
+    description: "Unpruned native trajectories (70%) + shared general Replay (30%)"
+    skip_midtrain: false
+    token_budget: 200000000
+    shard_dir_template: "b2_native_{budget}"
+  Polya-adapted:
+    arm_id: "Polya-adapted"
+    description: "Polya strategy-adapted math + shared Graph/Automaton + shared 60M Replay"
+    skip_midtrain: false
+    token_budget: 200000000
+    shard_dir_template: "polya_adapted_{budget}"
+  Ours:
+    arm_id: "Ours"
+    description: "Pruned & solver-verified 5-branch Corpus v1 (70%) + shared 60M Replay (30%)"
+    skip_midtrain: false
+    token_budget: 200000000
+    shard_dir_template: "ours_corpus1_{budget}"

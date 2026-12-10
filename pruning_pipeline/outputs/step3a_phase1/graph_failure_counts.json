@@ -1,0 +1,16 @@
+{
+  "n": 467,
+  "counts": {
+    "hit_2048": 219,
+    "unboxed_terminal_path": 39,
+    "extractor_miss": 173,
+    "no_clear_terminal_path": 36
+  },
+  "all_compat_parse_modes": {
+    "none": 253,
+    "terminal_plaintext": 41,
+    "normalized_explicit": 173
+  },
+  "cap_rows_with_recoverable_final": 2,
+  "recovered_true_accepts": 25
+}

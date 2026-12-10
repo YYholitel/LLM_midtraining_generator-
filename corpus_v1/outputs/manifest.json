@@ -1,0 +1,152 @@
+{
+  "manifest_version": "corpus_v1_manifest_1.1",
+  "seq_len": 4096,
+  "eos_token_id": 151643,
+  "replay_ratio": 0.3,
+  "effective_epochs_by_branch": {
+    "branch_decomp": 8.4246,
+    "branch_env": 8.462,
+    "branch_solve": 0.1217,
+    "branch_self_verify": 5.1799,
+    "branch_replay": 14.7788
+  },
+  "epoch_gate_all_pass": false,
+  "branch_budget_report": {
+    "requested_total_token_budget": 250000,
+    "actual_total_tokens": 249920,
+    "total_sampled_docs": 1651,
+    "max_branch_ratio_abs_error": 0.00022,
+    "enforce_epoch_gate": false,
+    "epoch_gate_all_pass": false,
+    "epoch_violations": [
+      {
+        "branch": "branch_decomp",
+        "target_tokens": 43750,
+        "pool_total_tokens": 5198,
+        "effective_epochs": 8.4167,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_env",
+        "target_tokens": 36750,
+        "pool_total_tokens": 4338,
+        "effective_epochs": 8.4716,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_self_verify",
+        "target_tokens": 35000,
+        "pool_total_tokens": 6747,
+        "effective_epochs": 5.1875,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_replay",
+        "target_tokens": 75000,
+        "pool_total_tokens": 5073,
+        "effective_epochs": 14.7842,
+        "max_allowed_epochs": 1.0
+      }
+    ],
+    "effective_epochs_by_branch": {
+      "branch_decomp": 8.4246,
+      "branch_env": 8.462,
+      "branch_solve": 0.1217,
+      "branch_self_verify": 5.1799,
+      "branch_replay": 14.7788
+    },
+    "per_branch": {
+      "branch_decomp": {
+        "target_ratio": 0.175,
+        "target_tokens": 43750,
+        "actual_tokens": 43791,
+        "pool_total_tokens": 5198,
+        "pool_unique_docs": 40,
+        "sampled_docs": 337,
+        "effective_epochs": 8.4246,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.17522,
+        "abs_ratio_error": 0.00022
+      },
+      "branch_env": {
+        "target_ratio": 0.147,
+        "target_tokens": 36750,
+        "actual_tokens": 36708,
+        "pool_total_tokens": 4338,
+        "pool_unique_docs": 30,
+        "sampled_docs": 254,
+        "effective_epochs": 8.462,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.146879,
+        "abs_ratio_error": 0.000121
+      },
+      "branch_solve": {
+        "target_ratio": 0.238,
+        "target_tokens": 59500,
+        "actual_tokens": 59499,
+        "pool_total_tokens": 489077,
+        "pool_unique_docs": 715,
+        "sampled_docs": 88,
+        "effective_epochs": 0.1217,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": true,
+        "actual_ratio": 0.238072,
+        "abs_ratio_error": 7.2e-05
+      },
+      "branch_self_verify": {
+        "target_ratio": 0.14,
+        "target_tokens": 35000,
+        "actual_tokens": 34949,
+        "pool_total_tokens": 6747,
+        "pool_unique_docs": 45,
+        "sampled_docs": 233,
+        "effective_epochs": 5.1799,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.139841,
+        "abs_ratio_error": 0.000159
+      },
+      "branch_replay": {
+        "target_ratio": 0.3,
+        "target_tokens": 75000,
+        "actual_tokens": 74973,
+        "pool_total_tokens": 5073,
+        "pool_unique_docs": 50,
+        "sampled_docs": 739,
+        "effective_epochs": 14.7788,
+        "max_allowed_epochs": 1.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.299988,
+        "abs_ratio_error": 1.2e-05
+      }
+    }
+  },
+  "packing_stats": {
+    "seq_len": 4096,
+    "num_packed_sequences": 62,
+    "total_packed_tokens": 249920,
+    "overall_packing_utilization": 0.9841,
+    "non_tail_packing_utilization": 0.9929,
+    "cu_seqlens_consistent_sequences": 62,
+    "cu_seqlens_self_consistent_rate": 1.0
+  },
+  "num_shards": 1,
+  "shards": [
+    {
+      "shard_id": "shard_00000",
+      "path": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\shards\\shard_00000.parquet",
+      "num_sequences": 62,
+      "total_tokens": 249920,
+      "size_bytes": 138179
+    }
+  ],
+  "cpu_throughput": {
+    "raw_pool_docs": 880,
+    "raw_pool_tokens": 510433,
+    "tokenize_elapsed_sec": 0.1313,
+    "total_stage5_elapsed_sec": 0.7474,
+    "tokens_per_sec": 682915.9
+  }
+}

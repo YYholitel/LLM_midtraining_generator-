@@ -1,0 +1,28 @@
+# Model registry for Mid-training (Qwen3 Base models)
+# Local paths are resolved relative to the project root directory.
+
+default_source: modelscope
+default_model: qwen3-1.7b-base
+
+models:
+  qwen3-1.7b-base:
+    name: Qwen3-1.7B-Base
+    modelscope_id: Qwen/Qwen3-1.7B-Base
+    huggingface_id: Qwen/Qwen3-1.7B-Base
+    local_dir: models/Qwen3-1.7B-Base
+    torch_dtype: bfloat16
+    attn_implementation: sdpa
+    trust_remote_code: false
+    max_seq_length: 32768
+    notes: "1.7B base model for fast mid-training iteration and prototyping"
+
+  qwen3-4b-base:
+    name: Qwen3-4B-Base
+    modelscope_id: Qwen/Qwen3-4B-Base
+    huggingface_id: Qwen/Qwen3-4B-Base
+    local_dir: models/Qwen3-4B-Base
+    torch_dtype: bfloat16
+    attn_implementation: sdpa
+    trust_remote_code: false
+    max_seq_length: 32768
+    notes: "4B base model for scaled mid-training runs"

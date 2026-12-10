@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+/models/**/*.safetensors
+.env
+.env.*
+!.env.example
+
+# 集群生产载荷通过 MIDTRAIN_DATA_ROOT 管理
+raw_pools/
+packed_shards/
+rl_prompts/
+mock_data_root/
+checkpoints/
+tiktoken_cache/
+*.parquet
+*.arrow
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+!/corpus_v1/outputs/shards/shard_00000.parquet
+
+# 剪枝特征与原始轨迹缓存
+/pruning_pipeline/outputs/**/*.npz
+!/pruning_pipeline/outputs/pruning_head_v1.npz
+!/pruning_pipeline/outputs/ablation_multidomain_probe/pruning_head_v1_multidomain.npz
+/pruning_pipeline/outputs/**/*.jsonl
+!/pruning_pipeline/outputs/pruner_v1_multidomain/trajectories.jsonl

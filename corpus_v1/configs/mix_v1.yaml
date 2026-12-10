@@ -1,0 +1,78 @@
+# Corpus v1 Mixing, Hygiene, Decontamination & Packing Configuration
+config_version: "corpus_v1_mix_1.0"
+
+# 1. Physical Branch Allocation (Token Budget Shares, NEVER mixed by line count)
+replay_ratio: 0.30  # Default 30.0%; can be switched to 0.40 - 0.50 via CLI/config override
+
+synthetic_core_weights:
+  branch_decomp: 0.25       # 25% of synthetic core -> 17.5% of total tokens (at 30% replay)
+  branch_env: 0.21          # 21% of synthetic core -> 14.7% of total tokens (at 30% replay)
+  branch_solve: 0.34        # 34% of synthetic core -> 23.8% of total tokens (at 30% replay)
+  branch_self_verify: 0.20  # 20% of synthetic core -> 14.0% of total tokens (at 30% replay)
+
+default_total_token_ratios:
+  branch_decomp: 0.175
+  branch_env: 0.147
+  branch_solve: 0.238
+  branch_self_verify: 0.140
+  branch_replay: 0.300
+
+mode_presets:
+  full_5branch:
+    enabled_branches:
+      - "branch_decomp"
+      - "branch_env"
+      - "branch_solve"
+      - "branch_self_verify"
+      - "branch_replay"
+  fast_verify_pure_text:
+    enabled_branches:
+      - "branch_decomp"
+      - "branch_solve"
+      - "branch_self_verify"
+      - "branch_replay"
+
+# 2. Token Budget Presets (One-key switch)
+token_budgets:
+  dryrun: 250000
+  200M: 200000000
+  500M: 500000000
+  2B: 2000000000
+  5B: 5000000000
+
+# 3. Stage 2 Hygiene & Two-Level Deduplication
+hygiene:
+  min_char_len: 16
+  max_abnormal_symbol_ratio: 0.35
+  loop_ngram_sizes: [3, 4, 5, 8]
+  max_consecutive_ngram_repeats: 4
+  max_window_ngram_repeat_ratio: 0.45
+  env_max_obs_chars: 800
+  env_max_traceback_lines: 6
+
+dedup:
+  exact_sha256: true
+  minhash_num_perm: 64
+  minhash_shingle_size: 5
+  minhash_jaccard_threshold: 0.80
+  cross_branch_dedup: true
+
+# 4. Stage 3 Dual-Lock Hard Decontamination Blacklists (Read-Only)
+decontamination:
+  ngram_size: 13
+  require_zero_template_hash_overlap: true
+  require_zero_ngram_overlap: true
+  primary_blacklists:
+    math_permanent_holdout_241: "eval_pipeline/outputs/reusable_repaired_eval_set.jsonl"
+    rc_permanent_holdout_500: "sources/outputs/rc_eval_holdout_500.jsonl"
+  external_blacklists: []  # Pluggable paths for MATH-500 / AIME24 / MMLU-Pro JSONLs
+
+# 5. Stage 5 Tokenizer & Best-fit Sequence Packing
+packing:
+  tokenizer_path: "models/Qwen3-1.7B-Base/tokenizer.json"
+  seq_len: 4096
+  alt_seq_len: 8192
+  eos_token: "<|endoftext|>"
+  eos_token_id: 151643
+  max_docs_per_shard: 2048
+  seed: 42

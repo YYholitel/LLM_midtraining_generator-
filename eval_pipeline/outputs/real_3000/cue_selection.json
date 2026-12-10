@@ -1,0 +1,1154 @@
+{
+  "auto_best_cue": "Let's",
+  "scores": {
+    "Alright,": {
+      "agreement": 0.38452380952380955,
+      "valid_samples": 126,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_A_654_7ac86657": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 6,
+          "cluster_sizes": [
+            5,
+            1
+          ]
+        },
+        "menv2_A_114_ef7bcee0": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_025_6be460d2": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 3,
+          "cluster_sizes": [
+            2,
+            1
+          ]
+        },
+        "menv2_A_759_b5d06524": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_A_281_0090bad1": {
+          "agreement": 0.14285714285714285,
+          "entropy_bits": 2.1556390622295662,
+          "valid": 5,
+          "cluster_sizes": [
+            3,
+            2
+          ]
+        },
+        "menv2_A_250_75d149e3": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 4,
+          "cluster_sizes": [
+            4
+          ]
+        },
+        "menv2_A_228_96fb4645": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_A_142_2d70a29f": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 4,
+          "cluster_sizes": [
+            3,
+            1
+          ]
+        },
+        "menv2_A_754_2ecaa020": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_104_7702f7ce": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_692_2d1cfe26": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_758_63c0f913": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_B_913_90719eea": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_B_558_c8e9fc64": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_B_089_2a97b5b9": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_B_604_e1b3c39d": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_B_432_25556e2a": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_032_7453aaeb": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 5,
+          "cluster_sizes": [
+            5
+          ]
+        },
+        "menv2_B_030_4842c7af": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_095_727d4da5": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_223_237edb7b": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_C_238_5db285f9": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            6,
+            1
+          ]
+        },
+        "menv2_C_517_272d6db7": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_C_616_1252e63a": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 6,
+          "cluster_sizes": [
+            6
+          ]
+        },
+        "menv2_C_027_adbede51": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 3,
+          "cluster_sizes": [
+            2,
+            1
+          ]
+        },
+        "menv2_C_574_3f18c715": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_C_203_42dc11c7": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_C_733_945204cd": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 4,
+          "cluster_sizes": [
+            4
+          ]
+        },
+        "menv2_C_665_f86a5c31": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_718_8322f096": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        }
+      }
+    },
+    "Let's": {
+      "agreement": 0.6380952380952383,
+      "valid_samples": 225,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_A_654_7ac86657": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_A_114_ef7bcee0": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_025_6be460d2": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            1,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_759_b5d06524": {
+          "agreement": 0.07142857142857142,
+          "entropy_bits": 2.5,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            1,
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        "menv2_A_281_0090bad1": {
+          "agreement": 0.32142857142857145,
+          "entropy_bits": 1.4056390622295665,
+          "valid": 8,
+          "cluster_sizes": [
+            3,
+            4,
+            1
+          ]
+        },
+        "menv2_A_250_75d149e3": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 7,
+          "cluster_sizes": [
+            4,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_228_96fb4645": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_142_2d70a29f": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            6
+          ]
+        },
+        "menv2_A_754_2ecaa020": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_A_104_7702f7ce": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_692_2d1cfe26": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_758_63c0f913": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_913_90719eea": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_558_c8e9fc64": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_B_089_2a97b5b9": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "menv2_B_604_e1b3c39d": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 6,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            3
+          ]
+        },
+        "menv2_B_432_25556e2a": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            6,
+            1
+          ]
+        },
+        "menv2_B_032_7453aaeb": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_030_4842c7af": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_095_727d4da5": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            6
+          ]
+        },
+        "menv2_C_223_237edb7b": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_238_5db285f9": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_517_272d6db7": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_616_1252e63a": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_C_027_adbede51": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_C_574_3f18c715": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_203_42dc11c7": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_733_945204cd": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_665_f86a5c31": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_718_8322f096": {
+          "agreement": 0.07142857142857142,
+          "entropy_bits": 2.5,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            2,
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      }
+    },
+    "Wait,": {
+      "agreement": 0.5607142857142856,
+      "valid_samples": 205,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_A_654_7ac86657": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 6,
+          "cluster_sizes": [
+            6
+          ]
+        },
+        "menv2_A_114_ef7bcee0": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_025_6be460d2": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 5,
+          "cluster_sizes": [
+            4,
+            1
+          ]
+        },
+        "menv2_A_759_b5d06524": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        "menv2_A_281_0090bad1": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.25,
+          "valid": 6,
+          "cluster_sizes": [
+            2,
+            2,
+            2
+          ]
+        },
+        "menv2_A_250_75d149e3": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            3,
+            1
+          ]
+        },
+        "menv2_A_228_96fb4645": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 6,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_142_2d70a29f": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 5,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_754_2ecaa020": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_A_104_7702f7ce": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_692_2d1cfe26": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_758_63c0f913": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 6,
+          "cluster_sizes": [
+            6
+          ]
+        },
+        "menv2_B_913_90719eea": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            7
+          ]
+        },
+        "menv2_B_558_c8e9fc64": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_089_2a97b5b9": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "menv2_B_604_e1b3c39d": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 2,
+          "cluster_sizes": [
+            1,
+            1
+          ]
+        },
+        "menv2_B_432_25556e2a": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_032_7453aaeb": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_B_030_4842c7af": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_095_727d4da5": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_223_237edb7b": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_C_238_5db285f9": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_C_517_272d6db7": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_616_1252e63a": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_027_adbede51": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_C_574_3f18c715": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_C_203_42dc11c7": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_C_733_945204cd": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_C_665_f86a5c31": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            5,
+            1,
+            1
+          ]
+        },
+        "menv2_C_718_8322f096": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "First,": {
+      "agreement": 0.5880952380952381,
+      "valid_samples": 232,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_A_654_7ac86657": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            5,
+            1,
+            1
+          ]
+        },
+        "menv2_A_114_ef7bcee0": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_025_6be460d2": {
+          "agreement": 0.14285714285714285,
+          "entropy_bits": 2.1556390622295662,
+          "valid": 8,
+          "cluster_sizes": [
+            2,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_759_b5d06524": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 6,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_281_0090bad1": {
+          "agreement": 0.25,
+          "entropy_bits": 1.75,
+          "valid": 7,
+          "cluster_sizes": [
+            4,
+            2,
+            1
+          ]
+        },
+        "menv2_A_250_75d149e3": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_A_228_96fb4645": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 7,
+          "cluster_sizes": [
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_A_142_2d70a29f": {
+          "agreement": 0.25,
+          "entropy_bits": 1.75,
+          "valid": 8,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            4
+          ]
+        },
+        "menv2_A_754_2ecaa020": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_A_104_7702f7ce": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            7
+          ]
+        },
+        "menv2_B_692_2d1cfe26": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_758_63c0f913": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_913_90719eea": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_558_c8e9fc64": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_089_2a97b5b9": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 7,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_B_604_e1b3c39d": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_B_432_25556e2a": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_032_7453aaeb": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            6,
+            1
+          ]
+        },
+        "menv2_B_030_4842c7af": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_B_095_727d4da5": {
+          "agreement": 0.25,
+          "entropy_bits": 1.75,
+          "valid": 8,
+          "cluster_sizes": [
+            2,
+            4,
+            1,
+            1
+          ]
+        },
+        "menv2_C_223_237edb7b": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_238_5db285f9": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_517_272d6db7": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_616_1252e63a": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_C_027_adbede51": {
+          "agreement": 0.32142857142857145,
+          "entropy_bits": 1.4056390622295665,
+          "valid": 8,
+          "cluster_sizes": [
+            4,
+            3,
+            1
+          ]
+        },
+        "menv2_C_574_3f18c715": {
+          "agreement": 0.5714285714285714,
+          "entropy_bits": 0.8112781244591328,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            2
+          ]
+        },
+        "menv2_C_203_42dc11c7": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_C_733_945204cd": {
+          "agreement": 0.39285714285714285,
+          "entropy_bits": 1.2987949406953985,
+          "valid": 8,
+          "cluster_sizes": [
+            5,
+            2,
+            1
+          ]
+        },
+        "menv2_C_665_f86a5c31": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_C_718_8322f096": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "calibration_ids": [
+    "menv2_A_654_7ac86657",
+    "menv2_A_114_ef7bcee0",
+    "menv2_A_025_6be460d2",
+    "menv2_A_759_b5d06524",
+    "menv2_A_281_0090bad1",
+    "menv2_A_250_75d149e3",
+    "menv2_A_228_96fb4645",
+    "menv2_A_142_2d70a29f",
+    "menv2_A_754_2ecaa020",
+    "menv2_A_104_7702f7ce",
+    "menv2_B_692_2d1cfe26",
+    "menv2_B_758_63c0f913",
+    "menv2_B_913_90719eea",
+    "menv2_B_558_c8e9fc64",
+    "menv2_B_089_2a97b5b9",
+    "menv2_B_604_e1b3c39d",
+    "menv2_B_432_25556e2a",
+    "menv2_B_032_7453aaeb",
+    "menv2_B_030_4842c7af",
+    "menv2_B_095_727d4da5",
+    "menv2_C_223_237edb7b",
+    "menv2_C_238_5db285f9",
+    "menv2_C_517_272d6db7",
+    "menv2_C_616_1252e63a",
+    "menv2_C_027_adbede51",
+    "menv2_C_574_3f18c715",
+    "menv2_C_203_42dc11c7",
+    "menv2_C_733_945204cd",
+    "menv2_C_665_f86a5c31",
+    "menv2_C_718_8322f096"
+  ],
+  "prompt_sha256": "693903153ed440b6b751c24b02bc3b30f4909f1b827e395e9bf9caff2324c336",
+  "agreement_definition": "Mean fraction of equal unordered pairs out of 28 per problem; invalid samples never agree",
+  "tie_break": "candidate order",
+  "gpu_ids": "5",
+  "samples_per_problem": 8,
+  "budget": 1024,
+  "seed": 42,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "elapsed_sec": 280.18
+}

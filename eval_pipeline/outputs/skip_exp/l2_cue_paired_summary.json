@@ -1,0 +1,3142 @@
+{
+  "model": "Qwen3-1.7B-Base",
+  "backend": "vllm",
+  "verifier_version": "verifier_v1.0",
+  "gpu_ids": "2",
+  "physical_gpu_index": "2",
+  "gpu_uuid": "GPU-fd055ecd-c895-3b8b-2ffd-c8984c763d48",
+  "auto_best_cue": "Let's",
+  "seed": 42,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "summaries": [
+    {
+      "arm": "B0_raw",
+      "budget": 1024,
+      "total": 60,
+      "equiv_count": 25,
+      "equiv_rate": 0.4167,
+      "equiv_wilson_95": [
+        0.3006,
+        0.5427
+      ],
+      "process_faithful_count": 10,
+      "process_faithful_rate": 0.1667,
+      "process_faithful_wilson_95": [
+        0.0931,
+        0.2803
+      ],
+      "soft_accept_count": 15,
+      "soft_accept_rate": 0.25,
+      "truncated_rate": 0.1667,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 5,
+      "avg_gen_tokens": 643.78,
+      "P50_tokens": 534.5,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 10,
+          "rate": 0.1667
+        },
+        "SOFT_ACCEPT": {
+          "count": 15,
+          "rate": 0.25
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 22,
+          "rate": 0.3667
+        },
+        "INFRA_REJECT": {
+          "count": 13,
+          "rate": 0.2167
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 25,
+          "rate": 0.4167
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 2,
+          "rate": 0.0333
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 20,
+          "rate": 0.3333
+        },
+        "FORMAT_FAIL": {
+          "count": 3,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 10,
+          "rate": 0.1667
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 45,
+          "rate": 0.75
+        },
+        "fallback_warn": {
+          "count": 5,
+          "rate": 0.0833
+        },
+        "truncated": {
+          "count": 10,
+          "rate": 0.1667
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "budget": 1024,
+      "total": 60,
+      "equiv_count": 36,
+      "equiv_rate": 0.6,
+      "equiv_wilson_95": [
+        0.4737,
+        0.7143
+      ],
+      "process_faithful_count": 21,
+      "process_faithful_rate": 0.35,
+      "process_faithful_wilson_95": [
+        0.2417,
+        0.4764
+      ],
+      "soft_accept_count": 15,
+      "soft_accept_rate": 0.25,
+      "truncated_rate": 0.2333,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 680.42,
+      "P50_tokens": 578.5,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 21,
+          "rate": 0.35
+        },
+        "SOFT_ACCEPT": {
+          "count": 15,
+          "rate": 0.25
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 10,
+          "rate": 0.1667
+        },
+        "INFRA_REJECT": {
+          "count": 14,
+          "rate": 0.2333
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 36,
+          "rate": 0.6
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 10,
+          "rate": 0.1667
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 14,
+          "rate": 0.2333
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 46,
+          "rate": 0.7667
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 14,
+          "rate": 0.2333
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "budget": 1024,
+      "total": 60,
+      "equiv_count": 22,
+      "equiv_rate": 0.3667,
+      "equiv_wilson_95": [
+        0.2562,
+        0.4932
+      ],
+      "process_faithful_count": 15,
+      "process_faithful_rate": 0.25,
+      "process_faithful_wilson_95": [
+        0.1578,
+        0.3723
+      ],
+      "soft_accept_count": 7,
+      "soft_accept_rate": 0.1167,
+      "truncated_rate": 0.0667,
+      "format_fail_rate": 0.0833,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 559.55,
+      "P50_tokens": 473.0,
+      "P90_tokens": 927.5,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 15,
+          "rate": 0.25
+        },
+        "SOFT_ACCEPT": {
+          "count": 7,
+          "rate": 0.1167
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 29,
+          "rate": 0.4833
+        },
+        "INFRA_REJECT": {
+          "count": 9,
+          "rate": 0.15
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 22,
+          "rate": 0.3667
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 4,
+          "rate": 0.0667
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 25,
+          "rate": 0.4167
+        },
+        "FORMAT_FAIL": {
+          "count": 5,
+          "rate": 0.0833
+        },
+        "TRUNCATED": {
+          "count": 4,
+          "rate": 0.0667
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 56,
+          "rate": 0.9333
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 4,
+          "rate": 0.0667
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "budget": 2048,
+      "total": 60,
+      "equiv_count": 30,
+      "equiv_rate": 0.5,
+      "equiv_wilson_95": [
+        0.3774,
+        0.6226
+      ],
+      "process_faithful_count": 12,
+      "process_faithful_rate": 0.2,
+      "process_faithful_wilson_95": [
+        0.1183,
+        0.3178
+      ],
+      "soft_accept_count": 17,
+      "soft_accept_rate": 0.2833,
+      "truncated_rate": 0.0333,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 5,
+      "avg_gen_tokens": 730.12,
+      "P50_tokens": 530.5,
+      "P90_tokens": 1287.8,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 12,
+          "rate": 0.2
+        },
+        "SOFT_ACCEPT": {
+          "count": 17,
+          "rate": 0.2833
+        },
+        "PROCESS_REJECT": {
+          "count": 1,
+          "rate": 0.0167
+        },
+        "MATH_REJECT": {
+          "count": 25,
+          "rate": 0.4167
+        },
+        "INFRA_REJECT": {
+          "count": 5,
+          "rate": 0.0833
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 30,
+          "rate": 0.5
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 2,
+          "rate": 0.0333
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 23,
+          "rate": 0.3833
+        },
+        "FORMAT_FAIL": {
+          "count": 3,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 2,
+          "rate": 0.0333
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 53,
+          "rate": 0.8833
+        },
+        "fallback_warn": {
+          "count": 5,
+          "rate": 0.0833
+        },
+        "truncated": {
+          "count": 2,
+          "rate": 0.0333
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "budget": 2048,
+      "total": 60,
+      "equiv_count": 43,
+      "equiv_rate": 0.7167,
+      "equiv_wilson_95": [
+        0.5923,
+        0.8149
+      ],
+      "process_faithful_count": 25,
+      "process_faithful_rate": 0.4167,
+      "process_faithful_wilson_95": [
+        0.3006,
+        0.5427
+      ],
+      "soft_accept_count": 18,
+      "soft_accept_rate": 0.3,
+      "truncated_rate": 0.0333,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 752.4,
+      "P50_tokens": 578.5,
+      "P90_tokens": 1197.9,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 25,
+          "rate": 0.4167
+        },
+        "SOFT_ACCEPT": {
+          "count": 18,
+          "rate": 0.3
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 15,
+          "rate": 0.25
+        },
+        "INFRA_REJECT": {
+          "count": 2,
+          "rate": 0.0333
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 43,
+          "rate": 0.7167
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 1,
+          "rate": 0.0167
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 14,
+          "rate": 0.2333
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 2,
+          "rate": 0.0333
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 58,
+          "rate": 0.9667
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 2,
+          "rate": 0.0333
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "budget": 2048,
+      "total": 60,
+      "equiv_count": 26,
+      "equiv_rate": 0.4333,
+      "equiv_wilson_95": [
+        0.3157,
+        0.559
+      ],
+      "process_faithful_count": 16,
+      "process_faithful_rate": 0.2667,
+      "process_faithful_wilson_95": [
+        0.1713,
+        0.3901
+      ],
+      "soft_accept_count": 10,
+      "soft_accept_rate": 0.1667,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.1,
+      "fallback_warn_count": 2,
+      "avg_gen_tokens": 579.02,
+      "P50_tokens": 486.0,
+      "P90_tokens": 963.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 16,
+          "rate": 0.2667
+        },
+        "SOFT_ACCEPT": {
+          "count": 10,
+          "rate": 0.1667
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 28,
+          "rate": 0.4667
+        },
+        "INFRA_REJECT": {
+          "count": 6,
+          "rate": 0.1
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 26,
+          "rate": 0.4333
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 3,
+          "rate": 0.05
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 25,
+          "rate": 0.4167
+        },
+        "FORMAT_FAIL": {
+          "count": 6,
+          "rate": 0.1
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 58,
+          "rate": 0.9667
+        },
+        "fallback_warn": {
+          "count": 2,
+          "rate": 0.0333
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  ],
+  "family_summaries": [
+    {
+      "arm": "B0_raw",
+      "family": "domain_constrained_eq",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 5,
+      "equiv_rate": 0.25,
+      "equiv_wilson_95": [
+        0.1119,
+        0.4687
+      ],
+      "process_faithful_count": 1,
+      "process_faithful_rate": 0.05,
+      "process_faithful_wilson_95": [
+        0.0089,
+        0.2361
+      ],
+      "soft_accept_count": 4,
+      "soft_accept_rate": 0.2,
+      "truncated_rate": 0.35,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 1,
+      "avg_gen_tokens": 852.45,
+      "P50_tokens": 949.5,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "SOFT_ACCEPT": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "INFRA_REJECT": {
+          "count": 8,
+          "rate": 0.4
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 7,
+          "rate": 0.35
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "fallback_warn": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "truncated": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "family": "parametric_simplification",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 12,
+      "equiv_rate": 0.6,
+      "equiv_wilson_95": [
+        0.3866,
+        0.7812
+      ],
+      "process_faithful_count": 2,
+      "process_faithful_rate": 0.1,
+      "process_faithful_wilson_95": [
+        0.0279,
+        0.301
+      ],
+      "soft_accept_count": 10,
+      "soft_accept_rate": 0.5,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 4,
+      "avg_gen_tokens": 406.35,
+      "P50_tokens": 422.5,
+      "P90_tokens": 517.6,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "SOFT_ACCEPT": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "INFRA_REJECT": {
+          "count": 1,
+          "rate": 0.05
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 16,
+          "rate": 0.8
+        },
+        "fallback_warn": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "family": "transcendental_sub_integral",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 8,
+      "equiv_rate": 0.4,
+      "equiv_wilson_95": [
+        0.2188,
+        0.6134
+      ],
+      "process_faithful_count": 7,
+      "process_faithful_rate": 0.35,
+      "process_faithful_wilson_95": [
+        0.1812,
+        0.5671
+      ],
+      "soft_accept_count": 1,
+      "soft_accept_rate": 0.05,
+      "truncated_rate": 0.15,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 672.55,
+      "P50_tokens": 665.0,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "SOFT_ACCEPT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "INFRA_REJECT": {
+          "count": 4,
+          "rate": 0.2
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 3,
+          "rate": 0.15
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 17,
+          "rate": 0.85
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "domain_constrained_eq",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 8,
+      "equiv_rate": 0.4,
+      "equiv_wilson_95": [
+        0.2188,
+        0.6134
+      ],
+      "process_faithful_count": 3,
+      "process_faithful_rate": 0.15,
+      "process_faithful_wilson_95": [
+        0.0524,
+        0.3604
+      ],
+      "soft_accept_count": 5,
+      "soft_accept_rate": 0.25,
+      "truncated_rate": 0.55,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 925.95,
+      "P50_tokens": 1024.0,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "SOFT_ACCEPT": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "INFRA_REJECT": {
+          "count": 11,
+          "rate": 0.55
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 11,
+          "rate": 0.55
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 11,
+          "rate": 0.55
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "parametric_simplification",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 17,
+      "equiv_rate": 0.85,
+      "equiv_wilson_95": [
+        0.6396,
+        0.9476
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 8,
+      "soft_accept_rate": 0.4,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 462.9,
+      "P50_tokens": 465.0,
+      "P90_tokens": 541.8,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "INFRA_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 17,
+          "rate": 0.85
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 20,
+          "rate": 1.0
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "transcendental_sub_integral",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 11,
+      "equiv_rate": 0.55,
+      "equiv_wilson_95": [
+        0.3421,
+        0.7418
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 2,
+      "soft_accept_rate": 0.1,
+      "truncated_rate": 0.15,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 652.4,
+      "P50_tokens": 583.0,
+      "P90_tokens": 1024.0,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 6,
+          "rate": 0.3
+        },
+        "INFRA_REJECT": {
+          "count": 3,
+          "rate": 0.15
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 11,
+          "rate": 0.55
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 6,
+          "rate": 0.3
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 3,
+          "rate": 0.15
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 17,
+          "rate": 0.85
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "domain_constrained_eq",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 4,
+      "equiv_rate": 0.2,
+      "equiv_wilson_95": [
+        0.0807,
+        0.416
+      ],
+      "process_faithful_count": 1,
+      "process_faithful_rate": 0.05,
+      "process_faithful_wilson_95": [
+        0.0089,
+        0.2361
+      ],
+      "soft_accept_count": 3,
+      "soft_accept_rate": 0.15,
+      "truncated_rate": 0.1,
+      "format_fail_rate": 0.2,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 777.05,
+      "P50_tokens": 750.0,
+      "P90_tokens": 967.3,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "SOFT_ACCEPT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "INFRA_REJECT": {
+          "count": 6,
+          "rate": 0.3
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 6,
+          "rate": 0.3
+        },
+        "FORMAT_FAIL": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "TRUNCATED": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 18,
+          "rate": 0.9
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "parametric_simplification",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 9,
+      "equiv_rate": 0.45,
+      "equiv_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "process_faithful_count": 5,
+      "process_faithful_rate": 0.25,
+      "process_faithful_wilson_95": [
+        0.1119,
+        0.4687
+      ],
+      "soft_accept_count": 4,
+      "soft_accept_rate": 0.2,
+      "truncated_rate": 0.1,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 446.1,
+      "P50_tokens": 374.0,
+      "P90_tokens": 648.7,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "SOFT_ACCEPT": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "INFRA_REJECT": {
+          "count": 3,
+          "rate": 0.15
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 18,
+          "rate": 0.9
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "transcendental_sub_integral",
+      "budget": 1024,
+      "total": 20,
+      "equiv_count": 9,
+      "equiv_rate": 0.45,
+      "equiv_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 0,
+      "soft_accept_rate": 0.0,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 455.5,
+      "P50_tokens": 431.0,
+      "P90_tokens": 666.4,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 11,
+          "rate": 0.55
+        },
+        "INFRA_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 11,
+          "rate": 0.55
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 20,
+          "rate": 1.0
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "family": "domain_constrained_eq",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 8,
+      "equiv_rate": 0.4,
+      "equiv_wilson_95": [
+        0.2188,
+        0.6134
+      ],
+      "process_faithful_count": 3,
+      "process_faithful_rate": 0.15,
+      "process_faithful_wilson_95": [
+        0.0524,
+        0.3604
+      ],
+      "soft_accept_count": 5,
+      "soft_accept_rate": 0.25,
+      "truncated_rate": 0.05,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 1,
+      "avg_gen_tokens": 1041.15,
+      "P50_tokens": 1045.0,
+      "P90_tokens": 1423.5,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "SOFT_ACCEPT": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "INFRA_REJECT": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 1,
+          "rate": 0.05
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 18,
+          "rate": 0.9
+        },
+        "fallback_warn": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "truncated": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "family": "parametric_simplification",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 12,
+      "equiv_rate": 0.6,
+      "equiv_wilson_95": [
+        0.3866,
+        0.7812
+      ],
+      "process_faithful_count": 2,
+      "process_faithful_rate": 0.1,
+      "process_faithful_wilson_95": [
+        0.0279,
+        0.301
+      ],
+      "soft_accept_count": 10,
+      "soft_accept_rate": 0.5,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 4,
+      "avg_gen_tokens": 406.35,
+      "P50_tokens": 422.5,
+      "P90_tokens": 517.6,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "SOFT_ACCEPT": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "INFRA_REJECT": {
+          "count": 1,
+          "rate": 0.05
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 16,
+          "rate": 0.8
+        },
+        "fallback_warn": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_raw",
+      "family": "transcendental_sub_integral",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 10,
+      "equiv_rate": 0.5,
+      "equiv_wilson_95": [
+        0.2993,
+        0.7007
+      ],
+      "process_faithful_count": 7,
+      "process_faithful_rate": 0.35,
+      "process_faithful_wilson_95": [
+        0.1812,
+        0.5671
+      ],
+      "soft_accept_count": 2,
+      "soft_accept_rate": 0.1,
+      "truncated_rate": 0.05,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 742.85,
+      "P50_tokens": 665.0,
+      "P90_tokens": 1198.9,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "SOFT_ACCEPT": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "PROCESS_REJECT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "MATH_REJECT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "INFRA_REJECT": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 1,
+          "rate": 0.05
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 19,
+          "rate": 0.95
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "domain_constrained_eq",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 15,
+      "equiv_rate": 0.75,
+      "equiv_wilson_95": [
+        0.5313,
+        0.8881
+      ],
+      "process_faithful_count": 7,
+      "process_faithful_rate": 0.35,
+      "process_faithful_wilson_95": [
+        0.1812,
+        0.5671
+      ],
+      "soft_accept_count": 8,
+      "soft_accept_rate": 0.4,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 1030.95,
+      "P50_tokens": 1051.0,
+      "P90_tokens": 1388.6,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "SOFT_ACCEPT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 5,
+          "rate": 0.25
+        },
+        "INFRA_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 15,
+          "rate": 0.75
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 20,
+          "rate": 1.0
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "parametric_simplification",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 17,
+      "equiv_rate": 0.85,
+      "equiv_wilson_95": [
+        0.6396,
+        0.9476
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 8,
+      "soft_accept_rate": 0.4,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 462.9,
+      "P50_tokens": 465.0,
+      "P90_tokens": 541.8,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "INFRA_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 17,
+          "rate": 0.85
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 20,
+          "rate": 1.0
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_auto_cue",
+      "family": "transcendental_sub_integral",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 11,
+      "equiv_rate": 0.55,
+      "equiv_wilson_95": [
+        0.3421,
+        0.7418
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 2,
+      "soft_accept_rate": 0.1,
+      "truncated_rate": 0.1,
+      "format_fail_rate": 0.0,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 763.35,
+      "P50_tokens": 583.0,
+      "P90_tokens": 1280.3,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "INFRA_REJECT": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 11,
+          "rate": 0.55
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "FORMAT_FAIL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TRUNCATED": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 18,
+          "rate": 0.9
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "domain_constrained_eq",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 4,
+      "equiv_rate": 0.2,
+      "equiv_wilson_95": [
+        0.0807,
+        0.416
+      ],
+      "process_faithful_count": 1,
+      "process_faithful_rate": 0.05,
+      "process_faithful_wilson_95": [
+        0.0089,
+        0.2361
+      ],
+      "soft_accept_count": 3,
+      "soft_accept_rate": 0.15,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.15,
+      "fallback_warn_count": 1,
+      "avg_gen_tokens": 808.7,
+      "P50_tokens": 729.5,
+      "P90_tokens": 1075.4,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "SOFT_ACCEPT": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 13,
+          "rate": 0.65
+        },
+        "INFRA_REJECT": {
+          "count": 3,
+          "rate": 0.15
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 4,
+          "rate": 0.2
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "FORMAT_FAIL": {
+          "count": 3,
+          "rate": 0.15
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 19,
+          "rate": 0.95
+        },
+        "fallback_warn": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "parametric_simplification",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 12,
+      "equiv_rate": 0.6,
+      "equiv_wilson_95": [
+        0.3866,
+        0.7812
+      ],
+      "process_faithful_count": 6,
+      "process_faithful_rate": 0.3,
+      "process_faithful_wilson_95": [
+        0.1455,
+        0.519
+      ],
+      "soft_accept_count": 6,
+      "soft_accept_rate": 0.3,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.05,
+      "fallback_warn_count": 1,
+      "avg_gen_tokens": 394.85,
+      "P50_tokens": 365.0,
+      "P90_tokens": 489.6,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 6,
+          "rate": 0.3
+        },
+        "SOFT_ACCEPT": {
+          "count": 6,
+          "rate": 0.3
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "INFRA_REJECT": {
+          "count": 1,
+          "rate": 0.05
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 12,
+          "rate": 0.6
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 7,
+          "rate": 0.35
+        },
+        "FORMAT_FAIL": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 19,
+          "rate": 0.95
+        },
+        "fallback_warn": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "arm": "B0_structured_cue",
+      "family": "transcendental_sub_integral",
+      "budget": 2048,
+      "total": 20,
+      "equiv_count": 10,
+      "equiv_rate": 0.5,
+      "equiv_wilson_95": [
+        0.2993,
+        0.7007
+      ],
+      "process_faithful_count": 9,
+      "process_faithful_rate": 0.45,
+      "process_faithful_wilson_95": [
+        0.2582,
+        0.6579
+      ],
+      "soft_accept_count": 1,
+      "soft_accept_rate": 0.05,
+      "truncated_rate": 0.0,
+      "format_fail_rate": 0.1,
+      "fallback_warn_count": 0,
+      "avg_gen_tokens": 533.5,
+      "P50_tokens": 444.5,
+      "P90_tokens": 791.6,
+      "decision_distribution": {
+        "STRONG_ACCEPT": {
+          "count": 9,
+          "rate": 0.45
+        },
+        "SOFT_ACCEPT": {
+          "count": 1,
+          "rate": 0.05
+        },
+        "PROCESS_REJECT": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "MATH_REJECT": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "INFRA_REJECT": {
+          "count": 2,
+          "rate": 0.1
+        }
+      },
+      "grade_distribution": {
+        "EQUIV": {
+          "count": 10,
+          "rate": 0.5
+        },
+        "PARTIAL": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EXTRA": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "EMPTY": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "WRONG": {
+          "count": 8,
+          "rate": 0.4
+        },
+        "FORMAT_FAIL": {
+          "count": 2,
+          "rate": 0.1
+        },
+        "TRUNCATED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "parse_mode_distribution": {
+        "strict": {
+          "count": 20,
+          "rate": 1.0
+        },
+        "fallback_warn": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "truncated": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "fail": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  ],
+  "mcnemar": [
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "EQUIV",
+      "n_pairs": 60,
+      "rescued": 10,
+      "regressed": 13,
+      "p_value": 0.6776394844055176,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_B_007_2b2f172c",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_C_000_f321f02c",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 60,
+      "rescued": 9,
+      "regressed": 4,
+      "p_value": 0.266845703125,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_C_011_3b867441"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 60,
+      "rescued": 12,
+      "regressed": 19,
+      "p_value": 0.28104151505976915,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_015_a6ea3f54",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_A_015_7f3b0368",
+        "menv2_L2_A_019_7e7790b5",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_003_ba65c1cf",
+        "menv2_L2_B_007_2b2f172c",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_013_ba8c4e15",
+        "menv2_L2_C_000_f321f02c",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "EQUIV",
+      "n_pairs": 45,
+      "rescued": 7,
+      "regressed": 10,
+      "p_value": 0.629058837890625,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 45,
+      "rescued": 5,
+      "regressed": 3,
+      "p_value": 0.7265625,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_C_011_3b867441"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 45,
+      "rescued": 8,
+      "regressed": 14,
+      "p_value": 0.28627872467041016,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27",
+        "menv2_L2_C_019_968ef89e"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_A_015_7f3b0368",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_003_ba65c1cf",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "EQUIV",
+      "n_pairs": 60,
+      "rescued": 5,
+      "regressed": 19,
+      "p_value": 0.006610751152038574,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_000_f321f02c",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 60,
+      "rescued": 6,
+      "regressed": 12,
+      "p_value": 0.237884521484375,
+      "rescued_ids": [
+        "menv2_L2_A_005_95e66656",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_013_9b5b3bf0"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 60,
+      "rescued": 4,
+      "regressed": 23,
+      "p_value": 0.000310748815536499,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_003_4427614b",
+        "menv2_L2_A_010_5e08a841",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_A_019_7e7790b5",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_003_ba65c1cf",
+        "menv2_L2_B_007_2b2f172c",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_B_019_20e1eeb2",
+        "menv2_L2_C_000_f321f02c",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "EQUIV",
+      "n_pairs": 45,
+      "rescued": 4,
+      "regressed": 16,
+      "p_value": 0.01181793212890625,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 45,
+      "rescued": 4,
+      "regressed": 10,
+      "p_value": 0.1795654296875,
+      "rescued_ids": [
+        "menv2_L2_A_005_95e66656",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_013_9b5b3bf0"
+      ]
+    },
+    {
+      "budget": 1024,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 45,
+      "rescued": 3,
+      "regressed": 17,
+      "p_value": 0.0025768280029296875,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_003_ba65c1cf",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_B_019_20e1eeb2",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_012_f2fc40b0",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "EQUIV",
+      "n_pairs": 60,
+      "rescued": 10,
+      "regressed": 14,
+      "p_value": 0.5412561893463135,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_008_447cc9b6",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 60,
+      "rescued": 9,
+      "regressed": 5,
+      "p_value": 0.4239501953125,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_C_011_3b867441"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "all_60",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 60,
+      "rescued": 11,
+      "regressed": 14,
+      "p_value": 0.6900379657745361,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_017_ff98d959",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_007_73375c13",
+        "menv2_L2_C_009_5d951707",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_A_019_7e7790b5",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "EQUIV",
+      "n_pairs": 45,
+      "rescued": 6,
+      "regressed": 12,
+      "p_value": 0.237884521484375,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_008_447cc9b6",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 45,
+      "rescued": 5,
+      "regressed": 4,
+      "p_value": 1.0,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_B_000_143c42d3",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_C_011_3b867441"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_raw",
+      "cohort": "holdout_45",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 45,
+      "rescued": 7,
+      "regressed": 11,
+      "p_value": 0.480682373046875,
+      "rescued_ids": [
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_C_013_9b5b3bf0",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "EQUIV",
+      "n_pairs": 60,
+      "rescued": 6,
+      "regressed": 23,
+      "p_value": 0.002315700054168701,
+      "rescued_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_007_2b2f172c",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_B_017_eeced6ad",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_008_447cc9b6",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 60,
+      "rescued": 8,
+      "regressed": 17,
+      "p_value": 0.10775214433670044,
+      "rescued_ids": [
+        "menv2_L2_A_005_95e66656",
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_B_017_eeced6ad",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "all_60",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 60,
+      "rescued": 6,
+      "regressed": 19,
+      "p_value": 0.01463329792022705,
+      "rescued_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_015_7f3b0368",
+        "menv2_L2_C_003_e9084fac",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_016_21d3dda1",
+        "menv2_L2_A_019_7e7790b5",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_014_41f6561a",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_B_017_eeced6ad",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "EQUIV",
+      "n_pairs": 45,
+      "rescued": 5,
+      "regressed": 19,
+      "p_value": 0.006610751152038574,
+      "rescued_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_B_001_f13b149f",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_008_447cc9b6",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "STRONG_ACCEPT",
+      "n_pairs": 45,
+      "rescued": 7,
+      "regressed": 15,
+      "p_value": 0.13380050659179688,
+      "rescued_ids": [
+        "menv2_L2_A_005_95e66656",
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_013_12ba9c20",
+        "menv2_L2_A_014_1595d6fa",
+        "menv2_L2_B_010_ecae2236",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_A_011_9a105a0b",
+        "menv2_L2_A_018_ce22dd70",
+        "menv2_L2_B_002_fa6c0f52",
+        "menv2_L2_B_004_80b46646",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_011_3fc1b9b7",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_004_f22eb7c0",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    },
+    {
+      "budget": 2048,
+      "control": "B0_auto_cue",
+      "cohort": "holdout_45",
+      "metric": "avoid_EXTRA_or_WRONG",
+      "n_pairs": 45,
+      "rescued": 5,
+      "regressed": 15,
+      "p_value": 0.04138946533203125,
+      "rescued_ids": [
+        "menv2_L2_A_008_ffb7d4d4",
+        "menv2_L2_A_009_51357161",
+        "menv2_L2_A_015_7f3b0368",
+        "menv2_L2_C_010_a4e899e2",
+        "menv2_L2_C_017_d643ec27"
+      ],
+      "regressed_ids": [
+        "menv2_L2_A_001_fc2641a7",
+        "menv2_L2_A_004_df192304",
+        "menv2_L2_B_006_3fd69d3a",
+        "menv2_L2_B_008_ff1f6498",
+        "menv2_L2_B_009_fb7f39bd",
+        "menv2_L2_B_012_643a87f6",
+        "menv2_L2_B_016_a65fb932",
+        "menv2_L2_B_018_f6a37474",
+        "menv2_L2_C_001_059b4479",
+        "menv2_L2_C_005_fd63db82",
+        "menv2_L2_C_006_b16113b4",
+        "menv2_L2_C_011_3b867441",
+        "menv2_L2_C_014_e756d1f4",
+        "menv2_L2_C_016_2e12a663",
+        "menv2_L2_C_019_968ef89e"
+      ]
+    }
+  ]
+}

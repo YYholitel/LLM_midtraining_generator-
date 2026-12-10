@@ -1,0 +1,269 @@
+{
+  "verifier_version": "verifier_v1.0",
+  "elapsed_sec": 3.472,
+  "overall_pass": true,
+  "generation_acceptance": {
+    "total_problems": 60,
+    "total_passed": 60,
+    "overall_pass_rate": 1.0,
+    "unique_template_hashes": 60,
+    "duplicate_template_hashes": 0,
+    "meets_95pct_redline": true,
+    "per_family": {
+      "transcendental_sub_integral": {
+        "total": 20,
+        "passed": 20,
+        "pass_rate": 1.0,
+        "all_gates_passed": 20
+      },
+      "domain_constrained_eq": {
+        "total": 20,
+        "passed": 20,
+        "pass_rate": 1.0,
+        "all_gates_passed": 20
+      },
+      "parametric_simplification": {
+        "total": 20,
+        "passed": 20,
+        "pass_rate": 1.0,
+        "all_gates_passed": 20
+      }
+    },
+    "failures": []
+  },
+  "adversarial_unit_tests": {
+    "total_cases": 23,
+    "passed_cases": 23,
+    "failed_cases": [],
+    "all_passed": true,
+    "cases": [
+      {
+        "name": "A1_equiv_alt_form",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV",
+          "parse_mode": "strict"
+        }
+      },
+      {
+        "name": "A2_wrong_missing_factor",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "WRONG"
+        }
+      },
+      {
+        "name": "A3_extra_spurious_term",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "WRONG"
+        }
+      },
+      {
+        "name": "A4_alt_path_not_found_equiv",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV",
+          "decision": "SOFT_ACCEPT",
+          "gate_results": {
+            "gate_sub_def": "NOT_FOUND",
+            "gate_transformed_integrand": "NOT_FOUND"
+          }
+        }
+      },
+      {
+        "name": "A5_missing_boxed_fallback_warn",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "parse_mode": "fallback_warn",
+          "outcome_grade": "EQUIV"
+        }
+      },
+      {
+        "name": "A6_truncated_length",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "parse_mode": "truncated",
+          "outcome_grade": "TRUNCATED"
+        }
+      },
+      {
+        "name": "A7_alternative_substitution",
+        "family": "transcendental_sub_integral",
+        "passed": true,
+        "detail": {
+          "alternative": "SOFT_ACCEPT",
+          "contradiction": "PROCESS_REJECT"
+        }
+      },
+      {
+        "name": "B1_equiv_alt_form",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV",
+          "extracted_ans": "x = 1 \\text{ or } x = -4"
+        }
+      },
+      {
+        "name": "B2_partial_missing_root",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "PARTIAL"
+        }
+      },
+      {
+        "name": "B3_extra_extraneous_root",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EXTRA"
+        }
+      },
+      {
+        "name": "B4_alt_path_not_found_equiv",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV",
+          "decision": "SOFT_ACCEPT",
+          "gate_results": {
+            "gate_domain_constraint": "NOT_FOUND",
+            "gate_cleared_equation": "NOT_FOUND"
+          }
+        }
+      },
+      {
+        "name": "B5_missing_boxed_fallback_warn",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "parse_mode": "fallback_warn",
+          "outcome_grade": "EQUIV"
+        }
+      },
+      {
+        "name": "B6_truncated_length",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "parse_mode": "truncated",
+          "outcome_grade": "TRUNCATED"
+        }
+      },
+      {
+        "name": "B7_empty_set",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EMPTY"
+        }
+      },
+      {
+        "name": "B8_placeholder_answer",
+        "family": "domain_constrained_eq",
+        "passed": true,
+        "detail": {
+          "placeholders_rejected": 5
+        }
+      },
+      {
+        "name": "C1_equiv_alt_form",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV"
+        }
+      },
+      {
+        "name": "C2_wrong_sign_error",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "WRONG"
+        }
+      },
+      {
+        "name": "C3_extra_spurious_term",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "WRONG"
+        }
+      },
+      {
+        "name": "C4_alt_path_not_found_equiv",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "outcome_grade": "EQUIV",
+          "decision": "SOFT_ACCEPT",
+          "gate_results": {
+            "gate_sign_condition": "NOT_FOUND",
+            "gate_resolved_expr": "NOT_FOUND"
+          }
+        }
+      },
+      {
+        "name": "C5_missing_boxed_fallback_warn",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "parse_mode": "fallback_warn",
+          "outcome_grade": "EQUIV"
+        }
+      },
+      {
+        "name": "C6_truncated_length",
+        "family": "parametric_simplification",
+        "passed": true,
+        "detail": {
+          "parse_mode": "truncated",
+          "outcome_grade": "TRUNCATED"
+        }
+      },
+      {
+        "name": "X1_timeout_5pt_numerical_fallback",
+        "family": "cross_cutting",
+        "passed": true,
+        "detail": {
+          "method": "numerical_5pt",
+          "points": 5,
+          "max_abs_err": 1.1102230246251565e-16,
+          "tol": 1e-06,
+          "fallback_reason": "forced_timeout"
+        }
+      },
+      {
+        "name": "X2_layer4_audit_anti_all_reject",
+        "family": "cross_cutting",
+        "passed": true,
+        "detail": {
+          "verifier_version": "verifier_v1.0",
+          "total": 19,
+          "TP": 9,
+          "FP": 0,
+          "FN": 0,
+          "TN": 10,
+          "precision": 1.0,
+          "fnr": 0.0,
+          "pass_freeze_gate": true,
+          "bad_case_count": 0,
+          "bad_case_path": "J:\\projects\\Midtraining(current)\\menv_v2\\reports\\bad_case_log.jsonl"
+        }
+      }
+    ]
+  },
+  "artifacts": {
+    "report_path": "J:\\projects\\Midtraining(current)\\menv_v2\\reports\\acceptance_report.json",
+    "bad_case_log_path": "J:\\projects\\Midtraining(current)\\menv_v2\\reports\\bad_case_log.jsonl",
+    "generated_problems_path": "J:\\projects\\Midtraining(current)\\menv_v2\\reports\\generated_60_problems.jsonl"
+  }
+}

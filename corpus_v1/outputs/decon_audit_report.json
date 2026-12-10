@@ -1,0 +1,240 @@
+{
+  "ngram_size": 13,
+  "blacklists_loaded": {
+    "math_holdout_241": 241,
+    "rc_holdout_500": 500
+  },
+  "total_blacklist_hashes": 741,
+  "total_blacklist_ngrams": 8121,
+  "input_count": 914,
+  "clean_kept_count": 909,
+  "contaminated_removed_count": 5,
+  "removal_reasons": {
+    "template_hash_collision": 2,
+    "13gram_or_core_body_overlap": 3
+  },
+  "per_branch": {
+    "branch_solve": {
+      "input": 736,
+      "clean_kept": 734,
+      "contaminated_removed": 2
+    },
+    "branch_decomp": {
+      "input": 43,
+      "clean_kept": 40,
+      "contaminated_removed": 3
+    },
+    "branch_env": {
+      "input": 40,
+      "clean_kept": 40
+    },
+    "branch_self_verify": {
+      "input": 45,
+      "clean_kept": 45
+    },
+    "branch_replay": {
+      "input": 50,
+      "clean_kept": 50
+    }
+  },
+  "per_family_interception": {
+    "cross_domain": {
+      "input_count": 3,
+      "intercepted_count": 3,
+      "clean_kept_count": 0,
+      "interception_rate": 1.0,
+      "exceeds_5pct_threshold": true
+    },
+    "finite_automaton_execution": {
+      "input_count": 13,
+      "intercepted_count": 0,
+      "clean_kept_count": 13,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "graph_pathfinding": {
+      "input_count": 13,
+      "intercepted_count": 0,
+      "clean_kept_count": 13,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math": {
+      "input_count": 7,
+      "intercepted_count": 2,
+      "clean_kept_count": 5,
+      "interception_rate": 0.2857,
+      "exceeds_5pct_threshold": true
+    },
+    "math_decomp": {
+      "input_count": 14,
+      "intercepted_count": 0,
+      "clean_kept_count": 14,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_domain_constrained_eq": {
+      "input_count": 164,
+      "intercepted_count": 0,
+      "clean_kept_count": 164,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_env_interaction": {
+      "input_count": 40,
+      "intercepted_count": 0,
+      "clean_kept_count": 40,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_parametric_simplification": {
+      "input_count": 136,
+      "intercepted_count": 0,
+      "clean_kept_count": 136,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_self_verify": {
+      "input_count": 40,
+      "intercepted_count": 0,
+      "clean_kept_count": 40,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_shelled": {
+      "input_count": 5,
+      "intercepted_count": 0,
+      "clean_kept_count": 5,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "math_transcendental_sub_integral": {
+      "input_count": 429,
+      "intercepted_count": 0,
+      "clean_kept_count": 429,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "replay_algorithms": {
+      "input_count": 13,
+      "intercepted_count": 0,
+      "clean_kept_count": 13,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "replay_formal_logic": {
+      "input_count": 12,
+      "intercepted_count": 0,
+      "clean_kept_count": 12,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "replay_numerical_analysis": {
+      "input_count": 12,
+      "intercepted_count": 0,
+      "clean_kept_count": 12,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    },
+    "replay_systems": {
+      "input_count": 13,
+      "intercepted_count": 0,
+      "clean_kept_count": 13,
+      "interception_rate": 0.0,
+      "exceeds_5pct_threshold": false
+    }
+  },
+  "top10_hit_13grams": [
+    {
+      "ngram_or_pattern": "template_hash:bcd9fd0d06ee2df6",
+      "hit_count": 1
+    },
+    {
+      "ngram_or_pattern": "template_hash:a819e42549566897",
+      "hit_count": 1
+    },
+    {
+      "ngram_or_pattern": "$$\\int\\left(-6x^{2}-2\\right)\\left(x^{3}+x+5\\right)^{5}\\,dx$$",
+      "hit_count": 1
+    },
+    {
+      "ngram_or_pattern": "0->2(6), 0->3(2), 0->9(9), 0->11(2), 1->6(5), 1->7(6), 1->9(6), 1->10(7), 2->0(2), 2->5(7), 2->6(1), 2->11(7), 3->0(3), ",
+      "hit_count": 1
+    },
+    {
+      "ngram_or_pattern": "start state 0, accepting states {0, 1, 3, 5, 6} s0:a->{3,6};b->{5} s1:a->{1};b->{0,2} s2:a->{3};b->{2,3} s3:a->{0,6};b->",
+      "hit_count": 1
+    }
+  ],
+  "high_interception_alerts": [
+    {
+      "family": "cross_domain",
+      "interception_rate": 1.0,
+      "threshold": 0.05,
+      "message": "Family 'cross_domain' interception rate 100.00% exceeds 5.0% alert threshold"
+    },
+    {
+      "family": "math",
+      "interception_rate": 0.2857,
+      "threshold": 0.05,
+      "message": "Family 'math' interception rate 28.57% exceeds 5.0% alert threshold"
+    }
+  ],
+  "post_decon_verification": {
+    "residual_template_hash_overlap": 0,
+    "residual_ngram_overlap": 0,
+    "zero_overlap_verified": true
+  },
+  "removed_records": [
+    {
+      "doc_id": "adv_leak_exact_hash_0",
+      "branch": "branch_solve",
+      "domain": "math",
+      "reason": "template_hash_collision",
+      "template_hash": "bcd9fd0d06ee2df6",
+      "matched_blacklist": "math_holdout_241",
+      "matched_eval_id": "menv2_A_886_bcd9fd0d",
+      "matched_13gram": "template_hash:bcd9fd0d06ee2df6"
+    },
+    {
+      "doc_id": "adv_leak_exact_hash_1",
+      "branch": "branch_solve",
+      "domain": "math",
+      "reason": "template_hash_collision",
+      "template_hash": "a819e42549566897",
+      "matched_blacklist": "rc_holdout_500",
+      "matched_eval_id": "opening_core_graph_9d104fd48647438a",
+      "matched_13gram": "template_hash:a819e42549566897"
+    },
+    {
+      "doc_id": "adv_leak_13gram_variant_2",
+      "branch": "branch_decomp",
+      "domain": "cross_domain",
+      "reason": "13gram_or_core_body_overlap",
+      "matched_blacklist": "math_holdout_241",
+      "matched_eval_id": "menv2_A_832_92ca60a7",
+      "sample_overlap": "$$\\int\\left(-6x^{2}-2\\right)\\left(x^{3}+x+5\\right)^{5}\\,dx$$",
+      "matched_13gram": "$$\\int\\left(-6x^{2}-2\\right)\\left(x^{3}+x+5\\right)^{5}\\,dx$$"
+    },
+    {
+      "doc_id": "adv_leak_13gram_variant_3",
+      "branch": "branch_decomp",
+      "domain": "cross_domain",
+      "reason": "13gram_or_core_body_overlap",
+      "matched_blacklist": "rc_holdout_500",
+      "matched_eval_id": "opening_core_graph_4e4f01e2ed86aa48",
+      "sample_overlap": "0->2(6), 0->3(2), 0->9(9), 0->11(2), 1->6(5), 1->7(6), 1->9(6), 1->10(7), 2->0(2), 2->5(7), 2->6(1), 2->11(7), 3->0(3), ",
+      "matched_13gram": "0->2(6), 0->3(2), 0->9(9), 0->11(2), 1->6(5), 1->7(6), 1->9(6), 1->10(7), 2->0(2), 2->5(7), 2->6(1), 2->11(7), 3->0(3), "
+    },
+    {
+      "doc_id": "adv_leak_13gram_variant_4",
+      "branch": "branch_decomp",
+      "domain": "cross_domain",
+      "reason": "13gram_or_core_body_overlap",
+      "matched_blacklist": "rc_holdout_500",
+      "matched_eval_id": "opening_core_automaton_24cd6b2b468e62b8",
+      "sample_overlap": "start state 0, accepting states {0, 1, 3, 5, 6} s0:a->{3,6};b->{5} s1:a->{1};b->{0,2} s2:a->{3};b->{2,3} s3:a->{0,6};b->",
+      "matched_13gram": "start state 0, accepting states {0, 1, 3, 5, 6} s0:a->{3,6};b->{5} s1:a->{1};b->{0,2} s2:a->{3};b->{2,3} s3:a->{0,6};b->"
+    }
+  ]
+}

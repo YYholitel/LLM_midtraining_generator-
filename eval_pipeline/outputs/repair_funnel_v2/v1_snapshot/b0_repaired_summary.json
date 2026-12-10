@@ -1,0 +1,35 @@
+{
+  "verifier_version": "verifier_v1.0",
+  "model_ckpt": "Qwen3-1.7B-Base",
+  "model_path": null,
+  "replay_path": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\real_3000\\B0_auto_cue_verified.jsonl",
+  "backend": "offline_replay",
+  "dataset_suite": "repaired",
+  "dataset_name": "repaired",
+  "dataset_path": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\reusable_repaired_eval_set.jsonl",
+  "num_problems": 3,
+  "seed": 42,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "output_files": {
+    "2048": "J:\\projects\\Midtraining(current)\\eval_pipeline\\outputs\\b0_repaired_budget2048.jsonl"
+  },
+  "budget_summaries": [
+    {
+      "budget": 2048,
+      "total": 3,
+      "accept": 0,
+      "accept_rate": 0.0,
+      "reject_tags": {
+        "NONE": 0,
+        "PROCESS_FAIL": 0,
+        "MATH_FAIL": 3,
+        "INFRA_FAIL": 0
+      },
+      "P50_tokens": 544.0,
+      "P90_tokens": 837.6,
+      "elapsed_sec": 0.61
+    }
+  ],
+  "summary_table_markdown": "| Budget | N | accept | NONE | PROCESS_FAIL | MATH_FAIL | INFRA_FAIL | P50_tokens | P90_tokens |\n|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n| 2048 | 3 | 0 (0.00%) | 0 | 0 | 3 | 0 | 544.00 | 837.60 |"
+}

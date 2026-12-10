@@ -1,0 +1,29 @@
+{
+  "seed": 2026,
+  "n_per_family": 1000,
+  "total": 3000,
+  "passed": 3000,
+  "bad_cases": 0,
+  "unique_template_hashes": 3000,
+  "duplicate_template_hashes": 0,
+  "per_family": {
+    "transcendental_sub_integral": {
+      "total": 1000,
+      "passed": 1000,
+      "bad_cases": 0
+    },
+    "domain_constrained_eq": {
+      "total": 1000,
+      "passed": 1000,
+      "bad_cases": 0
+    },
+    "parametric_simplification": {
+      "total": 1000,
+      "passed": 1000,
+      "bad_cases": 0
+    }
+  },
+  "decision_distribution": {
+    "STRONG_ACCEPT": 3000
+  }
+}

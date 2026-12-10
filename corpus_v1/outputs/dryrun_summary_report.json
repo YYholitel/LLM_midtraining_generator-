@@ -1,0 +1,151 @@
+{
+  "overall_pass": true,
+  "total_elapsed_sec": 9.599,
+  "input_records_total": 914,
+  "surviving_clean_pool_records": 880,
+  "adversarial_self_test": {
+    "leak_holdout": {
+      "injected": 5,
+      "intercepted": 5,
+      "rate": 1.0
+    },
+    "infinite_loop": {
+      "injected": 5,
+      "intercepted": 5,
+      "rate": 1.0
+    },
+    "near_duplicate": {
+      "injected": 5,
+      "intercepted": 5,
+      "rate": 1.0
+    },
+    "two_shot_deshell": {
+      "injected": 5,
+      "cleaned_and_verified": 5,
+      "rate": 1.0
+    }
+  },
+  "decontamination_summary": {
+    "blacklists_loaded": {
+      "math_holdout_241": 241,
+      "rc_holdout_500": 500
+    },
+    "total_removed": 5,
+    "removal_reasons": {
+      "template_hash_collision": 2,
+      "13gram_or_core_body_overlap": 3
+    },
+    "zero_overlap_verified": true
+  },
+  "deshell_summary": {
+    "total_records": 909,
+    "docs_deshelled_count": 290,
+    "stripped_pattern_counts": {
+      "non_env_sympy_code_dump": 264,
+      "using_sympy_phrase": 234,
+      "special_control_tokens": 5,
+      "two_shot_prefix": 5,
+      "repair_check_hint": 5,
+      "blackbox_solver_log": 5
+    },
+    "residual_shell_violation_count": 0,
+    "all_clean_verified": true,
+    "residual_failures": []
+  },
+  "clean_and_dedup_summary": {
+    "input_count": 909,
+    "hygiene_rejected_count": 22,
+    "exact_dup_rejected_count": 0,
+    "minhash_near_dup_rejected_count": 7,
+    "kept_count": 880,
+    "retention_rate": 0.9681
+  },
+  "packing_and_mix_summary": {
+    "seq_len": 4096,
+    "requested_token_budget": 250000,
+    "actual_packed_tokens": 249920,
+    "num_packed_sequences": 62,
+    "num_shards": 1,
+    "overall_packing_utilization": 0.9841,
+    "non_tail_packing_utilization": 0.9929,
+    "cu_seqlens_self_consistent_rate": 1.0,
+    "max_branch_ratio_abs_error": 0.00022,
+    "per_branch": {
+      "branch_decomp": {
+        "target_ratio": 0.175,
+        "target_tokens": 43750,
+        "actual_tokens": 43791,
+        "pool_total_tokens": 5198,
+        "pool_unique_docs": 40,
+        "sampled_docs": 337,
+        "effective_epochs": 8.4246,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.17522,
+        "abs_ratio_error": 0.00022
+      },
+      "branch_env": {
+        "target_ratio": 0.147,
+        "target_tokens": 36750,
+        "actual_tokens": 36708,
+        "pool_total_tokens": 4338,
+        "pool_unique_docs": 30,
+        "sampled_docs": 254,
+        "effective_epochs": 8.462,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.146879,
+        "abs_ratio_error": 0.000121
+      },
+      "branch_solve": {
+        "target_ratio": 0.238,
+        "target_tokens": 59500,
+        "actual_tokens": 59499,
+        "pool_total_tokens": 489077,
+        "pool_unique_docs": 715,
+        "sampled_docs": 88,
+        "effective_epochs": 0.1217,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": true,
+        "actual_ratio": 0.238072,
+        "abs_ratio_error": 7.2e-05
+      },
+      "branch_self_verify": {
+        "target_ratio": 0.14,
+        "target_tokens": 35000,
+        "actual_tokens": 34949,
+        "pool_total_tokens": 6747,
+        "pool_unique_docs": 45,
+        "sampled_docs": 233,
+        "effective_epochs": 5.1799,
+        "max_allowed_epochs": 2.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.139841,
+        "abs_ratio_error": 0.000159
+      },
+      "branch_replay": {
+        "target_ratio": 0.3,
+        "target_tokens": 75000,
+        "actual_tokens": 74973,
+        "pool_total_tokens": 5073,
+        "pool_unique_docs": 50,
+        "sampled_docs": 739,
+        "effective_epochs": 14.7788,
+        "max_allowed_epochs": 1.0,
+        "epoch_gate_pass": false,
+        "actual_ratio": 0.299988,
+        "abs_ratio_error": 1.2e-05
+      }
+    }
+  },
+  "cpu_throughput_projection": {
+    "measured_raw_pool_tokens": 510433,
+    "measured_e2e_elapsed_sec": 9.599,
+    "e2e_single_core_tokens_per_sec": 53174.3,
+    "stage5_pack_tokens_per_sec": 682915.9,
+    "est_single_core_minutes_200M": 62.69,
+    "est_single_core_minutes_500M": 156.72,
+    "est_8worker_minutes_200M": 9.64,
+    "est_8worker_minutes_500M": 24.11
+  }
+}

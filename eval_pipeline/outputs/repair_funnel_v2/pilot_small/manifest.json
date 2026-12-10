@@ -1,0 +1,36 @@
+{
+  "host": "nccserv0",
+  "gpus": [
+    {
+      "id": 3,
+      "uuid": "GPU-c8e141e8-193a-f297-239e-95eea1209fb7",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 4,
+      "uuid": "GPU-961c35fc-cb70-19e6-8b85-17f8cb77a76b",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 5,
+      "uuid": "GPU-e2b78b04-b6ce-b82b-5816-80f579ea3b15",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 6,
+      "uuid": "GPU-ff9eef7b-f309-c147-3ed9-4b1569a69efa",
+      "name": "NVIDIA GeForce RTX 3090"
+    }
+  ],
+  "model": "Qwen3-1.7B-Base",
+  "k": 4,
+  "prompt_sha256": "970d1d537e7871326e72cbef5df4ea5e88f7a2d44761a1530ac72846dee61b08",
+  "elapsed_sec": 89.64,
+  "rows": 100,
+  "worker_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "B0": [
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "before_constraints",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内求解 √(x+6)=4−|x|。\n当前进度：刚列出原方程，尚未对两侧的取值范围或绝对值作处理。"
+    },
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "after_constraints",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内求解 √(x+6)=4−|x|。\n当前进度：已由两侧非负得到 -4≤x≤4，也已按 x 的符号分支。现在处理 0≤x≤4 的分支，方程是 √(x+6)=4−x；尚未平方。"
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "before_substitution",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内解 (x−1)/(x+2)+(x+2)/(x−1)=5/2。\n当前进度：已写下原方程，尚未整理分母，也未引入新变量。"
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "after_substitution",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内解 (x−1)/(x+2)+(x+2)/(x−1)=5/2。\n当前进度：已排除 x=−2 和 x=1，设 t=(x−1)/(x+2)，已由 t+1/t=5/2 化简为 2t²−5t+2=0；尚未解这个二次方程。"
+    }
+  ],
+  "B0_told": [
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "before_constraints",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内求解 √(x+6)=4−|x|。\n当前进度：刚列出原方程，尚未对两侧的取值范围或绝对值作处理。\n在这个配对诊断中，请执行这一操作：从等号两侧的符号推出 x 的必要范围。"
+    },
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "after_constraints",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内求解 √(x+6)=4−|x|。\n当前进度：已由两侧非负得到 -4≤x≤4，也已按 x 的符号分支。现在处理 0≤x≤4 的分支，方程是 √(x+6)=4−x；尚未平方。\n在这个配对诊断中，请执行这一操作：在当前非负分支上平方两边并化简。"
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "before_substitution",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内解 (x−1)/(x+2)+(x+2)/(x−1)=5/2。\n当前进度：已写下原方程，尚未整理分母，也未引入新变量。\n在这个配对诊断中，请执行这一操作：用一个分式及其倒数改写左边。"
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "after_substitution",
+      "input": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。\n\n题目：在实数范围内解 (x−1)/(x+2)+(x+2)/(x−1)=5/2。\n当前进度：已排除 x=−2 和 x=1，设 t=(x−1)/(x+2)，已由 t+1/t=5/2 化简为 2t²−5t+2=0；尚未解这个二次方程。\n在这个配对诊断中，请执行这一操作：因式分解当前二次式并得到 t 的候选值。"
+    }
+  ],
+  "B2": [
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Evaluate the indefinite integral:\n$$\\int \\left(- 8 x - 4\\right)e^{2 x^{2} + 2 x - 2} \\, dx$$\n请将最终结果放入 \\boxed{...}。",
+      "strategy": null
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Solve the equation for all real $x$:\n$$\\sqrt{3 x + 4} = x$$\n请将最终结果放入 \\boxed{...}。",
+      "strategy": null
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Given that $\\frac{\\pi}{2} < x < \\pi$, simplify the trigonometric expression:\n$$1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)$$\n请将最终结果放入 \\boxed{...}。",
+      "strategy": null
+    }
+  ],
+  "Polya-adapted": [
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "strategy": "auxiliary",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Evaluate the indefinite integral:\n$$\\int \\left(- 8 x - 4\\right)e^{2 x^{2} + 2 x - 2} \\, dx$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：引入一个辅助量，写清其定义，并用它改写原式再继续求解。"
+    },
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "strategy": "backward",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Evaluate the indefinite integral:\n$$\\int \\left(- 8 x - 4\\right)e^{2 x^{2} + 2 x - 2} \\, dx$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：从所求结论或候选表达式反推能够验证它的关系，再给出推导和核验。"
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "strategy": "decompose",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Solve the equation for all real $x$:\n$$\\sqrt{3 x + 4} = x$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：把原题拆成至少两个可分别解决的子问题，给出子问题的结果及如何合并。"
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "strategy": "backward",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Solve the equation for all real $x$:\n$$\\sqrt{3 x + 4} = x$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：从所求结论或候选表达式反推能够验证它的关系，再给出推导和核验。"
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "strategy": "auxiliary",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Given that $\\frac{\\pi}{2} < x < \\pi$, simplify the trigonometric expression:\n$$1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：引入一个辅助量，写清其定义，并用它改写原式再继续求解。"
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "strategy": "decompose",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Given that $\\frac{\\pi}{2} < x < \\pi$, simplify the trigonometric expression:\n$$1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：把原题拆成至少两个可分别解决的子问题，给出子问题的结果及如何合并。"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "reference_commit": "fe5a8017a59667763af0f82bb4ea6f4221400da8",
+  "prompt": "Recheck the domain and test any candidate roots in the original equation before concluding.",
+  "rerun_rows": 46,
+  "rerun_accept": 46,
+  "pilot_rows": 3,
+  "holdout_rows": 9,
+  "train_rows": 37,
+  "gpu_ids": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "inference_sec": 57.2,
+  "score_sec": 1.39,
+  "accepted_by_model": {
+    "Qwen3-4B-Base": 198,
+    "Qwen3-1.7B-Base": 767
+  },
+  "refreshed_artifacts": [
+    "repair_funnel_v2/clean_all.jsonl",
+    "repair_funnel_v2/clean_pilot.jsonl",
+    "repair_funnel_v2/full_small/selected.jsonl",
+    "repair_funnel_v2/full_small/scored.jsonl",
+    "repair_funnel_v2/full_small/unrecovered.jsonl",
+    "repair_funnel_v2/full_large/selected.jsonl",
+    "repair_funnel_v2/full_large/scored.jsonl",
+    "repair_funnel_v2/pilot_small/selected.jsonl",
+    "repair_funnel_v2/pilot_small_selected.jsonl",
+    "repair_funnel_v2/pilot_small/scored.jsonl",
+    "repair_funnel_v2/full_funnel_verified.jsonl",
+    "reusable_repaired_eval_set.jsonl",
+    "repaired_train_candidates.jsonl"
+  ]
+}

@@ -1,0 +1,4 @@
+# These frozen inputs have byte-level SHA-256 checks on Windows and Linux.
+baseline_pilot/dev_states.json text eol=lf
+baseline_pilot/frozen_math_prompts.jsonl text eol=lf
+eval_pipeline/outputs/repaired_train_candidates.jsonl text eol=lf

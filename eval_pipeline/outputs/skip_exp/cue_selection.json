@@ -1,0 +1,614 @@
+{
+  "auto_best_cue": "Let's",
+  "scores": {
+    "Alright,": {
+      "agreement": 0.1476190476190476,
+      "entropy_bits": 2.374220133918327,
+      "valid_samples": 43,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_L2_A_003_4427614b": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_L2_A_010_5e08a841": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_A_016_21d3dda1": {
+          "agreement": 0.14285714285714285,
+          "entropy_bits": 2.1556390622295662,
+          "valid": 5,
+          "cluster_sizes": [
+            3,
+            2
+          ]
+        },
+        "menv2_L2_A_017_ff98d959": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            4
+          ]
+        },
+        "menv2_L2_A_019_7e7790b5": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 2,
+          "cluster_sizes": [
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_007_2b2f172c": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_B_017_eeced6ad": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_B_013_ba8c4e15": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_B_015_a6ea3f54": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_B_014_41f6561a": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 0,
+          "cluster_sizes": []
+        },
+        "menv2_L2_C_007_73375c13": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_C_000_f321f02c": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 5,
+          "cluster_sizes": [
+            5
+          ]
+        },
+        "menv2_L2_C_002_783542f7": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 4,
+          "cluster_sizes": [
+            4
+          ]
+        },
+        "menv2_L2_C_003_e9084fac": {
+          "agreement": 0.39285714285714285,
+          "entropy_bits": 1.2987949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            5,
+            2
+          ]
+        },
+        "menv2_L2_C_009_5d951707": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 6,
+          "cluster_sizes": [
+            5,
+            1
+          ]
+        }
+      }
+    },
+    "Let's": {
+      "agreement": 0.37380952380952376,
+      "entropy_bits": 1.6291375544665174,
+      "valid_samples": 91,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_L2_A_003_4427614b": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 5,
+          "cluster_sizes": [
+            3,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_010_5e08a841": {
+          "agreement": 0.07142857142857142,
+          "entropy_bits": 2.5,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        "menv2_L2_A_016_21d3dda1": {
+          "agreement": 0.14285714285714285,
+          "entropy_bits": 2.1556390622295662,
+          "valid": 8,
+          "cluster_sizes": [
+            2,
+            1,
+            3,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_017_ff98d959": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            5,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_019_7e7790b5": {
+          "agreement": 0.07142857142857142,
+          "entropy_bits": 2.5,
+          "valid": 5,
+          "cluster_sizes": [
+            2,
+            2,
+            1
+          ]
+        },
+        "menv2_L2_B_007_2b2f172c": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 2,
+          "cluster_sizes": [
+            2
+          ]
+        },
+        "menv2_L2_B_017_eeced6ad": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_L2_B_013_ba8c4e15": {
+          "agreement": 0.21428571428571427,
+          "entropy_bits": 2.0,
+          "valid": 5,
+          "cluster_sizes": [
+            4,
+            1
+          ]
+        },
+        "menv2_L2_B_015_a6ea3f54": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 4,
+          "cluster_sizes": [
+            3,
+            1
+          ]
+        },
+        "menv2_L2_B_014_41f6561a": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            5,
+            1
+          ]
+        },
+        "menv2_L2_C_007_73375c13": {
+          "agreement": 0.5714285714285714,
+          "entropy_bits": 0.8112781244591328,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            2
+          ]
+        },
+        "menv2_L2_C_000_f321f02c": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_L2_C_002_783542f7": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        },
+        "menv2_L2_C_003_e9084fac": {
+          "agreement": 0.5714285714285714,
+          "entropy_bits": 0.8112781244591328,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            2
+          ]
+        },
+        "menv2_L2_C_009_5d951707": {
+          "agreement": 1.0,
+          "entropy_bits": -0.0,
+          "valid": 8,
+          "cluster_sizes": [
+            8
+          ]
+        }
+      }
+    },
+    "Wait,": {
+      "agreement": 0.18809523809523807,
+      "entropy_bits": 2.220833700946937,
+      "valid_samples": 79,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_L2_A_003_4427614b": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 4,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_010_5e08a841": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 6,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_016_21d3dda1": {
+          "agreement": 0.14285714285714285,
+          "entropy_bits": 2.1556390622295662,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_017_ff98d959": {
+          "agreement": 0.5357142857142857,
+          "entropy_bits": 1.061278124459133,
+          "valid": 7,
+          "cluster_sizes": [
+            6,
+            1
+          ]
+        },
+        "menv2_L2_A_019_7e7790b5": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_007_2b2f172c": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 2,
+          "cluster_sizes": [
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_017_eeced6ad": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 2,
+          "cluster_sizes": [
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_013_ba8c4e15": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 2,
+          "cluster_sizes": [
+            2
+          ]
+        },
+        "menv2_L2_B_015_a6ea3f54": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 3,
+          "cluster_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_014_41f6561a": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 3,
+          "cluster_sizes": [
+            2,
+            1
+          ]
+        },
+        "menv2_L2_C_007_73375c13": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            5,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_C_000_f321f02c": {
+          "agreement": 0.39285714285714285,
+          "entropy_bits": 1.2987949406953985,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            5,
+            2
+          ]
+        },
+        "menv2_L2_C_002_783542f7": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 7,
+          "cluster_sizes": [
+            7
+          ]
+        },
+        "menv2_L2_C_003_e9084fac": {
+          "agreement": 0.17857142857142858,
+          "entropy_bits": 1.9056390622295665,
+          "valid": 7,
+          "cluster_sizes": [
+            2,
+            2,
+            3
+          ]
+        },
+        "menv2_L2_C_009_5d951707": {
+          "agreement": 0.39285714285714285,
+          "entropy_bits": 1.2987949406953985,
+          "valid": 8,
+          "cluster_sizes": [
+            1,
+            2,
+            5
+          ]
+        }
+      }
+    },
+    "First,": {
+      "agreement": 0.25,
+      "entropy_bits": 2.0070713304935768,
+      "valid_samples": 85,
+      "prefill_tokens": 2,
+      "per_problem": {
+        "menv2_L2_A_003_4427614b": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 6,
+          "cluster_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_010_5e08a841": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 6,
+          "cluster_sizes": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_016_21d3dda1": {
+          "agreement": 0.10714285714285714,
+          "entropy_bits": 2.4056390622295662,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_A_017_ff98d959": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_L2_A_019_7e7790b5": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_007_2b2f172c": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 3,
+          "cluster_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        "menv2_L2_B_017_eeced6ad": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_L2_B_013_ba8c4e15": {
+          "agreement": 0.0,
+          "entropy_bits": 3.0,
+          "valid": 1,
+          "cluster_sizes": [
+            1
+          ]
+        },
+        "menv2_L2_B_015_a6ea3f54": {
+          "agreement": 0.03571428571428571,
+          "entropy_bits": 2.75,
+          "valid": 5,
+          "cluster_sizes": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "menv2_L2_B_014_41f6561a": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 5,
+          "cluster_sizes": [
+            5
+          ]
+        },
+        "menv2_L2_C_007_73375c13": {
+          "agreement": 0.4642857142857143,
+          "entropy_bits": 0.954434002924965,
+          "valid": 8,
+          "cluster_sizes": [
+            5,
+            3
+          ]
+        },
+        "menv2_L2_C_000_f321f02c": {
+          "agreement": 0.75,
+          "entropy_bits": 0.5435644431995964,
+          "valid": 8,
+          "cluster_sizes": [
+            7,
+            1
+          ]
+        },
+        "menv2_L2_C_002_783542f7": {
+          "agreement": 0.35714285714285715,
+          "entropy_bits": 1.5487949406953985,
+          "valid": 7,
+          "cluster_sizes": [
+            1,
+            5,
+            1
+          ]
+        },
+        "menv2_L2_C_003_e9084fac": {
+          "agreement": 0.25,
+          "entropy_bits": 1.75,
+          "valid": 7,
+          "cluster_sizes": [
+            4,
+            2,
+            1
+          ]
+        },
+        "menv2_L2_C_009_5d951707": {
+          "agreement": 0.5714285714285714,
+          "entropy_bits": 0.8112781244591328,
+          "valid": 8,
+          "cluster_sizes": [
+            6,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "calibration_ids": [
+    "menv2_L2_A_003_4427614b",
+    "menv2_L2_A_010_5e08a841",
+    "menv2_L2_A_016_21d3dda1",
+    "menv2_L2_A_017_ff98d959",
+    "menv2_L2_A_019_7e7790b5",
+    "menv2_L2_B_007_2b2f172c",
+    "menv2_L2_B_017_eeced6ad",
+    "menv2_L2_B_013_ba8c4e15",
+    "menv2_L2_B_015_a6ea3f54",
+    "menv2_L2_B_014_41f6561a",
+    "menv2_L2_C_007_73375c13",
+    "menv2_L2_C_000_f321f02c",
+    "menv2_L2_C_002_783542f7",
+    "menv2_L2_C_003_e9084fac",
+    "menv2_L2_C_009_5d951707"
+  ],
+  "gpu_ids": "2",
+  "gpu_uuid": "GPU-fd055ecd-c895-3b8b-2ffd-c8984c763d48",
+  "samples_per_problem": 8,
+  "budget": 1024,
+  "seed": 42,
+  "temperature": 0.6,
+  "top_p": 0.95
+}

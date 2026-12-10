@@ -1,0 +1,32 @@
+{
+  "gpus": [
+    {
+      "id": 2,
+      "uuid": "GPU-fd055ecd-c895-3b8b-2ffd-c8984c763d48",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 5,
+      "uuid": "GPU-e2b78b04-b6ce-b82b-5816-80f579ea3b15",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 6,
+      "uuid": "GPU-ff9eef7b-f309-c147-3ed9-4b1569a69efa",
+      "name": "NVIDIA GeForce RTX 3090"
+    }
+  ],
+  "elapsed_sec": 753.96,
+  "started_unix": 1795502817.857662,
+  "config_sha256": "b2da4aee0be143bc7acfcf067f4cb6b47131f208f7e1079b0f3a2591037d473d",
+  "prompt_sha256": "693903153ed440b6b751c24b02bc3b30f4909f1b827e395e9bf9caff2324c336",
+  "dataset_sha256": "f58744e8874723bc0dc54ac4d2819bcd9b062ad6a6d590f96a8e5cd5559c69ec",
+  "model_path": "/data/lihy/tmp/menv_v2_run1/models/Qwen3-1.7B-Base",
+  "verifier_sha256": "84f71e41d96709bea41ccd21d9bcedfd075a1e435e8a19abb4999c8f7d648e5e",
+  "schema_sha256": "c80dcb9339480852b8af60e72e1468b43396bc76f6bbf2832db3e9219152f1ed",
+  "worker_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}

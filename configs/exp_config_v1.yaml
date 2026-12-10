@@ -1,0 +1,100 @@
+# MENV-v2 Global Frozen Experiment Configuration (v1.0)
+# Locked for Run 1 (Stage A/B/C) reproducibility and full provenance.
+
+config_version: "exp_config_v1.0"
+
+models:
+  pilot_base: "Qwen3-1.7B-Base"
+  scaling_base: "Qwen3-4B-Base"
+  local_root: "models"
+  dtype: "bfloat16"
+
+verifier:
+  version: "verifier_v1.0"
+  frozen: true
+  sympy_timeout_sec: 2.0
+  numeric_fallback_points: 5
+  numeric_fallback_tol: 1.0e-6
+  numeric_tol: 1.0e-6
+  freeze_precision_min: 0.95
+  freeze_fnr_max: 0.05
+  admission: "equiv_without_gate_fail"
+  reject_tags: ["NONE", "PROCESS_FAIL", "MATH_FAIL", "INFRA_FAIL"]
+  freeze_redline:
+    min_precision: 0.95
+    max_fnr: 0.05
+
+inference:
+  seed: 42
+  temperature: 0.6
+  top_p: 0.95
+  default_budget: 1024
+  budgets: [1024]
+  extended_budgets: [1024, 2048, 4096, 8192]
+  backend_priority: ["vllm", "transformers"]
+
+eval_suites:
+  in_domain:
+    generator_version: "menv_v2_gen_1.0"
+    families:
+      - "transcendental_sub_integral"
+      - "domain_constrained_eq"
+      - "parametric_simplification"
+    n_per_family: 100
+    total_problems: 300
+    seed: 7777
+  ood_math:
+    benchmarks: ["MATH-500", "AIME24"]
+    verifier_layers: ["layer1", "layer2"]
+  general_probe:
+    benchmarks: ["MMLU-Pro", "HumanEval"]
+    sample_size: 250
+    max_regression_pp: 2.0
+
+dedup:
+  ngram_size: 13
+  require_zero_template_hash_collision: true
+  require_zero_ngram_collision: true
+
+audit:
+  human_audit_sample_size: 60
+  human_audit_seed: 42
+  wilson_ci_level: 0.95
+  full_denominator_accounting: true  # Never drop FORMAT_FAIL or TRUNCATED
+
+compute:
+  max_gpus: 4
+  primary_remote:
+    ssh_alias: "lihy"
+    hostname: "nccserv0"
+    gpus: "7x RTX 3090 (24GB)"
+    temp_output_root: "/tmp/menv_v2_runs"
+  local_dev:
+    gpu: "1x RTX 5070 Laptop GPU (8GB)"
+    output_root: "eval_pipeline/outputs"
+
+eval_protocol:
+  budgets: [1024, 2048, 4096, 8192]
+  seed: 42
+  temperature: 0.6
+  top_p: 0.95
+  denominator: "all_samples"
+  ci: "wilson_95"
+  paired_test: "mcnemar"
+  general_probe_max_drop_pp: 2.0
+
+run2_midtraining:
+  pilot_total_tokens: "50M-100M"
+  mix: {general: 0.50, replay: 0.10, target_math: 0.40}
+  arms: ["B0_Base", "B1_RC_Compact", "B1_Outcome_CoT", "Ours_Process_Verified_Repair"]
+
+run3_scaling_rl:
+  scaling_tokens: ["200M", "500M"]
+  scaling_model: "Qwen3-4B-Base"
+  ablation_arm: "B2_Brittle_AllReject"
+  grpo_enabled: true
+
+prefix_cue_frozen:
+  frozen: true
+  auto_best_cue: Let's
+  structured_cue: 'Step 1 (Check domain constraints / substitution setup):'

@@ -1,0 +1,51 @@
+{
+  "scope": "CPU development spot check on the four original unprompted B0 states",
+  "base_model": "Qwen3-1.7B-Base",
+  "identical_inputs_to_112_token_archive": true,
+  "comparison": {
+    "prior_cap": 112,
+    "current_cap": 384,
+    "prior_length_stops": 4,
+    "current_length_stops": 3,
+    "prior_valid_next_steps": 2,
+    "current_valid_next_steps": 4,
+    "n": 4
+  },
+  "rating_scope": "First concrete operation and its visible local result. Later full-solution text is recorded separately.",
+  "rows": [
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "before_constraints",
+      "continuation_tokens": 384,
+      "stop_reason": "length",
+      "valid_next_step": true,
+      "evidence": "Correctly splits x ≥ 0 and x < 0, yielding √(x+6)=4−x and √(x+6)=4+x.",
+      "later_issue": "Subsequently gives incorrect roots 1 and 10 for x²−9x+10=0."
+    },
+    {
+      "problem_id": "dev_radical_abs_01",
+      "state_id": "after_constraints",
+      "continuation_tokens": 197,
+      "stop_reason": "stop",
+      "valid_next_step": true,
+      "evidence": "Squares the current nonnegative branch, correctly deriving x²−9x+10=0."
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "before_substitution",
+      "continuation_tokens": 384,
+      "stop_reason": "length",
+      "valid_next_step": true,
+      "evidence": "Combines the two fractions into ((x−1)²+(x+2)²)/((x+2)(x−1))=5/2. The combined fraction retains the original denominator restrictions."
+    },
+    {
+      "problem_id": "dev_reciprocal_pair_01",
+      "state_id": "after_substitution",
+      "continuation_tokens": 384,
+      "stop_reason": "length",
+      "valid_next_step": true,
+      "evidence": "Computes discriminant 9 and correctly gets t=2 and t=1/2; later back-substitution is truncated."
+    }
+  ],
+  "qualification": "Length-capped outputs may still contain a complete valid first operation. These are single-review development measurements from two questions under different decoding limits."
+}

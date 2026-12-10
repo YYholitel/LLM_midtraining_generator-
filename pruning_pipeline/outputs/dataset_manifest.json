@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "started_unix": 1795654008.0575898,
+  "permanent_holdout_templates": 241,
+  "permanent_intersection": 0,
+  "fit_validation_intersection": 0,
+  "fit_calibration_intersection": 0,
+  "template_counts": {
+    "fit": 1876,
+    "calibration": 331,
+    "validation": 552
+  },
+  "trajectory_counts": {
+    "fit": 2365,
+    "calibration": 421,
+    "validation": 697
+  },
+  "sources": {
+    "baseline": 2759,
+    "repair": 724
+  },
+  "baseline_excluded": 241,
+  "source_sha256": {
+    "baseline": "1e9633179a671e304840d8be628233f79d638ab44f0a2eb10fcb9ff195ce4c49",
+    "canonical": "f58744e8874723bc0dc54ac4d2819bcd9b062ad6a6d590f96a8e5cd5559c69ec",
+    "repair": "9db4bd8cbc373c647e6e268ccdb8f26e7f2f2faca655867859c5d6b0cd1fb70a",
+    "stop_metadata": "abead38c8e4fc2d322a3d8d9ebd8173cb7f6ecfcf48c946170f6af2c1d7f2abe",
+    "permanent": "59aed820f9a5ce53b4f196cd11bc39c1502ead07db98637fc86198297b36e675"
+  },
+  "trajectory_sha256": "a3ad58f0e5d1cf214206a805dda82a0a3643811d8b7a6170b399878b2fc22d72",
+  "repair_label_packet_sha256": "b4aa5b4809e1716e48248b08c7956d0985698740539f41651be3abc5dce318b7"
+}

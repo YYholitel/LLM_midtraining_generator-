@@ -1,0 +1,181 @@
+{
+  "pipeline": "train_pipeline",
+  "config_version": "midtrain_v1.1",
+  "framework_probe": {
+    "torch_version": "2.11.0+cpu",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "nccl_available": false,
+    "transformers_version": "5.4.0",
+    "accelerate_version": "1.13.0",
+    "pytorch_fsdp_available": true,
+    "deepspeed_version": null,
+    "flash_attn_version": null,
+    "selected_backend": "pytorch_fsdp"
+  },
+  "data_root": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root",
+  "budget_tag_tested": "dryrun",
+  "hyperparameters_4arm_aligned": true,
+  "shared_hyperparameters": {
+    "seq_len": 4096,
+    "alt_seq_len": 8192,
+    "precision": "bf16",
+    "global_batch_tokens": 1048576,
+    "micro_batch_size_per_gpu": 2,
+    "gradient_accumulation_steps": 8,
+    "optimizer": "adamw_torch",
+    "learning_rate": 2e-05,
+    "min_learning_rate": 2e-06,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.1,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.95,
+    "max_grad_norm": 1.0,
+    "eos_token_id": 151643,
+    "intra_doc_attention_mask": true,
+    "mask_doc_start_tokens": true,
+    "mask_env_obs_spans": true
+  },
+  "arms": {
+    "B0": {
+      "skip_midtrain": true,
+      "token_budget": 0,
+      "status": "SKIPPED_AS_CONFIGURED_B0",
+      "pass": true
+    },
+    "B2": {
+      "skip_midtrain": false,
+      "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\b2_native_dryrun",
+      "schema_validation": {
+        "shard_files_count": 1,
+        "sequences_loaded": 8,
+        "schema_columns": [
+          "seq_id",
+          "seq_len_capacity",
+          "valid_token_len",
+          "num_docs",
+          "input_ids",
+          "cu_seqlens",
+          "doc_boundaries",
+          "doc_ids",
+          "branches",
+          "loss_mask_spans"
+        ],
+        "schema_100pct_aligned": true,
+        "out_of_bounds_error_count": 0,
+        "out_of_bounds_errors": []
+      },
+      "cpu_forward_and_mask_dryrun": {
+        "seq_id": "seq_000000",
+        "valid_token_len": 4095,
+        "window_tested": 256,
+        "num_docs_in_seq": 3,
+        "total_active_loss_tokens": 4092,
+        "total_masked_zero_tokens": 3,
+        "env_obs_spans_count": 0,
+        "cross_doc_attention_leaks": 0,
+        "loss_value": 4.255934,
+        "is_finite_no_nan": true,
+        "masked_position_perturbation_diff": 0.0,
+        "zero_env_obs_loss_leak": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    "Polya-adapted": {
+      "skip_midtrain": false,
+      "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\polya_adapted_dryrun",
+      "schema_validation": {
+        "shard_files_count": 1,
+        "sequences_loaded": 8,
+        "schema_columns": [
+          "seq_id",
+          "seq_len_capacity",
+          "valid_token_len",
+          "num_docs",
+          "input_ids",
+          "cu_seqlens",
+          "doc_boundaries",
+          "doc_ids",
+          "branches",
+          "loss_mask_spans"
+        ],
+        "schema_100pct_aligned": true,
+        "out_of_bounds_error_count": 0,
+        "out_of_bounds_errors": []
+      },
+      "cpu_forward_and_mask_dryrun": {
+        "seq_id": "seq_000000",
+        "valid_token_len": 4096,
+        "window_tested": 256,
+        "num_docs_in_seq": 3,
+        "total_active_loss_tokens": 4093,
+        "total_masked_zero_tokens": 3,
+        "env_obs_spans_count": 0,
+        "cross_doc_attention_leaks": 0,
+        "loss_value": 4.217479,
+        "is_finite_no_nan": true,
+        "masked_position_perturbation_diff": 0.0,
+        "zero_env_obs_loss_leak": true,
+        "pass": true
+      },
+      "pass": true
+    },
+    "Ours": {
+      "skip_midtrain": false,
+      "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\ours_corpus1_dryrun",
+      "schema_validation": {
+        "shard_files_count": 1,
+        "sequences_loaded": 8,
+        "schema_columns": [
+          "seq_id",
+          "seq_len_capacity",
+          "valid_token_len",
+          "num_docs",
+          "input_ids",
+          "cu_seqlens",
+          "doc_boundaries",
+          "doc_ids",
+          "branches",
+          "loss_mask_spans"
+        ],
+        "schema_100pct_aligned": true,
+        "out_of_bounds_error_count": 0,
+        "out_of_bounds_errors": []
+      },
+      "cpu_forward_and_mask_dryrun": {
+        "seq_id": "seq_000001",
+        "valid_token_len": 4081,
+        "window_tested": 1574,
+        "num_docs_in_seq": 3,
+        "total_active_loss_tokens": 4004,
+        "total_masked_zero_tokens": 77,
+        "env_obs_spans_count": 2,
+        "cross_doc_attention_leaks": 0,
+        "loss_value": 4.244972,
+        "is_finite_no_nan": true,
+        "masked_position_perturbation_diff": 0.0,
+        "zero_env_obs_loss_leak": true,
+        "pass": true
+      },
+      "pass": true
+    }
+  },
+  "pytorch_1step_causal_lm_smoke": {
+    "arm": "Ours",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "use_real_weights": false,
+    "seq_len_tested": 256,
+    "active_loss_tokens": 255,
+    "masked_ignored_tokens": 0,
+    "loss": 11.958595,
+    "grad_norm": 3.246354,
+    "masked_logit_perturbation_diff": 0.0,
+    "hf_ckpt_saved_path": "J:\\projects\\Midtraining(current)\\train_pipeline\\outputs\\smoke_1step_ckpt_Ours",
+    "elapsed_sec": 5.577,
+    "pass": true
+  },
+  "overall_pass": true
+}

@@ -1,0 +1,3584 @@
+{
+  "problem_count": 715,
+  "fixed_prompt_eligibility_only": true,
+  "candidate_source": "eval_pipeline/outputs/repaired_train_candidates.jsonl",
+  "historical_ours_1p7b_and_clean_solve_overlap": 561,
+  "historical_ours_clean_solve_overlap": 706,
+  "problems": [
+    {
+      "problem_id": "menv2_A_567_2cdd48f0",
+      "template_hash": "2cdd48f08b9c9be8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_313_c789d85a",
+      "template_hash": "c789d85a21f15f52",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_983_a95b10dc",
+      "template_hash": "a95b10dc8db052d9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_446_b63895da",
+      "template_hash": "b63895da9606f78c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_875_911b6623",
+      "template_hash": "911b6623b4d6fc83",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_154_558a659f",
+      "template_hash": "558a659f112683b9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_414_e67b6a22",
+      "template_hash": "e67b6a22557ae138",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_474_295b05f8",
+      "template_hash": "295b05f8fa86f5c3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_623_5f25b368",
+      "template_hash": "5f25b368619c0998",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_404_4ab150d8",
+      "template_hash": "4ab150d8ddd03f01",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_801_4eef6815",
+      "template_hash": "4eef6815184ca112",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_880_b17b2fa7",
+      "template_hash": "b17b2fa78f5d4f5c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_587_ea5985d1",
+      "template_hash": "ea5985d1a8920f44",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_951_d68019d6",
+      "template_hash": "d68019d66d5d16fb",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_144_d298fd61",
+      "template_hash": "d298fd613bc0ef30",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_305_58ba9f72",
+      "template_hash": "58ba9f721a6d8023",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_432_5ff25555",
+      "template_hash": "5ff25555ef0d2d80",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_755_bebc54cf",
+      "template_hash": "bebc54cfc9dea166",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_416_4f1440dd",
+      "template_hash": "4f1440ddd58f4388",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_120_8d254ae0",
+      "template_hash": "8d254ae00ae7b60a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_812_e22c7a55",
+      "template_hash": "e22c7a5519cba32d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_708_6d572d7e",
+      "template_hash": "6d572d7e12b79dbf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_330_7fc6268e",
+      "template_hash": "7fc6268e16866cb7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_294_cec32776",
+      "template_hash": "cec327768826a969",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_816_0a9ce5cd",
+      "template_hash": "0a9ce5cd64a45b66",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_834_e6710117",
+      "template_hash": "e6710117e9dbc806",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_793_0d42073a",
+      "template_hash": "0d42073a1051cd6f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_165_47caa955",
+      "template_hash": "47caa9553763020f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_339_e44f1d73",
+      "template_hash": "e44f1d73795dafae",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_950_9f5cde9c",
+      "template_hash": "9f5cde9c12ee4f0f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_118_ec97d9e5",
+      "template_hash": "ec97d9e5fd170fd2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_020_b4b8fab7",
+      "template_hash": "b4b8fab7b6b61e66",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_103_a0a0b9bc",
+      "template_hash": "a0a0b9bc0566bf13",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_956_518ed4f4",
+      "template_hash": "518ed4f4932e89db",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_599_71697ea5",
+      "template_hash": "71697ea5d5c8657b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_932_e2a9972b",
+      "template_hash": "e2a9972bec707520",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_780_ae8691c5",
+      "template_hash": "ae8691c53e2b3901",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_691_692599c7",
+      "template_hash": "692599c7ea796cd3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_968_6f2fdc52",
+      "template_hash": "6f2fdc525300a76a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_385_e10061a5",
+      "template_hash": "e10061a5427946f7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_351_0929e38b",
+      "template_hash": "0929e38bd1f4eb03",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_132_22022832",
+      "template_hash": "2202283220e88f3a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_148_2cd8a176",
+      "template_hash": "2cd8a176c6fd1686",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_600_79bc9b99",
+      "template_hash": "79bc9b9909df930f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_735_19c2f486",
+      "template_hash": "19c2f4867286e015",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_671_c2194a71",
+      "template_hash": "c2194a7119cb88b9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_624_e4acd88b",
+      "template_hash": "e4acd88bf0c6488d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_355_9167bb2b",
+      "template_hash": "9167bb2bbc7ced66",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_363_88bb5b5c",
+      "template_hash": "88bb5b5c38984da2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_847_61e7eb14",
+      "template_hash": "61e7eb14222a32b8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_473_5f8f8fae",
+      "template_hash": "5f8f8faefa3f41bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_844_7821bf70",
+      "template_hash": "7821bf70150be662",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_412_c04e9a4b",
+      "template_hash": "c04e9a4bc91eed84",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_329_dbeb2fa0",
+      "template_hash": "dbeb2fa01289020b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_629_f6025ab5",
+      "template_hash": "f6025ab567c1dea8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_464_38fe8a4f",
+      "template_hash": "38fe8a4f11ef8ba7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_496_a4c3642e",
+      "template_hash": "a4c3642e95b96b9e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_535_37a79155",
+      "template_hash": "37a79155e83ab4d4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_164_95d42e76",
+      "template_hash": "95d42e7660d45e28",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_538_d1b679a5",
+      "template_hash": "d1b679a52ec441e5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_043_ce14eb71",
+      "template_hash": "ce14eb719787a18d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_010_aab5fd54",
+      "template_hash": "aab5fd54ff31bac0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_068_f75f71eb",
+      "template_hash": "f75f71eb3f2028dc",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_537_ac504854",
+      "template_hash": "ac5048547b3664ac",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_391_86b7d152",
+      "template_hash": "86b7d1523c4059ff",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_553_1a8e85a8",
+      "template_hash": "1a8e85a81a63777a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_244_25a2aeba",
+      "template_hash": "25a2aeba1ace54bc",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_346_6614260f",
+      "template_hash": "6614260fbb1313cc",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_933_dc24700a",
+      "template_hash": "dc24700adc8119c8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_227_969a433a",
+      "template_hash": "969a433a3a1b8834",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_284_d0449983",
+      "template_hash": "d0449983618f278a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_688_e6a5fec8",
+      "template_hash": "e6a5fec81d5742f0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_819_feb5c843",
+      "template_hash": "feb5c843e32b6b81",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_716_7f84c13f",
+      "template_hash": "7f84c13fc11d86ae",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_225_fde25b6d",
+      "template_hash": "fde25b6d8e2f2be6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_096_871078b1",
+      "template_hash": "871078b1a86fcf63",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_078_3ee4ebf8",
+      "template_hash": "3ee4ebf8311e8dab",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_859_0cfa75d0",
+      "template_hash": "0cfa75d0a248204d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_678_ed561040",
+      "template_hash": "ed561040de69e8e6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_641_40444e0c",
+      "template_hash": "40444e0c3bf14abd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_434_bff122f0",
+      "template_hash": "bff122f0290d5055",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_646_baa70a2e",
+      "template_hash": "baa70a2e7a9c15e8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_370_832cae2e",
+      "template_hash": "832cae2ee0cbc161",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_084_9c79df6f",
+      "template_hash": "9c79df6f8a008613",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_299_fd63162d",
+      "template_hash": "fd63162d2ed7646c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_300_c7ef5b80",
+      "template_hash": "c7ef5b8037f4f2bc",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_127_e9ed81ad",
+      "template_hash": "e9ed81add8adfdc1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_644_e5491fd0",
+      "template_hash": "e5491fd068ba950a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_487_e1d0099b",
+      "template_hash": "e1d0099b73125759",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_479_1328905c",
+      "template_hash": "1328905c93fb9394",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_562_773a867f",
+      "template_hash": "773a867f28353c46",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_591_b3403261",
+      "template_hash": "b34032617365721c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_975_31a208f6",
+      "template_hash": "31a208f6051228bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_659_c27c327a",
+      "template_hash": "c27c327abd2079af",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_767_39b2c1c7",
+      "template_hash": "39b2c1c7f4d773cf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_818_f700e05c",
+      "template_hash": "f700e05cc58f9430",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_354_118808ba",
+      "template_hash": "118808baed3391d6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_167_a36f3421",
+      "template_hash": "a36f3421c2d04151",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_488_599e6c47",
+      "template_hash": "599e6c47a1ad0a7f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_785_f915758a",
+      "template_hash": "f915758a1487cb71",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_145_f3953b9a",
+      "template_hash": "f3953b9a87ee1ac4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_047_d8a8a133",
+      "template_hash": "d8a8a13352396b69",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_131_77910d32",
+      "template_hash": "77910d3255140a64",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_298_db185c72",
+      "template_hash": "db185c725c807c5e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_358_3a3178d3",
+      "template_hash": "3a3178d3988d8da4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_059_bf6dffa6",
+      "template_hash": "bf6dffa6d2364859",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_914_354815ab",
+      "template_hash": "354815ab898bf299",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_769_e77d3a66",
+      "template_hash": "e77d3a662d6246c9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_707_5a5831ce",
+      "template_hash": "5a5831ce15ac7203",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_347_85818ddb",
+      "template_hash": "85818ddb1b1d3d07",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_843_ba582d54",
+      "template_hash": "ba582d54b594ef96",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_424_1df22f66",
+      "template_hash": "1df22f663b83426d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_364_39fea490",
+      "template_hash": "39fea490cfdcb112",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_824_6c998ba4",
+      "template_hash": "6c998ba414b4dd95",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_873_879d1b61",
+      "template_hash": "879d1b619dd2156b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_369_45647be8",
+      "template_hash": "45647be86b804760",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_259_822502fe",
+      "template_hash": "822502fe2434d186",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_230_299902e7",
+      "template_hash": "299902e70ffe3f15",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_345_3d093854",
+      "template_hash": "3d093854c6572b33",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_407_bda19a4c",
+      "template_hash": "bda19a4cb71079b6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_747_d9b42c27",
+      "template_hash": "d9b42c272ff0963b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_465_4216cc81",
+      "template_hash": "4216cc8155e61e76",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_239_8de4b3a6",
+      "template_hash": "8de4b3a6dda9c2f6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_107_5a61a5e3",
+      "template_hash": "5a61a5e3971fb263",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_439_c9214534",
+      "template_hash": "c921453402e29d19",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_728_176d2b27",
+      "template_hash": "176d2b27b9630e70",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_036_9a4d933e",
+      "template_hash": "9a4d933e661f13b0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_741_1451fdac",
+      "template_hash": "1451fdac4b316264",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_270_d4c20cce",
+      "template_hash": "d4c20ccede66dd18",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_408_ebdce355",
+      "template_hash": "ebdce35515c74850",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_696_dc6642f1",
+      "template_hash": "dc6642f16cd5ed8d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_976_eb33eb0c",
+      "template_hash": "eb33eb0cac77a82c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_433_04fe97f0",
+      "template_hash": "04fe97f0ae237d59",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_883_5d290137",
+      "template_hash": "5d290137096d3509",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_292_b763af3e",
+      "template_hash": "b763af3e3ddef037",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_283_3fa0f11f",
+      "template_hash": "3fa0f11fad385305",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_088_bfcc03f6",
+      "template_hash": "bfcc03f6f3dbae0b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_632_25d862df",
+      "template_hash": "25d862dffcc531b2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_964_7c2ce38b",
+      "template_hash": "7c2ce38b9d256c17",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_334_8951cff3",
+      "template_hash": "8951cff331388839",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_456_791e6f55",
+      "template_hash": "791e6f55c66c6923",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_396_df8f5bd3",
+      "template_hash": "df8f5bd351a742c7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_073_bd394838",
+      "template_hash": "bd3948380370e016",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_772_5699ae67",
+      "template_hash": "5699ae67cca5191d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_666_399ee77a",
+      "template_hash": "399ee77a21da4dd6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_016_a6da392e",
+      "template_hash": "a6da392e1123eafd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_965_c50a9c48",
+      "template_hash": "c50a9c486217ff14",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_779_d622037e",
+      "template_hash": "d622037e96e1cf81",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_271_b5c57a60",
+      "template_hash": "b5c57a60e8e46b2a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_441_c02d2730",
+      "template_hash": "c02d2730bb2f1244",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_049_317fba99",
+      "template_hash": "317fba990f810737",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_709_91ff8e45",
+      "template_hash": "91ff8e45c10d0c69",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_791_82300f6d",
+      "template_hash": "82300f6dcab7982d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_749_28c9b3c7",
+      "template_hash": "28c9b3c730289278",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_745_2778acd7",
+      "template_hash": "2778acd77cddf274",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_563_8efe5085",
+      "template_hash": "8efe5085f1f682bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_348_dc370622",
+      "template_hash": "dc3706220641690f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_896_839a766f",
+      "template_hash": "839a766f47943a6a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_489_1b2ceed5",
+      "template_hash": "1b2ceed5d1afd777",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_040_db8f53f0",
+      "template_hash": "db8f53f0255e3d1a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_548_c67fa49a",
+      "template_hash": "c67fa49a83b4e228",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_661_42f62805",
+      "template_hash": "42f62805f226539c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_511_141b6bcf",
+      "template_hash": "141b6bcfa4a721f7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_935_42232674",
+      "template_hash": "422326748bf873f4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_251_55d409fe",
+      "template_hash": "55d409fe4ec3433a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_459_bd32cf1a",
+      "template_hash": "bd32cf1af2f868bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_959_b0c73f28",
+      "template_hash": "b0c73f2813a3542c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_085_0496c9f0",
+      "template_hash": "0496c9f090595d29",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_877_85344335",
+      "template_hash": "853443352f45f6a2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_804_591abae0",
+      "template_hash": "591abae0332e584d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_063_a0e28a87",
+      "template_hash": "a0e28a871f6a6c2d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_281_0090bad1",
+      "template_hash": "0090bad10b386013",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_012_8ee39aae",
+      "template_hash": "8ee39aae7286420d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_466_905be3a7",
+      "template_hash": "905be3a7d961ae5d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_572_30e3629b",
+      "template_hash": "30e3629be1d1de8e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_455_64e89ce1",
+      "template_hash": "64e89ce16ba354c8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_814_ba031836",
+      "template_hash": "ba031836ff3d2456",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_108_f2c57d03",
+      "template_hash": "f2c57d03fa2268d2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_799_d4adc1e3",
+      "template_hash": "d4adc1e39fc2ee17",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_558_abad0a9a",
+      "template_hash": "abad0a9aa2410b1d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_484_52c80f4e",
+      "template_hash": "52c80f4e6a3aaed5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_394_aa0a61f9",
+      "template_hash": "aa0a61f95ff630bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_721_21d737d7",
+      "template_hash": "21d737d77716e6f9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_756_8884e4c0",
+      "template_hash": "8884e4c0ffa27752",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_794_355fec20",
+      "template_hash": "355fec209583f724",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_927_876b5ef3",
+      "template_hash": "876b5ef3f33e734d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_263_f108d644",
+      "template_hash": "f108d6440e93acda",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_929_00e8a7f3",
+      "template_hash": "00e8a7f31e6c1ada",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_306_d967c064",
+      "template_hash": "d967c0646f3f19ed",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_235_2fe7481b",
+      "template_hash": "2fe7481b1b01df14",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_000_78160d3f",
+      "template_hash": "78160d3fb389beaa",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_389_e114c970",
+      "template_hash": "e114c97060d9dcdd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_261_ff60d738",
+      "template_hash": "ff60d7386a31e356",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_885_e9410725",
+      "template_hash": "e9410725d6a4e480",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_273_add831b0",
+      "template_hash": "add831b066243507",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_820_d67585f8",
+      "template_hash": "d67585f8d6e9b83a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_628_e2010754",
+      "template_hash": "e2010754d8b87e21",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_461_2368cf9f",
+      "template_hash": "2368cf9ffb8aaacf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_045_03d23d8e",
+      "template_hash": "03d23d8eec356c18",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_203_92ab316d",
+      "template_hash": "92ab316da258894e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_241_47326f22",
+      "template_hash": "47326f226126f17b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_727_8e5f9ebe",
+      "template_hash": "8e5f9ebe10d2eb25",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_550_8028cb14",
+      "template_hash": "8028cb14393e48a3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_519_cdb3cbe9",
+      "template_hash": "cdb3cbe953591579",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_918_677e070d",
+      "template_hash": "677e070d761eb9fe",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_962_67c3ce08",
+      "template_hash": "67c3ce08ad4558c5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_113_15eb2502",
+      "template_hash": "15eb2502b3f1afb8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_693_a0b239b7",
+      "template_hash": "a0b239b7abb6ac24",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_630_e97bbe83",
+      "template_hash": "e97bbe83ff33236b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_219_b76cfe3e",
+      "template_hash": "b76cfe3e8aa6133e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_743_ea3bf624",
+      "template_hash": "ea3bf624e50faf38",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_546_e0a61151",
+      "template_hash": "e0a611518195fc3e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_247_2e418d44",
+      "template_hash": "2e418d44c9191f5a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_867_228842ea",
+      "template_hash": "228842ea84d19e09",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_940_1181f1fe",
+      "template_hash": "1181f1fe692e994e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_374_1d8a21d5",
+      "template_hash": "1d8a21d59fa3917a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_402_866769be",
+      "template_hash": "866769beef483ffe",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_435_888b730b",
+      "template_hash": "888b730b00336f7d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_467_2af608e9",
+      "template_hash": "2af608e9619d1613",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "template_hash": "cdbf9124391b602e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_565_e4ab3991",
+      "template_hash": "e4ab399134cbc43d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_025_6be460d2",
+      "template_hash": "6be460d25abca2bb",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_584_9d11fc04",
+      "template_hash": "9d11fc0454d4569c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_987_763e61bc",
+      "template_hash": "763e61bc9744a57a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_240_9ef8cf06",
+      "template_hash": "9ef8cf066e90c1ce",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_140_4abf3182",
+      "template_hash": "4abf318231180888",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_502_8fbb580f",
+      "template_hash": "8fbb580f06133bd9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_102_f35ce9b2",
+      "template_hash": "f35ce9b2cb38bc25",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_915_46137e37",
+      "template_hash": "46137e374890c1bb",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_267_fd1d2835",
+      "template_hash": "fd1d28359983e456",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_887_e2deb0b5",
+      "template_hash": "e2deb0b501adab77",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_449_2ba13cbf",
+      "template_hash": "2ba13cbfc2e5a157",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_916_7ea31b3f",
+      "template_hash": "7ea31b3f36bc2202",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_429_ae33295a",
+      "template_hash": "ae33295a3c0e86a3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_243_6b3140e7",
+      "template_hash": "6b3140e78262f47f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_784_871d2cec",
+      "template_hash": "871d2cec8fb714f1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_415_b17be35f",
+      "template_hash": "b17be35f7ce2b1b1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_958_c6875902",
+      "template_hash": "c68759029ab768d4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_681_c917947f",
+      "template_hash": "c917947fee445e12",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_312_bf69d3af",
+      "template_hash": "bf69d3af132ab624",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_126_976704c1",
+      "template_hash": "976704c1202bbe62",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_751_3cf66fdc",
+      "template_hash": "3cf66fdc71a80253",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_492_15f5d561",
+      "template_hash": "15f5d5611c32a86e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_053_4bab0426",
+      "template_hash": "4bab0426b274044d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_183_6c4908cf",
+      "template_hash": "6c4908cfc461df0d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_190_583ea941",
+      "template_hash": "583ea9416752de5b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_119_f72aab58",
+      "template_hash": "f72aab581e1e8f36",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_544_4030c647",
+      "template_hash": "4030c6470aee1a27",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_595_13c016a5",
+      "template_hash": "13c016a57403ddda",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_995_5969b9e7",
+      "template_hash": "5969b9e7f649e985",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_925_b796f4cc",
+      "template_hash": "b796f4cc25fa471b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_984_ee24baa1",
+      "template_hash": "ee24baa1a1ecb6e8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_699_94ae20d3",
+      "template_hash": "94ae20d35801075f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_888_b95acf8d",
+      "template_hash": "b95acf8d9712422b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_356_ff7b67b6",
+      "template_hash": "ff7b67b69d715ae1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_150_4c37a2b4",
+      "template_hash": "4c37a2b42bd9ce32",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_560_d9cc3d69",
+      "template_hash": "d9cc3d69ccef082d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_105_7f440a57",
+      "template_hash": "7f440a57264dc812",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_460_d74d5034",
+      "template_hash": "d74d5034e88b1d90",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_309_fdb57b6a",
+      "template_hash": "fdb57b6a9cf7d8ff",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_718_e22e3b6a",
+      "template_hash": "e22e3b6a6a4fd681",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_485_8f529e0c",
+      "template_hash": "8f529e0c68367e89",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_703_31ba785d",
+      "template_hash": "31ba785db34f420b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_516_d9382d57",
+      "template_hash": "d9382d578e675ed8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_323_a43b12b2",
+      "template_hash": "a43b12b2510896aa",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_075_187520fe",
+      "template_hash": "187520feeaec4221",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_571_aeafa6ef",
+      "template_hash": "aeafa6ef4a5e4f21",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_082_b7922678",
+      "template_hash": "b7922678a8339f0d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_301_ef4742db",
+      "template_hash": "ef4742db20fb9a45",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_839_4b6aad08",
+      "template_hash": "4b6aad08c07204b9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_759_b5d06524",
+      "template_hash": "b5d065248a2dbf85",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_655_3ac71ace",
+      "template_hash": "3ac71ace3e09ad58",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_881_6000ba06",
+      "template_hash": "6000ba067b0e57c8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_037_62c58012",
+      "template_hash": "62c58012f5b97bb0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_480_314ecbd5",
+      "template_hash": "314ecbd5b6ab1baf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_163_617b03cb",
+      "template_hash": "617b03cb7c998e01",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_420_abf7a694",
+      "template_hash": "abf7a6941e1e6fb3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_922_7ce8ad24",
+      "template_hash": "7ce8ad248fe250cd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_566_e908dba0",
+      "template_hash": "e908dba0bd95a2db",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_359_e614ba03",
+      "template_hash": "e614ba034b8f3c90",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_913_1eb8cd3c",
+      "template_hash": "1eb8cd3c17c93e82",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_692_f657f0d5",
+      "template_hash": "f657f0d59a0ebe31",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_765_e1b9a1d3",
+      "template_hash": "e1b9a1d32de0e43e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_517_51784ff2",
+      "template_hash": "51784ff249031c8e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_177_cfdd3826",
+      "template_hash": "cfdd382606742f6a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_382_401b1185",
+      "template_hash": "401b118546bc1938",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_865_b2b461ae",
+      "template_hash": "b2b461aead1d2893",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_076_10ab4df8",
+      "template_hash": "10ab4df82c7ce28f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_580_17aceea3",
+      "template_hash": "17aceea32cffda59",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_365_bd3020d8",
+      "template_hash": "bd3020d80d343b2b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_808_3860fa0a",
+      "template_hash": "3860fa0afdc1a651",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_672_99c3787a",
+      "template_hash": "99c3787a0d601665",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_353_611a4c30",
+      "template_hash": "611a4c307fd20fca",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_280_a7bc270b",
+      "template_hash": "a7bc270b81064d15",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_003_aa2befe5",
+      "template_hash": "aa2befe51eefca40",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_209_dbc55662",
+      "template_hash": "dbc556621f0dd774",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_746_51bc22e0",
+      "template_hash": "51bc22e0ec42b9f5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_920_9218e994",
+      "template_hash": "9218e994b5723060",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_067_1a514bab",
+      "template_hash": "1a514bab3c2cb0c7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_262_6767e320",
+      "template_hash": "6767e320f9b20538",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_870_26f9f6a7",
+      "template_hash": "26f9f6a715e35a4a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_633_8f9c50f2",
+      "template_hash": "8f9c50f24cddea7e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_304_7ec37fae",
+      "template_hash": "7ec37fae8a61bfa6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_255_c1347b52",
+      "template_hash": "c1347b52752a8f80",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_428_1038d72f",
+      "template_hash": "1038d72fa85884b5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_980_d6cf0c94",
+      "template_hash": "d6cf0c94224fd640",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_160_4ae0ae3b",
+      "template_hash": "4ae0ae3b6901dbcb",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_341_a32aab7a",
+      "template_hash": "a32aab7adb70f815",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_226_5e1483df",
+      "template_hash": "5e1483dff3e692d3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_576_deda4cfb",
+      "template_hash": "deda4cfb0294ec72",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_967_606b90a6",
+      "template_hash": "606b90a6a52a1dce",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_450_1e13c56b",
+      "template_hash": "1e13c56b3dcef87d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_196_6768172c",
+      "template_hash": "6768172c02583861",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_457_f6b0911d",
+      "template_hash": "f6b0911d4bccbcf4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_216_f9e86b69",
+      "template_hash": "f9e86b69eb54ffb9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_911_5c143570",
+      "template_hash": "5c143570d108567b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_094_ca0b85cf",
+      "template_hash": "ca0b85cf6c8f3ebe",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_214_3da68af0",
+      "template_hash": "3da68af0640d7d8d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_324_2ed288e6",
+      "template_hash": "2ed288e6d50e0425",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_960_ec8a9311",
+      "template_hash": "ec8a9311d8d9dbea",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_856_5d8dcfe0",
+      "template_hash": "5d8dcfe0f1e2f222",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_578_f75f2e12",
+      "template_hash": "f75f2e12fcfc1691",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_893_bc3de565",
+      "template_hash": "bc3de56516c97196",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_684_303c849f",
+      "template_hash": "303c849f9184b056",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_621_d6b7eec2",
+      "template_hash": "d6b7eec2bc79eb03",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_083_c937fa38",
+      "template_hash": "c937fa387ab73c48",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_723_019236cf",
+      "template_hash": "019236cf856ca6b1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_202_e2a80ae8",
+      "template_hash": "e2a80ae8f3f3745a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_698_d720b9c5",
+      "template_hash": "d720b9c513a087af",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_573_4e29de89",
+      "template_hash": "4e29de89d7b898e3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_700_9fd64c23",
+      "template_hash": "9fd64c230c8c35ed",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_842_7a82730a",
+      "template_hash": "7a82730aa060ec07",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_117_3ed07edf",
+      "template_hash": "3ed07edfc5bb46bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_058_72356af6",
+      "template_hash": "72356af69af7ffa1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_963_f899403d",
+      "template_hash": "f899403dfe373fd5",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_770_bcf39919",
+      "template_hash": "bcf3991956167ac7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_711_b0a8507d",
+      "template_hash": "b0a8507dacf935f9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_378_bf553203",
+      "template_hash": "bf553203113bbcbb",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_172_396c1654",
+      "template_hash": "396c16547c5c186e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_289_9592b702",
+      "template_hash": "9592b702773229b3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_327_088a6393",
+      "template_hash": "088a6393e02361a6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_536_a246ed21",
+      "template_hash": "a246ed21aea02682",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_909_8839770d",
+      "template_hash": "8839770dfd8abf3e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_393_4058a566",
+      "template_hash": "4058a566567503a0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_380_3e939fb9",
+      "template_hash": "3e939fb9db9705c4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_840_1ddbc2ef",
+      "template_hash": "1ddbc2ef8c688f97",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_778_09bd2aab",
+      "template_hash": "09bd2aabcef28ed7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_855_0a8a06d7",
+      "template_hash": "0a8a06d7a7a4a671",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_744_7456069e",
+      "template_hash": "7456069ec427f6e2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_233_a04b7729",
+      "template_hash": "a04b77293636e193",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_919_1b40f3f7",
+      "template_hash": "1b40f3f7dc0ac144",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_543_9137dd6f",
+      "template_hash": "9137dd6fb3e81d9a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_079_e685e4e6",
+      "template_hash": "e685e4e635763dcd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_757_fe6b1151",
+      "template_hash": "fe6b1151d3a7f612",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_542_b66a45aa",
+      "template_hash": "b66a45aac6268f0e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_236_205acb02",
+      "template_hash": "205acb02c132db41",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_268_c4e0d967",
+      "template_hash": "c4e0d9678698bbe8",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_039_2b7c0954",
+      "template_hash": "2b7c09544e1bd9a0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_297_3f91c6f0",
+      "template_hash": "3f91c6f04b090c04",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_724_45b2685f",
+      "template_hash": "45b2685fedd65ce4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_858_4e03d78f",
+      "template_hash": "4e03d78f6c55fc15",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_863_c5ef72ac",
+      "template_hash": "c5ef72ac82908faa",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_493_0779ff88",
+      "template_hash": "0779ff88a96365e0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_549_229f38f4",
+      "template_hash": "229f38f4a2b4e216",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_907_acc133ac",
+      "template_hash": "acc133aca378713b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_810_007fce2a",
+      "template_hash": "007fce2a53ca9806",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_411_012dde1f",
+      "template_hash": "012dde1f5c92a613",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_622_05c47fa1",
+      "template_hash": "05c47fa181933415",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_427_09d72614",
+      "template_hash": "09d726142e297420",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_508_0a9a4d44",
+      "template_hash": "0a9a4d4448e65722",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_828_13190d34",
+      "template_hash": "13190d34274ca851",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_397_16632cef",
+      "template_hash": "16632cef750f6f73",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_977_1f6fdf41",
+      "template_hash": "1f6fdf4169220e50",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_954_2033e66f",
+      "template_hash": "2033e66fe2013bd1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_303_222019c5",
+      "template_hash": "222019c58c1a41b1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_373_271f6655",
+      "template_hash": "271f66557d4dc363",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_645_2803e49c",
+      "template_hash": "2803e49c7d7967c7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_307_318d7f2d",
+      "template_hash": "318d7f2dc63f3b07",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_403_340aa805",
+      "template_hash": "340aa805a9ef22b3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_657_3779feed",
+      "template_hash": "3779feed204a462e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_817_3f023ff4",
+      "template_hash": "3f023ff430439254",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_676_47525513",
+      "template_hash": "47525513b1cb16fe",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_134_4784070b",
+      "template_hash": "4784070bcde56e4c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_061_48bcfe37",
+      "template_hash": "48bcfe3714b11cfc",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_159_49d534d7",
+      "template_hash": "49d534d731f75f48",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_901_49ed2320",
+      "template_hash": "49ed232068569318",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_418_4e102d68",
+      "template_hash": "4e102d68383b39c1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_074_6a448494",
+      "template_hash": "6a448494000066b7",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_253_6a53fdf0",
+      "template_hash": "6a53fdf0bdd211dd",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_766_74bc4a56",
+      "template_hash": "74bc4a56e0a5d174",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_279_77980939",
+      "template_hash": "7798093976181813",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_639_79a4163f",
+      "template_hash": "79a4163f7dcae02e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_064_7e17c80b",
+      "template_hash": "7e17c80bb96f3296",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_695_802805b3",
+      "template_hash": "802805b3c2ade14f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_444_80d01b56",
+      "template_hash": "80d01b563bffeaf1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_017_8499155d",
+      "template_hash": "8499155df837ccf1",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_388_8661a9d5",
+      "template_hash": "8661a9d55976f3f6",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_090_8bacb28d",
+      "template_hash": "8bacb28d2a58714f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_477_8f93f946",
+      "template_hash": "8f93f94694f8ed9d",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_494_91f95918",
+      "template_hash": "91f959182c9647e3",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_228_96fb4645",
+      "template_hash": "96fb4645c36e392f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_406_9cb5d917",
+      "template_hash": "9cb5d917fd82008e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_491_a024277e",
+      "template_hash": "a024277ef2d3d14e",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_208_a07f01bf",
+      "template_hash": "a07f01bf6de168e4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_175_a19d74ec",
+      "template_hash": "a19d74ec2aa0b34c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_608_a3d2ec7f",
+      "template_hash": "a3d2ec7f3ca853c9",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_697_a3ecc6db",
+      "template_hash": "a3ecc6db9d347702",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_481_b10abde8",
+      "template_hash": "b10abde830bfd502",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_616_b3417611",
+      "template_hash": "b3417611631985c0",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_523_b4dbe1b8",
+      "template_hash": "b4dbe1b883e14aca",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_200_b5284a23",
+      "template_hash": "b5284a233224420f",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_999_b946b4a1",
+      "template_hash": "b946b4a1d07327a4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_761_beaec30f",
+      "template_hash": "beaec30f6cb2728c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_966_c677d16e",
+      "template_hash": "c677d16e7e4a85e2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_311_c69dd5cb",
+      "template_hash": "c69dd5cb5b99083c",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_069_cc3ac999",
+      "template_hash": "cc3ac9994952afb2",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_186_cd3145b6",
+      "template_hash": "cd3145b608fdb696",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_095_d40d9c04",
+      "template_hash": "d40d9c044626eb1b",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_533_e4d1c672",
+      "template_hash": "e4d1c672afd7a6d4",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_360_f3a80e71",
+      "template_hash": "f3a80e715aa34a61",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_187_f72f3a70",
+      "template_hash": "f72f3a70536a6135",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_207_f82de885",
+      "template_hash": "f82de8859ebe700a",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_663_fe56eeb6",
+      "template_hash": "fe56eeb6b35cd730",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_A_157_fedbcb51",
+      "template_hash": "fedbcb517e94b1bf",
+      "family": "transcendental_sub_integral"
+    },
+    {
+      "problem_id": "menv2_B_291_092a3516",
+      "template_hash": "092a35166fc8e160",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_301_a72f524a",
+      "template_hash": "a72f524ae5f185c8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_252_2c032f6b",
+      "template_hash": "2c032f6bdb8e04eb",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_976_6cc1bff9",
+      "template_hash": "6cc1bff9112c4dde",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_954_b97969c9",
+      "template_hash": "b97969c986d888ba",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_029_7afb45a9",
+      "template_hash": "7afb45a9d225cd03",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_933_819a5975",
+      "template_hash": "819a5975fd525528",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_760_95d24841",
+      "template_hash": "95d24841a32cfb98",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_859_35252798",
+      "template_hash": "35252798b22c7cf9",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_248_a53ef505",
+      "template_hash": "a53ef505135b9ffd",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_444_9d9c20bf",
+      "template_hash": "9d9c20bf61954fee",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_079_66071ab4",
+      "template_hash": "66071ab481d71f19",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_024_276ee4a9",
+      "template_hash": "276ee4a9db64a7cd",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_904_57079895",
+      "template_hash": "57079895f09a4777",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_209_81451ede",
+      "template_hash": "81451ede42d24a26",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_898_2c34d659",
+      "template_hash": "2c34d65905b020e5",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_464_7c490266",
+      "template_hash": "7c490266826a99c8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_089_2a97b5b9",
+      "template_hash": "2a97b5b90d838b44",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_604_e1b3c39d",
+      "template_hash": "e1b3c39d2f1a6243",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_514_a665fa54",
+      "template_hash": "a665fa54111c2f42",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_289_1b681658",
+      "template_hash": "1b681658f33812a2",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_129_ab1d49ee",
+      "template_hash": "ab1d49ee38b400a6",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_731_681bba38",
+      "template_hash": "681bba38568f6255",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_488_89fd67fa",
+      "template_hash": "89fd67fa145a346f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_155_59a73808",
+      "template_hash": "59a73808f8f56001",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_082_ee962f64",
+      "template_hash": "ee962f649f9504f6",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_796_4f80225e",
+      "template_hash": "4f80225e82433017",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_654_32481eaf",
+      "template_hash": "32481eaf7065fdac",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_861_df9724ee",
+      "template_hash": "df9724ee96000a00",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_819_f0ca9de4",
+      "template_hash": "f0ca9de4337a0d5f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_425_6440b777",
+      "template_hash": "6440b77706424f9c",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_274_b59fba37",
+      "template_hash": "b59fba37356623c0",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_023_ea715e73",
+      "template_hash": "ea715e7315833c2e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_174_ec87570e",
+      "template_hash": "ec87570e1cd9e27f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_121_a4f7e887",
+      "template_hash": "a4f7e88716a90c75",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_687_134d9e4c",
+      "template_hash": "134d9e4cbea3a363",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_189_96d99276",
+      "template_hash": "96d99276be9aadef",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_990_692c8a10",
+      "template_hash": "692c8a104131d45b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_060_0609b735",
+      "template_hash": "0609b7357fbf0352",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_268_536e40a8",
+      "template_hash": "536e40a815e0fc67",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_218_632be827",
+      "template_hash": "632be827d1b72a3c",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_709_c5a70f49",
+      "template_hash": "c5a70f4959e9eb6b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_131_1d3efc97",
+      "template_hash": "1d3efc97c57e72af",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_419_248c4b61",
+      "template_hash": "248c4b61b4a536cf",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_149_c021a019",
+      "template_hash": "c021a0192b3a6b07",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_878_0e3e9520",
+      "template_hash": "0e3e9520ff3f4ace",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_969_c33e5fee",
+      "template_hash": "c33e5feee2823ab1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_078_83c2c7e4",
+      "template_hash": "83c2c7e4cc1cb322",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_839_cad74efe",
+      "template_hash": "cad74efe0d2ed5c8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_649_fbf37713",
+      "template_hash": "fbf377136c55fbe1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_869_dc119c01",
+      "template_hash": "dc119c015592c722",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_919_aa82b307",
+      "template_hash": "aa82b307ca69820e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_331_a6acf7f4",
+      "template_hash": "a6acf7f4f001059f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "template_hash": "42ca67d70bad83db",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_644_580cdc9a",
+      "template_hash": "580cdc9a182a3056",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_884_d2254bab",
+      "template_hash": "d2254bab5e661c53",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_341_7ba15073",
+      "template_hash": "7ba150737e393f62",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_513_7cd8a3fc",
+      "template_hash": "7cd8a3fc58bed5e7",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_673_1dfdf5c1",
+      "template_hash": "1dfdf5c15dcc5789",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_959_c9036271",
+      "template_hash": "c903627197098634",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_261_e0799f21",
+      "template_hash": "e0799f21a7f5102f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_689_cca71679",
+      "template_hash": "cca71679f364b12b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_249_fe1f09fc",
+      "template_hash": "fe1f09fca472ff4f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_985_52b79e75",
+      "template_hash": "52b79e756f9ef2ce",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_783_ffb16982",
+      "template_hash": "ffb16982c3169d25",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_440_f3f2e043",
+      "template_hash": "f3f2e04393264172",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_568_97e7414e",
+      "template_hash": "97e7414e0a41ff10",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_943_7205b321",
+      "template_hash": "7205b321b314e051",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_411_bfa38717",
+      "template_hash": "bfa3871788eea8e1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_694_e035a186",
+      "template_hash": "e035a18635eaf2fa",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_378_02e72962",
+      "template_hash": "02e729628b545717",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_045_01ac0048",
+      "template_hash": "01ac0048e4d76d4e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_544_17a27a87",
+      "template_hash": "17a27a87f99e665f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_424_eb797ab6",
+      "template_hash": "eb797ab6bf05d675",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_556_50f724b5",
+      "template_hash": "50f724b5e8bd5fe8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_874_dd44dd48",
+      "template_hash": "dd44dd485d5116b6",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_383_537b9991",
+      "template_hash": "537b99919bfdad1d",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_641_1daa0b44",
+      "template_hash": "1daa0b4459818463",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_584_79cf9712",
+      "template_hash": "79cf97121375c86b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_021_b3547b6f",
+      "template_hash": "b3547b6f39e7a663",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_504_6a78c129",
+      "template_hash": "6a78c12940cad663",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_627_1bcb0630",
+      "template_hash": "1bcb063021f76363",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_224_33c65d0b",
+      "template_hash": "33c65d0b6646103e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_054_a6659a12",
+      "template_hash": "a6659a125dd08139",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_113_f5b3c813",
+      "template_hash": "f5b3c8134ee3759f",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_965_4d874f40",
+      "template_hash": "4d874f4089be6728",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_876_d33be27d",
+      "template_hash": "d33be27dfc91e8c3",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_454_9c2b7eae",
+      "template_hash": "9c2b7eae096f2083",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_585_a563a843",
+      "template_hash": "a563a843634725d1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_038_76eedc1c",
+      "template_hash": "76eedc1c8cd47360",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_521_ea664fa7",
+      "template_hash": "ea664fa74ec1acb1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_474_4d379fa1",
+      "template_hash": "4d379fa12c0dc726",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_154_6acba5e8",
+      "template_hash": "6acba5e8994eac27",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_324_cd913acf",
+      "template_hash": "cd913acf1a98789c",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_273_efcef5dd",
+      "template_hash": "efcef5ddd9e057fb",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_461_c1112eae",
+      "template_hash": "c1112eae98040e1e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_645_dc063a3f",
+      "template_hash": "dc063a3f85ea9723",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_409_70571cdf",
+      "template_hash": "70571cdfb95c33cb",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_509_c84b87f6",
+      "template_hash": "c84b87f6144657bd",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_286_3474c904",
+      "template_hash": "3474c90459b87d05",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_518_8545df41",
+      "template_hash": "8545df412b95db1a",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_314_96ef1956",
+      "template_hash": "96ef1956f60ed615",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_456_3ef0e68d",
+      "template_hash": "3ef0e68d7d5c3136",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_096_2a08584f",
+      "template_hash": "2a08584f15aa6d01",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_329_c1184e7b",
+      "template_hash": "c1184e7b7542112b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_681_6ce5368b",
+      "template_hash": "6ce5368b84bb3034",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_748_91ee569c",
+      "template_hash": "91ee569c1c1c6a61",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_234_77013e09",
+      "template_hash": "77013e091bc60daf",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_744_952ac456",
+      "template_hash": "952ac456c42cca36",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_939_7343b5eb",
+      "template_hash": "7343b5eb04484c82",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_199_ac858654",
+      "template_hash": "ac85865450155da1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_519_6ecf0952",
+      "template_hash": "6ecf09523cc3a687",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_279_288a79d5",
+      "template_hash": "288a79d56b2d5887",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_064_facee307",
+      "template_hash": "facee3072cb2000d",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_434_d4a0489a",
+      "template_hash": "d4a0489a03a26661",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_134_77744a78",
+      "template_hash": "77744a78c3ee6c89",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_560_e4e03623",
+      "template_hash": "e4e0362358deee91",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_761_16e78660",
+      "template_hash": "16e78660dc89714e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_299_9a2d74ae",
+      "template_hash": "9a2d74ae2439b5f9",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_505_808aa3b9",
+      "template_hash": "808aa3b952f92de8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_061_42ca363e",
+      "template_hash": "42ca363e0a10350d",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_049_e58d6768",
+      "template_hash": "e58d6768370de0a8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_408_ec6cb58c",
+      "template_hash": "ec6cb58c49297134",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_994_bc3b5b6f",
+      "template_hash": "bc3b5b6f3858819c",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_473_b63c6a99",
+      "template_hash": "b63c6a999cb191a1",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_536_005ec1a3",
+      "template_hash": "005ec1a38502b580",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_393_fa72895e",
+      "template_hash": "fa72895e184a77af",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_678_0ce12194",
+      "template_hash": "0ce12194c9cb9844",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_235_59ce0b71",
+      "template_hash": "59ce0b71a2d7428a",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_044_3baee5a1",
+      "template_hash": "3baee5a1b53afd59",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_479_c95f0372",
+      "template_hash": "c95f03726e5c8dba",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_259_85bee97f",
+      "template_hash": "85bee97f7c89900a",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_620_25c4202d",
+      "template_hash": "25c4202d0221b505",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_734_b102b33f",
+      "template_hash": "b102b33f81e0c93d",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_416_d1452c59",
+      "template_hash": "d1452c592bdb00ee",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_814_fd040512",
+      "template_hash": "fd040512fbb7920a",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_800_7544e55b",
+      "template_hash": "7544e55b2dbd30ec",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_216_f5411530",
+      "template_hash": "f5411530af1526d9",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_094_7b96f160",
+      "template_hash": "7b96f160573db2e5",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_144_9b0854e3",
+      "template_hash": "9b0854e323adc577",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_379_cdb55d57",
+      "template_hash": "cdb55d57deb07306",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_219_24539c52",
+      "template_hash": "24539c5258f5597e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_356_092ae893",
+      "template_hash": "092ae89332f895e7",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_184_0024c3aa",
+      "template_hash": "0024c3aa9ab7deb0",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_664_0c96d219",
+      "template_hash": "0c96d21934f4e85d",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_639_11c66e17",
+      "template_hash": "11c66e17e6cf75ef",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_674_22eb8d57",
+      "template_hash": "22eb8d57ed5a487e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_723_239f090f",
+      "template_hash": "239f090fae419d8a",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_177_384c4e13",
+      "template_hash": "384c4e13386ce86b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_703_4de75ee1",
+      "template_hash": "4de75ee1a83534d9",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_283_74167b46",
+      "template_hash": "74167b46473a4eee",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_069_7ca08fb6",
+      "template_hash": "7ca08fb636a821ba",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_260_8f0697fe",
+      "template_hash": "8f0697fea5ea784b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_573_9132bd78",
+      "template_hash": "9132bd7833eab373",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_539_938097ee",
+      "template_hash": "938097ee917779b8",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_478_9978c163",
+      "template_hash": "9978c16311fb3dde",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_992_9ff48013",
+      "template_hash": "9ff48013d6bfd296",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_661_a97e657b",
+      "template_hash": "a97e657be1cde473",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_696_b7868978",
+      "template_hash": "b786897805d919ed",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_704_cd323632",
+      "template_hash": "cd3236327d75e8ec",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_883_d349c41f",
+      "template_hash": "d349c41ff1f9dd41",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_239_e2e1eb23",
+      "template_hash": "e2e1eb235055d664",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_799_eb1f7a73",
+      "template_hash": "eb1f7a73a4cc1e7e",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_B_394_f6c05a8b",
+      "template_hash": "f6c05a8b2ca2354b",
+      "family": "domain_constrained_eq"
+    },
+    {
+      "problem_id": "menv2_C_967_bf5f467b",
+      "template_hash": "bf5f467b0277c24e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_969_33ca0aad",
+      "template_hash": "33ca0aad86832d33",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_163_4cc1f8f5",
+      "template_hash": "4cc1f8f50be76b59",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_216_a84f2df4",
+      "template_hash": "a84f2df4d0398e35",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_699_405cffdf",
+      "template_hash": "405cffdf4971514c",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_523_397511af",
+      "template_hash": "397511af465e9f9e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_652_ec80247e",
+      "template_hash": "ec80247ee0a9f46e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_001_74a4b98c",
+      "template_hash": "74a4b98cefd6a171",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_859_38fdbfbf",
+      "template_hash": "38fdbfbfca0c2f3a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_511_76c1080d",
+      "template_hash": "76c1080da0fab469",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_989_e97787a0",
+      "template_hash": "e97787a0c2146427",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_317_ad9fccaa",
+      "template_hash": "ad9fccaa50476fc8",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_458_cb9de660",
+      "template_hash": "cb9de6600aacd636",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_276_9bcdd093",
+      "template_hash": "9bcdd0937bae5f03",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_085_b1950f54",
+      "template_hash": "b1950f545fcc5760",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_723_daa35688",
+      "template_hash": "daa3568885bc99f2",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_781_40d72b33",
+      "template_hash": "40d72b33959259fb",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_221_7974ec3b",
+      "template_hash": "7974ec3bf6175528",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_686_60b5807a",
+      "template_hash": "60b5807ae45e068c",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_660_dee5a90a",
+      "template_hash": "dee5a90a637650e4",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_596_c7c8eec2",
+      "template_hash": "c7c8eec2b5fbff3e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_179_cea7a9e1",
+      "template_hash": "cea7a9e15c71699e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_746_2fe8c4c9",
+      "template_hash": "2fe8c4c929e2d4b7",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_873_e4ad4419",
+      "template_hash": "e4ad441964777f5c",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_218_27706837",
+      "template_hash": "27706837b5fc328e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_401_69986312",
+      "template_hash": "69986312f507ea2f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_373_f51d764e",
+      "template_hash": "f51d764e8f0e6867",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_717_66c22287",
+      "template_hash": "66c22287eee3b4d1",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_958_fa9b0cc9",
+      "template_hash": "fa9b0cc9e5570562",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_151_6ed061ec",
+      "template_hash": "6ed061ecb3f8788d",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_219_64346ae0",
+      "template_hash": "64346ae057657a2f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_513_035165f9",
+      "template_hash": "035165f9094d42ee",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_337_4cde5f0b",
+      "template_hash": "4cde5f0b909ffb15",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_379_e2f4635f",
+      "template_hash": "e2f4635f205515a7",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_403_0eb6cb54",
+      "template_hash": "0eb6cb54340af4cb",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_742_c21e8b90",
+      "template_hash": "c21e8b905615f190",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_692_ede69542",
+      "template_hash": "ede69542611d7d10",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_140_75ebdaa1",
+      "template_hash": "75ebdaa1aa9bdcc5",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_286_4f7cd0b8",
+      "template_hash": "4f7cd0b83098595f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_225_d19cca13",
+      "template_hash": "d19cca13a6503acf",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_553_c913c135",
+      "template_hash": "c913c135c605bc07",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_890_23dfc44e",
+      "template_hash": "23dfc44ebd016cd4",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_863_936f35ab",
+      "template_hash": "936f35ab3ee99b67",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_128_43948d9c",
+      "template_hash": "43948d9ca2885692",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_074_e3316693",
+      "template_hash": "e331669347cba65c",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_029_3c5641db",
+      "template_hash": "3c5641dbcc6c8d5a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_188_8b793f6b",
+      "template_hash": "8b793f6bace239e9",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_578_964a3752",
+      "template_hash": "964a37523efa8dd1",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_567_8324ef0f",
+      "template_hash": "8324ef0f87a0c155",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_725_10dc2f31",
+      "template_hash": "10dc2f317ff2b01e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_570_342a4aec",
+      "template_hash": "342a4aecacb1bbb5",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_421_bb444514",
+      "template_hash": "bb4445144ebd8f3a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_385_6047ea0d",
+      "template_hash": "6047ea0da4d1a8ab",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_587_7cfbe1cb",
+      "template_hash": "7cfbe1cbe9e5f963",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_005_b142df27",
+      "template_hash": "b142df278533cb46",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_849_0433962d",
+      "template_hash": "0433962dc6698e5a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_376_7eef63a6",
+      "template_hash": "7eef63a6761f4f22",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_118_dbf3df83",
+      "template_hash": "dbf3df834cce887f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_355_cfa5976e",
+      "template_hash": "cfa5976e8832e80b",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_724_e2ac402e",
+      "template_hash": "e2ac402ead018822",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_027_adbede51",
+      "template_hash": "adbede51d8fd09ef",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_292_c94ff666",
+      "template_hash": "c94ff6663920a110",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_730_99623660",
+      "template_hash": "99623660ff995fba",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_441_9b48474c",
+      "template_hash": "9b48474cae3fff5f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_402_be8fc5d4",
+      "template_hash": "be8fc5d402a6ad4f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_901_87979da4",
+      "template_hash": "87979da4d3dd94f3",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_047_fe5ed680",
+      "template_hash": "fe5ed680b8e1cf40",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_256_a1ed61ba",
+      "template_hash": "a1ed61ba82990fd3",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_434_3e232ce8",
+      "template_hash": "3e232ce849158ba2",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_099_db1c36cf",
+      "template_hash": "db1c36cfda6ae780",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_169_69fa8abb",
+      "template_hash": "69fa8abb85c4f0bb",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_869_38045834",
+      "template_hash": "38045834a53144bc",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_467_c8435ff4",
+      "template_hash": "c8435ff49f446a2b",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_272_7b68ed12",
+      "template_hash": "7b68ed1231544a68",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_252_913cfa55",
+      "template_hash": "913cfa5502a661a9",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_167_6b4fdda2",
+      "template_hash": "6b4fdda2fc2e05ce",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_108_23fb9580",
+      "template_hash": "23fb9580ce4e9a27",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_059_6daee9bc",
+      "template_hash": "6daee9bcdf3811cc",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_416_45d2a14a",
+      "template_hash": "45d2a14a6d5bf794",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_738_074270c8",
+      "template_hash": "074270c8f926b73b",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_618_606bd702",
+      "template_hash": "606bd70226da9766",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_367_70d3bca0",
+      "template_hash": "70d3bca0df39f0ab",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_110_0d8c2916",
+      "template_hash": "0d8c29162ba3c1c2",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_981_15e0a1db",
+      "template_hash": "15e0a1db7a184bfe",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_948_25804d1c",
+      "template_hash": "25804d1cc91f8d88",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_093_68115899",
+      "template_hash": "681158991832702a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_366_96cb641b",
+      "template_hash": "96cb641b7336126e",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_696_1e10471c",
+      "template_hash": "1e10471ceaf95449",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_408_04903808",
+      "template_hash": "04903808fed38f0d",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_964_27957351",
+      "template_hash": "279573513a9cbe0f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_065_710d6146",
+      "template_hash": "710d6146c3ea1393",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_269_b3b94a69",
+      "template_hash": "b3b94a69ef4a905d",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_509_7abf84a7",
+      "template_hash": "7abf84a7dcf36ab2",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_344_f1a35255",
+      "template_hash": "f1a352553d5e87c1",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_008_eebee735",
+      "template_hash": "eebee7358842a7c3",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_076_c37a9e01",
+      "template_hash": "c37a9e01ba6b19bc",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_555_66b02aca",
+      "template_hash": "66b02aca3e9a7ac6",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_636_8e9bb332",
+      "template_hash": "8e9bb332ee5ba3ef",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_623_9bd6e11a",
+      "template_hash": "9bd6e11a2ec43b26",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_675_734e1e0f",
+      "template_hash": "734e1e0ff298297a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_051_18025aac",
+      "template_hash": "18025aac77e93e04",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_503_55861c71",
+      "template_hash": "55861c71f8963f0a",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_459_c57a4f3a",
+      "template_hash": "c57a4f3a7527f024",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_574_3f18c715",
+      "template_hash": "3f18c715e859b913",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_728_ba610f2b",
+      "template_hash": "ba610f2b858ac291",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "template_hash": "2bf5bc0c80698dfc",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_155_07cb326d",
+      "template_hash": "07cb326d71142cd5",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_584_09562222",
+      "template_hash": "09562222d2c6e746",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_291_210caecc",
+      "template_hash": "210caeccc931a437",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_657_220626a1",
+      "template_hash": "220626a1dd262a84",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_494_2a7fa564",
+      "template_hash": "2a7fa5641ed91c39",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_072_2e80f2eb",
+      "template_hash": "2e80f2eb798e5767",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_962_2f17b29f",
+      "template_hash": "2f17b29f7f87c5f5",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_020_40220675",
+      "template_hash": "40220675b2b84d04",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_083_421e9b4a",
+      "template_hash": "421e9b4a2e7b3c3f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_157_5931a233",
+      "template_hash": "5931a23321d91e3f",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_311_61c73ccc",
+      "template_hash": "61c73ccc782b4fea",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_389_6749f951",
+      "template_hash": "6749f951f95fe590",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_744_758c77cb",
+      "template_hash": "758c77cb7623cbae",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_060_8bcea701",
+      "template_hash": "8bcea701da8c2fc9",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_249_96c73b26",
+      "template_hash": "96c73b262e18cbc1",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_495_9fabefce",
+      "template_hash": "9fabefce89038752",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_259_a3017c2f",
+      "template_hash": "a3017c2ff3300900",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_316_ad1b032b",
+      "template_hash": "ad1b032bb42d89a4",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_236_c99075a6",
+      "template_hash": "c99075a62694de1b",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_921_d9cceda8",
+      "template_hash": "d9cceda8dcf49267",
+      "family": "parametric_simplification"
+    },
+    {
+      "problem_id": "menv2_C_932_f3b071aa",
+      "template_hash": "f3b071aae685e4c1",
+      "family": "parametric_simplification"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "frozen",
+  "scope": "Ours collection and evaluation protocol",
+  "model": "Qwen3-1.7B-Base",
+  "terminal_verifier": "verifier_v1.0",
+  "total_tokens": 200000000,
+  "shared_replay_tokens": 60000000,
+  "step_origins": ["model_initiated", "prompt_guided", "env_triggered"],
+  "record_origin": "origin of the final qualifying model attempt",
+  "step_provenance": "explicit step_origin in meta.steps, never infer from the CorpusRecord default",
+  "observation_spans": "env_obs_spans in source JSONL, loss_mask_spans in packed Parquet",
+  "lineage_join": "packed doc_ids to read-only CorpusRecord sidecar with problem_id and trajectory_id",
+  "unguided_instruction": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。",
+  "unguided_visible_fields": ["problem", "state"],
+  "sampling_diagnostic": "paired guided request may name an operation, with no future feedback or result",
+  "aggregation": "by problem, paired problem-cluster bootstrap",
+  "permanent_holdouts": "read-only final evaluation and decontamination blacklists",
+  "production_unit_cost": "observed receipts for every attempt, including rejected attempts, per causal loss target"
+}

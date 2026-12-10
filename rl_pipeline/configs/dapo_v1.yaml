@@ -1,0 +1,65 @@
+# Downstream DAPO (Decoupled Clip & Dynamic sAmpling Policy Optimization) Configuration (TI-ONE 2x8 H20)
+config_version: "dapo_v1.1"
+algorithm: "DAPO"
+
+cluster_topology:
+  platform: "TI-ONE"
+  nnodes: 2
+  nproc_per_node: 8
+  world_size: 16
+  rollout_gpus: 8         # Node 0 (8xH20): vLLM high-throughput rollout engines
+  policy_trainer_gpus: 8  # Node 1 (8xH20): PyTorch FSDP policy gradient trainer
+  rl_backend_priority: ["native_fsdp_vllm", "verl", "openrlhf"]
+
+# 1. Rollout & Dynamic Sampling (Zero-Variance Filtering + Async Fixed-Batch Buffer)
+rollout:
+  group_size_G: 8
+  temperature: 1.0
+  top_p: 0.95
+  max_response_length: 1024
+  rl_prompts_subpath: "rl_prompts/rl_prompts_pool.jsonl"
+
+dynamic_sampling:
+  enabled: true
+  filter_all_correct: true           # Drop groups where all G rollouts have reward == 1.0 (std == 0)
+  filter_all_wrong: true             # Drop groups where all G rollouts have reward == 0.0 (std == 0)
+  min_group_reward_std: 1.0e-6
+  target_effective_batch_groups: 32  # Async buffer replenishes until 32 non-zero-variance groups are collected
+
+# 2. Clip-Higher (Asymmetric PPO Ratio Clipping)
+clip_higher:
+  eps_low: 0.20   # Lower ratio bound: 1.0 - 0.20 = 0.80
+  eps_high: 0.28  # Upper ratio bound: 1.0 + 0.28 = 1.28
+
+# 3. Token-Level Policy Gradient Loss & Env-Obs Masking
+loss:
+  aggregation: "token_level"  # Normalize by sum of active unmasked tokens across the effective batch
+  mask_env_obs_spans: true    # env_obs tokens (loss_mask == 0) are excluded from policy gradient loss
+  learning_rate: 1.0e-6
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  kl_coef: 0.0
+
+# 4. Overlong Reward Shaping (Soft Linear Buffer Penalty)
+overlong_reward_shaping:
+  enabled: true
+  max_length: 1024
+  soft_buffer_length: 256     # Linear ramp penalty on (768, 1024], full -1.0 penalty above 1024
+  max_penalty: -1.0
+
+# 5. Required Efficiency & Trajectory Telemetry Fields
+required_telemetry_fields:
+  - "zero_step_baseline_accuracy"             # 零步起点能力
+  - "gain_within_fixed_rollout_token_budget"  # 固定 rollout-token 预算内提升
+  - "cumulative_gen_tokens_to_target"         # 达到共同目标所需的累计生成 tokens
+
+# 6. Strategy-Free State Evaluation Alignment (Read-Only Bound to baseline_pilot/baseline_freeze_v1.json)
+state_eval_alignment:
+  freeze_manifest_path: "baseline_pilot/baseline_freeze_v1.json"
+  ours_protocol_path: "baseline_pipeline/ours_protocol_v1.json"
+  model_prompt_instruction: "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。"
+  min_max_new_tokens: 384
+  inject_strategy_tags: false
+  inject_future_feedback: false
+  cluster_aggregation: "by_problem_cluster_bootstrap"
+  paired_guided_diagnostic: true

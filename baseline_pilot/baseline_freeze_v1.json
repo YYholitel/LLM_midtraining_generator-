@@ -1,0 +1,80 @@
+{
+  "version": "baseline-freeze-v1",
+  "date_beijing": "2026-11-29",
+  "status": "frozen",
+  "student_base": "Qwen3-1.7B-Base",
+  "state_eval": {
+    "model_prompt_instruction": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。",
+    "max_new_tokens": 384,
+    "decoding": "greedy",
+    "problem_count": 8,
+    "state_count": 16,
+    "dev_only": true,
+    "independent_test_set_frozen": false
+  },
+  "formal_math_pool": {
+    "arms": [
+      "B2",
+      "Polya-adapted"
+    ],
+    "teacher_allowlist": [
+      "Qwen3-1.7B-Base"
+    ],
+    "prompt_count": 715,
+    "source_pool_sha256": "2ee71b17d1b792484661bd16758ab11d59175cd28a95ada1f162213666b84f47",
+    "legacy_fallback_4b_transcripts_excluded": 146,
+    "eligibility_allowlist_sha256": "9598342d2a982d6d65a980fb4d81c81bd9708ae3d8c384ad0d48f3712bff168e",
+    "legacy_transcripts_carried": 0,
+    "clean_prompt_count_previously_solved_by_4b": 145,
+    "source_old_clean_1p7b_transcript_count": 570,
+    "model_path": "models/Qwen3-1.7B-Base",
+    "require_fresh_generation": true,
+    "prompt_protocol": {
+      "b2_instruction": "请解答下面的问题，写出解题过程和最终答案。",
+      "polya_assignments": {
+        "transcendental_sub_integral": [
+          "auxiliary",
+          "backward"
+        ],
+        "domain_constrained_eq": [
+          "decompose",
+          "backward"
+        ],
+        "parametric_simplification": [
+          "auxiliary",
+          "decompose"
+        ]
+      },
+      "polya_strategy_instructions": {
+        "auxiliary": "引入一个辅助量，写清其定义，并用它改写原式再继续求解。",
+        "backward": "从所求结论或候选表达式反推能够验证它的关系，再给出推导和核验。",
+        "decompose": "把原题拆成至少两个可分别解决的子问题，给出子问题的结果及如何合并。"
+      }
+    }
+  },
+  "isolation": {
+    "holdout_counts": {
+      "math": 241,
+      "reasoning_core": 500
+    },
+    "prompt_pool_template_overlap": {
+      "math": 0,
+      "reasoning_core": 0
+    },
+    "development_overlap": {
+      "training": 0,
+      "math": 0,
+      "reasoning_core": 0
+    },
+    "checks": [
+      "id",
+      "template_hash",
+      "core_body",
+      "project_13gram"
+    ]
+  },
+  "sha256": {
+    "dev_states.json": "ee78ef314fee2033aba4caa434b0a62b6c37f3d426a62718fa53915248db08a5",
+    "frozen_math_prompts.jsonl": "0f36bffc1e7c5e3718715f8dd3c95582be42a2b46891f5d8799de43e36fd26ca"
+  }
+}

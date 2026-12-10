@@ -1,0 +1,317 @@
+{
+  "owner": "Antigravity 2 (train_pipeline/ & rl_pipeline/)",
+  "compute": "Pure CPU + PyTorch FSDP Real 300-Step Execution Backend",
+  "overall_pass": true,
+  "check_1_midtrain_loader_and_mask": {
+    "pipeline": "train_pipeline",
+    "config_version": "midtrain_v1.1",
+    "framework_probe": {
+      "torch_version": "2.11.0+cpu",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "nccl_available": false,
+      "transformers_version": "5.4.0",
+      "accelerate_version": "1.13.0",
+      "pytorch_fsdp_available": true,
+      "deepspeed_version": null,
+      "flash_attn_version": null,
+      "selected_backend": "pytorch_fsdp"
+    },
+    "data_root": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root",
+    "budget_tag_tested": "dryrun",
+    "hyperparameters_4arm_aligned": true,
+    "shared_hyperparameters": {
+      "seq_len": 4096,
+      "alt_seq_len": 8192,
+      "precision": "bf16",
+      "global_batch_tokens": 1048576,
+      "micro_batch_size_per_gpu": 2,
+      "gradient_accumulation_steps": 8,
+      "optimizer": "adamw_torch",
+      "learning_rate": 2e-05,
+      "min_learning_rate": 2e-06,
+      "lr_scheduler": "cosine",
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.1,
+      "adam_beta1": 0.9,
+      "adam_beta2": 0.95,
+      "max_grad_norm": 1.0,
+      "eos_token_id": 151643,
+      "intra_doc_attention_mask": true,
+      "mask_doc_start_tokens": true,
+      "mask_env_obs_spans": true
+    },
+    "arms": {
+      "B0": {
+        "skip_midtrain": true,
+        "token_budget": 0,
+        "status": "SKIPPED_AS_CONFIGURED_B0",
+        "pass": true
+      },
+      "B2": {
+        "skip_midtrain": false,
+        "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\b2_native_dryrun",
+        "schema_validation": {
+          "shard_files_count": 1,
+          "sequences_loaded": 8,
+          "schema_columns": [
+            "seq_id",
+            "seq_len_capacity",
+            "valid_token_len",
+            "num_docs",
+            "input_ids",
+            "cu_seqlens",
+            "doc_boundaries",
+            "doc_ids",
+            "branches",
+            "loss_mask_spans"
+          ],
+          "schema_100pct_aligned": true,
+          "out_of_bounds_error_count": 0,
+          "out_of_bounds_errors": []
+        },
+        "cpu_forward_and_mask_dryrun": {
+          "seq_id": "seq_000000",
+          "valid_token_len": 4095,
+          "window_tested": 256,
+          "num_docs_in_seq": 3,
+          "total_active_loss_tokens": 4092,
+          "total_masked_zero_tokens": 3,
+          "env_obs_spans_count": 0,
+          "cross_doc_attention_leaks": 0,
+          "loss_value": 4.255934,
+          "is_finite_no_nan": true,
+          "masked_position_perturbation_diff": 0.0,
+          "zero_env_obs_loss_leak": true,
+          "pass": true
+        },
+        "pass": true
+      },
+      "Polya-adapted": {
+        "skip_midtrain": false,
+        "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\polya_adapted_dryrun",
+        "schema_validation": {
+          "shard_files_count": 1,
+          "sequences_loaded": 8,
+          "schema_columns": [
+            "seq_id",
+            "seq_len_capacity",
+            "valid_token_len",
+            "num_docs",
+            "input_ids",
+            "cu_seqlens",
+            "doc_boundaries",
+            "doc_ids",
+            "branches",
+            "loss_mask_spans"
+          ],
+          "schema_100pct_aligned": true,
+          "out_of_bounds_error_count": 0,
+          "out_of_bounds_errors": []
+        },
+        "cpu_forward_and_mask_dryrun": {
+          "seq_id": "seq_000000",
+          "valid_token_len": 4096,
+          "window_tested": 256,
+          "num_docs_in_seq": 3,
+          "total_active_loss_tokens": 4093,
+          "total_masked_zero_tokens": 3,
+          "env_obs_spans_count": 0,
+          "cross_doc_attention_leaks": 0,
+          "loss_value": 4.217479,
+          "is_finite_no_nan": true,
+          "masked_position_perturbation_diff": 0.0,
+          "zero_env_obs_loss_leak": true,
+          "pass": true
+        },
+        "pass": true
+      },
+      "Ours": {
+        "skip_midtrain": false,
+        "shard_dir": "J:\\projects\\Midtraining(current)\\corpus_v1\\outputs\\mock_data_root\\packed_shards\\ours_corpus1_dryrun",
+        "schema_validation": {
+          "shard_files_count": 1,
+          "sequences_loaded": 8,
+          "schema_columns": [
+            "seq_id",
+            "seq_len_capacity",
+            "valid_token_len",
+            "num_docs",
+            "input_ids",
+            "cu_seqlens",
+            "doc_boundaries",
+            "doc_ids",
+            "branches",
+            "loss_mask_spans"
+          ],
+          "schema_100pct_aligned": true,
+          "out_of_bounds_error_count": 0,
+          "out_of_bounds_errors": []
+        },
+        "cpu_forward_and_mask_dryrun": {
+          "seq_id": "seq_000001",
+          "valid_token_len": 4081,
+          "window_tested": 1574,
+          "num_docs_in_seq": 3,
+          "total_active_loss_tokens": 4004,
+          "total_masked_zero_tokens": 77,
+          "env_obs_spans_count": 2,
+          "cross_doc_attention_leaks": 0,
+          "loss_value": 4.244972,
+          "is_finite_no_nan": true,
+          "masked_position_perturbation_diff": 0.0,
+          "zero_env_obs_loss_leak": true,
+          "pass": true
+        },
+        "pass": true
+      }
+    },
+    "pytorch_1step_causal_lm_smoke": {
+      "arm": "Ours",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "use_real_weights": false,
+      "seq_len_tested": 256,
+      "active_loss_tokens": 255,
+      "masked_ignored_tokens": 0,
+      "loss": 11.958595,
+      "grad_norm": 3.246354,
+      "masked_logit_perturbation_diff": 0.0,
+      "hf_ckpt_saved_path": "J:\\projects\\Midtraining(current)\\train_pipeline\\outputs\\smoke_1step_ckpt_Ours",
+      "elapsed_sec": 5.577,
+      "pass": true
+    },
+    "overall_pass": true
+  },
+  "check_2_dapo_scaffold_and_telemetry": {
+    "config_version": "dapo_v1.1",
+    "rl_framework_probe": {
+      "torch_version": "2.11.0+cpu",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "pytorch_fsdp_available": true,
+      "vllm_version": null,
+      "verl_version": null,
+      "openrlhf_version": null,
+      "trl_version": null,
+      "transformers_version": "5.4.0",
+      "accelerate_version": "1.13.0",
+      "selected_rl_backend": "native_fsdp_vllm"
+    },
+    "dynamic_sampling_stats": {
+      "total_groups_seen": 6,
+      "filtered_all_correct": 1,
+      "filtered_all_wrong": 1,
+      "filtered_zero_variance": 0,
+      "accepted_effective_groups": 4,
+      "total_rollout_tokens_consumed": 3072
+    },
+    "overlong_shaping_check": {
+      "p_short": 0.0,
+      "p_mid": -0.5,
+      "p_over": -1.0
+    },
+    "token_level_pg_loss_check": {
+      "token_level_pg_loss": 0.015832,
+      "is_finite_no_nan": true,
+      "eps_low": 0.2,
+      "eps_high": 0.28,
+      "clip_range": [
+        0.8,
+        1.28
+      ],
+      "total_active_tokens": 1664,
+      "total_masked_env_or_pad_tokens": 384,
+      "clipped_upper_tokens": 402,
+      "clipped_lower_tokens": 365,
+      "total_masked_env_tokens": 384
+    },
+    "env_obs_mask_perturbation_diff": 0.0,
+    "telemetry_ledger_sample": {
+      "arm": "Ours",
+      "zero_step_baseline_accuracy": 0.7167,
+      "current_accuracy_at_budget": 0.8333,
+      "gain_within_fixed_rollout_token_budget": 0.1166,
+      "fixed_rollout_token_budget": 50000000,
+      "target_accuracy_threshold": 0.8,
+      "cumulative_gen_tokens_to_target": 28400000
+    },
+    "pytorch_1step_dapo_smoke": {
+      "arm": "Ours",
+      "device": "cpu",
+      "use_real_weights": false,
+      "pg_loss": -0.044733,
+      "grad_norm": 3.363047,
+      "clip_range": [
+        0.8,
+        1.28
+      ],
+      "clipped_upper_tokens": 6,
+      "clipped_lower_tokens": 14,
+      "env_obs_mask_perturbation_diff": 0.0,
+      "dynamic_sampling_stats": {
+        "total_groups_seen": 3,
+        "filtered_all_correct": 1,
+        "filtered_all_wrong": 1,
+        "filtered_zero_variance": 0,
+        "accepted_effective_groups": 1,
+        "total_rollout_tokens_consumed": 384
+      },
+      "telemetry": {
+        "arm": "Ours",
+        "zero_step_baseline_accuracy": 0.5,
+        "current_accuracy_at_budget": 0.75,
+        "gain_within_fixed_rollout_token_budget": 0.25,
+        "fixed_rollout_token_budget": 50000000,
+        "target_accuracy_threshold": 0.75,
+        "cumulative_gen_tokens_to_target": 12500000
+      },
+      "elapsed_sec": 3.2,
+      "pass": true
+    },
+    "pass": true
+  },
+  "check_3_strategy_free_state_eval_alignment": {
+    "contract": {
+      "freeze_version": "baseline-freeze-v1",
+      "status": "frozen",
+      "student_base": "Qwen3-1.7B-Base",
+      "model_prompt_instruction": "根据题目和当前进度，写出你接下来会做的一个具体操作，并说明它会得到什么。",
+      "max_new_tokens": 384,
+      "decoding": "greedy",
+      "problem_count": 8,
+      "state_count": 16,
+      "visible_fields": [
+        "problem",
+        "state"
+      ],
+      "dev_states_sha256_verified": true
+    },
+    "unguided_prompts_verified": 16,
+    "guided_prompts_verified": 16,
+    "zero_strategy_or_feedback_leak": true,
+    "cluster_bootstrap_summary": {
+      "n_problems": 8,
+      "n_states": 16,
+      "guided_diagnostics_by_state": {
+        "B0": {
+          "unguided_failed_guided_passed": 6,
+          "both_failed": 8
+        },
+        "B2": {
+          "unguided_failed_guided_passed": 6,
+          "both_failed": 5
+        },
+        "Ours": {
+          "unguided_failed_guided_passed": 0,
+          "both_failed": 0
+        },
+        "Polya-adapted": {
+          "unguided_failed_guided_passed": 3,
+          "both_failed": 5
+        }
+      }
+    },
+    "pass": true
+  }
+}

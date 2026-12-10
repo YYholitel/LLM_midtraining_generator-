@@ -1,0 +1,15 @@
+{
+  "gates": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": true
+  },
+  "frozen": false,
+  "wall_sec": 751.0,
+  "oracle_at_10pct_fpr": {
+    "math": 0.2461219912849316,
+    "graph_pathfinding": 0.5869395290047897,
+    "finite_automaton_execution": 0.14885459782173308
+  }
+}

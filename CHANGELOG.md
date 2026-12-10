@@ -1,8 +1,303 @@
-# 数据发布记录
+# Commit Changelog
 
-## [2026-12-10 23:27:58+08:00] 同步 720K 实验与 50M CPU 审计清单
+每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
-源提交 [f03c6a3a11b46385c6d6b4be982d9b7b042a4382](https://github.com/YYholitel/Meta-scaling-verifier-/commit/f03c6a3a11b46385c6d6b4be982d9b7b042a4382)。本次增量发布两份数据清单。
+## [2026-12-10 23:28:21+08:00] 区分代码同步和数据发布仓库
 
-- `baseline_pipeline/manifests/curation_720k.json` · SHA-256 `0de6ad776bd6d22a9ac935c628490ef9561e170f8f93ef239e3e03bb3e0db684`
-- `baseline_pipeline/manifests/cpu_audit_2026-12-10.json` · SHA-256 `f84215ba2b65aee8021cc8a23bb8e19fc4ea31240e5172e1d54e4823f2ddb17d`
+把生成数据与清单的发布目标设为 LLM_midtraining_generator- 的 main。根据远端有无提交选择首次全量或增量，记录北京时间和源提交，校验文件与远端 SHA。
+
+- **Changed files:**
+  - `M` `.agents/rules/git-sync.md`
+  - `M` `AGENTS.md`
+
+## [2026-12-10 20:11:29+08:00] 落盘中训复现入口、语料核账与 OSA 盲评
+
+恢复中训优化器边界存盘和续训，支持按 Parquet 顺序消费分段数据。正式 Pólya 打包要求独立数学池。验真 25 个 50M 输入文件，核对共享 Replay 和符号域逐文档一致，审计公开考场重合。新增 8 条开发状态、100 母题候选及匿名评审和同题配对汇总。CPU 连续训练与断点续训的权重逐张量一致，6+8 项基线测试通过。
+
+- **Changed files:**
+  - `A` `.gitattributes`
+  - `M` `baseline_pipeline/README.md`
+  - `A` `baseline_pipeline/audit_strict50.py`
+  - `A` `baseline_pipeline/manifests/cpu_audit_2026-12-10.json`
+  - `A` `baseline_pipeline/manifests/curation_720k.json`
+  - `A` `baseline_pipeline/osa_panel.py`
+  - `A` `corpus_v1/audit_overlap.py`
+  - `M` `corpus_v1/build_pilot_shards.py`
+  - `M` `corpus_v1/decontaminate.py`
+  - `M` `corpus_v1/generate_h20_pools.py`
+  - `A` `train_pipeline/checkpointing.py`
+  - `M` `train_pipeline/dataset_and_mask.py`
+  - `M` `train_pipeline/run_midtrain.py`
+
+## [2026-12-05 23:36:10+08:00] 同步 1.7B DAPO 实验交接指令
+
+记录 lihy B2 最新实跑进度、完整恢复断点和 150 步停点，明确 Ours 与 B0 的代跑顺序，锁定实际运行包、题池哈希、超参和评测口径。
+
+- **Changed files:**
+  - `A` `docs/1p7b_dapo_handoff.md`
+
+## [2026-11-29 21:40:08+08:00] 封版 200M 启航版并切换阶段二
+
+4/4 本地席位 CPU 验收通过。语料四项硬校验及 Pólya 同底座对齐通过。冻结八题十六状态开发集与 715 题洁净池，核对 Ours 的 step_origin 和台账。中训双掩码零泄漏与 DAPO 脚手架干跑通过。保留冻结 Verifier、241/500 考场与 Pruner，补齐忽略规则隔离集群生产载荷。阶段二采用 B0、B2、Pólya-adapted、Ours 200M 比较与下游 DAPO。
+
+- **Changed files:**
+  - `M` `.gitignore`
+  - `M` `PROJECT_STATE.md`
+  - `A` `baseline_pilot/B0_384_spotcheck.json`
+  - `A` `baseline_pilot/B0_384_spotcheck_judgments.json`
+  - `A` `baseline_pilot/B0_smoke.json`
+  - `A` `baseline_pilot/B0_told_smoke.json`
+  - `A` `baseline_pilot/B2_continuation_smoke.json`
+  - `A` `baseline_pilot/B2_smoke.json`
+  - `A` `baseline_pilot/Polya-adapted_continuation_smoke.json`
+  - `A` `baseline_pilot/Polya-adapted_smoke.json`
+  - `A` `baseline_pilot/audit_packets.py`
+  - `A` `baseline_pilot/baseline_freeze_v1.json`
+  - `A` `baseline_pilot/budget_ledger.json`
+  - `A` `baseline_pilot/build_ledger.py`
+  - `A` `baseline_pilot/dev_states.json`
+  - `A` `baseline_pilot/development_judgments.json`
+  - `A` `baseline_pilot/eligible_math_pool.json`
+  - `A` `baseline_pilot/freeze_baseline.py`
+  - `A` `baseline_pilot/frozen_math_prompts.jsonl`
+  - `A` `baseline_pilot/isolation_and_packing.json`
+  - `A` `baseline_pilot/ours_historical_sample.json`
+  - `A` `baseline_pilot/ours_verifier_replay.json`
+  - `A` `baseline_pilot/proposal_revision.md`
+  - `A` `baseline_pilot/run_cpu_pilot.py`
+  - `A` `baseline_pilot/sampler_inputs.json`
+  - `A` `baseline_pilot/source_audit.json`
+  - `A` `baseline_pilot/test_freeze_baseline.py`
+  - `A` `baseline_pipeline/README.md`
+  - `A` `baseline_pipeline/__init__.py`
+  - `A` `baseline_pipeline/alignment.py`
+  - `A` `baseline_pipeline/choice_eval.py`
+  - `A` `baseline_pipeline/ours_ledger.py`
+  - `A` `baseline_pipeline/ours_protocol_v1.json`
+  - `A` `baseline_pipeline/sample_cpu.py`
+  - `A` `baseline_pipeline/smoke.py`
+  - `A` `baseline_pipeline/test_baseline.py`
+  - `A` `corpus_v1/.gitignore`
+  - `M` `corpus_v1/__init__.py`
+  - `M` `corpus_v1/branches/branch_solve/clean_pool.jsonl`
+  - `A` `corpus_v1/build_pilot_shards.py`
+  - `M` `corpus_v1/decontaminate.py`
+  - `A` `corpus_v1/generate_h20_pools.py`
+  - `A` `corpus_v1/ingest_replay.py`
+  - `M` `corpus_v1/outputs/decon_audit_report.json`
+  - `M` `corpus_v1/outputs/dryrun_summary_report.json`
+  - `M` `corpus_v1/outputs/manifest.json`
+  - `M` `corpus_v1/outputs/shards/shard_00000.parquet`
+  - `M` `corpus_v1/pack_shards.py`
+  - `M` `corpus_v1/schema.py`
+  - `A` `corpus_v1/test_step3d_mock.py`
+  - `A` `rl_pipeline/__init__.py`
+  - `A` `rl_pipeline/configs/dapo_v1.yaml`
+  - `A` `rl_pipeline/dapo_core.py`
+  - `A` `rl_pipeline/outputs/antigravity2_cpu_selfcheck_report.json`
+  - `A` `rl_pipeline/run_dapo.py`
+  - `A` `rl_pipeline/state_eval_interface.py`
+  - `A` `train_pipeline/__init__.py`
+  - `A` `train_pipeline/configs/midtrain_200m_v1.yaml`
+  - `A` `train_pipeline/dataset_and_mask.py`
+  - `A` `train_pipeline/outputs/midtrain_cpu_dryrun_report.json`
+  - `A` `train_pipeline/run_midtrain.py`
+
+## [2026-11-29 16:39:03+08:00] 上传 11.29 Proposal v1.2
+
+上传 2026-11-29 研究提案原稿，保留 Markdown 原始格式并核对文件哈希。
+
+- **Changed files:**
+  - `A` `11.29proposal.md`
+
+## [2026-11-29 16:17:51+08:00] 收口 PROJECT_STATE.md 并锁定项目推进主线
+
+按确认正文完整更新项目状态，记录数学与 Reasoning Core 冻结基线、分层剪枝封版、六窗口职责以及语料、等 Token 快验和 DAPO 主线。剪枝产物与已通过的审计报告沿用 main 上的封版版本。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+
+## [2026-11-29 15:12:42+08:00] 封版分层 pruner_v1.0 并更新项目状态
+
+采用已通过的纯 CPU 审计，归档分层剪枝器、冻结数学权重、符号域提取器和三域混训消融。完整覆盖 PROJECT_STATE.md，记录 24×H20 语料、四组快验与下游 DAPO 主线。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+  - `A` `pruner_v1_release_audit.md`
+  - `A` `pruning_pipeline/build_dataset.py`
+  - `A` `pruning_pipeline/extractors.py`
+  - `A` `pruning_pipeline/freeze_selfcheck.py`
+  - `A` `pruning_pipeline/outputs/ablation_multidomain_probe/pruner_v1_gate_report.md`
+  - `A` `pruning_pipeline/outputs/ablation_multidomain_probe/pruning_head_v1_multidomain.npz`
+  - `A` `pruning_pipeline/outputs/dataset_manifest.json`
+  - `A` `pruning_pipeline/outputs/interface_check.json`
+  - `A` `pruning_pipeline/outputs/pruner_v1_freeze_manifest.json`
+  - `A` `pruning_pipeline/outputs/pruner_v1_multidomain/dataset_manifest.json`
+  - `A` `pruning_pipeline/outputs/pruner_v1_multidomain/gate_metrics.json`
+  - `A` `pruning_pipeline/outputs/pruner_v1_multidomain/label_manifest.json`
+  - `A` `pruning_pipeline/outputs/pruner_v1_multidomain/trajectories.jsonl`
+  - `A` `pruning_pipeline/outputs/pruning_head_v1.npz`
+  - `A` `pruning_pipeline/outputs/step3a_phase1/candidate_status.json`
+  - `A` `pruning_pipeline/pruner.py`
+
+## [2026-11-29 12:55:25+08:00] 封版项目状态与 pruner_v1.0 准出门禁
+
+记录六窗口写隔离及职责、两个已冻结提交、pruner_v1.0 四条正式准出门禁和后续 Mid-training / GRPO 主线。本次人工暂存仅包含 PROJECT_STATE.md。
+
+- **Changed files:**
+  - `A` `PROJECT_STATE.md`
+
+## [2026-11-29 12:13:09+08:00] Add Reasoning Core automaton source and frozen cross-domain holdout
+
+Added finite_automaton_execution as a CPU-only source. Generated 500 training candidates and 250 permanent holdout tasks per domain; all positive and negative self-checks passed, with unique template hashes and zero overlap against the 241-item math evaluation set or the training split.
+
+- **Changed files:**
+  - `M` `sources/README.md`
+  - `A` `sources/automaton_source.py`
+  - `M` `sources/opening_core_adapter.py`
+  - `M` `sources/outputs/opening_core_selfcheck.json`
+  - `M` `sources/outputs/opening_core_tasks.jsonl`
+  - `A` `sources/outputs/rc_eval_holdout_500.jsonl`
+  - `A` `sources/outputs/rc_eval_holdout_selfcheck.json`
+
+## [2026-11-26 09:44:24+08:00] Stage 2 二次防泄题复审通过并封版
+
+CPU 逐条核对 Family B 原 EMPTY 的 46 条中性提示及实际推理输入。241 条永久留出与 724 条训练候选均保留原始题面，模板哈希交集为 0。verifier_v1.0 冻结状态和配置加载通过。
+
+- **Changed files:**
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/stage2_release_audit.md`
+
+## [2026-11-26 09:10:57+08:00] 提示词使用中性结果
+
+去掉 Family B 的 EMPTY 提示中对实解存在性的断言，改为中性核验定义域和代回。仅重跑原 46 题，原协议四样本下 1.7B 通过 46/46，无需 4B。GPU 推理 57.20 秒，CPU 重判 1.39 秒。局部刷新 46 条全量记录及其重叠试点和两套产物，其他 953 条与永久留出、训练池成员均保持原样。全量 965/999，1.7B/4B 分别 767/198。已核对逐题范围、源判分器哈希和复用入口。
+
+- **Changed files:**
+  - `M` `eval_pipeline/outputs/repair_and_reusable_eval_report.md`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/clean_all.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/clean_pilot.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_funnel_verified.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_large/scored.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_large/selected.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_small/scored.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_small/selected.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/full_small/unrecovered.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/manifest.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/prompts.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/refresh.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/scored.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/scoring.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/neutral_empty46/selected.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/pilot_report.md`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/pilot_result.json`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/scored.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/selected.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/pilot_small_selected.jsonl`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2/protocol.json`
+  - `M` `eval_pipeline/outputs/repair_funnel_v2_report.md`
+  - `M` `eval_pipeline/outputs/repaired_train_candidates.jsonl`
+  - `M` `eval_pipeline/outputs/reusable_repaired_eval_set.jsonl`
+  - `A` `eval_pipeline/refresh_neutral_empty46.py`
+  - `M` `eval_pipeline/run_repair_funnel.py`
+
+## [2026-11-26 08:35:00+08:00] 判分器修复：反复输出问题、求解符号、积分
+
+沿用冻结的 verifier_v1.0。修复流程移除旧错解锚定，记录停机原因，针对方程验根、区间符号和积分换元加入无泄露诊断，采用 1.7B 四样本和 4B 兜底。100 题试点通过 97 题，全量恢复 965/999，最终 INFRA_FAIL 为 0。冻结 241 条复用留出与 724 条训练候选，模板哈希交集为 0。已验证判分器哈希、代码语法、逐题结果与复用入口。
+
+- **Changed files:**
+  - `A` `eval_pipeline/build_reusable_repair_eval.py`
+  - `A` `eval_pipeline/outputs/b0_repaired_budget2048.jsonl`
+  - `A` `eval_pipeline/outputs/b0_repaired_summary.json`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_inference_manifest.json`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_input_metadata.jsonl`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_launch_attempt1.json`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_preparation.json`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_prompts.jsonl`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_raw.jsonl`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_scoring.json`
+  - `A` `eval_pipeline/outputs/one_round_repair/repair_verified.jsonl`
+  - `A` `eval_pipeline/outputs/repair_and_reusable_eval_report.md`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/anchoring_audit.md`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/clean_all.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/clean_pilot.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_funnel_verified.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_large/manifest.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_large/scored.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_large/scoring.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_large/selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_large/unrecovered.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_small/manifest.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_small/scored.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_small/scoring.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_small/selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/full_small/unrecovered.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_large/manifest.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_large/scored.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_large/scoring.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_large/selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_large_selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_report.md`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_result.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/manifest.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/scored.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/scoring.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_small/selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/pilot_small_selected.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/protocol.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/v1_snapshot/b0_repaired_budget2048.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/v1_snapshot/b0_repaired_summary.json`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/v1_snapshot/repaired_train_candidates.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2/v1_snapshot/reusable_repaired_eval_set.jsonl`
+  - `A` `eval_pipeline/outputs/repair_funnel_v2_report.md`
+  - `A` `eval_pipeline/outputs/repaired_train_candidates.jsonl`
+  - `A` `eval_pipeline/outputs/reusable_repaired_eval_set.jsonl`
+  - `M` `eval_pipeline/run_b0_eval.py`
+  - `A` `eval_pipeline/run_one_round_repair.py`
+  - `A` `eval_pipeline/run_repair_funnel.py`
+
+## [2026-11-25 16:23:39+08:00] 正式冻结 verifier_v1.0 并归档 Layer 3 终审
+
+写入 60 条人工确认标签。正式门禁 Precision 97.22%、FNR 0.00%，记录 AUDIT_032 回退提取边界。归档 3000 题双臂 Layer 3 逐条复核（0/3 误杀）与跳步分析。配置加载、60/60 自洽及 23/23 对抗测试通过。
+
+- **Changed files:**
+  - `M` `configs/exp_config_v1.yaml`
+  - `A` `eval_pipeline/audit_layer3_and_skip_3000.py`
+  - `A` `eval_pipeline/outputs/b0_auto_cue_999_subtypes.json`
+  - `A` `eval_pipeline/outputs/bad_case_log.jsonl`
+  - `A` `eval_pipeline/outputs/human_audit_precheck.md`
+  - `M` `eval_pipeline/outputs/human_audit_sheet.jsonl`
+  - `A` `eval_pipeline/outputs/layer3_and_skip_verdict_3000.md`
+  - `A` `eval_pipeline/outputs/verifier_v1_freeze_report.md`
+
+## [2026-11-25 12:24:15+08:00] 分析 3000 题三臂真实 Bad Cases
+
+新增原始数据量与三类主要错因报告、逐条诊断 JSON 和 CPU 复算脚本。核对 9000 对原始与裁决记录，筛查 1532 条错积分，复核 204 条显式空集及 195 条截断中的 4 个闭合答案框。校验原始输入 SHA-256 和错误计数。
+
+- **Changed files:**
+  - `A` `eval_pipeline/analyze_real_3000_bad_cases.py`
+  - `A` `eval_pipeline/outputs/real_3000_bad_case_analysis.json`
+  - `A` `eval_pipeline/outputs/real_3000_bad_case_analysis.md`
+
+## [2026-11-25 12:23:50+08:00] Audit short and formula-free Raw responses offline
+
+Slice the saved 3,000 Raw outputs at fewer than 200 tokens and by detected intermediate formula markers. Compare both error definitions and add a within-Family C comparison. Ran the zero-GPU script and manually checked the initial formula misses against the original align blocks.
+
+- **Changed files:**
+  - `A` `eval_pipeline/analyze_raw_short_slice.py`
+  - `A` `eval_pipeline/outputs/real_3000_raw_short_slice.md`
+
+## [2026-11-25 12:19:13+08:00] Verify timestamped project uploads on GitHub
+
+Add the Codex project rule and scope commits to explicitly staged files. Use the same Beijing timestamp in the subject and changelog. Push the exact commit and verify the remote SHA. Verified two local test commits and checked staged diffs.
+
+- **Changed files:**
+  - `M` `.agents/rules/git-sync.md`
+  - `A` `AGENTS.md`
+  - `M` `scripts/git_sync.py`
+
+## [2026-11-25 12:16:21 +0800] Add timestamped GitHub auto-sync script, changelog, and workspace rule
+
+Added scripts/git_sync.py (auto timestamp + CHANGELOG.md + large-file guard + push to origin/main) and .agents/rules/git-sync.md so every future update is automatically committed with a timestamp and pushed to YYholitel/Meta-scaling-verifier-.
+
+- **Changed files:**
+  - `??` `.agents/`
+  - `??` `scripts/git_sync.py`

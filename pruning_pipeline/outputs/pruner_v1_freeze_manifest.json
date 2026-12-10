@@ -1,0 +1,63 @@
+{
+  "version": "pruner_v1.0",
+  "variant": "layered",
+  "status": "frozen",
+  "frozen_at": "2026-11-29T14:02:38+08:00",
+  "compute": "CPU",
+  "default_domain": "math",
+  "math": {
+    "strategy": "frozen_single_domain_linear_head",
+    "backbone": "Qwen3-1.7B-Base",
+    "head_path": "pruning_pipeline/outputs/pruning_head_v1.npz",
+    "head_sha256": "ca1a836dddfda30557a6843512f6ff990bce339eb9adb98cbb2c3536da40d502",
+    "prune_node": 256,
+    "prune_threshold": 0.264474,
+    "historical_validation": {
+      "full_auroc": 0.9257,
+      "full_precision": 0.9356,
+      "false_prune_rate": 0.0433,
+      "token_savings_rate": 0.09,
+      "zero_false_prune_oracle_rate": 0.1565,
+      "fraction_of_oracle": 0.575,
+      "full_metrics_source": "outputs/interface_check.json",
+      "prune_metrics_source": "outputs/step3a_phase1/candidate_status.json"
+    }
+  },
+  "symbolic": {
+    "strategy": "cpu_circuit_breaker_then_offline_deterministic_verifier",
+    "graph_pathfinding_max_tokens": 640,
+    "finite_automaton_execution_max_tokens": 512,
+    "other_reasoning_core_max_tokens": 640,
+    "max_tokens_override": true,
+    "tokenizer": "Qwen3-1.7B-Base",
+    "repeat_rule": {
+      "max_ngram_tokens": 64,
+      "min_repeats": 4,
+      "min_repeated_tokens": 16
+    },
+    "extractor": "pruning_pipeline/extractors.py",
+    "historical_validation_parse_rate": {
+      "graph_pathfinding": 0.77,
+      "finite_automaton_execution": 0.93
+    }
+  },
+  "multidomain_ablation": {
+    "head_path": "pruning_pipeline/outputs/ablation_multidomain_probe/pruning_head_v1_multidomain.npz",
+    "head_sha256": "ef0178b4689644ebe53e1fddad1698f323556cdf5ed937c87097198e10e15cf6",
+    "report_path": "pruning_pipeline/outputs/ablation_multidomain_probe/pruner_v1_gate_report.md",
+    "report_sha256": "b8de2e4e2c0938886aec548c3eea8c50878c4dd09092cb1f381c515659123093",
+    "default_load": false,
+    "historical_math_baseline_auroc": 0.9257,
+    "joint_probe_validation_auroc": {
+      "math": 0.9037,
+      "graph_pathfinding": 0.8216,
+      "finite_automaton_execution": 0.5505
+    }
+  },
+  "selfcheck": {
+    "math_interface": "PASS",
+    "solver_independence": "PASS",
+    "circuit_breaker": "PASS",
+    "extractors": "PASS"
+  }
+}

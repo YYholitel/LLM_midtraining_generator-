@@ -1,0 +1,8 @@
+{
+  "verifier_sha256": "84f71e41d96709bea41ccd21d9bcedfd075a1e435e8a19abb4999c8f7d648e5e",
+  "dataset_sha256": "f58744e8874723bc0dc54ac4d2819bcd9b062ad6a6d590f96a8e5cd5559c69ec",
+  "elapsed_sec": 1.39,
+  "accepted": 46,
+  "n_scored": 184,
+  "host": "nccserv0"
+}

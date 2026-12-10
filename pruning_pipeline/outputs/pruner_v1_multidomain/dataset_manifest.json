@@ -1,0 +1,14 @@
+{
+  "rc_holdout_overlap": 0,
+  "math_holdout_overlap": 0,
+  "fit_val_overlap": 0,
+  "difficulty": 0.1,
+  "seeds": {
+    "graph_pathfinding": 2026120101,
+    "finite_automaton_execution": 2026120201
+  },
+  "split_seed": 42,
+  "rows": 1200,
+  "tasks_sha256": "41c4cb2325cf401987832ffc5d0fbf21485037dd8c93afa123c1520b624d235a",
+  "prompts_sha256": "66d541c6f1965ed3bcced16d865ba0f576bfbab324e71a61780447a5b738a53d"
+}

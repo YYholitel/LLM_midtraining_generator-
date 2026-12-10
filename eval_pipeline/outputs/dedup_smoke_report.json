@@ -1,0 +1,898 @@
+{
+  "ngram_size": 13,
+  "train_count": 60,
+  "test_count": 60,
+  "template_hash_collision_count": 2,
+  "ngram_collision_count": 60,
+  "is_clean": false,
+  "template_hash_collisions": [
+    {
+      "test_problem_id": "menv2_A_003_0fae0f3c",
+      "template_hash": "0fae0f3cc1cb8827",
+      "matched_train_ids": [
+        "menv2_A_019_0fae0f3c"
+      ]
+    },
+    {
+      "test_problem_id": "menv2_C_014_341a863b",
+      "template_hash": "341a863b98987fa5",
+      "matched_train_ids": [
+        "menv2_C_017_341a863b"
+      ]
+    }
+  ],
+  "ngram_collisions": [
+    {
+      "test_problem_id": "menv2_A_000_4022df48",
+      "overlap_ngram_count": 25,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_018_b11ff926"
+      ],
+      "sample_ngram": ": $ $ \\int \\left ( 6 x ^ { 2 } +"
+    },
+    {
+      "test_problem_id": "menv2_A_001_dc3fff0e",
+      "overlap_ngram_count": 23,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_011_57a1e564",
+        "menv2_A_013_8f3db834"
+      ],
+      "sample_ngram": "+ 2 \\right ) \\ , dx $ $ show your substitution step"
+    },
+    {
+      "test_problem_id": "menv2_A_002_b778a358",
+      "overlap_ngram_count": 15,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_010_aab5fd54"
+      ],
+      "sample_ngram": "$ show your substitution step clearly and put your final antiderivative inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_A_003_0fae0f3c",
+      "overlap_ngram_count": 42,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "^ { 7 } \\left ( 2 x - 1 \\right ) \\"
+    },
+    {
+      "test_problem_id": "menv2_A_004_76653056",
+      "overlap_ngram_count": 18,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_012_8ee39aae"
+      ],
+      "sample_ngram": "\\right ) ^ { 7 } \\ , dx $ $ show your"
+    },
+    {
+      "test_problem_id": "menv2_A_005_e10061a5",
+      "overlap_ngram_count": 14,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_015_346e39f0"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_006_d2b72005",
+      "overlap_ngram_count": 14,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_018_b11ff926"
+      ],
+      "sample_ngram": "+ 1 } \\ , dx $ $ show your substitution step clearly"
+    },
+    {
+      "test_problem_id": "menv2_A_007_83cf1cb3",
+      "overlap_ngram_count": 14,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_015_346e39f0"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_008_0df1babe",
+      "overlap_ngram_count": 22,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_016_a6da392e"
+      ],
+      "sample_ngram": "integral : $ $ \\int \\left ( 9 x ^ { 2 }"
+    },
+    {
+      "test_problem_id": "menv2_A_009_721d4c44",
+      "overlap_ngram_count": 18,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_010_1f6aa022",
+      "overlap_ngram_count": 20,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_016_a6da392e",
+        "menv2_A_018_b11ff926"
+      ],
+      "sample_ngram": "integral : $ $ \\int \\left ( 9 x ^ { 2 }"
+    },
+    {
+      "test_problem_id": "menv2_A_011_1b40f3f7",
+      "overlap_ngram_count": 16,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_012_8a72da56",
+      "overlap_ngram_count": 23,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce"
+      ],
+      "sample_ngram": "$ $ \\int \\left ( - 27 x ^ { 2 } -"
+    },
+    {
+      "test_problem_id": "menv2_A_013_60893355",
+      "overlap_ngram_count": 16,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_014_89e92782",
+      "overlap_ngram_count": 12,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce"
+      ],
+      "sample_ngram": "$ show your substitution step clearly and put your final antiderivative inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_A_015_c27c327a",
+      "overlap_ngram_count": 16,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "\\right ) \\ , dx $ $ show your substitution step clearly and"
+    },
+    {
+      "test_problem_id": "menv2_A_016_b3450dab",
+      "overlap_ngram_count": 21,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce"
+      ],
+      "sample_ngram": "\\left ( x ^ { 3 } + x - 1 \\right )"
+    },
+    {
+      "test_problem_id": "menv2_A_017_a2f9f129",
+      "overlap_ngram_count": 21,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_008_5e0879ce",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_016_a6da392e"
+      ],
+      "sample_ngram": "integral : $ $ \\int \\left ( 9 x ^ { 2 }"
+    },
+    {
+      "test_problem_id": "menv2_A_018_6afaf4a6",
+      "overlap_ngram_count": 15,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_006_23d7170e",
+        "menv2_A_008_5e0879ce"
+      ],
+      "sample_ngram": "$ show your substitution step clearly and put your final antiderivative inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_A_019_9878fa6a",
+      "overlap_ngram_count": 21,
+      "matched_train_ids": [
+        "menv2_A_000_78160d3f",
+        "menv2_A_001_127f2e10",
+        "menv2_A_002_d4df983d",
+        "menv2_A_003_aa2befe5",
+        "menv2_A_004_3da169c7",
+        "menv2_A_005_74664707",
+        "menv2_A_007_b6336efe",
+        "menv2_A_009_39acc2b2",
+        "menv2_A_017_8499155d",
+        "menv2_A_019_0fae0f3c"
+      ],
+      "sample_ngram": "\\left ( 2 x - 1 \\right ) \\ , dx $ $"
+    },
+    {
+      "test_problem_id": "menv2_B_000_41ef7f89",
+      "overlap_ngram_count": 19,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_015_1a6939df"
+      ],
+      "sample_ngram": "$ $ state the domain constraints before squaring , check for extraneous roots"
+    },
+    {
+      "test_problem_id": "menv2_B_001_5f96dd5d",
+      "overlap_ngram_count": 23,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_011_16d5ab62",
+        "menv2_B_016_73db53a0"
+      ],
+      "sample_ngram": "extraneous roots , and put the solution set inside \\boxed { . ."
+    },
+    {
+      "test_problem_id": "menv2_B_002_23017b7b",
+      "overlap_ngram_count": 22,
+      "matched_train_ids": [
+        "menv2_B_002_20e4cad4",
+        "menv2_B_007_6d53ec97",
+        "menv2_B_012_16474730",
+        "menv2_B_017_06176004"
+      ],
+      "sample_ngram": "the domain constraints first , check for extraneous roots , and place the"
+    },
+    {
+      "test_problem_id": "menv2_B_003_a7bfb2aa",
+      "overlap_ngram_count": 29,
+      "matched_train_ids": [
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_013_d1357847",
+        "menv2_B_018_3f670de6"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_004_b9732c46",
+      "overlap_ngram_count": 27,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_013_d1357847",
+        "menv2_B_014_aa0ec553",
+        "menv2_B_019_00a80a3f"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_005_2a314cf1",
+      "overlap_ngram_count": 24,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_015_1a6939df"
+      ],
+      "sample_ngram": "$ $ state the domain constraints before squaring , check for extraneous roots"
+    },
+    {
+      "test_problem_id": "menv2_B_006_5a113ae6",
+      "overlap_ngram_count": 28,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_011_16d5ab62",
+        "menv2_B_016_73db53a0"
+      ],
+      "sample_ngram": "extraneous roots , and put the solution set inside \\boxed { . ."
+    },
+    {
+      "test_problem_id": "menv2_B_007_d1d49900",
+      "overlap_ngram_count": 22,
+      "matched_train_ids": [
+        "menv2_B_002_20e4cad4",
+        "menv2_B_007_6d53ec97",
+        "menv2_B_012_16474730",
+        "menv2_B_017_06176004"
+      ],
+      "sample_ngram": "domain constraints first , check for extraneous roots , and place the final"
+    },
+    {
+      "test_problem_id": "menv2_B_008_e2499a25",
+      "overlap_ngram_count": 34,
+      "matched_train_ids": [
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_013_d1357847",
+        "menv2_B_018_3f670de6"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_009_978fa817",
+      "overlap_ngram_count": 54,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_013_d1357847",
+        "menv2_B_014_aa0ec553",
+        "menv2_B_019_00a80a3f"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_010_ee1126a9",
+      "overlap_ngram_count": 18,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_015_1a6939df"
+      ],
+      "sample_ngram": "$ $ state the domain constraints before squaring , check for extraneous roots"
+    },
+    {
+      "test_problem_id": "menv2_B_011_0ca00d6b",
+      "overlap_ngram_count": 26,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_011_16d5ab62",
+        "menv2_B_016_73db53a0"
+      ],
+      "sample_ngram": "extraneous roots , and put the solution set inside \\boxed { . ."
+    },
+    {
+      "test_problem_id": "menv2_B_012_b6aefd6d",
+      "overlap_ngram_count": 21,
+      "matched_train_ids": [
+        "menv2_B_002_20e4cad4",
+        "menv2_B_007_6d53ec97",
+        "menv2_B_012_16474730",
+        "menv2_B_017_06176004"
+      ],
+      "sample_ngram": "the domain constraints first , check for extraneous roots , and place the"
+    },
+    {
+      "test_problem_id": "menv2_B_013_ee8fa1a1",
+      "overlap_ngram_count": 29,
+      "matched_train_ids": [
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_013_d1357847",
+        "menv2_B_018_3f670de6"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_014_04d5ea34",
+      "overlap_ngram_count": 32,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_013_d1357847",
+        "menv2_B_014_aa0ec553",
+        "menv2_B_019_00a80a3f"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_015_11b09496",
+      "overlap_ngram_count": 18,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_015_1a6939df"
+      ],
+      "sample_ngram": "$ $ state the domain constraints before squaring , check for extraneous roots"
+    },
+    {
+      "test_problem_id": "menv2_B_016_84008ec7",
+      "overlap_ngram_count": 19,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_001_2b829cb1",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_006_25662314",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_011_16d5ab62",
+        "menv2_B_016_73db53a0"
+      ],
+      "sample_ngram": "the equation for all real $ x $ : $ $ \\sqrt {"
+    },
+    {
+      "test_problem_id": "menv2_B_017_a6b7bbab",
+      "overlap_ngram_count": 21,
+      "matched_train_ids": [
+        "menv2_B_002_20e4cad4",
+        "menv2_B_007_6d53ec97",
+        "menv2_B_012_16474730",
+        "menv2_B_017_06176004"
+      ],
+      "sample_ngram": "domain constraints first , check for extraneous roots , and place the final"
+    },
+    {
+      "test_problem_id": "menv2_B_018_39c0d726",
+      "overlap_ngram_count": 24,
+      "matched_train_ids": [
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_013_d1357847",
+        "menv2_B_018_3f670de6"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_B_019_52d034ce",
+      "overlap_ngram_count": 37,
+      "matched_train_ids": [
+        "menv2_B_000_db43986a",
+        "menv2_B_003_9f9b9844",
+        "menv2_B_004_f5e81beb",
+        "menv2_B_005_d3d5aac2",
+        "menv2_B_008_fd6754c1",
+        "menv2_B_009_25e35be1",
+        "menv2_B_010_bbd5c0fd",
+        "menv2_B_013_d1357847",
+        "menv2_B_014_aa0ec553",
+        "menv2_B_019_00a80a3f"
+      ],
+      "sample_ngram": "rational equation for all real $ x $ : $ $ \\frac {"
+    },
+    {
+      "test_problem_id": "menv2_C_000_7e7dcb4d",
+      "overlap_ngram_count": 35,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_012_62b0278e",
+        "menv2_C_013_798c57c4",
+        "menv2_C_015_fbb2af46"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_001_b5827bd0",
+      "overlap_ngram_count": 48,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4",
+        "menv2_C_016_9dabfa40",
+        "menv2_C_019_456c1437"
+      ],
+      "sample_ngram": "} { x + 3 } $ $ use the domain sign condition"
+    },
+    {
+      "test_problem_id": "menv2_C_002_b4b0297a",
+      "overlap_ngram_count": 60,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d",
+        "menv2_C_017_341a863b"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_003_1ae198af",
+      "overlap_ngram_count": 31,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_012_62b0278e",
+        "menv2_C_013_798c57c4",
+        "menv2_C_018_dc12fd87",
+        "menv2_C_019_456c1437"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_004_9d005811",
+      "overlap_ngram_count": 24,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4",
+        "menv2_C_016_9dabfa40"
+      ],
+      "sample_ngram": "sign condition to simplify the square root , and place the final simplified"
+    },
+    {
+      "test_problem_id": "menv2_C_005_83420248",
+      "overlap_ngram_count": 73,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d",
+        "menv2_C_017_341a863b"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_006_47319f91",
+      "overlap_ngram_count": 35,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_001_74a4b98c",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_010_64a49579",
+        "menv2_C_012_62b0278e",
+        "menv2_C_015_fbb2af46"
+      ],
+      "sample_ngram": "| $ $ explicitly state the signs of the inner terms using the"
+    },
+    {
+      "test_problem_id": "menv2_C_007_98f5df50",
+      "overlap_ngram_count": 43,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4",
+        "menv2_C_016_9dabfa40",
+        "menv2_C_019_456c1437"
+      ],
+      "sample_ngram": "- 4 } $ $ use the domain sign condition to simplify the"
+    },
+    {
+      "test_problem_id": "menv2_C_008_cd587a64",
+      "overlap_ngram_count": 58,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_009_16d4a56f",
+      "overlap_ngram_count": 31,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_006_38a8e902",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_012_62b0278e",
+        "menv2_C_015_fbb2af46",
+        "menv2_C_016_9dabfa40"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_010_0dc19850",
+      "overlap_ngram_count": 37,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4",
+        "menv2_C_016_9dabfa40",
+        "menv2_C_018_dc12fd87"
+      ],
+      "sample_ngram": "sign condition to simplify the square root , and place the final simplified"
+    },
+    {
+      "test_problem_id": "menv2_C_011_ebad08f6",
+      "overlap_ngram_count": 56,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_012_bd87bf6e",
+      "overlap_ngram_count": 23,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_012_62b0278e",
+        "menv2_C_015_fbb2af46",
+        "menv2_C_018_dc12fd87"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_013_a5dc253f",
+      "overlap_ngram_count": 22,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4"
+      ],
+      "sample_ngram": "sign condition to simplify the square root , and place the final simplified"
+    },
+    {
+      "test_problem_id": "menv2_C_014_341a863b",
+      "overlap_ngram_count": 86,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d",
+        "menv2_C_017_341a863b"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_015_c29bef1b",
+      "overlap_ngram_count": 31,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_001_74a4b98c",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_010_64a49579",
+        "menv2_C_012_62b0278e",
+        "menv2_C_015_fbb2af46"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_016_394a9f23",
+      "overlap_ngram_count": 22,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4"
+      ],
+      "sample_ngram": "sign condition to simplify the square root , and place the final simplified"
+    },
+    {
+      "test_problem_id": "menv2_C_017_4ebf66cb",
+      "overlap_ngram_count": 78,
+      "matched_train_ids": [
+        "menv2_C_002_3e9509c9",
+        "menv2_C_005_b142df27",
+        "menv2_C_008_eebee735",
+        "menv2_C_011_b1961e87",
+        "menv2_C_014_4ea07b7d",
+        "menv2_C_017_341a863b"
+      ],
+      "sample_ngram": "x ) $ first , and place your final simplified expression inside \\boxed"
+    },
+    {
+      "test_problem_id": "menv2_C_018_63b009df",
+      "overlap_ngram_count": 27,
+      "matched_train_ids": [
+        "menv2_C_000_677ae29f",
+        "menv2_C_003_9a4fbfb6",
+        "menv2_C_006_38a8e902",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_012_62b0278e",
+        "menv2_C_015_fbb2af46",
+        "menv2_C_018_dc12fd87"
+      ],
+      "sample_ngram": "inner terms using the given interval , and put your final simplified expression"
+    },
+    {
+      "test_problem_id": "menv2_C_019_3ca7daca",
+      "overlap_ngram_count": 46,
+      "matched_train_ids": [
+        "menv2_C_001_74a4b98c",
+        "menv2_C_004_2fffb50b",
+        "menv2_C_007_71ae2f55",
+        "menv2_C_009_715bf8a8",
+        "menv2_C_010_64a49579",
+        "menv2_C_013_798c57c4",
+        "menv2_C_015_fbb2af46",
+        "menv2_C_019_456c1437"
+      ],
+      "sample_ngram": "sign condition to simplify the square root , and place the final simplified"
+    }
+  ]
+}

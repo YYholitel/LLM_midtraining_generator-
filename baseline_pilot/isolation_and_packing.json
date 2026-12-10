@@ -1,0 +1,81 @@
+{
+  "isolation": {
+    "candidate_core_or_13gram_hit_count": 9,
+    "candidate_ids_to_exclude": [
+      "menv2_C_148_fcec02e3",
+      "menv2_C_345_83fa0845",
+      "menv2_C_897_5d710d3a",
+      "menv2_C_114_e8409ce6",
+      "menv2_C_228_a4450e36",
+      "menv2_C_087_5b282275",
+      "menv2_C_979_23b7506a",
+      "menv2_C_852_c81c08a6",
+      "menv2_C_804_930d0dbe"
+    ],
+    "development": {
+      "dev_radical_abs_01": {
+        "train_13gram": 0,
+        "holdout_13gram": 0,
+        "train_core_body": false,
+        "holdout_core_body": false
+      },
+      "dev_reciprocal_pair_01": {
+        "train_13gram": 0,
+        "holdout_13gram": 0,
+        "train_core_body": false,
+        "holdout_core_body": false
+      }
+    },
+    "note": "Development IDs are hand-authored from independent structures. The new production-pool hash seal remains a separate outgoing check."
+  },
+  "packing_dryrun": {
+    "packs": 62,
+    "consumed_nonpadding_tokens": 249920,
+    "masked_env_tokens": 7452,
+    "document_starts": 1651,
+    "possible_loss_positions_after_env_and_doc_start_mask": 240817,
+    "count_is_derived": true,
+    "training_step_observed": false,
+    "epoch_gate_all_pass": false,
+    "epoch_violations": [
+      {
+        "branch": "branch_decomp",
+        "target_tokens": 43750,
+        "pool_total_tokens": 5198,
+        "effective_epochs": 8.4167,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_env",
+        "target_tokens": 36750,
+        "pool_total_tokens": 4338,
+        "effective_epochs": 8.4716,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_self_verify",
+        "target_tokens": 35000,
+        "pool_total_tokens": 6747,
+        "effective_epochs": 5.1875,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_replay",
+        "target_tokens": 75000,
+        "pool_total_tokens": 5073,
+        "effective_epochs": 14.7842,
+        "max_allowed_epochs": 1.0
+      }
+    ]
+  },
+  "sympy_dev_crosscheck": {
+    "radical_solutions": [
+      "-2",
+      "9/2 - sqrt(41)/2"
+    ],
+    "reciprocal_solutions": [
+      -5,
+      4
+    ]
+  }
+}

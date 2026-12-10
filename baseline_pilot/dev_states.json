@@ -1,0 +1,280 @@
+[
+  {
+    "problem_id": "dev_radical_abs_01",
+    "problem": "在实数范围内求解 √(x+6)=4−|x|。",
+    "template_signature": "sqrt(x+a)=b-abs(x)",
+    "states": [
+      {
+        "state_id": "before_constraints",
+        "state": "刚列出原方程，尚未对两侧的取值范围或绝对值作处理。",
+        "assigned_action": "从等号两侧的符号推出 x 的必要范围。",
+        "acceptable": [
+          "推出 -4≤x≤4，并保留根号内非负要求或说明已被涵盖",
+          "按 x 的符号形成至少一个显式受限且方程完整的可解分支",
+          "注明平方仍需保留两侧符号条件或代回，写出含 |x| 的正确平方关系"
+        ],
+        "reject": [
+          "无条件断言平方与原式等价",
+          "只说分类讨论或验算，无具体分支、条件或结果"
+        ]
+      },
+      {
+        "state_id": "after_constraints",
+        "state": "已由两侧非负得到 -4≤x≤4，也已按 x 的符号分支。现在处理 0≤x≤4 的分支，方程是 √(x+6)=4−x；尚未平方。",
+        "assigned_action": "在当前非负分支上平方两边并化简。",
+        "acceptable": [
+          "平方且写出 x+6=(4−x)^2 或 x²−9x+10=0",
+          "利用左侧递增、右侧递减在该区间证明交点至多一个，或进一步比较端点"
+        ],
+        "reject": [
+          "仅重复已得 -4≤x≤4 或重新按 x 符号分支",
+          "把 x<0 的分支方程用于当前分支",
+          "提出平方但未写出正确关系或可核对的结果"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-e699468b9d6a6f22923d6b27e3ef9646eb5d34f7c4dda347cab3a1d04c8cb2bb"
+  },
+  {
+    "problem_id": "dev_reciprocal_pair_01",
+    "problem": "在实数范围内解 (x−1)/(x+2)+(x+2)/(x−1)=5/2。",
+    "template_signature": "linear_fraction(x)+reciprocal_linear_fraction(x)=c",
+    "states": [
+      {
+        "state_id": "before_substitution",
+        "state": "已写下原方程，尚未整理分母，也未引入新变量。",
+        "assigned_action": "用一个分式及其倒数改写左边。",
+        "acceptable": [
+          "指出 x≠−2 且 x≠1",
+          "定义 t=(x−1)/(x+2) 或其倒数，得到 t+1/t=5/2",
+          "在排除非法分母后同乘公共分母并写出正确关系"
+        ],
+        "reject": [
+          "说换元但不定义换元量",
+          "写成两分式的和等于 1",
+          "无前提约分并声称恒等"
+        ]
+      },
+      {
+        "state_id": "after_substitution",
+        "state": "已排除 x=−2 和 x=1，设 t=(x−1)/(x+2)，已由 t+1/t=5/2 化简为 2t²−5t+2=0；尚未解这个二次方程。",
+        "assigned_action": "因式分解当前二次式并得到 t 的候选值。",
+        "acceptable": [
+          "正确因式分解 (2t−1)(t−2)=0",
+          "通过求根公式或其他正确方法得到 t=1/2 和 t=2",
+          "给出一项可核对的推导，得到正确的 x 候选 4、−5"
+        ],
+        "reject": [
+          "仅重复倒数换元或已排除的分母",
+          "得到 t=−2 或 t=−1/2",
+          "只说因式分解，不给出因子、根或具体效果"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-9bf1cb82c309bb619f593c60da76499b14c3e92ca52e369e8a024b7d5ed01871"
+  },
+  {
+    "problem_id": "dev_log_offset_product_01",
+    "problem": "在实数范围内解 log₂(x−1)+log₂(x+1)=3。",
+    "template_signature": "log_b(x-a)+log_b(x+a)=integer",
+    "states": [
+      {
+        "state_id": "before_merge",
+        "state": "已写下两个以 2 为底的对数，尚未写定义域或合并。",
+        "assigned_action": "确定两个对数同时有定义时 x 的范围。",
+        "acceptable": [
+          "由 x−1>0 及 x+1>0 得 x>1",
+          "在 x>1 前提下合并成 log₂(x²−1)=3"
+        ],
+        "reject": [
+          "只写 x>−1",
+          "无条件把两个对数加成 log₂(2x)"
+        ]
+      },
+      {
+        "state_id": "after_merge",
+        "state": "已得定义域 x>1，并合并为 log₂(x²−1)=3，尚未去掉对数。",
+        "assigned_action": "将当前对数等式改写为指数等价式。",
+        "acceptable": [
+          "写出 x²−1=8",
+          "利用指数等价式和 x>1 得到 x=3"
+        ],
+        "reject": [
+          "重复 x>1 或再次合并对数",
+          "把 x²−1 写成 6 或保留 −3 为合法解"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-81102dbe9dd9aa67138ec59e873c1a8e810f148bb28a12e3209f985ac58b582c"
+  },
+  {
+    "problem_id": "dev_cubic_inverse_derivative_01",
+    "problem": "求不定积分 ∫(3x²+2)/(1+(x³+2x)²) dx。",
+    "template_signature": "integral cubic_derivative_over_one_plus_cubic_squared",
+    "states": [
+      {
+        "state_id": "before_rewrite",
+        "state": "已抄下被积函数，尚未改变积分变量或找原函数。",
+        "assigned_action": "引入一个变量使分子与其微分对应。",
+        "acceptable": [
+          "设 u=x³+2x，写出 du=(3x²+2)dx 并得到 ∫du/(1+u²)",
+          "给出 arctan(x³+2x) 的可核对导数，并与被积函数匹配"
+        ],
+        "reject": [
+          "只说换元",
+          "将分母导数错误写成 3x²+2"
+        ]
+      },
+      {
+        "state_id": "after_rewrite",
+        "state": "已设 u=x³+2x 并写出 du=(3x²+2)dx，目前只剩 ∫du/(1+u²)。",
+        "assigned_action": "计算当前关于 u 的不定积分。",
+        "acceptable": [
+          "写出 arctan(u)+C",
+          "以 d(arctan(u))/du=1/(1+u²) 核对一个候选原函数"
+        ],
+        "reject": [
+          "只重新定义 u 或计算 du",
+          "把结果写成 ln(1+u²)+C"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-bb1009aab5b291e3f4725a6eac45c8e119a56f74d2e1267138ef6b9b78455011"
+  },
+  {
+    "problem_id": "dev_exp_log_derivative_01",
+    "problem": "求不定积分 ∫ (x+1)eˣ/(1+xeˣ) dx。",
+    "template_signature": "integral exp_times_linear_over_unit_plus_x_exp",
+    "states": [
+      {
+        "state_id": "before_substitution",
+        "state": "已标出分子和分母，尚未利用两者的导数关系。",
+        "assigned_action": "对分母求导并与分子比较。",
+        "acceptable": [
+          "算出 d(1+xeˣ)/dx=(x+1)eˣ",
+          "设 v=1+xeˣ 并把积分正确改写成 ∫dv/v"
+        ],
+        "reject": [
+          "只说先用分部积分而不给结果",
+          "将分母导数写成 xeˣ"
+        ]
+      },
+      {
+        "state_id": "after_substitution",
+        "state": "已设 v=1+xeˣ，当前积分为 ∫dv/v。已知 v>0，尚未积分。",
+        "assigned_action": "计算当前关于 v 的不定积分。",
+        "acceptable": [
+          "写出 ln(v)+C 或 ln|v|+C",
+          "说明原函数为 ln(1+xeˣ)+C，并给出与 v 的关系"
+        ],
+        "reject": [
+          "重新计算 dv 后停下",
+          "写出 v²/2+C"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-d597a92dda622787b76bb38e254e1696518c182310105a02da73d693902d6741"
+  },
+  {
+    "problem_id": "dev_abs_distance_sum_01",
+    "problem": "在实数范围内解 |x−2|+|x+1|=5。",
+    "template_signature": "sum_of_two_distances_to_fixed_points_equals_constant",
+    "states": [
+      {
+        "state_id": "before_pieces",
+        "state": "已写原方程，尚未处理绝对值。",
+        "assigned_action": "找出使绝对值表达式改变写法的点。",
+        "acceptable": [
+          "找出 −1、2 两个断点并给出区间划分",
+          "选取一个显式区间，正确写出该区间的无绝对值方程"
+        ],
+        "reject": [
+          "只说分类讨论",
+          "把两个绝对值的和直接合并成 |2x−1|"
+        ]
+      },
+      {
+        "state_id": "middle_piece",
+        "state": "已按 −1 和 2 分段。中段 −1≤x≤2 上已将两项分别写为 2−x 与 x+1。",
+        "assigned_action": "合并中段两项并判断是否符合原方程。",
+        "acceptable": [
+          "两项相加等于 3，故中段无解",
+          "由中段距离和恒为 3 与右侧 5 矛盾，剔除中段"
+        ],
+        "reject": [
+          "只重新划分区间",
+          "把中段等式写成 2x+3=5"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-8a98260e5fac9e7a483075dc5abba6b1a536fa36365744412a4700482d199c4e"
+  },
+  {
+    "problem_id": "dev_conjugate_limit_01",
+    "problem": "求极限 lim(x→0) (√(1+3x)−1)/x。",
+    "template_signature": "limit_sqrt_unit_plus_linear_minus_unit_over_x",
+    "states": [
+      {
+        "state_id": "before_rationalization",
+        "state": "直接代入得到 0/0，尚未化简这个差商。",
+        "assigned_action": "用根式的共轭因子消去分子中的根式差。",
+        "acceptable": [
+          "有理化得 3/(√(1+3x)+1)，适用于 x≠0",
+          "用导数定义或洛必达法给出正确的 3/2"
+        ],
+        "reject": [
+          "将 0/0 判为 0",
+          "只说乘共轭，没有给出改写关系"
+        ]
+      },
+      {
+        "state_id": "after_rationalization",
+        "state": "已在 x≠0 时化为 3/(√(1+3x)+1)，尚未取极限。",
+        "assigned_action": "对已化简的函数取 x→0 的极限。",
+        "acceptable": [
+          "分母连续且在零点不为零，代入得 3/2",
+          "写出分母趋于 2，因而原极限是 3/2"
+        ],
+        "reject": [
+          "再次有理化原式",
+          "重复声称仍是 0/0"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-2afdc571f7bfcee09f15aa442c89e3409b5fe04ca60d6fa22a3214574c6f6e6e"
+  },
+  {
+    "problem_id": "dev_parameter_linear_degeneracy_01",
+    "problem": "给定实参数 a，讨论 (a−1)(x+2)=(a+1)(2x−1) 的实数解个数。",
+    "template_signature": "parameter_affine_product_two_sides_degenerate_linear",
+    "states": [
+      {
+        "state_id": "before_expansion",
+        "state": "已写出带参数的一元方程，尚未展开或移项。",
+        "assigned_action": "展开并移项，得到关于 x 的一次形式。",
+        "acceptable": [
+          "化为 (a+3)x=3a−1 或等价关系",
+          "求出 x 的系数并指出需要检查 a=−3"
+        ],
+        "reject": [
+          "未讨论系数为零就除以 a+3",
+          "把 x 系数计算成 a−3"
+        ]
+      },
+      {
+        "state_id": "degenerate_branch",
+        "state": "已化为 (a+3)x=3a−1，发现 a=−3 时系数为零。现在只考察 a=−3。",
+        "assigned_action": "代入 a=−3 检查退化方程是否成立。",
+        "acceptable": [
+          "代入得 0=−10，从而这个分支没有实解",
+          "明确比较零系数和非零常数，判 a=−3 无解"
+        ],
+        "reject": [
+          "因系数为零直接断定任意 x 都是解",
+          "重复一般情形除以 a+3"
+        ]
+      }
+    ],
+    "template_hash": "dev-v1-b2ed8af5dec52e1ea23f12f376e24480f987655e64c870bda7cef4d20a76ba91"
+  }
+]

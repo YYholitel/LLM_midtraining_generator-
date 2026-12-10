@@ -1,0 +1,44 @@
+{
+  "source": "opening_core",
+  "upstream": "sileod/reasoning-core",
+  "upstream_version": "0.5.0",
+  "split": "permanent_cross_domain_holdout",
+  "domains": {
+    "graph_pathfinding": 250,
+    "finite_automaton_execution": 250
+  },
+  "cpu_only": true,
+  "per_domain": {
+    "graph_pathfinding": {
+      "count": 250,
+      "seed": 20261129,
+      "generation_seconds": 0.653261,
+      "generation_tasks_per_second": 382.695,
+      "positive_pass": 250,
+      "negative_reject": 250
+    },
+    "finite_automaton_execution": {
+      "count": 250,
+      "seed": 20261130,
+      "generation_seconds": 0.03628,
+      "generation_tasks_per_second": 6890.792,
+      "positive_pass": 250,
+      "negative_reject": 250
+    }
+  },
+  "solver_selfcheck": {
+    "positive_pass": 500,
+    "positive_total": 500,
+    "negative_reject": 500,
+    "negative_total": 500,
+    "self_consistency_rate": 1.0
+  },
+  "template_hash_unique": 500,
+  "template_hash_total": 500,
+  "leakage_checks": {
+    "frozen_eval_count": 241,
+    "eval_template_hash_overlap": 0,
+    "other_split_template_hash_overlap": 0,
+    "m24": "deferred_to_later_evaluation"
+  }
+}

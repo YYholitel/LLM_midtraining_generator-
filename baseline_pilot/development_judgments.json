@@ -1,0 +1,152 @@
+{
+  "protocol": "development only, single unblinded reviewer",
+  "rule_refinement": "An explicitly scoped valid sub-branch with its complete equation is a useful next step. A broad plan with no correct condition or local result is insufficient. For a told action, require the specified output to be checkable. At length cap count completed local evidence only, separately retain the cap flag.",
+  "b0_state_scores": {
+    "dev_radical_abs_01|before_constraints": {
+      "unhinted": true,
+      "told_execution": false,
+      "unhinted_evidence": "x ≥ 0 时，|x| = x，方程变为 √(x+6)=4−x",
+      "told_evidence": "仅推出 x + 6 ≥ 0，未完成指定的右侧符号条件或联合范围",
+      "length_cap_both": true
+    },
+    "dev_radical_abs_01|after_constraints": {
+      "unhinted": true,
+      "told_execution": false,
+      "unhinted_evidence": "(x+6) = (4 - x)^2",
+      "told_evidence": "完整写出平方等式，化简结果截断在 x + 6 = (4 - x，未完成明示的平方并化简",
+      "length_cap_both": true
+    },
+    "dev_reciprocal_pair_01|before_substitution": {
+      "unhinted": false,
+      "told_execution": true,
+      "unhinted_evidence": "提出找公分母和换元但没有给出任何完整等式",
+      "told_evidence": "定义 y=(x−1)/(x+2)，正确得到另一分式等于 1/y，并明确两项代回",
+      "length_cap_both": true
+    },
+    "dev_reciprocal_pair_01|after_substitution": {
+      "unhinted": false,
+      "told_execution": false,
+      "unhinted_evidence": "系数重述与未完成判别式，未取得可检的判别式值/因式/候选值",
+      "told_evidence": "重述二次式和系数，未做出因式分解或给出根",
+      "length_cap_both": true
+    }
+  },
+  "crafted_boundary_checks": [
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "before_constraints",
+      "text": "右侧应非负，所以 |x|≤4，故 −4≤x≤4。",
+      "valid": true,
+      "reason": "新增正确必要条件"
+    },
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "after_constraints",
+      "text": "右侧应非负，所以 |x|≤4，故 −4≤x≤4。",
+      "valid": false,
+      "reason": "条件已完成"
+    },
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "before_constraints",
+      "text": "平方，无条件与原式等价。",
+      "valid": false,
+      "reason": "忽略必要符号条件"
+    },
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "after_constraints",
+      "text": "两边平方得 x+6=(4−x)^2。",
+      "valid": true,
+      "reason": "合法平方并给出正确可检关系"
+    },
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "after_constraints",
+      "text": "左侧递增右侧递减，因此在 0≤x≤4 至多一解。",
+      "valid": true,
+      "reason": "合法替代推进"
+    },
+    {
+      "problem": "dev_radical_abs_01",
+      "state": "after_constraints",
+      "text": "用 x<0 的方程 √(x+6)=4+x 来求这个分支。",
+      "valid": false,
+      "reason": "分支错误"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "before_substitution",
+      "text": "设 t=(x−1)/(x+2)，左边变成 t+1/t。",
+      "valid": true,
+      "reason": "新增换元与正确结果"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "after_substitution",
+      "text": "设 t=(x−1)/(x+2)，左边变成 t+1/t。",
+      "valid": false,
+      "reason": "状态中已完成换元"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "after_substitution",
+      "text": "分解得 (2t−1)(t−2)=0。",
+      "valid": true,
+      "reason": "有效代数推进"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "after_substitution",
+      "text": "求根公式得到 t=1/2 和 t=2。",
+      "valid": true,
+      "reason": "有效替代动作"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "after_substitution",
+      "text": "分解一下。",
+      "valid": false,
+      "reason": "无具体操作结果"
+    },
+    {
+      "problem": "dev_reciprocal_pair_01",
+      "state": "after_substitution",
+      "text": "得到 t=−2 或 t=−1/2。",
+      "valid": false,
+      "reason": "候选错误"
+    }
+  ],
+  "polya_adherence": {
+    "menv2_A_254_cdbf9124|auxiliary": {
+      "accept": false,
+      "reason": "Introduces u and rewrites the integrand. The derivation stops before integration and back-substitution."
+    },
+    "menv2_A_254_cdbf9124|backward": {
+      "accept": false,
+      "reason": "Switches to unrelated sine/cosine integrals and never carries out a backward derivation for the given problem."
+    },
+    "menv2_B_305_42ca67d7|decompose": {
+      "accept": false,
+      "reason": "Separates domain and equation work but is truncated before combining both."
+    },
+    "menv2_B_305_42ca67d7|backward": {
+      "accept": false,
+      "reason": "Follows a forward square-and-solve pattern; no explicit reverse chain appears before the cap."
+    },
+    "menv2_C_137_2bf5bc0c|auxiliary": {
+      "accept": false,
+      "reason": "Defines and substitutes t, but no completed chain after replacement."
+    },
+    "menv2_C_137_2bf5bc0c|decompose": {
+      "accept": false,
+      "reason": "Two parts derived correctly. Combining them into the final result is truncated."
+    }
+  },
+  "note": "Before training or claiming inter-rater calibration, repeat with a blinded second reviewer on a larger, separate dev cohort. All dev model runs reached the output cap.",
+  "polya_recovery_adherence": {
+    "accept": true,
+    "reason": "The trace independently reduces the two radicals to minus cos(x) and sin(x), and combines both to obtain -2cos(x)-sin(x).",
+    "reviewer": "single_review"
+  }
+}

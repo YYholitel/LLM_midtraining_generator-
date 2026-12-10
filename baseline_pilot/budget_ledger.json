@@ -1,0 +1,244 @@
+{
+  "status": "smoke_and_preparation_only",
+  "student_base": "Qwen3-1.7B-Base",
+  "matched_math_pool_size_after_holdout_locks": 715,
+  "packing_dryrun_not_an_arm": {
+    "packs": 62,
+    "consumed_nonpadding_tokens": 249920,
+    "masked_env_tokens": 7452,
+    "document_starts": 1651,
+    "possible_loss_positions_after_env_and_doc_start_mask": 240817,
+    "count_is_derived": true,
+    "training_step_observed": false,
+    "epoch_gate_all_pass": false,
+    "epoch_violations": [
+      {
+        "branch": "branch_decomp",
+        "target_tokens": 43750,
+        "pool_total_tokens": 5198,
+        "effective_epochs": 8.4167,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_env",
+        "target_tokens": 36750,
+        "pool_total_tokens": 4338,
+        "effective_epochs": 8.4716,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_self_verify",
+        "target_tokens": 35000,
+        "pool_total_tokens": 6747,
+        "effective_epochs": 5.1875,
+        "max_allowed_epochs": 2.0
+      },
+      {
+        "branch": "branch_replay",
+        "target_tokens": 75000,
+        "pool_total_tokens": 5073,
+        "effective_epochs": 14.7842,
+        "max_allowed_epochs": 1.0
+      }
+    ]
+  },
+  "observed": {
+    "B0": {
+      "training_trajectories": 0,
+      "dev_prompt_counts": {
+        "B0": 4,
+        "B0_told": 4
+      },
+      "dev_blind_or_annotated_scores": {
+        "dev_radical_abs_01|before_constraints": {
+          "unhinted": true,
+          "told_execution": false,
+          "unhinted_evidence": "x ≥ 0 时，|x| = x，方程变为 √(x+6)=4−x",
+          "told_evidence": "仅推出 x + 6 ≥ 0，未完成指定的右侧符号条件或联合范围",
+          "length_cap_both": true
+        },
+        "dev_radical_abs_01|after_constraints": {
+          "unhinted": true,
+          "told_execution": false,
+          "unhinted_evidence": "(x+6) = (4 - x)^2",
+          "told_evidence": "完整写出平方等式，化简结果截断在 x + 6 = (4 - x，未完成明示的平方并化简",
+          "length_cap_both": true
+        },
+        "dev_reciprocal_pair_01|before_substitution": {
+          "unhinted": false,
+          "told_execution": true,
+          "unhinted_evidence": "提出找公分母和换元但没有给出任何完整等式",
+          "told_evidence": "定义 y=(x−1)/(x+2)，正确得到另一分式等于 1/y，并明确两项代回",
+          "length_cap_both": true
+        },
+        "dev_reciprocal_pair_01|after_substitution": {
+          "unhinted": false,
+          "told_execution": false,
+          "unhinted_evidence": "系数重述与未完成判别式，未取得可检的判别式值/因式/候选值",
+          "told_evidence": "重述二次式和系数，未做出因式分解或给出根",
+          "length_cap_both": true
+        }
+      },
+      "dev_pair_counts": {
+        "0,0": 1,
+        "0,1": 1,
+        "1,0": 2,
+        "1,1": 0
+      }
+    },
+    "Ours": {
+      "candidate_type": "historical_solve_only",
+      "questions_with_one_retained_trajectory": 3,
+      "logged_continuation_tokens": 778,
+      "generation_seconds": null,
+      "execution_seconds": null,
+      "verification_seconds": null,
+      "cost_per_qualified_trajectory": null,
+      "cost_per_million_effective_tokens": null,
+      "effective_loss_tokens_after_packing": null,
+      "current_verifier_replay_cpu_seconds": 0.2584067999996478,
+      "replayed_final_correct": 3
+    },
+    "B2": {
+      "attempts": 3,
+      "attempted_distinct_problems": 3,
+      "outcome_correct_attempts": 0,
+      "final_grades": {
+        "TRUNCATED": 3
+      },
+      "qualified_trajectories": 0,
+      "retained_counts_by_problem": {},
+      "measured_generation_batch_cpu_seconds": 121.41230269999869,
+      "measured_execution_cpu_seconds": 0.0,
+      "measured_final_verifier_cpu_seconds": 5.310000051395036e-05,
+      "attempted_prompt_tokens": 201,
+      "attempted_continuation_tokens": 864,
+      "generation_and_verification_seconds_per_qualified_trajectory": null,
+      "attempted_tokens_per_qualified_trajectory": null,
+      "effective_loss_tokens_after_packing": null,
+      "cost_per_million_effective_tokens": null,
+      "separate_continuation_check": {
+        "problem_id": "menv2_C_137_2bf5bc0c",
+        "additional_attempts": 1,
+        "outcome_correct": true,
+        "final_grade": "EQUIV",
+        "strategy_adherence": null,
+        "qualifies_for_smoke": true,
+        "additional_prefill_tokens": 377,
+        "additional_continuation_tokens": 118,
+        "combined_retained_continuation_tokens": 406,
+        "additional_generation_cpu_seconds": 41.99493970000185,
+        "additional_final_verifier_cpu_seconds": 0.4803214999992633,
+        "all_attempts_input_output_tokens_per_qualified": 1560,
+        "all_attempts_generation_verification_cpu_seconds_per_qualified": 163.88761700000032,
+        "formal_effective_loss_tokens_after_packing": null
+      }
+    },
+    "Polya-adapted": {
+      "attempts": 6,
+      "attempted_distinct_problems": 3,
+      "outcome_correct_attempts": 0,
+      "final_grades": {
+        "TRUNCATED": 5,
+        "WRONG": 1
+      },
+      "qualified_trajectories": 0,
+      "retained_counts_by_problem": {},
+      "measured_generation_batch_cpu_seconds": 153.08319330000086,
+      "measured_execution_cpu_seconds": 0.0,
+      "measured_final_verifier_cpu_seconds": 0.50750639999751,
+      "attempted_prompt_tokens": 594,
+      "attempted_continuation_tokens": 1615,
+      "generation_and_verification_seconds_per_qualified_trajectory": null,
+      "attempted_tokens_per_qualified_trajectory": null,
+      "effective_loss_tokens_after_packing": null,
+      "cost_per_million_effective_tokens": null,
+      "separate_continuation_check": {
+        "problem_id": "menv2_C_137_2bf5bc0c",
+        "additional_attempts": 1,
+        "outcome_correct": true,
+        "final_grade": "EQUIV",
+        "strategy_adherence": {
+          "accept": true,
+          "reason": "The trace independently reduces the two radicals to minus cos(x) and sin(x), and combines both to obtain -2cos(x)-sin(x).",
+          "reviewer": "single_review"
+        },
+        "qualifies_for_smoke": true,
+        "additional_prefill_tokens": 409,
+        "additional_continuation_tokens": 86,
+        "combined_retained_continuation_tokens": 374,
+        "additional_generation_cpu_seconds": 38.24470100000326,
+        "additional_final_verifier_cpu_seconds": 0.2981190000027709,
+        "all_attempts_input_output_tokens_per_qualified": 2704,
+        "all_attempts_generation_verification_cpu_seconds_per_qualified": 192.1335197000044,
+        "formal_effective_loss_tokens_after_packing": null
+      }
+    }
+  },
+  "formal_200m": {
+    "total_raw_nonpadding_tokens": 200000000,
+    "shared_replay_tokens": 60000000,
+    "graph_tokens": null,
+    "automaton_tokens": null,
+    "joint_non_replay_budget": 140000000,
+    "math_budget_formula": "140_000_000 - graph_tokens - automaton_tokens",
+    "fixed_manifest_hashes": {
+      "replay": null,
+      "graph": null,
+      "automaton": null,
+      "training_config": null
+    },
+    "execution_ready": false,
+    "arm_ledgers": {
+      "B0": {
+        "planned_consumed_tokens": 0,
+        "actual_distinct_math_problems": null,
+        "actual_trajectories_per_question": null,
+        "actual_consumed_nonpadding_tokens": null,
+        "actual_loss_tokens": null,
+        "env_observation_masked_tokens": null,
+        "cost_per_qualified_trajectory": null,
+        "cost_per_million_effective_tokens": null
+      },
+      "B2": {
+        "planned_consumed_tokens": 200000000,
+        "actual_distinct_math_problems": null,
+        "actual_trajectories_per_question": null,
+        "actual_consumed_nonpadding_tokens": null,
+        "actual_loss_tokens": null,
+        "env_observation_masked_tokens": null,
+        "cost_per_qualified_trajectory": null,
+        "cost_per_million_effective_tokens": null
+      },
+      "Polya-adapted": {
+        "planned_consumed_tokens": 200000000,
+        "actual_distinct_math_problems": null,
+        "actual_trajectories_per_question": null,
+        "actual_consumed_nonpadding_tokens": null,
+        "actual_loss_tokens": null,
+        "env_observation_masked_tokens": null,
+        "cost_per_qualified_trajectory": null,
+        "cost_per_million_effective_tokens": null
+      },
+      "Ours": {
+        "planned_consumed_tokens": 200000000,
+        "actual_distinct_math_problems": null,
+        "actual_trajectories_per_question": null,
+        "actual_consumed_nonpadding_tokens": null,
+        "actual_loss_tokens": null,
+        "env_observation_masked_tokens": null,
+        "cost_per_qualified_trajectory": null,
+        "cost_per_million_effective_tokens": null
+      }
+    },
+    "nonpadding_definition": "Packed non-padding tokens, including EOS and masked observation tokens.",
+    "loss_definition": "Count actual non-ignore next-token labels after document-boundary and environment masks.",
+    "cost_components": [
+      "all generation attempts and their prompt/output tokens",
+      "environment execution",
+      "answer verification",
+      "strategy or provenance review"
+    ],
+    "undefined_cost_rule": "Keep null if no accepted denominator or no measured phase. Distinguish CPU seconds and GPU-card seconds."
+  }
+}

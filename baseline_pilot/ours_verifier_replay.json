@@ -1,0 +1,24 @@
+{
+  "observation": "read-only terminal verifier replay of historical solve rows",
+  "verification_cpu_seconds": 0.2584067999996478,
+  "rows": [
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "final_correct": true,
+      "final_grade": "EQUIV",
+      "parse_mode": "strict"
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "final_correct": true,
+      "final_grade": "EQUIV",
+      "parse_mode": "strict"
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "final_correct": true,
+      "final_grade": "EQUIV",
+      "parse_mode": "strict"
+    }
+  ]
+}

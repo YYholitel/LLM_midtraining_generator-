@@ -1,0 +1,9 @@
+{
+  "n": 50,
+  "prior_parsed": 18,
+  "prior_passed": 9,
+  "new_parsed": 49,
+  "new_passed": 15,
+  "natural_conclusion": 31,
+  "token_limit": 1
+}

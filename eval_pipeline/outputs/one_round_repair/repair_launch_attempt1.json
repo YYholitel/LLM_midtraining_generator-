@@ -1,0 +1,35 @@
+{
+  "host": "nccserv0",
+  "gpus": [
+    {
+      "id": 4,
+      "uuid": "GPU-961c35fc-cb70-19e6-8b85-17f8cb77a76b",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 5,
+      "uuid": "GPU-e2b78b04-b6ce-b82b-5816-80f579ea3b15",
+      "name": "NVIDIA GeForce RTX 3090"
+    },
+    {
+      "id": 6,
+      "uuid": "GPU-ff9eef7b-f309-c147-3ed9-4b1569a69efa",
+      "name": "NVIDIA GeForce RTX 3090"
+    }
+  ],
+  "started_unix": 1795584870.5628636,
+  "prompt_sha256": "e9d5ffffd67254f7e3ad7ef4bdbbc469b38d719ab7ee3166b93052d402c48d21",
+  "model_path": "/data/lihy/tmp/menv_v2_run1/models/Qwen3-1.7B-Base",
+  "budget": 2048,
+  "seed": 42,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "cue": "Let's",
+  "context_len": 4608,
+  "worker_exit_codes": [
+    1,
+    1,
+    1
+  ],
+  "elapsed_sec": 27.51
+}

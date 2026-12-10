@@ -1,0 +1,113 @@
+{
+  "arm": "Polya-adapted",
+  "model": "Qwen3-1.7B-Base",
+  "device": "cpu",
+  "seed": 42,
+  "execution_environment_seconds": 0.0,
+  "model_load_seconds": 5.083441499999026,
+  "generation_batch_seconds": 153.08319330000086,
+  "final_verification_seconds": 0.50750639999751,
+  "max_new_tokens": 288,
+  "rows": [
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "strategy": "auxiliary",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Evaluate the indefinite integral:\n$$\\int \\left(- 8 x - 4\\right)e^{2 x^{2} + 2 x - 2} \\, dx$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：引入一个辅助量，写清其定义，并用它改写原式再继续求解。",
+      "text": "解题过程：\n为了求解这个不定积分，我们可以使用换元法。首先，我们定义一个辅助量 \\(u\\)，使得 \\(u = 2x^2 + 2x - 2\\)。接下来，我们需要找到 \\(du\\) 的表达式。\n\n计算 \\(du\\)：\n\\[ du = \\frac{d}{dx}(2x^2 + 2x - 2) dx = (4x + 2) dx \\]\n\n现在，我们将原积分中的 \\(dx\\) 表示为 \\(du\\) 的形式。注意到 \\(dx\\) 可以表示为 \\(\\frac{du}{4x+2}\\)，但是由于 \\(u\\) 是 \\(x\\) 的函数，我们需要找到 \\(x\\) 关于 \\(u\\) 的表达式。不过，在这里，我们直接利用 \\(du\\) 来简化积分。\n\n原积分可以写作：\n\\[ \\int (-8x - 4)e^{u} \\frac{du}{4x+2} \\]\n\n注意到 \\(-8x - 4 = -4(2x + 1)\\)，因此积分变为：\n\\[ \\int -4(2x + 1)e^{u} \\frac{du}{4x+2} \\]\n\n由于 \\(4x + 2 = 2(2x + 1)\\)，我们可以进一步简化：\n\\[ \\int -4(2x +",
+      "prompt_tokens": 94,
+      "continuation_tokens": 288,
+      "stop_reason": "length",
+      "final_correct": false,
+      "final_grade": "TRUNCATED",
+      "parse_mode": "truncated",
+      "verification_detail": {
+        "reason": "stop_reason_is_length",
+        "stop_reason": "length"
+      }
+    },
+    {
+      "problem_id": "menv2_A_254_cdbf9124",
+      "strategy": "backward",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Evaluate the indefinite integral:\n$$\\int \\left(- 8 x - 4\\right)e^{2 x^{2} + 2 x - 2} \\, dx$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：从所求结论或候选表达式反推能够验证它的关系，再给出推导和核验。",
+      "text": "例如：\n$$\\int \\sin x \\cos x \\, dx = \\frac{\\sin^{2} x}{2} + C$$\n解：由 \\(\\sin^{2} x = \\frac{1 - \\cos 2x}{2}\\) 可得\n$$\\int \\sin x \\cos x \\, dx = \\int \\frac{1 - \\cos 2x}{2} \\, dx = \\frac{1}{2} \\int dx - \\frac{1}{2} \\int \\cos 2x \\, dx = \\frac{1}{2} x - \\frac{1}{4} \\sin 2x + C$$\n最终答案是 \\(\\boxed{\\frac{1}{2} x - \\frac{1}{4} \\sin 2x + C}\\",
+      "prompt_tokens": 96,
+      "continuation_tokens": 175,
+      "stop_reason": "stop",
+      "final_correct": false,
+      "final_grade": "WRONG",
+      "parse_mode": "strict",
+      "verification_detail": {
+        "layer2": {
+          "method": "sympy_symbolic",
+          "simplified_nonzero": true,
+          "pred_parsed": "C + x/2 - sin(2*x)/4",
+          "diff": "-(-8*x - 4)*exp(2*x**2 + 2*x - 2) - cos(2*x)/2 + 1/2"
+        }
+      }
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "strategy": "decompose",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Solve the equation for all real $x$:\n$$\\sqrt{3 x + 4} = x$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：把原题拆成至少两个可分别解决的子问题，给出子问题的结果及如何合并。",
+      "text": " 好的，我们来逐步解决这个方程 \\(\\sqrt{3x + 4} = x\\)。\n\n### 第一步：理解方程\n\n首先，我们需要理解这个方程的含义。方程左边是 \\(\\sqrt{3x + 4}\\)，这是一个平方根函数，要求被开方数必须非负。右边是 \\(x\\)，这是一个线性函数。因此，我们首先需要确保方程中的表达式有意义。\n\n### 第二步：确定定义域\n\n为了使方程有意义，我们需要确保被开方的表达式 \\(3x + 4\\) 非负。即：\n\n\\[\n3x + 4 \\geq 0\n\\]\n\n解这个不等式：\n\n\\[\n3x \\geq -4 \\\\\nx \\geq -\\frac{4}{3}\n\\]\n\n所以，方程的定义域是 \\(x \\geq -\\frac{4}{3}\\)。\n\n### 第三步：解方程\n\n现在，我们可以在 \\(x \\geq -\\frac{4}{3}\\) 的范围内解方程 \\(\\sqrt{3x + 4} = x\\)。\n\n首先，两边平方：\n\n\\[\n(\\sqrt{3x + 4})^2 = x^2 \\\\\n3x + 4 = x^2\n\\]\n\n将方程整理为",
+      "prompt_tokens": 81,
+      "continuation_tokens": 288,
+      "stop_reason": "length",
+      "final_correct": false,
+      "final_grade": "TRUNCATED",
+      "parse_mode": "truncated",
+      "verification_detail": {
+        "reason": "stop_reason_is_length",
+        "stop_reason": "length"
+      }
+    },
+    {
+      "problem_id": "menv2_B_305_42ca67d7",
+      "strategy": "backward",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Solve the equation for all real $x$:\n$$\\sqrt{3 x + 4} = x$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：从所求结论或候选表达式反推能够验证它的关系，再给出推导和核验。",
+      "text": " ### 问题陈述\n\n我们需要解方程：\n$$\n\\sqrt{3x + 4} = x\n$$\n并求出所有实数 \\( x \\)。\n\n### 解题步骤\n\n#### 第一步：理解方程\n\n方程左边是一个平方根，右边是 \\( x \\)。为了消去平方根，我们可以对两边进行平方操作。\n\n#### 第二步：平方两边\n\n对两边平方：\n$$\n(\\sqrt{3x + 4})^2 = x^2 \\\\\n3x + 4 = x^2\n$$\n\n#### 第三步：整理方程\n\n将方程整理为标准二次方程形式：\n$$\nx^2 - 3x - 4 = 0\n$$\n\n#### 第四步：求解二次方程\n\n使用二次公式求解：\n$$\nx = \\frac{3 \\pm \\sqrt{(-3)^2 - 4 \\cdot 1 \\cdot (-4)}}{2 \\cdot 1} \\\\\nx = \\frac{3 \\pm \\sqrt{9 + 16}}{2} \\\\\nx = \\frac{3 \\pm \\sqrt{25}}{2} \\\\\nx = \\frac{3 \\pm 5}{2}\n$$\n\n得到两个解：\n$$\nx = \\frac{3 + 5}{2} = 4 \\\\\nx",
+      "prompt_tokens": 82,
+      "continuation_tokens": 288,
+      "stop_reason": "length",
+      "final_correct": false,
+      "final_grade": "TRUNCATED",
+      "parse_mode": "truncated",
+      "verification_detail": {
+        "reason": "stop_reason_is_length",
+        "stop_reason": "length"
+      }
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "strategy": "auxiliary",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Given that $\\frac{\\pi}{2} < x < \\pi$, simplify the trigonometric expression:\n$$1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：引入一个辅助量，写清其定义，并用它改写原式再继续求解。",
+      "text": " ### 解题步骤\n\n#### 1. 定义辅助量\n为了简化表达式，我们引入辅助量 \\( t = \\sin(x) \\)。根据三角恒等式，有：\n\\[\n\\cos^2(x) = 1 - \\sin^2(x) = 1 - t^2\n\\]\n因此，\\( \\cos(x) = \\pm \\sqrt{1 - t^2} \\)。由于 \\( \\frac{\\pi}{2} < x < \\pi \\)，\\( \\cos(x) \\) 为负值，所以：\n\\[\n\\cos(x) = -\\sqrt{1 - t^2}\n\\]\n\n#### 2. 改写原式\n将原式中的平方根和三角函数替换为 \\( t \\) 的表达式：\n\\[\n1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)\n\\]\n代入 \\( t = \\sin(x) \\) 和 \\( \\cos(x) = -\\sqrt{1 - t^2} \\)：\n\\[\n1\\sqrt{1 - t^2} + 2\\sqrt{1 - (1 - t^2)} - 1(-\\sqrt{1 - t^2}) - 3",
+      "prompt_tokens": 120,
+      "continuation_tokens": 288,
+      "stop_reason": "length",
+      "final_correct": false,
+      "final_grade": "TRUNCATED",
+      "parse_mode": "truncated",
+      "verification_detail": {
+        "reason": "stop_reason_is_length",
+        "stop_reason": "length"
+      }
+    },
+    {
+      "problem_id": "menv2_C_137_2bf5bc0c",
+      "strategy": "decompose",
+      "input": "请解答下面的问题，写出解题过程和最终答案。Given that $\\frac{\\pi}{2} < x < \\pi$, simplify the trigonometric expression:\n$$1\\sqrt{1 - \\sin^2(x)} + 2\\sqrt{1 - \\cos^2(x)} - 1\\cos(x) - 3\\sin(x)$$\n请将最终结果放入 \\boxed{...}。\n这次解题请实际使用这一操作方式：把原题拆成至少两个可分别解决的子问题，给出子问题的结果及如何合并。",
+      "text": " ### 子问题 1: 简化 $\\sqrt{1 - \\sin^2(x)}$\n\n由于 $\\frac{\\pi}{2} < x < \\pi$，$\\sin(x)$ 为正数，因此：\n\n\\[\n\\sqrt{1 - \\sin^2(x)} = \\sqrt{\\cos^2(x)} = |\\cos(x)|\n\\]\n\n由于 $\\cos(x)$ 在 $\\frac{\\pi}{2} < x < \\pi$ 时为负数，所以：\n\n\\[\n\\sqrt{1 - \\sin^2(x)} = -\\cos(x)\n\\]\n\n### 子问题 2: 简化 $\\sqrt{1 - \\cos^2(x)}$\n\n同样，$\\frac{\\pi}{2} < x < \\pi$，$\\cos(x)$ 为负数，因此：\n\n\\[\n\\sqrt{1 - \\cos^2(x)} = \\sqrt{\\sin^2(x)} = |\\sin(x)|\n\\]\n\n由于 $\\sin(x)$ 在 $\\frac{\\pi}{2} < x < \\pi$ 时为正数，所以：\n\n\\[\n\\sqrt{1 - \\cos^2(x)} = \\sin(x)\n\\]\n\n### 合并子问题结果\n\n将子问题的结果代入原式：\n\n\\[\n1 \\cdot (-\\cos(x)) + 2 \\cdot \\sin",
+      "prompt_tokens": 121,
+      "continuation_tokens": 288,
+      "stop_reason": "length",
+      "final_correct": false,
+      "final_grade": "TRUNCATED",
+      "parse_mode": "truncated",
+      "verification_detail": {
+        "reason": "stop_reason_is_length",
+        "stop_reason": "length"
+      }
+    }
+  ]
+}

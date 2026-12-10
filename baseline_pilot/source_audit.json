@@ -1,0 +1,96 @@
+{
+  "pool_source": "eval_pipeline/outputs/repaired_train_candidates.jsonl",
+  "requested_nested_pool_exists": false,
+  "pool_sha256": "2ee71b17d1b792484661bd16758ab11d59175cd28a95ada1f162213666b84f47",
+  "pool_rows": 724,
+  "pool_templates": 724,
+  "teacher_counts": {
+    "Qwen3-1.7B-Base": 578,
+    "Qwen3-4B-Base": 146
+  },
+  "family_counts": {
+    "transcendental_sub_integral": 424,
+    "domain_constrained_eq": 164,
+    "parametric_simplification": 136
+  },
+  "holdout_counts": {
+    "math": 241,
+    "reasoning_core": 500
+  },
+  "pool_template_overlap": {
+    "math": 0,
+    "reasoning_core": 0
+  },
+  "branches": {
+    "branch_decomp": {
+      "records": 40,
+      "stored_token_len_sum": 0,
+      "env_mask_records": 0,
+      "source_counts": {
+        "synthetic_decomp_v1": 40
+      },
+      "meta_fields": []
+    },
+    "branch_env": {
+      "records": 30,
+      "stored_token_len_sum": 0,
+      "env_mask_records": 30,
+      "source_counts": {
+        "synthetic_env_v1": 30
+      },
+      "meta_fields": []
+    },
+    "branch_replay": {
+      "records": 50,
+      "stored_token_len_sum": 0,
+      "env_mask_records": 0,
+      "source_counts": {
+        "general_replay_v1": 50
+      },
+      "meta_fields": []
+    },
+    "branch_self_verify": {
+      "records": 45,
+      "stored_token_len_sum": 0,
+      "env_mask_records": 0,
+      "source_counts": {
+        "synthetic_self_verify_v1": 40,
+        "adversarial_injection": 5
+      },
+      "meta_fields": []
+    },
+    "branch_solve": {
+      "records": 715,
+      "stored_token_len_sum": 0,
+      "env_mask_records": 0,
+      "source_counts": {
+        "menv_v2_repaired_724": 715
+      },
+      "meta_fields": [
+        "orig_problem_id",
+        "prompt"
+      ]
+    }
+  },
+  "branch_domains": {
+    "math_decomp": 14,
+    "graph_pathfinding": 13,
+    "finite_automaton_execution": 13,
+    "math_env_interaction": 30,
+    "replay_algorithms": 13,
+    "replay_systems": 13,
+    "replay_formal_logic": 12,
+    "replay_numerical_analysis": 12,
+    "math_self_verify": 40,
+    "math_shelled": 5,
+    "math_transcendental_sub_integral": 415,
+    "math_domain_constrained_eq": 164,
+    "math_parametric_simplification": 136
+  },
+  "development_checks": [
+    "exact_id",
+    "normalized_exact_prompt"
+  ],
+  "development_checks_scope": "Local custom examples, no use of held-out labels. Not a production template/13-gram seal.",
+  "data_root_configured": false
+}
