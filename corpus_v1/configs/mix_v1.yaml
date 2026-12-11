@@ -5,10 +5,12 @@ config_version: "corpus_v1_mix_1.0"
 replay_ratio: 0.30  # Default 30.0%; can be switched to 0.40 - 0.50 via CLI/config override
 
 synthetic_core_weights:
-  branch_decomp: 0.25       # 25% of synthetic core -> 17.5% of total tokens (at 30% replay)
-  branch_env: 0.21          # 21% of synthetic core -> 14.7% of total tokens (at 30% replay)
-  branch_solve: 0.34        # 34% of synthetic core -> 23.8% of total tokens (at 30% replay)
-  branch_self_verify: 0.20  # 20% of synthetic core -> 14.0% of total tokens (at 30% replay)
+  branch_decomp: 0.25           # 25% of synthetic core -> 17.5% of total tokens (at 30% replay)
+  branch_env: 0.21              # Legacy env branch (replaced by backflow_clean + rewrite_verified in v2)
+  branch_solve: 0.34            # 34% of synthetic core -> 23.8% of total tokens (at 30% replay)
+  branch_self_verify: 0.20      # 20% of synthetic core -> 14.0% of total tokens (at 30% replay)
+  branch_backflow_clean: 0.25   # Track A: denoised & re-verified RL backflow trajectories
+  branch_rewrite_verified: 0.21 # Track B: mutated hard RL seeds verified by isolated SymPy execution
 
 default_total_token_ratios:
   branch_decomp: 0.175
@@ -31,6 +33,28 @@ mode_presets:
       - "branch_solve"
       - "branch_self_verify"
       - "branch_replay"
+  backflow_rewrite_v2:
+    enabled_branches:
+      - "branch_solve"
+      - "branch_self_verify"
+      - "branch_backflow_clean"
+      - "branch_rewrite_verified"
+      - "branch_replay"
+
+# RL Backflow & Dual-Track Rewriting Policy (replaces legacy synthetic `branch_env`)
+rl_backflow:
+  track_a_pass_rate_range: [0.25, 0.75]   # 2/8 .. 6/8 sweet-spot groups
+  include_low_pass_in_track_a: false      # 1/8 high-risk held out of auto Track A
+  track_b_max_pass_rate: 0.50             # 0/8 .. 4/8 hard RL seeds for Track B mutation
+  min_tokens: 150
+  max_tokens: 1400
+  max_per_problem: 3
+  intra_problem_max_jaccard: 0.70
+  post_rewrite_minhash_block: 0.65
+  post_rewrite_minhash_warn: 0.50
+  human_audit_sample_size: 80
+  human_audit_min_precision: 0.95
+  human_audit_max_contamination_suspects: 0
 
 # 2. Token Budget Presets (One-key switch)
 token_budgets:

@@ -2,6 +2,20 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 08:44:16+08:00] 新增 RL 高质量回流与双轨改写引擎、四重防污染、四层盲审门禁并对齐项目状态
+
+新增 corpus_v1/rl_backflow.py（4 道质量漏斗、轨 A 精炼复验、轨 B 隔离 SymPy 验算、4 重防污染与 RL 世代隔离 consumed_by_midtrain_hashes.json）与 corpus_v1/audit_backflow.py（4 层风险盲审包导出与 95% Precision + 0 污染门禁）；扩展 corpus_v1/schema.py 与 mix_v1.yaml（新增 branch_backflow_clean、branch_rewrite_verified 及 backflow_rewrite_v2 预设）；对齐 docs/rl_backflow_protocol.md、PROJECT_STATE.md 与 README.md。验证结果：tests/test_rl_backflow.py (5/5 PASS)、tests/test_framework_upgrades.py (6/6 PASS)、baseline_pipeline/test_baseline.py (6/6 PASS)。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+  - `M` `README.md`
+  - `A` `corpus_v1/audit_backflow.py`
+  - `M` `corpus_v1/configs/mix_v1.yaml`
+  - `A` `corpus_v1/rl_backflow.py`
+  - `M` `corpus_v1/schema.py`
+  - `A` `docs/rl_backflow_protocol.md`
+  - `A` `tests/test_rl_backflow.py`
+
 ## [2026-12-11 08:04:39+08:00] 标记外部参考模型与 B4 公开数学语料候选清单
 
 新增 configs/external_references.yaml 与 docs/external_references.md，明确划分同量级参考（Qwen2.5-Math-1.5B、Qwen3-1.7B）与跨尺寸参考（OctoThinker-3B-Hybrid-Base/Short-Base、Qwen3-4B-Base），并登记 MegaMath-Web-Pro、FineMath-4+、OpenMathInstruct-2 作为 B4 公开语料候选及 2048-token 统一评测口径；已通过 PyYAML 解析校验。

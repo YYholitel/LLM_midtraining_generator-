@@ -11,11 +11,21 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 import yaml
 
+DEFAULT_5_BRANCHES: Tuple[str, ...] = (
+    "branch_decomp",
+    "branch_env",
+    "branch_solve",
+    "branch_self_verify",
+    "branch_replay",
+)
+
 VALID_BRANCHES: Tuple[str, ...] = (
     "branch_decomp",
     "branch_env",
     "branch_solve",
     "branch_self_verify",
+    "branch_backflow_clean",
+    "branch_rewrite_verified",
     "branch_replay",
 )
 
@@ -25,12 +35,15 @@ VALID_STEP_ORIGINS: Tuple[str, ...] = (
     "env_triggered",
 )
 
-# Synthetic core relative shares (sum = 1.00)
+# Synthetic core relative shares (default 5-branch core sums to 1.00;
+# backflow/rewrite branches carry relative weights used when enabled)
 SYNTHETIC_CORE_WEIGHTS: Dict[str, float] = {
-    "branch_decomp": 0.25,       # 25% of synthetic core -> 17.5% at 30% replay
-    "branch_env": 0.21,          # 21% of synthetic core -> 14.7% at 30% replay
-    "branch_solve": 0.34,        # 34% of synthetic core -> 23.8% at 30% replay
-    "branch_self_verify": 0.20,  # 20% of synthetic core -> 14.0% at 30% replay
+    "branch_decomp": 0.25,           # 25% of synthetic core -> 17.5% at 30% replay
+    "branch_env": 0.21,              # 21% of synthetic core -> 14.7% at 30% replay
+    "branch_solve": 0.34,            # 34% of synthetic core -> 23.8% at 30% replay
+    "branch_self_verify": 0.20,      # 20% of synthetic core -> 14.0% at 30% replay
+    "branch_backflow_clean": 0.25,   # Track A: denoised/verified RL backflow trajectories
+    "branch_rewrite_verified": 0.21, # Track B: mutated hard RL seeds verified via SymPy
 }
 
 # Default total token shares (synthetic core = 70%, replay = 30%)
@@ -146,12 +159,14 @@ def resolve_branch_ratios(
     if not (0.0 <= replay_ratio < 1.0):
         raise ValueError(f"replay_ratio must be in [0.0, 1.0), got {replay_ratio}")
 
-    active = list(enabled_branches) if enabled_branches is not None else list(VALID_BRANCHES)
+    active = list(enabled_branches) if enabled_branches is not None else list(DEFAULT_5_BRANCHES)
     for b in active:
         if b not in VALID_BRANCHES:
             raise ValueError(f"Unknown branch {b!r}")
 
-    core_weights = dict(custom_core_weights or SYNTHETIC_CORE_WEIGHTS)
+    core_weights = dict(SYNTHETIC_CORE_WEIGHTS)
+    if custom_core_weights:
+        core_weights.update(custom_core_weights)
     active_core = [b for b in active if b != "branch_replay"]
     has_replay = "branch_replay" in active
 
@@ -168,8 +183,15 @@ def resolve_branch_ratios(
     eff_replay = replay_ratio if has_replay else 0.0
     core_budget_share = 1.0 - eff_replay
 
+    # Preserve exact 5-branch keys when using the legacy default 5 branches
+    report_branches = (
+        DEFAULT_5_BRANCHES
+        if enabled_branches is None
+        or all(b in DEFAULT_5_BRANCHES for b in active)
+        else VALID_BRANCHES
+    )
     ratios: Dict[str, float] = {}
-    for b in VALID_BRANCHES:
+    for b in report_branches:
         if b not in active:
             ratios[b] = 0.0
         elif b == "branch_replay":
