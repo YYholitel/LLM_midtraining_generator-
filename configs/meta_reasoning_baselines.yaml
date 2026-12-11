@@ -1,0 +1,94 @@
+# Meta-Reasoning Baselines (M1 / M2 / M3) & 4-Pillar Meta-Reasoning Evaluation Protocol
+# All baselines share the exact same student base (`Qwen3-1.7B-Base`), replay/symbolic
+# mix shares, Stage 2-5 hygiene/decontamination/packing base, and closed-book eval harness.
+
+schema_version: "meta_reasoning_eval_v1"
+student_base: "models/Qwen3-1.7B-Base"
+
+meta_reasoning_baselines:
+  M1_polya_multistrategy:
+    display_name: "M1 (Pólya-MultiStrategy)"
+    pillar: "strategy_selection_and_planning"
+    reference: "Mid-Training with Self-Generated Data Improves RL (arXiv:2605.08472)"
+    stage: "midtrain_iso_token"
+    construction: >
+      Prompt the same student base with explicit heuristic strategies by family
+      (auxiliary substitution, backward reasoning, decomposition, case split),
+      filter by frozen verifier + strategy adherence, strip strategy shell before
+      mid-training, and evaluate without strategy hints.
+    claim_tested: "Tests autonomous strategy selection & next-step planning against explicit multi-strategy training."
+
+  M2_self_backtracking:
+    display_name: "M2 (Self-Backtracking / Meta-CoT)"
+    pillar: "search_and_backtracking"
+    reference: "Stream of Search / Meta-CoT (2025) / Self-Backtracking (2025)"
+    stage: "midtrain_iso_token"
+    construction: >
+      Construct linearized error -> contradiction/residual detection -> explicit
+      backtrack -> alternative path recovery trajectories (from real wrong-to-right
+      rollout pairs, de-shelled) under matched token budget.
+    claim_tested: "Tests dead-end detection and error recovery against explicit search/backtracking traces."
+
+  M3_score_self_correction:
+    display_name: "M3 (SCoRe Intrinsic Self-Correction RL)"
+    pillar: "intrinsic_self_correction_and_monitoring"
+    reference: "SCoRe (ICLR 2025) / SPOC & Self-Rewarding (2025)"
+    stage: "rl_post_midtrain_or_base"
+    construction: >
+      Two-turn intrinsic self-correction DAPO on the same base/budget: Turn 1 initial
+      attempt -> strictly neutral zero-leakage review prompt -> Turn 2 revision,
+      rewarding W->R recovery while penalizing R->W over-correction.
+    midtrain_alternative:
+      key: "M3b_process_critique"
+      description: "Iso-token mid-training mix of solution + step-level error critique + correction."
+    claim_tested: "Tests metacognitive monitoring, error localization, and over-correction resistance."
+
+meta_reasoning_metrics:
+  osa_control_gap:
+    name: "OSA Unprompted Next-Step Selection & Planning Gap"
+    source_module: "baseline_pipeline/osa_panel.py + eval_pipeline/meta_reasoning_eval.py"
+    primary_fields:
+      - "unprompted_acc"
+      - "prompted_acc"
+      - "planning_gap_rate"  # P(prompted=1, unprompted=0)
+    direction:
+      unprompted_acc: "higher_is_better"
+      planning_gap_rate: "lower_is_better"
+
+  intrinsic_self_correction:
+    name: "2-Turn Intrinsic Self-Correction (CorrectBench / SCoRe Protocol)"
+    neutral_turn2_prompt: >
+      Carefully review your previous derivation step by step for any algebraic,
+      sign, domain, or logical errors. If every step is valid, keep your final
+      answer; if you detect an error, correct the derivation and place the final
+      answer inside \boxed{...}.
+    primary_fields:
+      - "acc_t1"
+      - "acc_t2"
+      - "net_correction_gain"    # acc_t2 - acc_t1
+      - "w2r_recovery_rate"      # P(t2=1 | t1=0)
+      - "r2w_overcorrection_rate" # P(t2=0 | t1=1)
+    release_target:
+      net_correction_gain_positive: true
+      max_r2w_overcorrection_rate: 0.05
+
+  process_error_localization:
+    name: "ProcessBench First-Error Step Localization"
+    dataset_reference: "Qwen/ProcessBench (GSM8K / MATH / OlympiadBench splits)"
+    primary_fields:
+      - "processbench_f1"       # Harmonic mean of acc_erroneous and acc_correct
+      - "acc_erroneous"         # Exact match on first error step (label >= 0)
+      - "acc_correct"           # Specificity on all-correct trajectories (label == -1)
+      - "within_1_step_acc"
+      - "parse_failure_rate"
+
+  adaptive_compute_calibration:
+    name: "Difficulty-Adaptive Compute & Verification Calibration"
+    dataset_reference: "MATH-500 (Levels 1-5)"
+    primary_fields:
+      - "easy_mean_tokens"         # Levels 1-2
+      - "hard_mean_tokens"         # Levels 4-5
+      - "hard_to_easy_token_ratio" # hard_mean_tokens / easy_mean_tokens
+      - "difficulty_token_spearman"
+      - "self_check_rate_easy"
+      - "self_check_rate_hard"

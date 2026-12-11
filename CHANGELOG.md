@@ -2,6 +2,16 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 09:04:31+08:00] 新增 M1/M2/M3 元推理 Baseline 配置与 4 维元推理评测套件
+
+新增 configs/meta_reasoning_baselines.yaml（登记 M1 Pólya-MultiStrategy、M2 Self-Backtracking/Meta-CoT、M3 SCoRe 二轮自纠错 RL 及 4 维元推理指标口径）、eval_pipeline/meta_reasoning_eval.py（OSA 2x2 规划缺口、2-Turn 中性自纠错 W->R/R->W、ProcessBench 首错定位 F1、难度自适应算力校准及多臂 Scorecard 导出）与 tests/test_meta_reasoning_eval.py，并同步更新 PROJECT_STATE.md。验证结果：tests/test_meta_reasoning_eval.py (5/5 PASS) 及 YAML 解析校验通过。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+  - `A` `configs/meta_reasoning_baselines.yaml`
+  - `A` `eval_pipeline/meta_reasoning_eval.py`
+  - `A` `tests/test_meta_reasoning_eval.py`
+
 ## [2026-12-11 08:44:16+08:00] 新增 RL 高质量回流与双轨改写引擎、四重防污染、四层盲审门禁并对齐项目状态
 
 新增 corpus_v1/rl_backflow.py（4 道质量漏斗、轨 A 精炼复验、轨 B 隔离 SymPy 验算、4 重防污染与 RL 世代隔离 consumed_by_midtrain_hashes.json）与 corpus_v1/audit_backflow.py（4 层风险盲审包导出与 95% Precision + 0 污染门禁）；扩展 corpus_v1/schema.py 与 mix_v1.yaml（新增 branch_backflow_clean、branch_rewrite_verified 及 backflow_rewrite_v2 预设）；对齐 docs/rl_backflow_protocol.md、PROJECT_STATE.md 与 README.md。验证结果：tests/test_rl_backflow.py (5/5 PASS)、tests/test_framework_upgrades.py (6/6 PASS)、baseline_pipeline/test_baseline.py (6/6 PASS)。
