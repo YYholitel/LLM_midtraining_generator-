@@ -1,0 +1,104 @@
+# External Reference Models & Open Math Mid-Training Corpora (B4 Candidates)
+# Kept separate from `configs/models.yaml` so default model download/verify scripts
+# only touch the primary student base checkpoints unless explicitly requested.
+
+schema_version: "external_references_v1"
+status: "marked_for_evaluation"
+
+evaluation_protocol:
+  closed_book_prompt_style: "arm_a_problem_solution"
+  stop_strings:
+    - "\n\nProblem:"
+    - "\nProblem:"
+  matched_max_new_tokens: 2048
+  decoding:
+    pass1:
+      temperature: 0.0
+      top_p: 1.0
+    passk:
+      k: 16
+      temperature: 0.6
+      top_p: 0.95
+  benchmarks:
+    ood_math:
+      - "MATH-500"
+      - "GSM8K"
+      - "AIME24"
+    id_holdout:
+      - "math_holdout_241"
+      - "rc_eval_holdout_500"
+    general_retention:
+      - "MMLU-Pro"
+      - "TriviaQA"
+
+external_reference_models:
+  # --- Tier 1: Strict Same-Scale (1.5B-1.7B class) ---
+  qwen2p5-math-1.5b:
+    tier: "same_scale_base"
+    stage: "math_midtrained_base"
+    total_params_b: 1.54
+    huggingface_id: "Qwen/Qwen2.5-Math-1.5B"
+    modelscope_id: "Qwen/Qwen2.5-Math-1.5B"
+    local_dir: "models/external_refs/Qwen2.5-Math-1.5B"
+    purpose: "Same-scale math-specialized mid-trained base reference."
+
+  qwen3-1.7b-official:
+    tier: "same_scale_posttrained"
+    stage: "official_posttrained"
+    total_params_b: 1.72
+    huggingface_id: "Qwen/Qwen3-1.7B"
+    modelscope_id: "Qwen/Qwen3-1.7B"
+    local_dir: "models/external_refs/Qwen3-1.7B"
+    eval_modes:
+      - "non_thinking_matched_2048"
+      - "thinking_matched_2048"
+    reported_paper_reference:
+      source: "Qwen3 Technical Report (arXiv:2505.09388)"
+      math500_thinking_32k: 93.4
+      aime24_thinking_38k: 48.3
+    purpose: "Exact same-parameter (1.72B) official post-trained ceiling reference."
+
+  # --- Tier 2: Larger-Scale References (3B-4B class; report under dashed line) ---
+  octothinker-3b-hybrid-base:
+    tier: "larger_scale_base"
+    stage: "academic_midtrained_base"
+    total_params_b: 3.2
+    huggingface_id: "OctoThinker/OctoThinker-3B-Hybrid-Base"
+    alt_huggingface_id: "OctoThinker/OctoThinker-3B-Short-Base"
+    local_dir: "models/external_refs/OctoThinker-3B-Hybrid-Base"
+    purpose: "GAIR-NLP academic mid-training reference (Llama-3.2-3B + MegaMath-Web-Pro 220B Stable-then-Decay for RL scaling)."
+
+  qwen3-4b-base:
+    tier: "larger_scale_base"
+    stage: "pretrained_base"
+    total_params_b: 4.02
+    huggingface_id: "Qwen/Qwen3-4B-Base"
+    modelscope_id: "Qwen/Qwen3-4B-Base"
+    local_dir: "models/Qwen3-4B-Base"
+    purpose: "Larger-scale same-family base reference (check if mid-trained/RL 1.7B approaches 4B base)."
+
+external_corpora_b4_candidates:
+  megamath-web-pro:
+    status: "primary_b4_candidate"
+    huggingface_id: "LLM360/MegaMath"
+    subset: "MegaMath-Web-Pro"
+    budget_protocol: "iso_token_same_replay_and_symbolic"
+    pipeline_requirements:
+      - "Stage 2 hygiene + SHA-256/MinHash dedup"
+      - "Stage 3 dual-lock decontamination (241/500/MATH-500/AIME24)"
+      - "Stage 5 Best-fit packing + cu_seqlens"
+    purpose: "Primary external open math mid-training corpus baseline (proven strongest RL-compatible corpus in OctoThinker)."
+
+  finemath-4plus:
+    status: "secondary_b4_candidate"
+    huggingface_id: "HuggingFaceTB/finemath"
+    subset: "finemath-4plus"
+    budget_protocol: "iso_token_same_replay_and_symbolic"
+    purpose: "Lightweight, high-purity open web-math mid-training corpus baseline."
+
+  openmathinstruct-2:
+    status: "optional_synthetic_b4_candidate"
+    huggingface_id: "nvidia/OpenMathInstruct-2"
+    subset: "train"
+    budget_protocol: "iso_token_same_replay_and_symbolic"
+    purpose: "Open large-scale synthetic math QA reference corpus."
