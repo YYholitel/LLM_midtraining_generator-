@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 20:39:27+08:00] 新增远端 GPU 协作执行 Prompt、Agent Skill 与离线权重交接说明
+
+面向通过 GitHub 协作的执行人新增 .agents/skills/remote-gpu-runner/SKILL.md、docs/RUNNER_PROMPT.md 与 docs/README_HANDOFF.md，涵盖 Qwen3-1.7B-Base 补全基线、200M 高质量回流数据生成、固定与多阶段自适应回调 Mid-training 及 7 榜闭卷评测规范；大体积 Checkpoint 权重仍保持离线交付不入 Git。
+
+- **Changed files:**
+  - `A` `.agents/skills/remote-gpu-runner/SKILL.md`
+  - `A` `docs/README_HANDOFF.md`
+  - `A` `docs/RUNNER_PROMPT.md`
+
 ## [2026-12-11 15:30:46+08:00] 新增严格单变量实验台账与区分规范 (experiment_registry.yaml + experiment_ledger.md)
 
 建立不可变 exp_id 与分组隔离机制（GRP-A-50M / GRP-B-720K / GRP-C-DAPO），强制单父实验单改动变量与 MATH-500 L1-L3 vs L4-L5 分层报数；登记正在 GPU 2 运行的 EXP-720K-06 (Backflow-20R10E-v3-Hard) 与下一轮难题导向对照 EXP-720K-07 (HardEdge)。
