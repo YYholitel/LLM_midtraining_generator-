@@ -2,6 +2,33 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 09:08:51+08:00] 完成 20% 推理回流 + 10% 外部回流五级去污染、考题隔离、密度/NLL/探索熵量化与人工核查标注
+
+1. 引入 20,000 条真实外部数学轨迹（NuminaMath-CoT 15k + OpenR1-Math 5k）与 6,193 条内部推理回流，对 7 大评测集 1,987 题执行 L1-L5 去污染与考题隔离，导出 quarantined_eval_items.json 与 clean_scoring_eval_sets.json（源头排除 numina:math 与 synthetic_math 后 MATH-500 零触碰留存率从 63.6% 提升至 96.2%）。
+2. 新增量化指标与推理密度引擎 corpus_v1/backflow_metrics.py 及 GPU 实测脚本 scripts/score_backflow_nll_entropy.py（RTX 3090 Qwen3-1.7B-Base 600 条样本条件 NLL/PPL/探索熵 H_t），并完成 5 级去重漏斗与 4 张轨迹分布可视化图（20%R+10%E 合池 Vendi Score 提升 2.28x）。
+3. 导出 60 条分层人工核查表 human_audit_v1.md（首轮即检出 orca_math 题干漏答样本并补充过滤规则），新增配置 corpus_v1/configs/mix_backflow_v2.yaml、报告 docs/backflow_curation_report.md，并更新 README.md 与 PROJECT_STATE.md；全部 26 项 CPU 单元测试与框架验证通过。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+  - `M` `README.md`
+  - `A` `corpus_v1/backflow_metrics.py`
+  - `A` `corpus_v1/configs/mix_backflow_v2.yaml`
+  - `A` `corpus_v1/generate_backflow_plots_and_human_audit.py`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/backflow_metrics_summary.json`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/clean_scoring_eval_sets.json`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/human_audit_samples.jsonl`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/human_audit_v1.md`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/plots/fig1_dedup_funnel_and_multiplicity.png`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/plots/fig2_length_and_density_distributions.png`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/plots/fig3_nll_entropy_landscape.png`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/plots/fig4_decon_similarity_and_cluster_diversity.png`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/quarantined_eval_items.json`
+  - `A` `corpus_v1/run_backflow_curation_audit.py`
+  - `A` `corpus_v1/strict_decon_audit.py`
+  - `A` `docs/backflow_curation_report.md`
+  - `A` `scripts/score_backflow_nll_entropy.py`
+  - `A` `tests/test_backflow_metrics_and_decon.py`
+
 ## [2026-12-11 09:04:31+08:00] 新增 M1/M2/M3 元推理 Baseline 配置与 4 维元推理评测套件
 
 新增 configs/meta_reasoning_baselines.yaml（登记 M1 Pólya-MultiStrategy、M2 Self-Backtracking/Meta-CoT、M3 SCoRe 二轮自纠错 RL 及 4 维元推理指标口径）、eval_pipeline/meta_reasoning_eval.py（OSA 2x2 规划缺口、2-Turn 中性自纠错 W->R/R->W、ProcessBench 首错定位 F1、难度自适应算力校准及多臂 Scorecard 导出）与 tests/test_meta_reasoning_eval.py，并同步更新 PROJECT_STATE.md。验证结果：tests/test_meta_reasoning_eval.py (5/5 PASS) 及 YAML 解析校验通过。

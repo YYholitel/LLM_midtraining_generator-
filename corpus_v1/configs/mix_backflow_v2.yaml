@@ -1,0 +1,96 @@
+# Corpus v2 Backflow & Anti-Forgetting Mixing Configuration (Annotated)
+# Explicitly encodes the 30% Backflow composition: 20% Reasoning Backflow + 10% External Backflow,
+# paired with hard per-template diversity caps, reasoning density gating, and 5-level eval quarantine.
+
+config_version: "corpus_v2_backflow_1.0"
+status: "audited_ready_for_human_signoff"
+
+# ---------------------------------------------------------------------------
+# 1. Token Budget Mixing Profiles (Always mixed by exact Qwen3 BPE token share)
+# ---------------------------------------------------------------------------
+# Profile A (Recommended — Preserves Anti-Forgetting Replay Anchor):
+#   - 30% General Replay (FineWeb-Edu / Dolmino anchor -> guarantees Delta_gen >= -1.0%)
+#   - 40% Primary Fresh Verifiable Synthesis (new-seed math + cross-domain graph/automaton)
+#   - 30% High-Quality Backflow Pool:
+#       * 20% Reasoning Backflow (verified internal multi-arm + 2-turn repair + online DAPO rollouts)
+#       * 10% External Backflow  (5-level decontaminated NuminaMath-CoT + verified OpenR1-Math Long-CoT)
+#
+# Profile B (Pure 70/30 Backflow Stress-Test, if the 30% slot itself is dedicated to backflow):
+#   - 70% Core Pretrain/Replay + Primary Synthesis
+#   - 20% Reasoning Backflow + 10% External Backflow
+default_profile: "profile_a_replay_anchored"
+
+profiles:
+  profile_a_replay_anchored:
+    branch_replay_general: 0.30
+    branch_primary_fresh_verifiable: 0.40
+    branch_backflow_reasoning: 0.20
+    branch_backflow_external: 0.10
+
+  profile_b_high_replay_guard:
+    # Auto-fallback when Delta_gen < -1.0% on MMLU-Pro / BBH / cross-domain automaton
+    branch_replay_general: 0.40
+    branch_primary_fresh_verifiable: 0.30
+    branch_backflow_reasoning: 0.20
+    branch_backflow_external: 0.10
+
+# ---------------------------------------------------------------------------
+# 2. Strict 5-Level Decontamination & Benchmark Quarantine Locks
+# ---------------------------------------------------------------------------
+decontamination_and_quarantine:
+  levels:
+    - "L1_template_hash"
+    - "L2_exact_norm_sha256"
+    - "L3_core_body_substring_8char_anchor"
+    - "L4_sliding_13gram_and_9gram"
+    - "L5_dual_tfidf_word_char_cosine"
+  hard_cosine_reject_threshold: 0.72
+  borderline_cosine_quarantine_threshold: 0.55
+  quarantine_borderline_eval_items: true
+  scoring_policy: "Any evaluation question touched at L1-L5 (cos >= 0.55) is excluded from clean scoring via clean_scoring_eval_sets.json."
+  protected_benchmarks:
+    - "math_holdout_241"
+    - "rc_holdout_500"
+    - "dev_states_8"
+    - "math500_test"
+    - "aime_2024"
+    - "amc23"
+    - "hle_verified_gold"
+  # Sub-sources empirically flagged as high-overlap with public benchmarks (quarantine-only or exclude at ingestion)
+  high_contamination_external_subsources_note:
+    - "numina:math"
+    - "numina:amc_aime"
+    - "openr1:amc_aime"
+
+# ---------------------------------------------------------------------------
+# 3. Deduplication, Diversity Caps & Reasoning Density Quality Gates
+# ---------------------------------------------------------------------------
+curation_gates:
+  exact_sha256_dedup: true
+  minhash_jaccard_threshold: 0.80
+  minhash_num_perm: 64
+  max_trajectories_per_template: 4      # Hard anti-overfitting cap (eliminates 192x single-template repetition)
+  min_solution_tokens: 24
+  max_solution_tokens: 8192
+  max_4gram_repetition_ratio: 0.45
+  min_composite_reasoning_density: 0.28 # Composite of zlib ratio + equation line density + logical density - noise
+  forbid_post_answer_fake_shells: true  # Strips `Action: verify` / static post-boxed strings
+
+# ---------------------------------------------------------------------------
+# 4. Reference Model Learnability & Exploration Monitoring (Qwen3-1.7B-Base)
+# ---------------------------------------------------------------------------
+reference_model_monitoring:
+  backbone: "Qwen3-1.7B-Base"
+  target_conditional_nll_band: [0.25, 1.50]   # Avoid memorized boilerplate (<0.20) & noisy out-of-distribution (>2.0)
+  track_token_policy_entropy: true
+  high_entropy_bifurcation_threshold_nats: 1.0
+
+# ---------------------------------------------------------------------------
+# 5. Human Audit Sign-Off Requirement
+# ---------------------------------------------------------------------------
+human_audit:
+  packet_markdown: "corpus_v1/outputs/backflow_audit_v1/human_audit_v1.md"
+  packet_jsonl: "corpus_v1/outputs/backflow_audit_v1/human_audit_samples.jsonl"
+  quarantine_manifest: "corpus_v1/outputs/backflow_audit_v1/quarantined_eval_items.json"
+  clean_scoring_allowlist: "corpus_v1/outputs/backflow_audit_v1/clean_scoring_eval_sets.json"
+  require_human_signoff_before_200m_scale: true
