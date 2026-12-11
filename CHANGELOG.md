@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 15:30:46+08:00] 新增严格单变量实验台账与区分规范 (experiment_registry.yaml + experiment_ledger.md)
+
+建立不可变 exp_id 与分组隔离机制（GRP-A-50M / GRP-B-720K / GRP-C-DAPO），强制单父实验单改动变量与 MATH-500 L1-L3 vs L4-L5 分层报数；登记正在 GPU 2 运行的 EXP-720K-06 (Backflow-20R10E-v3-Hard) 与下一轮难题导向对照 EXP-720K-07 (HardEdge)。
+
+- **Changed files:**
+  - `M` `README.md`
+  - `A` `configs/experiment_registry.yaml`
+  - `A` `docs/experiment_ledger.md`
+
 ## [2026-12-11 15:26:15+08:00] 落地 Clean v2/v3 零瑕疵清洗、答案/结构污染专项抽样与 720K 纯洁 MATH-500 481 实测归档
 
 1. 新增 corpus_v1/build_clean_v2_and_pilot_inputs.py 与 corpus_v1/audit_answer_structural_hq.py：完成解答侧 MATH-500 13-gram 碰撞核查（同终值泄露 0 条）与全池结构污染扫描，导出 answer_structural_hq_spotcheck.md。

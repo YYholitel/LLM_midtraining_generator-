@@ -9,6 +9,7 @@ LLM_midtraining_generator-/
 ├── configs/
 │   ├── models.yaml               # Primary student base model registry (Qwen3-1.7B/4B-Base)
 │   ├── external_references.yaml  # External reference models & B4 open math corpora candidates
+│   ├── experiment_registry.yaml  # Immutable exp_id registry & strict single-variable control rules
 │   └── exp_config_v1.yaml        # Frozen verifier & experiment settings
 ├── menv_v2/                      # Parameterized math generators & frozen SymPy verifier_v1.0
 ├── sources/                      # Cross-domain Reasoning Core adapters (Graph / Automaton, 500 holdout)

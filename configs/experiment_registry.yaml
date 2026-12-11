@@ -1,0 +1,230 @@
+# Experiment Registry & Strict Controlled-Variable Separation Standard
+# Rule: Every run MUST have a unique immutable `exp_id`, explicit `comparison_group`,
+# `parent_exp`, `single_variable_changed`, frozen `eval_protocol`, and isolated artifact path.
+# NEVER compare runs across different `comparison_group` blocks in the same main table.
+
+schema_version: "1.0"
+updated_at_beijing: "2026-12-11 15:30:00+08:00"
+primary_base_model: "Qwen3-1.7B-Base"
+
+separation_rules:
+  - "R1_ONE_VARIABLE_PER_EXP: Every new experiment must name exactly one parent_exp and one single_variable_changed."
+  - "R2_GROUP_ISOLATION: 50M runs, 720K micro-pilots, and DAPO RL runs live in strictly separate comparison groups."
+  - "R3_ZERO_CONTAMINATION_SCORING: Any arm touching external data MUST be scored on Pure-MATH500-481 (excluding the 19 non-numina:math touched items) in addition to locked holdouts."
+  - "R4_IMMUTABLE_PATHS: Each exp_id writes to its own isolated directory on lihy; never overwrite prior checkpoints or eval JSONs."
+  - "R5_DIFFICULTY_STRATIFICATION: Every MATH-500 evaluation MUST log Level 1-3 vs Level 4-5 separately so easy-bias dilution is immediately visible."
+
+comparison_groups:
+  GRP-A-50M:
+    name: "50M Equal-Token Mid-Training Main Runs (seq_len=4096)"
+    budget_tokens: 50000000
+    seq_len: 4096
+    eval_sets: ["MATH-500 (500)", "math_holdout_241", "rc_holdout_500", "mc1_120_2048"]
+
+  GRP-B-720K:
+    name: "720K Byte-Matched Micro-Pilot Ablations (66 steps, seq_len=1024, identical Replay=154.8K + Symbolic=180.0K)"
+    budget_tokens: 720000
+    optimizer_steps: 66
+    seq_len: 1024
+    grad_accum: 12
+    seed: 42
+    shared_replay_tokens: 154800
+    shared_symbolic_tokens: 180000
+    math_budget_tokens: 385200
+    eval_sets: ["ArmA-100 (ID, 1024 tok)", "Pure-MATH500-481 (OOD zero-contamination, 2048 tok)"]
+
+  GRP-C-DAPO:
+    name: "Downstream DAPO RLVR Runs (Same Rollout Token Budget)"
+    eval_sets: ["MATH-500 (500)", "Pure-MATH500-481", "math_holdout_241", "rc_holdout_500"]
+
+experiments:
+  # ==========================================================================
+  # GROUP A: 50M Mid-Training Main Runs
+  # ==========================================================================
+  - exp_id: "EXP-50M-00"
+    name: "B0 (Qwen3-1.7B-Base)"
+    comparison_group: "GRP-A-50M"
+    parent_exp: null
+    single_variable_changed: "Base reference checkpoint (0 mid-training tokens)"
+    data_version: "none"
+    remote_dir: "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base"
+    status: "COMPLETED"
+    metrics:
+      math500_500_pct: 47.00
+      math_holdout_241_pct: 52.70
+      rc_holdout_500_pct: 21.20
+      mc1_120_pass1_pct: 40.83
+
+  - exp_id: "EXP-50M-01"
+    name: "B2 @ 50M (Native Unpruned)"
+    comparison_group: "GRP-A-50M"
+    parent_exp: "EXP-50M-00"
+    single_variable_changed: "50M native self-generated math + symbolic + replay (no pruning, no pseudo-env)"
+    data_version: "stage2_b2_native_50m"
+    remote_dir: "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/runs/single3090-v1/B2"
+    status: "COMPLETED"
+    metrics:
+      math500_500_pct: 65.40
+      math_holdout_241_pct: 64.32
+      rc_holdout_500_pct: 22.20
+      mc1_120_pass1_pct: 66.67
+
+  - exp_id: "EXP-50M-02"
+    name: "Ours-Raw @ 50M"
+    comparison_group: "GRP-A-50M"
+    parent_exp: "EXP-50M-01"
+    single_variable_changed: "5-branch synthetic mix (with legacy static branch_env/decomp + 682 templates)"
+    data_version: "stage2_ours_raw_50m"
+    remote_dir: "/data/lihy/tmp/stage1-final-arm-a-ours50-rerun"
+    status: "COMPLETED"
+    metrics:
+      math500_500_pct: 61.80
+      math_holdout_241_pct: 64.32
+      rc_holdout_500_pct: 24.00
+      mc1_120_pass1_pct: 60.83
+
+  - exp_id: "EXP-50M-03"
+    name: "Ours-EnvFixed @ 50M"
+    comparison_group: "GRP-A-50M"
+    parent_exp: "EXP-50M-02"
+    single_variable_changed: "Fixed env observation loss mask spans (same legacy 682-template trajectories)"
+    data_version: "stage2_ours_envfixed_50m"
+    remote_dir: "/data/lihy/tmp/stage2-ours-envfixed-50m"
+    status: "COMPLETED"
+    metrics:
+      math500_500_pct: 62.40
+      math_holdout_241_pct: 65.98
+      rc_holdout_500_pct: 23.40
+      mc1_120_pass1_pct: 48.33
+
+  # ==========================================================================
+  # GROUP B: 720K Byte-Matched Micro-Pilot Ablations (Strict Control)
+  # ==========================================================================
+  - exp_id: "EXP-720K-00"
+    name: "B0 (Base Reference on 720K Panels)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: null
+    single_variable_changed: "Zero-step base model evaluated with identical ArmA-100 & Pure-MATH500-481 graders"
+    data_version: "none"
+    remote_dir: "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 40
+      arma_construction_25: 10
+      pure_math500_481_pct: 57.59
+      pure_math500_L1_L3_pct: 75.55
+      pure_math500_L4_pct: 54.10
+      pure_math500_L5_pct: 29.23
+      pure_math500_fenced: 37
+
+  - exp_id: "EXP-720K-01"
+    name: "Ours-Raw-3 (720K)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-00"
+    single_variable_changed: "Unfiltered legacy Ours math (with pseudo-env fences) + 3-stage Replay"
+    data_version: "legacy_ours_raw"
+    remote_dir: "/data/lihy/tmp/stage2-curation-minipilot/runs/Ours-Raw-3"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 41
+      arma_construction_25: 5
+      arma_fenced: 10
+
+  - exp_id: "EXP-720K-02"
+    name: "Ours-Curated-3 (720K)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-01"
+    single_variable_changed: "Stripped tool fences, SymPy shells, CJK, loops & <=640 tok cap"
+    data_version: "ours_curated_v1"
+    remote_dir: "/data/lihy/tmp/stage2-curation-minipilot/runs/Ours-Curated-3"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 52
+      arma_construction_25: 8
+      arma_fenced: 0
+
+  - exp_id: "EXP-720K-03"
+    name: "B2-Clean-3 (720K Anchor Baseline)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-02"
+    single_variable_changed: "Replaced curated Ours math with 100% clean B2 internal math (same 100 mother problems)"
+    data_version: "b2_clean_v1"
+    remote_dir: "/data/lihy/tmp/stage2-curation-minipilot/runs/B2-Clean-3"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 54
+      arma_construction_25: 8
+      arma_fenced: 0
+      pure_math500_481_pct: 58.21
+      pure_math500_L1_L3_pct: 77.29
+      pure_math500_L4_pct: 54.92
+      pure_math500_L5_pct: 27.69
+      pure_math500_fenced: 2
+
+  - exp_id: "EXP-720K-04"
+    name: "B2-Short-3 (720K)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-03"
+    single_variable_changed: "Capped B2-Clean math solutions to <=512 tokens"
+    data_version: "b2_short_512"
+    remote_dir: "/data/lihy/tmp/stage2-b2-refine-minipilot/runs/B2-Short-3"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 55
+      arma_construction_25: 11
+      arma_fenced: 0
+
+  - exp_id: "EXP-720K-05"
+    name: "Backflow-20R10E-v2 (Compact Mixed External)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-03"
+    single_variable_changed: "Replaced 1/3 math budget (128.4K tok) with Clean External v2 compact (<=960 tok, excl. numina:math & synthetic_math, incl. MCQ/orca/k12)"
+    data_version: "backflow_clean_v2_compact"
+    remote_dir: "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v2"
+    status: "COMPLETED"
+    metrics:
+      arma_100: 50
+      arma_construction_25: 10
+      arma_fenced: 0
+      pure_math500_481_pct: 57.80
+      pure_math500_L1_L3_pct: 80.35
+      pure_math500_L4_pct: 49.18
+      pure_math500_L5_pct: 26.15
+      pure_math500_fenced: 1
+    finding: "Boosted OOD L1-L3 by +3.06 pp over B2-Clean-3 and ArmA construction 8->10, but easy MCQ/orca_math diluted L4-L5."
+
+  - exp_id: "EXP-720K-06"
+    name: "Backflow-20R10E-v3-Hard (Zero-Defect Competition External)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-05"
+    single_variable_changed: "Upgraded external 1/3 slice to Clean v3-Hard (0 MCQ, 0 fences/HTML/CJK, excl. orca_math & gsm8k, competition olympiads/AoPS/AMC free-response only)"
+    data_version: "backflow_clean_v3_hard"
+    remote_dir: "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v3-Hard"
+    status: "RUNNING_ON_LIHY_GPU2"
+    hypothesis: "Eliminating easy MCQ/orca_math dilution should retain L1-L3 OOD gains while recovering or surpassing B2-Clean-3 on L4-L5."
+
+  - exp_id: "EXP-720K-07"
+    name: "Backflow-20R10E-v3-HardEdge (Hard-Edge Internal + Hard External)"
+    comparison_group: "GRP-B-720K"
+    parent_exp: "EXP-720K-06"
+    single_variable_changed: "Filter internal 2/3 reasoning backflow to Hard-Edge only (high NLL [0.30, 0.90] / low pass-rate / 2-turn repaired trajectories, dropping already-memorized NLL<0.15 easy traces)"
+    data_version: "backflow_clean_v3_hard_edge"
+    remote_dir: "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v3-HardEdge"
+    status: "PLANNED"
+    hypothesis: "Directly tests whether Hard-Edge internal backflow raises L4-L5 performance itself rather than reinforcing memorized L1-L3 patterns."
+
+  # ==========================================================================
+  # GROUP C: Downstream DAPO RLVR Runs
+  # ==========================================================================
+  - exp_id: "EXP-DAPO-01"
+    name: "B2 @ 50M + DAPO @ 150 steps"
+    comparison_group: "GRP-C-DAPO"
+    parent_exp: "EXP-50M-01"
+    single_variable_changed: "150 valid DAPO RLVR updates on top of B2 @ 50M"
+    data_version: "dapo_b2_150"
+    remote_dir: "/data/lihy/tmp/stage2d-1204-dapo-3090"
+    status: "COMPLETED"
+    metrics:
+      math500_500_pct: 67.00
+      math_holdout_241_pct: 92.95
+      rc_holdout_500_pct: 35.80
