@@ -1,0 +1,62 @@
+{
+  "external_v2_input": 13913,
+  "external_v3_kept": 7643,
+  "external_v3_survival_rate": 0.5493,
+  "external_v3_drops": {
+    "mcq_options_in_prompt": 2970,
+    "missing_boxed_in_solution": 333,
+    "mcq_letter_boxed": 1018,
+    "html_bbcode_or_url": 340,
+    "many_boxed_gt2_in_solution": 1381,
+    "code_or_tool_fence": 71,
+    "cjk_or_fullwidth": 107,
+    "multi_solution_blog_dump": 21,
+    "broken_nested_latex_boxed": 29
+  },
+  "external_v3_kept_by_subsource": {
+    "numina:amc_aime": 234,
+    "numina:aops_forum": 235,
+    "numina:cn_k12": 1616,
+    "numina:gsm8k": 190,
+    "numina:olympiads": 1685,
+    "numina:orca_math": 2184,
+    "numina:synthetic_amc": 98,
+    "openr1:amc_aime": 8,
+    "openr1:aops_forum": 101,
+    "openr1:cn_contest": 133,
+    "openr1:inequalities": 11,
+    "openr1:number_theory": 10,
+    "openr1:olympiads": 1130,
+    "openr1:olympiads_ref": 8
+  },
+  "reasoning_v2_input": 5506,
+  "reasoning_v3_kept": 5254,
+  "reasoning_v3_survival_rate": 0.9542,
+  "reasoning_v3_drops": {
+    "code_or_tool_fence": 136,
+    "html_bbcode_or_url": 2,
+    "missing_boxed_in_solution": 97,
+    "many_boxed_gt2_in_solution": 16,
+    "multi_solution_blog_dump": 1
+  },
+  "reasoning_v3_kept_by_subsource": {
+    "dapo_b2_online": 43,
+    "multidomain_finite_automaton_execution": 49,
+    "multidomain_graph_pathfinding": 134,
+    "real3000_auto_cue": 1761,
+    "real3000_raw": 1418,
+    "real3000_structured_cue": 1305,
+    "repaired_2turn_724": 544
+  },
+  "hard_pilot_slice_count": 2247,
+  "hard_pilot_total_tokens": 1506226,
+  "hard_pilot_subsource_dist": {
+    "numina:olympiads": 1222,
+    "numina:cn_k12": 575,
+    "numina:amc_aime": 206,
+    "numina:aops_forum": 126,
+    "numina:synthetic_amc": 98,
+    "openr1:olympiads": 19,
+    "openr1:cn_contest": 1
+  }
+}

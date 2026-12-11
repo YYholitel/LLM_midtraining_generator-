@@ -1,0 +1,116 @@
+{
+  "B0": {
+    "model": "B0",
+    "checkpoint": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base",
+    "total": 481,
+    "correct": 277,
+    "accuracy_pct": 57.59,
+    "truncated": 34,
+    "fenced": 37,
+    "mean_gen_tokens": 630.2,
+    "by_level": {
+      "1": {
+        "correct": 32,
+        "total": 40,
+        "acc_pct": 80.0
+      },
+      "2": {
+        "correct": 69,
+        "total": 88,
+        "acc_pct": 78.41
+      },
+      "3": {
+        "correct": 72,
+        "total": 101,
+        "acc_pct": 71.29
+      },
+      "4": {
+        "correct": 66,
+        "total": 122,
+        "acc_pct": 54.1
+      },
+      "5": {
+        "correct": 38,
+        "total": 130,
+        "acc_pct": 29.23
+      }
+    },
+    "elapsed_sec": 341.5
+  },
+  "B2-Clean-3": {
+    "model": "B2-Clean-3",
+    "checkpoint": "/data/lihy/tmp/stage2-curation-minipilot/runs/B2-Clean-3/midtrain/training_checkpoints/step-00000066-tokens-000000720000",
+    "total": 481,
+    "correct": 280,
+    "accuracy_pct": 58.21,
+    "truncated": 21,
+    "fenced": 2,
+    "mean_gen_tokens": 596.3,
+    "by_level": {
+      "1": {
+        "correct": 35,
+        "total": 40,
+        "acc_pct": 87.5
+      },
+      "2": {
+        "correct": 69,
+        "total": 88,
+        "acc_pct": 78.41
+      },
+      "3": {
+        "correct": 73,
+        "total": 101,
+        "acc_pct": 72.28
+      },
+      "4": {
+        "correct": 67,
+        "total": 122,
+        "acc_pct": 54.92
+      },
+      "5": {
+        "correct": 36,
+        "total": 130,
+        "acc_pct": 27.69
+      }
+    },
+    "elapsed_sec": 312.1
+  },
+  "Backflow-20R10E-v2": {
+    "model": "Backflow-20R10E-v2",
+    "checkpoint": "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v2/midtrain/training_checkpoints/step-00000066-tokens-000000720000",
+    "total": 481,
+    "correct": 278,
+    "accuracy_pct": 57.8,
+    "truncated": 22,
+    "fenced": 1,
+    "mean_gen_tokens": 593.1,
+    "by_level": {
+      "1": {
+        "correct": 36,
+        "total": 40,
+        "acc_pct": 90.0
+      },
+      "2": {
+        "correct": 72,
+        "total": 88,
+        "acc_pct": 81.82
+      },
+      "3": {
+        "correct": 76,
+        "total": 101,
+        "acc_pct": 75.25
+      },
+      "4": {
+        "correct": 60,
+        "total": 122,
+        "acc_pct": 49.18
+      },
+      "5": {
+        "correct": 34,
+        "total": 130,
+        "acc_pct": 26.15
+      }
+    },
+    "elapsed_sec": 422.8
+  }
+}

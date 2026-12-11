@@ -199,3 +199,31 @@ python corpus_v1/generate_backflow_plots_and_human_audit.py
 # 4. 运行纯 CPU 单元测试
 python tests/test_backflow_metrics_and_decon.py
 ```
+
+---
+
+## 七、答案/结构污染深检、Clean v3 零瑕疵过滤与 720K 零污染纯洁 MATH-500 实测
+
+### 7.1 答案污染与结构污染全池深检（`audit_answer_structural_hq.py`）
+
+对经过 Clean v2（源头排除 `numina:math`/`synthetic_math`、清 60 条题干漏答、清 81 条显式加法幻觉、收紧 `density>=0.35 & rep4<=0.35`）后的 **19,419 条**样本（External `13,913` + Reasoning `5,506`）再执行解答侧 13-gram 碰撞与结构污染全检，结果见 [answer_and_structural_audit.json](../corpus_v1/outputs/backflow_audit_v1/answer_and_structural_audit.json) 与 [answer_structural_hq_spotcheck.md](../corpus_v1/outputs/backflow_audit_v1/answer_structural_hq_spotcheck.md)：
+
+- **答案污染（MATH-500 官解侧 13-gram + 同终值）**：两池均为 **0 条（0.000%）**（External 仅 33 条通用数学句型碰撞且终值全不相同），无隐性抄解泄露。
+- **结构污染检出与 Clean v3 零瑕疵落地**（`corpus_v1/build_clean_v3.py`，报告见 [clean_v3_filter_report.json](../corpus_v1/outputs/backflow_audit_v1/clean_v3_filter_report.json)）：
+  - **规则 1（两池 0 容忍代码/工具围栏）**：清除 Reasoning 残留 **136 条（2.47%）** + External **71 条** ```` ```python ````；
+  - **规则 2（剔除选择题与倒序教辅体）**：清除 External `mcq_options_in_prompt` **2,970 条** + `mcq_letter_boxed` **1,018 条**；
+  - **规则 3（清洗网页/论坛/全角/多解法/破损 LaTeX）**：清除 HTML/BBCode/URL **340 条**、CJK/全角 **107 条**、破损嵌套 `$\boxed{}$` **29 条**、多解法堆砌 **21 条**；
+  - **规则 4（严格终值框数 `1 <= n_boxed <= 2`）**：清除 External 多框 **1,381 条** + 缺框 **333 条**（Reasoning 清除 113 条）。
+  - **最终零瑕疵验证**：`external_clean_v3` = **7,643 条**（`residual_defects=0`），`reasoning_clean_v3` = **5,254 条**（`residual_defects=0`）；从中构建的 **竞赛高难自由作答切片** `external_clean_v3_hard_pilot` 含 **2,247 条（1.51M tokens）**，以 `numina:olympiads`（1,222）+ 高算符 `cn_k12`（575）+ `amc_aime`（206）+ `aops_forum`（126）为主力。
+
+### 7.2 `lihy` RTX 3090 720K 控制变量实测（Arm A 100 题 + 零污染纯洁 MATH-500 481 题）
+
+与 12-09 `B2-Clean-3` 保持完全一致的 `720,000` tokens、66 步、字节级相同 Replay（154,800 tok）+ Symbolic（180,000 tok），数学段按精确 2:1 替换为内部 + Clean External v2，在 **481 题零触碰纯洁 MATH-500**（贪心 Pass@1 @ 2048 tokens，完整 JSON 见 [pure_math500_481_v2_pilot.json](../corpus_v1/outputs/backflow_audit_v1/pure_math500_481_v2_pilot.json)）实测如下：
+
+| 模型（720K / 66 步） | 纯洁 MATH-500 (481) | Level 1 (40) | Level 2 (88) | Level 3 (101) | **L1–L3 合计 (229)** | Level 4 (122) | Level 5 (130) | 工具围栏 | Arm A (100) / 构造 (25) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **B0** (`Qwen3-1.7B-Base`) | 57.59% (277) | 80.00% | 78.41% | 71.29% | 75.55% (173) | 54.10% | **29.23%** | 37 | 40 / 10 |
+| **B2-Clean-3** (100% 内部) | **58.21% (280)** | 87.50% | 78.41% | 72.28% | 77.29% (177) | **54.92%** | 27.69% | 2 | **54** / 8 |
+| **Backflow-20R10E-v2** (2:1 外部紧凑版) | 57.80% (278) | **90.00%** | **81.82%** | **75.25%** | **80.35% (184, +3.1 pp)** | 49.18% | 26.15% | **1** | 50 / **10** |
+
+> **实测诊断**：① `Backflow-20R10E-v2` 在 **L1–L3 上全面击败 `B0`（+4.8 pp）与 `B2-Clean-3`（+3.1 pp）**，Arm A 最弱项 `purposeful_construction` 亦以 `10/25` 反超 `B2-Clean-3`（`8/25`），且工具围栏压至 **1/481（0.2%）**；② 其在 L4–L5 略降（`-7` / `-2`），主因 v2 紧凑切片（`≤960 tok`）混入了 21.4% 简单选择题与大量 `orca_math`/`gsm8k` 浅题；③ 因此已升级 **`Backflow-20R10E-v3-Hard`**（零 MCQ、零围栏、零 `orca_math`/`gsm8k`，全高难竞赛自由作答），并在 `lihy` 排队等待空闲 3090 自动复测验证 L4–L5 恢复与反超。

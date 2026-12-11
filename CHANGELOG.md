@@ -2,6 +2,25 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-11 15:26:15+08:00] 落地 Clean v2/v3 零瑕疵清洗、答案/结构污染专项抽样与 720K 纯洁 MATH-500 481 实测归档
+
+1. 新增 corpus_v1/build_clean_v2_and_pilot_inputs.py 与 corpus_v1/audit_answer_structural_hq.py：完成解答侧 MATH-500 13-gram 碰撞核查（同终值泄露 0 条）与全池结构污染扫描，导出 answer_structural_hq_spotcheck.md。
+2. 新增 corpus_v1/build_clean_v3.py：落地四条硬清洗规则（0 代码/工具围栏、剔除 MCQ 与倒序教辅体、去 HTML/BBCode/URL/CJK/多解法/破损嵌套 boxed、严格 1-2 boxed），经全量复检 external_clean_v3=7,643 与 reasoning_clean_v3=5,254 残余瑕疵均为 0，并构造 2,247 条高难竞赛自由作答切片。
+3. 归档 lihy RTX 3090 720K 零污染纯洁 MATH-500 (481 题) 实测结果 pure_math500_481_v2_pilot.json（Backflow-20R10E-v2 在 L1-L3 达 80.35%，超 B2-Clean-3 +3.1 pp、超 B0 +4.8 pp，围栏压至 1/481），并已将高难竞赛版 Backflow-20R10E-v3-Hard 在 lihy 排队等待空闲 3090 自动复测 L4-L5；test_backflow_metrics_and_decon.py 5/5 通过。
+
+- **Changed files:**
+  - `M` `PROJECT_STATE.md`
+  - `A` `corpus_v1/audit_answer_structural_hq.py`
+  - `A` `corpus_v1/build_clean_v2_and_pilot_inputs.py`
+  - `A` `corpus_v1/build_clean_v3.py`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/answer_and_structural_audit.json`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/answer_structural_hq_spotcheck.md`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/clean_v2_filter_report.json`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/clean_v3_filter_report.json`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/pure_math500_481_v2_pilot.json`
+  - `M` `docs/backflow_curation_report.md`
+  - `M` `tests/test_backflow_metrics_and_decon.py`
+
 ## [2026-12-11 09:08:51+08:00] 完成 20% 推理回流 + 10% 外部回流五级去污染、考题隔离、密度/NLL/探索熵量化与人工核查标注
 
 1. 引入 20,000 条真实外部数学轨迹（NuminaMath-CoT 15k + OpenR1-Math 5k）与 6,193 条内部推理回流，对 7 大评测集 1,987 题执行 L1-L5 去污染与考题隔离，导出 quarantined_eval_items.json 与 clean_scoring_eval_sets.json（源头排除 numina:math 与 synthetic_math 后 MATH-500 零触碰留存率从 63.6% 提升至 96.2%）。

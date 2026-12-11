@@ -99,12 +99,38 @@ def test_5level_decon_and_eval_quarantine() -> None:
     assert bm["clean_scoring_eval_ids"] == ["m500_3"], bm
 
 
+def test_clean_v2_and_v3_filters() -> None:
+    from corpus_v1.build_clean_v2_and_pilot_inputs import (
+        has_blatant_addition_error,
+        has_prompt_answer_leak,
+    )
+    from corpus_v1.build_clean_v3 import filter_record_v3
+
+    # v2 prompt answer leak & GPT-4 sum hallucination checks
+    assert has_prompt_answer_leak("How many 0's? The answer is 9 zeros.")[0] is True
+    assert has_prompt_answer_leak("Find the value of x such that x^2 = 9.")[0] is False
+    assert has_blatant_addition_error("Total: 3600 + 8400 + 31200 + 4300 + 2700 + 7200 + 15500 = 72000 votes")[0] is True
+    assert has_blatant_addition_error("Total: 3600 + 8400 + 31200 + 4300 + 2700 + 7200 + 15500 = 72900 votes")[0] is False
+
+    # v3 structural & boxed rules
+    assert filter_record_v3({"prompt": "Solve x+1=2", "solution": "```python\nprint(1)\n```\n\\boxed{1}"}, True)[1] == "code_or_tool_fence"
+    assert filter_record_v3({"prompt": "Find x:\nA: 1\nB: 2", "solution": "x=1, \\boxed{1}"}, True)[1] == "mcq_options_in_prompt"
+    assert filter_record_v3({"prompt": "Solve<br/>x=1", "solution": "\\boxed{1}"}, True)[1] == "html_bbcode_or_url"
+    assert filter_record_v3({"prompt": "Solve x=1", "solution": "\\boxed{1} \\boxed{2} \\boxed{3}"}, True)[1] == "many_boxed_gt2_in_solution"
+    ok, reason, cleaned = filter_record_v3(
+        {"prompt": "Find $x$ such that $2x + 3 = 11$.\n*Proposed by Test*", "solution": "We get $2x=8$, so $x=\\boxed{4}$."},
+        is_external=True,
+    )
+    assert ok and reason == "kept" and "Proposed by" not in cleaned["prompt"]
+
+
 def main() -> int:
     test_gini_and_entropy()
     test_reasoning_density_ordering()
     test_vendi_score_distinguishes_diverse_vs_templated()
     test_5level_decon_and_eval_quarantine()
-    print("[ALL PASS] test_backflow_metrics_and_decon.py (4/4 tests passed)")
+    test_clean_v2_and_v3_filters()
+    print("[ALL PASS] test_backflow_metrics_and_decon.py (5/5 tests passed)")
     return 0
 
 
