@@ -1,0 +1,38 @@
+{
+  "Backflow-20R10E-v3-Hard": {
+    "model": "Backflow-20R10E-v3-Hard",
+    "total": 481,
+    "correct": 278,
+    "accuracy_pct": 57.8,
+    "truncated": 19,
+    "fenced": 1,
+    "mean_gen_tokens": 582.8,
+    "by_level": {
+      "1": {
+        "correct": 35,
+        "total": 40,
+        "acc_pct": 87.5
+      },
+      "2": {
+        "correct": 70,
+        "total": 88,
+        "acc_pct": 79.55
+      },
+      "3": {
+        "correct": 73,
+        "total": 101,
+        "acc_pct": 72.28
+      },
+      "4": {
+        "correct": 67,
+        "total": 122,
+        "acc_pct": 54.92
+      },
+      "5": {
+        "correct": 33,
+        "total": 130,
+        "acc_pct": 25.38
+      }
+    }
+  }
+}

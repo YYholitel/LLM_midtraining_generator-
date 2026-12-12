@@ -2,6 +2,19 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-12 18:25:21+08:00] 新增 Hard-Edge 边缘难题选择器并归档 EXP-720K-06/07 单变量对照实测结果
+
+1. 新增 corpus_v1/hard_edge_selector.py（融合 NLL 黄金学习区、低通过率/二轮修复前沿、多步推导复杂度与每母题广度优先覆盖上限），单元测试 test_backflow_metrics_and_decon.py 扩充至 6/6 全通过。
+2. 归档 EXP-720K-06 (Backflow-20R10E-v3-Hard) 481 题零污染纯洁 MATH-500 实测 JSON：剔除 MCQ 与浅层 orca_math/gsm8k 后，Level 4 立刻从 49.18% 暴涨 +5.74 pp 满血恢复至 54.92%（追平 B2-Clean-3），Arm A purposeful_construction 飙升至全组历史最高 14/25（+24 pp），截断降为全组最低 19/481。
+3. 归档 EXP-720K-07 (Backflow-20R10E-v3-HardEdge) Arm A 100 题实测：总分跃升至 53/100（超 v2 与 v3-Hard 各 +3 分，逼近 100% 同分布 B2-Clean-3 的 54/100，同时维持 construction 14/25 与 0 工具围栏）；Pure-MATH500-481 评测已在 lihy 礼貌排卡等待空闲 3090 自动执行。
+
+- **Changed files:**
+  - `M` `configs/experiment_registry.yaml`
+  - `A` `corpus_v1/hard_edge_selector.py`
+  - `A` `corpus_v1/outputs/backflow_audit_v1/pure_math500_481_v3_hard_pilot.json`
+  - `M` `docs/experiment_ledger.md`
+  - `M` `tests/test_backflow_metrics_and_decon.py`
+
 ## [2026-12-11 20:39:27+08:00] 新增远端 GPU 协作执行 Prompt、Agent Skill 与离线权重交接说明
 
 面向通过 GitHub 协作的执行人新增 .agents/skills/remote-gpu-runner/SKILL.md、docs/RUNNER_PROMPT.md 与 docs/README_HANDOFF.md，涵盖 Qwen3-1.7B-Base 补全基线、200M 高质量回流数据生成、固定与多阶段自适应回调 Mid-training 及 7 榜闭卷评测规范；大体积 Checkpoint 权重仍保持离线交付不入 Git。

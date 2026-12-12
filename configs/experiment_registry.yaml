@@ -200,18 +200,35 @@ experiments:
     single_variable_changed: "Upgraded external 1/3 slice to Clean v3-Hard (0 MCQ, 0 fences/HTML/CJK, excl. orca_math & gsm8k, competition olympiads/AoPS/AMC free-response only)"
     data_version: "backflow_clean_v3_hard"
     remote_dir: "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v3-Hard"
-    status: "RUNNING_ON_LIHY_GPU2"
-    hypothesis: "Eliminating easy MCQ/orca_math dilution should retain L1-L3 OOD gains while recovering or surpassing B2-Clean-3 on L4-L5."
+    status: "COMPLETED"
+    metrics:
+      arma_100: 50
+      arma_construction_25: 14
+      arma_fenced: 0
+      pure_math500_481_pct: 57.80
+      pure_math500_L1_L3_pct: 77.73
+      pure_math500_L4_pct: 54.92
+      pure_math500_L5_pct: 25.38
+      pure_math500_truncated: 19
+      pure_math500_fenced: 1
+    finding: "Confirmed hypothesis: removing easy MCQ/orca_math recovered L4 by +5.74 pp (49.18%->54.92%, matching B2-Clean-3) and lifted ArmA purposeful_construction to an all-time high 14/25 (+24 pp over B2-Clean-3). L5 remains bottlenecked by seq_len=1024 cutting off Long-CoT OpenR1 (P50=3732 tok)."
 
   - exp_id: "EXP-720K-07"
     name: "Backflow-20R10E-v3-HardEdge (Hard-Edge Internal + Hard External)"
     comparison_group: "GRP-B-720K"
     parent_exp: "EXP-720K-06"
-    single_variable_changed: "Filter internal 2/3 reasoning backflow to Hard-Edge only (high NLL [0.30, 0.90] / low pass-rate / 2-turn repaired trajectories, dropping already-memorized NLL<0.15 easy traces)"
+    single_variable_changed: "Filter internal 2/3 reasoning backflow via hard_edge_selector.py (top structural/LaTeX/constraint complexity derivations per mother problem, identical 194 external v3-Hard docs)"
     data_version: "backflow_clean_v3_hard_edge"
     remote_dir: "/data/lihy/tmp/stage2-backflow-20r10e-pilot-1211/runs/Backflow-20R10E-v3-HardEdge"
-    status: "PLANNED"
-    hypothesis: "Directly tests whether Hard-Edge internal backflow raises L4-L5 performance itself rather than reinforcing memorized L1-L3 patterns."
+    status: "ARM_A_DONE_MATH500_QUEUED"
+    metrics:
+      arma_100: 53
+      arma_modeling_25: 7
+      arma_pattern_sub_25: 14
+      arma_equiv_transform_25: 18
+      arma_construction_25: 14
+      arma_fenced: 0
+    finding: "Hard-Edge internal selection jumped ArmA total from 50/100 -> 53/100 (+3 over both v2 & v3-Hard, nearly matching 100%-ID B2-Clean-3 54/100 despite giving 1/3 math budget to OOD external) while holding all-time high purposeful_construction 14/25 (+24 pp over B2-Clean-3) and 0 tool fences. Pure-MATH500-481 eval queued on lihy."
 
   # ==========================================================================
   # GROUP C: Downstream DAPO RLVR Runs

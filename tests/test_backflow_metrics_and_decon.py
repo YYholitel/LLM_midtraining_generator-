@@ -124,13 +124,50 @@ def test_clean_v2_and_v3_filters() -> None:
     assert ok and reason == "kept" and "Proposed by" not in cleaned["prompt"]
 
 
+def test_hard_edge_selector_prioritizes_frontier_and_preserves_diversity() -> None:
+    from corpus_v1.hard_edge_selector import score_hard_edge_trajectory, select_hard_edge_budget
+
+    memorized_easy = {
+        "doc_id": "easy_1",
+        "template_hash": "th_easy",
+        "total_tokens": 200,
+        "solution": "2 + 2 = 4. \\boxed{4}",
+        "metrics": {"solution_tokens": 120, "latex_ops_count": 1, "composite_reasoning_density": 0.55, "ngram4_repetition_ratio": 0.05},
+        "ref_mean_nll": 0.06,
+        "ref_high_entropy_frac": 0.03,
+        "problem_pass_rate": 1.0,
+    }
+    hard_frontier = {
+        "doc_id": "hard_1",
+        "template_hash": "th_hard",
+        "total_tokens": 500,
+        "solution": "Case 1: Check domain constraint and eliminate extraneous root via substitution and induction. \\boxed{7}",
+        "metrics": {"solution_tokens": 480, "latex_ops_count": 24, "composite_reasoning_density": 0.78, "ngram4_repetition_ratio": 0.06},
+        "ref_mean_nll": 0.58,
+        "ref_high_entropy_frac": 0.21,
+        "problem_pass_rate": 0.20,
+        "sub_source": "repaired_2turn_724",
+    }
+    s_easy = score_hard_edge_trajectory(memorized_easy)["hard_edge_score"]
+    s_hard = score_hard_edge_trajectory(hard_frontier)["hard_edge_score"]
+    assert s_hard > s_easy + 0.35, (s_hard, s_easy)
+
+    # Diversity check: breadth-first must pick 1 per unique template before 2nd copy of th_hard
+    hard_dup = {**hard_frontier, "doc_id": "hard_2"}
+    hard_other = {**hard_frontier, "doc_id": "hard_3", "template_hash": "th_hard_2", "ref_mean_nll": 0.48}
+    sel, rep = select_hard_edge_budget([memorized_easy, hard_frontier, hard_dup, hard_other], target_tokens=1000, max_per_template=2)
+    assert [x["doc_id"] for x in sel] == ["hard_1", "hard_3"], sel
+    assert rep["unique_templates_covered"] == 2 and rep["max_per_template_achieved"] == 1
+
+
 def main() -> int:
     test_gini_and_entropy()
     test_reasoning_density_ordering()
     test_vendi_score_distinguishes_diverse_vs_templated()
     test_5level_decon_and_eval_quarantine()
     test_clean_v2_and_v3_filters()
-    print("[ALL PASS] test_backflow_metrics_and_decon.py (5/5 tests passed)")
+    test_hard_edge_selector_prioritizes_frontier_and_preserves_diversity()
+    print("[ALL PASS] test_backflow_metrics_and_decon.py (6/6 tests passed)")
     return 0
 
 
