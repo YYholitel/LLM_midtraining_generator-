@@ -1,0 +1,14 @@
+{
+  "tokens": 22029157,
+  "domains": {
+    "counting": 5879526,
+    "optimization": 9387894,
+    "geometry": 6761737
+  },
+  "rejected": {
+    "duplicate_prompt": 24088
+  },
+  "sha256": "a65b4e168fd5a61a9172a2c9eb2308130ae5b16c5154bd61db0e825eb28ee82c",
+  "selected_holdout_hits": 0,
+  "frozen_eval_rows": 1361
+}

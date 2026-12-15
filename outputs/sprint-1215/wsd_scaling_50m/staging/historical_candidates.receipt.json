@@ -1,0 +1,25 @@
+{
+  "status": "CANDIDATE",
+  "source": "historical_ours_joint_retention",
+  "seed": 20300001,
+  "group_counts": {
+    "0": 2846,
+    "1": 3576,
+    "3": 2465,
+    "2": 2987,
+    "8": 1089,
+    "7": 2012,
+    "6": 2325,
+    "4": 2145,
+    "5": 2255
+  },
+  "plan_requests": 180000,
+  "historical_kept": 76343,
+  "matched_clean": 41192,
+  "reconstruction_sha256": "d5ade149b0336c342d07de23321be75606462496f7117bc4e913f2e91adcefc4",
+  "sha256": "28349bfd696fd5c54fe622215e4a17cb88eda884e987a3928f8e64b3180dd300",
+  "verifier_sha256": "4fc04ce08f0d060bfcd9fab76f60d57c5b2a412c2a23c8cf437a54b2c3fd899b",
+  "selected_holdout_hits": 0,
+  "tokens": 13157110,
+  "accepted": 22326
+}

@@ -1,0 +1,79 @@
+{
+  "status": "READY",
+  "arm": "ExternalRef",
+  "seed": 42,
+  "trunk_tokens": {
+    "math": 40265318,
+    "replay": 10066330,
+    "total": 50331648
+  },
+  "decay_tokens": {
+    "math": 5465702,
+    "replay": 3643802,
+    "total": 9109504
+  },
+  "frozen_evaluation_rows": 1361,
+  "replay_source_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "packed_docs": 141352,
+  "segments": {
+    "trunk": [
+      {
+        "shard": "trunk_0000_0016.parquet",
+        "sha256": "354c2b7e028ad1449a2ad9c3031f1142ca0d6dac3cd82d9c9b31b242e428a3db",
+        "rows": 512,
+        "tokens": {
+          "external": 838861,
+          "replay": 209715
+        }
+      },
+      {
+        "shard": "trunk_0016_0160.parquet",
+        "sha256": "8f66c0b9da3b3acf11150fb216af26edad078dfd69d373eb5528e5dd9172059d",
+        "rows": 4608,
+        "tokens": {
+          "external": 7549747,
+          "replay": 1887437
+        }
+      },
+      {
+        "shard": "trunk_0160_0768.parquet",
+        "sha256": "8d0b5db5e332693985a45faa4a4af5ea8fb8f95cbdca142a58084e556764b00c",
+        "rows": 19456,
+        "tokens": {
+          "external": 31876710,
+          "replay": 7969178
+        }
+      }
+    ],
+    "decay": [
+      {
+        "shard": "decay_0000_0003.parquet",
+        "sha256": "aaebf06ae8dc843d3ff1dd559bdc30f37b2df2ff276e47481f0b074fcf4f0901",
+        "rows": 96,
+        "tokens": {
+          "external": 117965,
+          "replay": 78643
+        }
+      },
+      {
+        "shard": "decay_0003_0029.parquet",
+        "sha256": "4f7e110753f02c888952456cb9655d3340699ab645d9fdcda65a6f30c45113cc",
+        "rows": 832,
+        "tokens": {
+          "external": 1022361,
+          "replay": 681575
+        }
+      },
+      {
+        "shard": "decay_0029_0139.parquet",
+        "sha256": "1695796536fbff6012b20332ee3e39de1e225054fcad22b9fe3294c46767e9e6",
+        "rows": 3520,
+        "tokens": {
+          "external": 4325376,
+          "replay": 2883584
+        }
+      }
+    ]
+  },
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}

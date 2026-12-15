@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "7858fdacb6aa9ff7a467ef81ce2d656cd27ace54927bab49d32878414be653a5",
+  "arm": "ExternalRef-fineweb",
+  "documents": {
+    "external": 106243,
+    "replay": 35109
+  },
+  "tokens": {
+    "trunk": {
+      "external": 40265318,
+      "replay": 10066330
+    },
+    "decay": {
+      "external": 5465702,
+      "replay": 3643802
+    }
+  },
+  "long_answers": {},
+  "eval_rows": 1361,
+  "duplicate_documents": 0,
+  "holdout_hits": 0,
+  "fence_hits": 0,
+  "mcq_hits": 0,
+  "status": "PASS"
+}

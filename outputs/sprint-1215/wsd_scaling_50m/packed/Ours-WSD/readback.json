@@ -1,0 +1,35 @@
+{
+  "manifest_sha256": "9a900ba69417f8956e0b25ddf8ba830f2d7e147f9495f916044f81a957779ec2",
+  "arm": "Ours-WSD",
+  "documents": {
+    "ours_cpu": 114428,
+    "historical_backflow": 20424,
+    "replay": 36249,
+    "ours": 33728,
+    "backflow": 2205
+  },
+  "tokens": {
+    "trunk": {
+      "ours_cpu": 13991895,
+      "historical_backflow": 12034534,
+      "replay": 14260633,
+      "ours": 8867062,
+      "backflow": 1177524
+    },
+    "decay": {
+      "ours": 5119359,
+      "replay": 3643802,
+      "ours_cpu": 346343
+    }
+  },
+  "long_answers": {
+    "trunk": 3149,
+    "decay": 693
+  },
+  "eval_rows": 1361,
+  "duplicate_documents": 0,
+  "holdout_hits": 0,
+  "fence_hits": 0,
+  "mcq_hits": 0,
+  "status": "PASS"
+}

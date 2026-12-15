@@ -1,0 +1,139 @@
+{
+  "status": "READY",
+  "arm": "Ours-WSD",
+  "segments": {
+    "trunk": [
+      {
+        "shard": "trunk_0000_0256.parquet",
+        "sha256": "0a2fdfad6f10d2296fe442ebebc8e83ed0875e8ac6cc7e1a0c445b243214157f",
+        "rows": 8192,
+        "tokens": {
+          "replay": 2516582,
+          "ours_cpu": 5643305,
+          "ours": 3584164,
+          "historical_backflow": 4576691,
+          "backflow": 456474
+        },
+        "start_step": 0,
+        "end_step": 256
+      },
+      {
+        "shard": "trunk_0256_0512.parquet",
+        "sha256": "6cf3460f5a6be387e78f8cafdf9557b2399a098a47fd8bead417ae7e41fb5ecf",
+        "rows": 8192,
+        "tokens": {
+          "replay": 5033165,
+          "ours_cpu": 4496993,
+          "ours": 2843039,
+          "historical_backflow": 4013549,
+          "backflow": 390470
+        },
+        "start_step": 256,
+        "end_step": 512
+      },
+      {
+        "shard": "trunk_0512_0768.parquet",
+        "sha256": "7c789b43fd8e6f83d041da3b552cd5fb04c3470f9d7a30bc458493eaf96844cc",
+        "rows": 8192,
+        "tokens": {
+          "replay": 6710886,
+          "ours_cpu": 3851597,
+          "ours": 2439859,
+          "backflow": 330580,
+          "historical_backflow": 3444294
+        },
+        "start_step": 512,
+        "end_step": 768
+      }
+    ],
+    "decay": [
+      {
+        "shard": "decay_0000_0003.parquet",
+        "sha256": "1f320cd87741a624cd67ca70c2d6237607ad9681478639752f3a9cc4b7a78694",
+        "rows": 96,
+        "tokens": {
+          "replay": 78643,
+          "ours": 117965
+        },
+        "start_step": 0,
+        "end_step": 3
+      },
+      {
+        "shard": "decay_0003_0009.parquet",
+        "sha256": "93389864ccb7bdcae4e0688441b31b607e0b342bc4eb72830663896ca1e13f11",
+        "rows": 192,
+        "tokens": {
+          "replay": 157287,
+          "ours": 235929
+        },
+        "start_step": 3,
+        "end_step": 9
+      },
+      {
+        "shard": "decay_0009_0029.parquet",
+        "sha256": "67c3f9f00f585af6071af597ce828b741f213c44c440faa4308b4af327e4c904",
+        "rows": 640,
+        "tokens": {
+          "replay": 524288,
+          "ours": 786432
+        },
+        "start_step": 9,
+        "end_step": 29
+      },
+      {
+        "shard": "decay_0029_0087.parquet",
+        "sha256": "d83ba9d71a800fa0002f1e5faa647574b63f9f70fef7468540fb64425a0f2e21",
+        "rows": 1856,
+        "tokens": {
+          "replay": 1520435,
+          "ours": 2280653
+        },
+        "start_step": 29,
+        "end_step": 87
+      },
+      {
+        "shard": "decay_0087_0139.parquet",
+        "sha256": "9dae0f34346b353fff10a563bea6781687b7cae25649f36072122e7299f15134",
+        "rows": 1664,
+        "tokens": {
+          "replay": 1363149,
+          "ours": 1698380,
+          "ours_cpu": 346343
+        },
+        "start_step": 87,
+        "end_step": 139
+      }
+    ]
+  },
+  "seed": 42,
+  "seq_len": 2048,
+  "historical_rate_definition": "Kept by both pruning and verifier among 8 same-prompt, same-branch attempts",
+  "provenance_sha256": "e2b3cf395190ea527eab29b7ab7acea28ee2bfa6fd41102e9cd9f29358bcc799",
+  "documents": 207034,
+  "duplicates": 0,
+  "total_tokens": 59441152,
+  "capacities": {
+    "main": {
+      "documents": 55154,
+      "tokens": 26594243
+    },
+    "expanded": {
+      "documents": 175912,
+      "tokens": 22029157
+    },
+    "old_return": {
+      "documents": 2205,
+      "tokens": 1177524
+    },
+    "historical": {
+      "documents": 22326,
+      "tokens": 13157110
+    },
+    "replay": {
+      "documents": 47435,
+      "tokens": 21709071
+    },
+    "excluded_main_by_hash_or_id": 21426
+  },
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}

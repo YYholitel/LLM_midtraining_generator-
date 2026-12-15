@@ -2,6 +2,18 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-15 14:06:46+08:00] 发布 WSD 双臂 50M 与历史回流审计清单 源 db9405ae4d7e7f574bc233eaabc3c26d368bd997
+
+来源 YYholitel/Meta-scaling-verifier-@db9405ae4d7e7f574bc233eaabc3c26d368bd997。两臂 14 个分片回读通过，原回流与历史回流分别记录。7 份报告及清单与源文件 SHA-256 一致。集群训练数据与永久考题原文未发布。
+
+- outputs/sprint-1215/wsd_scaling_50m/corpus_50m_ready_audit.md
+- outputs/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/manifest.json
+- outputs/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/readback.json
+- outputs/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/manifest.json
+- outputs/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/readback.json
+- outputs/sprint-1215/wsd_scaling_50m/staging/historical_candidates.receipt.json
+- outputs/sprint-1215/wsd_scaling_50m/staging/expanded.receipt.json
+
 ## [2026-12-15 10:48:47+08:00] 发布 Sprint 1215 五域题库与 1M 审计清单 源 86c6e43255a40f3d80f1e2225b7a826252f2ab76
 
 源提交 YYholitel/Meta-scaling-verifier-@86c6e43255a40f3d80f1e2225b7a826252f2ab76 。5760 条程序生成题含判分收据，两个版本均逐篇反解通过。三份发布副本 SHA-256 一致。训练分片和考场原文不发布。
