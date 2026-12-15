@@ -1,0 +1,266 @@
+{
+  "variants": {
+    "1M-OursMix": {
+      "counts": {
+        "cpu": {
+          "docs": 3585,
+          "tokens": 374490
+        },
+        "probability": {
+          "docs": 767,
+          "tokens": 74898,
+          "unique_prompts": 767
+        },
+        "ours": {
+          "docs": 3869,
+          "tokens": 524288,
+          "unique_prompts": 3869
+        },
+        "algebra": {
+          "docs": 131,
+          "tokens": 74899,
+          "unique_prompts": 131
+        },
+        "branch_decomp": {
+          "docs": 97,
+          "tokens": 52353
+        },
+        "replay": {
+          "docs": 913,
+          "tokens": 209715,
+          "unique_prompts": 913
+        },
+        "number_theory": {
+          "docs": 821,
+          "tokens": 74898,
+          "unique_prompts": 821
+        },
+        "branch_solve": {
+          "docs": 47,
+          "tokens": 23468
+        },
+        "geometry": {
+          "docs": 713,
+          "tokens": 74898,
+          "unique_prompts": 713
+        },
+        "counting": {
+          "docs": 583,
+          "tokens": 74898,
+          "unique_prompts": 583
+        },
+        "v2": {
+          "docs": 594,
+          "tokens": 305436
+        },
+        "backflow": {
+          "docs": 612,
+          "tokens": 314573,
+          "unique_prompts": 602
+        },
+        "optimization": {
+          "docs": 701,
+          "tokens": 74898,
+          "unique_prompts": 701
+        },
+        "branch_env": {
+          "docs": 51,
+          "tokens": 27859
+        },
+        "calculus": {
+          "docs": 153,
+          "tokens": 74899,
+          "unique_prompts": 153
+        },
+        "branch_self_verify": {
+          "docs": 89,
+          "tokens": 46118
+        },
+        "dapo": {
+          "docs": 18,
+          "tokens": 9137
+        }
+      },
+      "sha256": "4c0e597b3e255f71053cedd479aa16af30f7592b4b91140ada7b87eac2f3ac15",
+      "rows": 512,
+      "seq_len": 2048,
+      "docs": 5394,
+      "unique_docs": 5394,
+      "max_reuse": 1,
+      "samples": {
+        "geometry": "Problem:\nA chord of a circle has length 10. The center is 18 units from the chord. Find the square of the radius.\n\nSolution:\nDrop a perpendicular from the center. It bisects the chord, so the half-length is $5$.\nThe other leg of the resulting right triangle has squared length $324$.\nBy Pythagoras the squared hypotenuse is 5^2 + 324 = \\boxed{349}.<|endoftext|>",
+        "counting": "Problem:\nHow many integers from 1 through 215 are divisible by 5 or 14?\n\nSolution:\nThe number of multiples of 5 is floor(215/5) = $43$.\nThe number of multiples of 14 is floor(215/14) = $15$.\nThe overlap consists of multiples of lcm(5,14) = 70. Its size is $3$.\nSubtracting the overlap once gives 43 + 15 - 3 = \\boxed{55}.<|endoftext|>",
+        "optimization": "Problem:\nFor positive reals x and y with x+y=12, minimize 81/x + 9/y.\n\nSolution:\nIn the Cauchy bound the sum of the positive square roots of the numerators is $12$.\nEquality requires x and y proportional to those square roots. The constraint therefore gives x = $9$.\nSubtracting this from the fixed sum gives y = $3$.\nThe lower bound (9+3)^2/12 is attained, so the minimum is \\boxed{12}.<|endoftext|>"
+      },
+      "checked_holdouts": {
+        "math500_test.jsonl": 500,
+        "reusable_repaired_eval_set.jsonl": 241,
+        "rc_eval_holdout_500.jsonl": 500,
+        "mc1_v2_120_stratified.jsonl": 120
+      },
+      "collisions": 0,
+      "dirty": 0,
+      "repeat_dapo": false,
+      "dapo_unique_tokens": 9137,
+      "dapo_unique_docs": 18,
+      "dapo_question_count": 8,
+      "longest": 768,
+      "document_sha256": "95862dd411afde6e9e1dbc88a4a6e3eafe3b6812143db427ab79ee1914a1d0ca"
+    },
+    "1M-OursMix-dapo-repeat": {
+      "counts": {
+        "backflow": {
+          "docs": 620,
+          "tokens": 314573,
+          "unique_prompts": 8
+        },
+        "dapo": {
+          "docs": 620,
+          "tokens": 314573
+        },
+        "ours": {
+          "docs": 3869,
+          "tokens": 524288,
+          "unique_prompts": 3869
+        },
+        "cpu": {
+          "docs": 3585,
+          "tokens": 374490
+        },
+        "number_theory": {
+          "docs": 821,
+          "tokens": 74898,
+          "unique_prompts": 821
+        },
+        "optimization": {
+          "docs": 701,
+          "tokens": 74898,
+          "unique_prompts": 701
+        },
+        "geometry": {
+          "docs": 713,
+          "tokens": 74898,
+          "unique_prompts": 713
+        },
+        "replay": {
+          "docs": 865,
+          "tokens": 209715,
+          "unique_prompts": 865
+        },
+        "algebra": {
+          "docs": 131,
+          "tokens": 74899,
+          "unique_prompts": 131
+        },
+        "branch_self_verify": {
+          "docs": 89,
+          "tokens": 46118
+        },
+        "counting": {
+          "docs": 583,
+          "tokens": 74898,
+          "unique_prompts": 583
+        },
+        "probability": {
+          "docs": 767,
+          "tokens": 74898,
+          "unique_prompts": 767
+        },
+        "branch_decomp": {
+          "docs": 97,
+          "tokens": 52353
+        },
+        "calculus": {
+          "docs": 153,
+          "tokens": 74899,
+          "unique_prompts": 153
+        },
+        "branch_solve": {
+          "docs": 47,
+          "tokens": 23468
+        },
+        "branch_env": {
+          "docs": 51,
+          "tokens": 27859
+        }
+      },
+      "sha256": "814c345116159abbc0e552c567b284bcd872534b3dcb27a225da7eb0ab81b198",
+      "rows": 512,
+      "seq_len": 2048,
+      "docs": 5354,
+      "unique_docs": 4752,
+      "max_reuse": 35,
+      "samples": {
+        "optimization": "Problem:\nFor positive reals x and y with x+y=11, minimize 16/x + 49/y.\n\nSolution:\nIn the Cauchy bound the sum of the positive square roots of the numerators is $11$.\nEquality requires x and y proportional to those square roots. The constraint therefore gives x = $4$.\nSubtracting this from the fixed sum gives y = $7$.\nThe lower bound (4+7)^2/11 is attained, so the minimum is \\boxed{11}.<|endoftext|>",
+        "geometry": "Problem:\nA triangle has vertices (1,2), (21,2), (18,19). Find its area.\n\nSolution:\nTake the horizontal side as the base. Subtracting its x-coordinates gives $20$.\nThe perpendicular height is the difference between the third y-coordinate and 2, giving $17$.\nHalf the base times the height gives 20 times 17 divided by two, or \\boxed{170}.<|endoftext|>",
+        "counting": "Problem:\nTile a strip of length 5 with plain unit tiles and dominoes available in 7 colors. How many tilings are possible?\n\nSolution:\nSplit on the last tile. Then T(j)=T(j-1)+7T(j-2), with T(0)=T(1)=1. Iterating to length 3 gives $15$.\nThe next recurrence value T(4) is $71$.\nApplying the same rule once more gives 71 + 7 times 15 = \\boxed{176}.<|endoftext|>"
+      },
+      "checked_holdouts": {
+        "math500_test.jsonl": 500,
+        "reusable_repaired_eval_set.jsonl": 241,
+        "rc_eval_holdout_500.jsonl": 500,
+        "mc1_v2_120_stratified.jsonl": 120
+      },
+      "collisions": 0,
+      "dirty": 0,
+      "repeat_dapo": true,
+      "dapo_unique_tokens": 9137,
+      "dapo_unique_docs": 18,
+      "dapo_question_count": 8,
+      "longest": 761,
+      "document_sha256": "8510fc28f5aaa3b2cc1430519779c47b19f34177b0bc959469d7e8f378469eda"
+    }
+  },
+  "generated": {
+    "counting": 1080,
+    "optimization": 1440,
+    "geometry": 1080,
+    "number_theory": 1080,
+    "probability": 1080
+  },
+  "longest_generated": 186,
+  "controls": {
+    "verifier_version": "verifier_v1.0",
+    "total": 5776,
+    "TP": 5760,
+    "FP": 0,
+    "FN": 0,
+    "TN": 16,
+    "precision": 1.0,
+    "fnr": 0.0,
+    "pass_freeze_gate": true,
+    "bad_case_count": 0,
+    "bad_case_path": "bad_cases.jsonl"
+  },
+  "input_sha256": {
+    "/data/lihy/tmp/stage2d-1204-dapo-3090/data/ordered_rl_prompts.jsonl": "2d8a81f9e47e6f0794745763f8cbe7054bb0851e554653d780905c7d8dbfdbb4",
+    "/data/lihy/tmp/stage2d-1204-dapo-3090/runs/B2/rollout_examples_B2.jsonl": "5652bb62ca8db1ac62c6c399ad46fe5bc7b5d3edb0b51e98e6a49b78c4758cdf",
+    "input/B0_auto_cue_verified.jsonl": "1e9633179a671e304840d8be628233f79d638ab44f0a2eb10fcb9ff195ce4c49",
+    "input/B0_raw_verified.jsonl": "21fedf9232d871c69bfa7cffc6ea9227d677a4f2fbe4fda7b3665605cd4f9f55",
+    "input/B0_structured_cue_verified.jsonl": "40b966a86ad182d7da00cee4c83fd092558cff83599f4e0186b1a8b8881b2ccf",
+    "input/reasoning_clean_v2.jsonl": "5c4546203844d0d64345b8fc1a1f8141e66be6339261398d24719b1eb636f4b6",
+    "generated.jsonl": "3daff9b55fcb161522a40c7c15717aa7b6b3b42e4edbecbefc0a88b46d0b045e",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00000.parquet": "a6dfaa953c450d48c21f4a41be8300e3a90040d92d71ae7b8b4bb31e1e613b74",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00001.parquet": "a83e1e2ce8d8b7ef9bd48f300c7a6c9db52ebbd3db987ddeab9d89ce88bc0514",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00002.parquet": "058a4b839d24831d69b2cfc09f7cc9da7a124ba463fa2018d3b1b58fe5b4de52",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00003.parquet": "f224a8f1d96ee77c4fe3074f663e9b383b3a465cb29ddb57c921007ec17840d7",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00004.parquet": "fd1b458b9a4d408fd7ca5240fca43c9d2c7a406b028801e012c0a7a99a3742ce",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00005.parquet": "902cd38ae1a19060c2f6ca200dec16583863e6b790aefdf3780f84d4114dca39",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00006.parquet": "99695b5a35d4eac4ef61f0298640c473d3ad27d316a331f69fff4c50dc1d8d56",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00007.parquet": "ef660023d92ffbba986bb000140c3b21e229d502cfae148d2a0eb3652612f152",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00008.parquet": "d43942a7145332bba131da78b01cfbd76e799bc36400972babcb5cb6abb8c8d3",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00009.parquet": "b617b6c52efda5d7a0e73af0b8ac7319dcc205a21c786071e5db661fc8645670",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00010.parquet": "358c0cb9c3c0486319e2a67031cf6a12720f752c91e00645b227a7342cbc592e",
+    "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/stage2c-strict50-1202-v1/packed_shards/ours_raw_50M/shards/shard_00011.parquet": "7f0cb946d4424230f9367496466cf4e13d497481f3d5ed079faeaef1e23bc2dd",
+    "/data/lihy/tmp/stage2a-1130-topup-3090-r1/staged/data/stage2a-1130-topup-a1/input/raw_pools/branch_solve/pool_part_00000.jsonl": "691d360303ac231e65597b016eb4b545c59aae8d85f13dda5d43666c213fcd3f",
+    "/data/lihy/tmp/stage2a-1130-topup-3090-r1/staged/data/stage2a-1130-topup-a1/input/raw_pools/branch_decomp/pool_part_00000.jsonl": "6b4f83695ede82398027db23a2e357b5ce6cf45519db121c112ddff2c320dd31",
+    "/data/lihy/tmp/stage2a-1130-topup-3090-r1/staged/data/stage2a-1130-topup-a1/input/raw_pools/branch_self_verify/pool_part_00000.jsonl": "f0270fec131140d0da116051f46793ce35288e168a559456fdb102f5465de443",
+    "/data/lihy/tmp/stage2a-1130-topup-3090-r1/staged/data/stage2a-1130-topup-a1/input/raw_pools/branch_env/pool_part_00000.jsonl": "ba47088080a6a96d2f97b0a6c938ec4864add60b7e0ebea4e1dfd65eb69f771a",
+    "math500_test.jsonl": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "reusable_repaired_eval_set.jsonl": "658a1db5703baaadbff53845c7a513d75fa2ef966b39389617943921db7fc2f1",
+    "rc_eval_holdout_500.jsonl": "9d8c88fa3c8ccfc27806d6eed42405105e26846386dd0418d983c380da21baa2",
+    "mc1_v2_120_stratified.jsonl": "c16fb98169fb899a7b531925316d456ee2341a2220c9adbd0779727e81ad44a9"
+  },
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "generator_archive_sha256": "3c71b8520366ee860c0dd5f536e1b9c13fbb9146bed04a592376c7d7580a0ff1"
+}

@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-15 10:48:47+08:00] 发布 Sprint 1215 五域题库与 1M 审计清单 源 86c6e43255a40f3d80f1e2225b7a826252f2ab76
+
+源提交 YYholitel/Meta-scaling-verifier-@86c6e43255a40f3d80f1e2225b7a826252f2ab76 。5760 条程序生成题含判分收据，两个版本均逐篇反解通过。三份发布副本 SHA-256 一致。训练分片和考场原文不发布。
+
+- **Changed files:**
+  - `A` `outputs/sprint-1215/data_1m/data_1m_audit.md`
+  - `A` `outputs/sprint-1215/data_1m/data_1m_manifest.json`
+  - `A` `outputs/sprint-1215/data_1m/generated.jsonl.gz`
+
 ## [2026-12-12 18:25:21+08:00] 新增 Hard-Edge 边缘难题选择器并归档 EXP-720K-06/07 单变量对照实测结果
 
 1. 新增 corpus_v1/hard_edge_selector.py（融合 NLL 黄金学习区、低通过率/二轮修复前沿、多步推导复杂度与每母题广度优先覆盖上限），单元测试 test_backflow_metrics_and_decon.py 扩充至 6/6 全通过。
