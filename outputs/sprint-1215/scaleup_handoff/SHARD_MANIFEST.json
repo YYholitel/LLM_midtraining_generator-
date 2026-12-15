@@ -1,0 +1,404 @@
+{
+  "beijing_time": "2026-12-15 15:23:07",
+  "arms": {
+    "Ours-WSD": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD",
+      "manifest_path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/manifest.json",
+      "manifest_sha256": "9a900ba69417f8956e0b25ddf8ba830f2d7e147f9495f916044f81a957779ec2",
+      "readback_path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/readback.json",
+      "readback_sha256": "ccfc4ba81a45caae9d05e72bee6a773e43813d28e13745feac9a668f56ed3e42",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "streams": {
+        "trunk": {
+          "tokens": 50331648,
+          "sources": {
+            "replay": 14260633,
+            "ours_cpu": 13991895,
+            "ours": 8867062,
+            "historical_backflow": 12034534,
+            "backflow": 1177524
+          },
+          "shards": [
+            {
+              "shard": "trunk_0000_0256.parquet",
+              "sha256": "0a2fdfad6f10d2296fe442ebebc8e83ed0875e8ac6cc7e1a0c445b243214157f",
+              "rows": 8192,
+              "tokens": {
+                "replay": 2516582,
+                "ours_cpu": 5643305,
+                "ours": 3584164,
+                "historical_backflow": 4576691,
+                "backflow": 456474
+              },
+              "start_step": 0,
+              "end_step": 256,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/trunk_0000_0256.parquet"
+            },
+            {
+              "shard": "trunk_0256_0512.parquet",
+              "sha256": "6cf3460f5a6be387e78f8cafdf9557b2399a098a47fd8bead417ae7e41fb5ecf",
+              "rows": 8192,
+              "tokens": {
+                "replay": 5033165,
+                "ours_cpu": 4496993,
+                "ours": 2843039,
+                "historical_backflow": 4013549,
+                "backflow": 390470
+              },
+              "start_step": 256,
+              "end_step": 512,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/trunk_0256_0512.parquet"
+            },
+            {
+              "shard": "trunk_0512_0768.parquet",
+              "sha256": "7c789b43fd8e6f83d041da3b552cd5fb04c3470f9d7a30bc458493eaf96844cc",
+              "rows": 8192,
+              "tokens": {
+                "replay": 6710886,
+                "ours_cpu": 3851597,
+                "ours": 2439859,
+                "backflow": 330580,
+                "historical_backflow": 3444294
+              },
+              "start_step": 512,
+              "end_step": 768,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/trunk_0512_0768.parquet"
+            }
+          ],
+          "replay_ratio": 0.28333332141240436
+        },
+        "decay": {
+          "tokens": 9109504,
+          "sources": {
+            "replay": 3643802,
+            "ours": 5119359,
+            "ours_cpu": 346343
+          },
+          "shards": [
+            {
+              "shard": "decay_0000_0003.parquet",
+              "sha256": "1f320cd87741a624cd67ca70c2d6237607ad9681478639752f3a9cc4b7a78694",
+              "rows": 96,
+              "tokens": {
+                "replay": 78643,
+                "ours": 117965
+              },
+              "start_step": 0,
+              "end_step": 3,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/decay_0000_0003.parquet"
+            },
+            {
+              "shard": "decay_0003_0009.parquet",
+              "sha256": "93389864ccb7bdcae4e0688441b31b607e0b342bc4eb72830663896ca1e13f11",
+              "rows": 192,
+              "tokens": {
+                "replay": 157287,
+                "ours": 235929
+              },
+              "start_step": 3,
+              "end_step": 9,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/decay_0003_0009.parquet"
+            },
+            {
+              "shard": "decay_0009_0029.parquet",
+              "sha256": "67c3f9f00f585af6071af597ce828b741f213c44c440faa4308b4af327e4c904",
+              "rows": 640,
+              "tokens": {
+                "replay": 524288,
+                "ours": 786432
+              },
+              "start_step": 9,
+              "end_step": 29,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/decay_0009_0029.parquet"
+            },
+            {
+              "shard": "decay_0029_0087.parquet",
+              "sha256": "d83ba9d71a800fa0002f1e5faa647574b63f9f70fef7468540fb64425a0f2e21",
+              "rows": 1856,
+              "tokens": {
+                "replay": 1520435,
+                "ours": 2280653
+              },
+              "start_step": 29,
+              "end_step": 87,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/decay_0029_0087.parquet"
+            },
+            {
+              "shard": "decay_0087_0139.parquet",
+              "sha256": "9dae0f34346b353fff10a563bea6781687b7cae25649f36072122e7299f15134",
+              "rows": 1664,
+              "tokens": {
+                "replay": 1363149,
+                "ours": 1698380,
+                "ours_cpu": 346343
+              },
+              "start_step": 87,
+              "end_step": 139,
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/Ours-WSD/decay_0087_0139.parquet"
+            }
+          ],
+          "replay_ratio": 0.40000004391018434
+        }
+      },
+      "total_tokens": 59441152,
+      "documents": 207034,
+      "long_answers": {
+        "trunk": 3149,
+        "decay": 693
+      }
+    },
+    "ExternalRef-fineweb": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb",
+      "manifest_path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/manifest.json",
+      "manifest_sha256": "7858fdacb6aa9ff7a467ef81ce2d656cd27ace54927bab49d32878414be653a5",
+      "readback_path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/readback.json",
+      "readback_sha256": "c0b83b6f84f0309299a7514ceb43d6f94a0238b0561d3b58eaff674b03f536f0",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "streams": {
+        "trunk": {
+          "tokens": 50331648,
+          "sources": {
+            "external": 40265318,
+            "replay": 10066330
+          },
+          "shards": [
+            {
+              "shard": "trunk_0000_0016.parquet",
+              "sha256": "354c2b7e028ad1449a2ad9c3031f1142ca0d6dac3cd82d9c9b31b242e428a3db",
+              "rows": 512,
+              "tokens": {
+                "external": 838861,
+                "replay": 209715
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/trunk_0000_0016.parquet",
+              "start_step": 0,
+              "end_step": 16
+            },
+            {
+              "shard": "trunk_0016_0160.parquet",
+              "sha256": "8f66c0b9da3b3acf11150fb216af26edad078dfd69d373eb5528e5dd9172059d",
+              "rows": 4608,
+              "tokens": {
+                "external": 7549747,
+                "replay": 1887437
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/trunk_0016_0160.parquet",
+              "start_step": 16,
+              "end_step": 160
+            },
+            {
+              "shard": "trunk_0160_0768.parquet",
+              "sha256": "8d0b5db5e332693985a45faa4a4af5ea8fb8f95cbdca142a58084e556764b00c",
+              "rows": 19456,
+              "tokens": {
+                "external": 31876710,
+                "replay": 7969178
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/trunk_0160_0768.parquet",
+              "start_step": 160,
+              "end_step": 768
+            }
+          ],
+          "replay_ratio": 0.20000000794728598
+        },
+        "decay": {
+          "tokens": 9109504,
+          "sources": {
+            "external": 5465702,
+            "replay": 3643802
+          },
+          "shards": [
+            {
+              "shard": "decay_0000_0003.parquet",
+              "sha256": "aaebf06ae8dc843d3ff1dd559bdc30f37b2df2ff276e47481f0b074fcf4f0901",
+              "rows": 96,
+              "tokens": {
+                "external": 117965,
+                "replay": 78643
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/decay_0000_0003.parquet",
+              "start_step": 0,
+              "end_step": 3
+            },
+            {
+              "shard": "decay_0003_0029.parquet",
+              "sha256": "4f7e110753f02c888952456cb9655d3340699ab645d9fdcda65a6f30c45113cc",
+              "rows": 832,
+              "tokens": {
+                "external": 1022361,
+                "replay": 681575
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/decay_0003_0029.parquet",
+              "start_step": 3,
+              "end_step": 29
+            },
+            {
+              "shard": "decay_0029_0139.parquet",
+              "sha256": "1695796536fbff6012b20332ee3e39de1e225054fcad22b9fe3294c46767e9e6",
+              "rows": 3520,
+              "tokens": {
+                "external": 4325376,
+                "replay": 2883584
+              },
+              "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/packed/ExternalRef-fineweb/decay_0029_0139.parquet",
+              "start_step": 29,
+              "end_step": 139
+            }
+          ],
+          "replay_ratio": 0.40000004391018434
+        }
+      },
+      "total_tokens": 59441152,
+      "documents": 141352,
+      "long_answers": {}
+    }
+  },
+  "nodes": [
+    {
+      "anchor_step": 16,
+      "trunk_tokens": 1048576,
+      "decay_steps": 3,
+      "decay_tokens": {
+        "math": 117965,
+        "replay": 78643,
+        "total": 196608
+      },
+      "total_tokens": 1245184,
+      "matched_external": true
+    },
+    {
+      "anchor_step": 48,
+      "trunk_tokens": 3145728,
+      "decay_steps": 9,
+      "decay_tokens": {
+        "math": 353894,
+        "replay": 235930,
+        "total": 589824
+      },
+      "total_tokens": 3735552,
+      "matched_external": false
+    },
+    {
+      "anchor_step": 160,
+      "trunk_tokens": 10485760,
+      "decay_steps": 29,
+      "decay_tokens": {
+        "math": 1140326,
+        "replay": 760218,
+        "total": 1900544
+      },
+      "total_tokens": 12386304,
+      "matched_external": true
+    },
+    {
+      "anchor_step": 480,
+      "trunk_tokens": 31457280,
+      "decay_steps": 87,
+      "decay_tokens": {
+        "math": 3420979,
+        "replay": 2280653,
+        "total": 5701632
+      },
+      "total_tokens": 37158912,
+      "matched_external": false
+    },
+    {
+      "anchor_step": 768,
+      "trunk_tokens": 50331648,
+      "decay_steps": 139,
+      "decay_tokens": {
+        "math": 5465702,
+        "replay": 3643802,
+        "total": 9109504
+      },
+      "total_tokens": 59441152,
+      "matched_external": true
+    }
+  ],
+  "candidate_pool_inventory": {
+    "internal": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/internal.jsonl",
+      "sha256": "64b584fb731b13d063952c4b5daa98e522850881e39bc09288027161da1aa921",
+      "tokens": 27833966,
+      "documents": 57487
+    },
+    "historical_candidates": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/historical_candidates.jsonl",
+      "sha256": "28349bfd696fd5c54fe622215e4a17cb88eda884e987a3928f8e64b3180dd300",
+      "tokens": 13157110,
+      "documents": 22326
+    },
+    "expanded": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/expanded.jsonl",
+      "sha256": "a65b4e168fd5a61a9172a2c9eb2308130ae5b16c5154bd61db0e825eb28ee82c",
+      "tokens": 22029157,
+      "documents": 175912
+    },
+    "replay": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/replay.jsonl",
+      "sha256": "1b8a512781353260a1ba1c182b873c93bff7f46c8e2f3282c3a7ff8afef40ea3",
+      "tokens": 24020307,
+      "documents": 52487
+    },
+    "external": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/external.jsonl",
+      "sha256": "5d2fc815a7fe2bec4e626adc97b493683694470024356ed6bdee372afb7b2c7a",
+      "tokens": 44972233,
+      "documents": 103861
+    },
+    "external_extra": {
+      "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/external_extra.jsonl",
+      "sha256": "7c8b21b4e0d76a903af8a83257c7294c9bf7a4e589edb10dc7368c5cb691d7e3",
+      "tokens": 22071095,
+      "documents": 51975
+    }
+  },
+  "flywheel": {
+    "input_documents": 783,
+    "input_unique_questions": 179,
+    "frozen_evaluation_questions": 1361,
+    "normalized_eval_prompt_hits": 0,
+    "evaluation_template_or_embedded_hits": 0,
+    "decisions": {
+      "ALREADY_PACKED": 577,
+      "REJECTED": 206
+    },
+    "rejection_reasons": {
+      "repeated": 70,
+      "box": 110,
+      "options": 6,
+      "roles": 7,
+      "tool": 3,
+      "length_or_eos": 10
+    },
+    "already_packed_unique_questions": 154,
+    "admitted_unique_questions": 154,
+    "totals": {
+      "fences_removed": 0,
+      "responses_changed": 0,
+      "already_packed_tokens": 295849
+    },
+    "original_sha256": "5c9aa0e39a26772898727e94b2ddc7d8931b749f2fe83f3966bcc049344e8e1e",
+    "raw_archive": {
+      "candidates": "7514f86a9def89f5e44b5c14f846f846f2cd31daccd1ed997a582027a92c930d",
+      "raw": "51e53ab7dd7601d856f4daacfb8ec1f0c1e95a4f219fdbdce5f847ecc20c6804",
+      "scored": "1c5ad70871ac127e0769d1bcaf95d60b58869d110210f2ed3c353ff3f95516d8"
+    }
+  },
+  "flywheel_source": {
+    "path": "/data/lihy/tmp/sprint-1215/run_1m_loop1/to_flywheel_round2.jsonl",
+    "sha256": "5c9aa0e39a26772898727e94b2ddc7d8931b749f2fe83f3966bcc049344e8e1e"
+  },
+  "flywheel_row_audit": {
+    "path": "/data/lihy/tmp/sprint-1215/scaleup_handoff/flywheel_row_audit.jsonl",
+    "sha256": "7769863f032c65598ac847e336d08cec18aea6c01fb2ec92139dbba80215c3c4"
+  },
+  "flywheel_additional_candidate_pool": {
+    "path": "/data/lihy/tmp/sprint-1215/wsd_scaling_50m/staging/flywheel_round2_incremental.jsonl",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rows": 0,
+    "tokens": 0
+  },
+  "placed_in_existing_shards": 577,
+  "packed_manifests_rewritten": false
+}

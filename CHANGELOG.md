@@ -2,6 +2,14 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-15 15:24:56+08:00] 发布 783 条飞轮复核与 Scale-Up 交接 源 175de2ca7ec7795476b8bf7b1037dab114fe9930
+
+来源 YYholitel/Meta-scaling-verifier-@175de2ca7ec7795476b8bf7b1037dab114fe9930。577 条已在主干、206 条隔离，合格新增 0 条。两臂 14 个分片沿用原 SHA-256；本次三份发布副本与源 SHA-256 一致。
+
+- outputs/sprint-1215/wsd_scaling_50m/corpus_50m_ready_audit.md
+- outputs/sprint-1215/scaleup_handoff/HANDOFF_README.md
+- outputs/sprint-1215/scaleup_handoff/SHARD_MANIFEST.json
+
 ## [2026-12-15 14:06:46+08:00] 发布 WSD 双臂 50M 与历史回流审计清单 源 db9405ae4d7e7f574bc233eaabc3c26d368bd997
 
 来源 YYholitel/Meta-scaling-verifier-@db9405ae4d7e7f574bc233eaabc3c26d368bd997。两臂 14 个分片回读通过，原回流与历史回流分别记录。7 份报告及清单与源文件 SHA-256 一致。集群训练数据与永久考题原文未发布。

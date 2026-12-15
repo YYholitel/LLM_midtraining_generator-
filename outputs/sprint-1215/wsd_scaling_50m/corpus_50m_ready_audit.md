@@ -74,3 +74,36 @@ DAPO 公平性回执标记为 `READY_FAIR_MATCHED`。
 
 ExternalRef 主干配额为数学 40,265,318、Replay 10,066,330。等预算退火另留数学 5,465,702、Replay 3,643,802。
 对照组按相同主干步及退火步记账。尾段实际总 token 用作 Scaling 横轴。
+
+<!-- scaleup-flywheel-start -->
+
+## 783 条飞轮复核与 Scale-Up 交接
+
+更新时间（北京时间）2026-12-15 15:23:07
+
+核验输入 **783 条 / 179 题**，与 1,361 条冻结评测题的规范化题面、模板或内嵌题面命中均为 **0**。原生成、逐条判分及 3–6/8 来源组逐项对齐。
+
+- 已在 Ours-WSD 主干的回流共有 **577 条 / 154 题 / 295,849 tokens**。所用采样 ID 与正文哈希同退火、历史回流及其他正式输入核验无重复。
+- 本次补充候选池新增 **0 条 / 0 tokens**，其他池中的重复副本 **0 条**。同题的不同合格推导保留独立文档身份。
+- 隔离 **206 条**。装框规范 110 条、重复推导 70 条、长度 / EOS 10 条、对话或角色残留 7 条、选项残留 6 条、工具痕迹 3 条。剥壳后内容变化 0 条，删除完整围栏 0 个。未达门禁的记录见逐条审计。
+
+当前每臂可直接消费 **59,441,152 tokens**，由 **50,331,648 主干**和 **9,109,504 退火**组成。两臂分开执行时共计 **118,882,304 tokens**，按实验臂分别计数。候选池容量单列。本批已入库飞轮占 Ours-WSD 主干 **0.59%**，占主干原回流 **25.12%**。
+
+| 实验臂 | 流 | 来源 | tokens | 流内占比 |
+| --- | --- | --- | ---: | ---: |
+| Ours-WSD | trunk | replay | 14,260,633 | 28.33% |
+| Ours-WSD | trunk | ours_cpu | 13,991,895 | 27.80% |
+| Ours-WSD | trunk | ours | 8,867,062 | 17.62% |
+| Ours-WSD | trunk | historical_backflow | 12,034,534 | 23.91% |
+| Ours-WSD | trunk | backflow | 1,177,524 | 2.34% |
+| Ours-WSD | decay | replay | 3,643,802 | 40.00% |
+| Ours-WSD | decay | ours | 5,119,359 | 56.20% |
+| Ours-WSD | decay | ours_cpu | 346,343 | 3.80% |
+| ExternalRef-fineweb | trunk | external | 40,265,318 | 80.00% |
+| ExternalRef-fineweb | trunk | replay | 10,066,330 | 20.00% |
+| ExternalRef-fineweb | decay | external | 5,465,702 | 60.00% |
+| ExternalRef-fineweb | decay | replay | 3,643,802 | 40.00% |
+
+逐文件 SHA、节点预算、逐条审计索引与后续实验设计见 `/data/lihy/tmp/sprint-1215/scaleup_handoff`。
+
+<!-- scaleup-flywheel-end -->
