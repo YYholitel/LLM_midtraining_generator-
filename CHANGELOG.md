@@ -2,6 +2,12 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-16 20:31:52+08:00] 同步 WSD 放行记录与原始联合诊断 源 efdd758b021ae63cc995ce59d93ce0ac87d3710a
+
+来源 YYholitel/Meta-scaling-verifier-@efdd758b021ae63cc995ce59d93ce0ac87d3710a。仅更新 Iter-2B 扩量授权，保留 1M 六臂测量值与 HOLD 诊断。未录入新训练成绩。
+
+- outputs/sprint-1215/iter2_method_mix/joint_gate.json SHA-256 99fc281cca578632bd724ca2084de885c4add8f18c699b9172bb816a2a8af5e8
+
 ## [2026-12-15 15:24:56+08:00] 发布 783 条飞轮复核与 Scale-Up 交接 源 175de2ca7ec7795476b8bf7b1037dab114fe9930
 
 来源 YYholitel/Meta-scaling-verifier-@175de2ca7ec7795476b8bf7b1037dab114fe9930。577 条已在主干、206 条隔离，合格新增 0 条。两臂 14 个分片沿用原 SHA-256；本次三份发布副本与源 SHA-256 一致。

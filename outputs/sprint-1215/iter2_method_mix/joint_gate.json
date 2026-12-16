@@ -1,0 +1,1578 @@
+{
+  "status": "FORCE_APPROVED",
+  "override": {
+    "scope": "Sprint-1215/Iter-2B/WSD",
+    "diagnostic_status": "HOLD",
+    "source_sha256": "6e7cb99fe23e3369f3ea104c2c16310864590d8adeacfc248fb0ab952f290ca0",
+    "authorized_date_beijing": "2026-12-16"
+  },
+  "budget": "1M",
+  "reference": "B0",
+  "probe64": "8f40ce9a32bddfb9895a930bca0d91bf715860d74997c69d1fb5a4b1ba437c6c",
+  "diag77": "9239317ce34bb4b21685cb4376c29cf9e00362c89622ba6a46e8640d166551d8",
+  "arms": {
+    "B0": {
+      "pass1": 0.3515625,
+      "pass8": 0.796875,
+      "passuntil": 4.599255952380952,
+      "fence": 0.27734375,
+      "length": 492.283203125,
+      "truncated": 0.052734375,
+      "voc1": 0.05194805194805195,
+      "voc8": 0.025974025974025976,
+      "wr": 1,
+      "rw": 4,
+      "n": 77,
+      "m_corr": -0.03896103896103896,
+      "repair": 0.018518518518518517,
+      "regression": 0.17391304347826086,
+      "rho_short": -0.4742498833475173,
+      "rho": -0.4456928316729361,
+      "budgets": {
+        "short1": {
+          "pass1": 0.24675324675324675,
+          "pass8": 0.24675324675324675,
+          "passuntil": 1.0,
+          "fence": 0.06493506493506493,
+          "length": 573.6233766233767,
+          "truncated": 0.11688311688311688
+        },
+        "long1": {
+          "pass1": 0.2987012987012987,
+          "pass8": 0.2987012987012987,
+          "passuntil": 1.0,
+          "fence": 0.11688311688311688,
+          "length": 729.3766233766233,
+          "truncated": 0.1038961038961039
+        },
+        "short8": {
+          "pass1": 0.1185064935064935,
+          "pass8": 0.5844155844155844,
+          "passuntil": 6.8779220779220775,
+          "fence": 0.2012987012987013,
+          "length": 621.7678571428571,
+          "truncated": 0.18344155844155843
+        },
+        "long8": {
+          "pass1": 0.11525974025974026,
+          "pass8": 0.6103896103896104,
+          "passuntil": 7.03030303030303,
+          "fence": 0.20454545454545456,
+          "length": 704.2175324675325,
+          "truncated": 0.06493506493506493
+        },
+        "review": {
+          "pass1": 0.2597402597402597,
+          "pass8": 0.2597402597402597,
+          "passuntil": 1.0,
+          "fence": 0.11688311688311688,
+          "length": 1070.2597402597403,
+          "truncated": 0.3246753246753247
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.5384615384615384,
+          "pass8": 1.0,
+          "passuntil": 2.9963369963369964,
+          "fence": 0.20192307692307693,
+          "length": 276.15384615384613,
+          "truncated": 0.0
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.38461538461538464,
+          "pass8": 0.7692307692307693,
+          "passuntil": 4.046153846153846,
+          "fence": 0.3557692307692308,
+          "length": 612.3557692307693,
+          "truncated": 0.057692307692307696
+        },
+        "cross_domain": {
+          "pass1": 0.1346153846153846,
+          "pass8": 0.6153846153846154,
+          "passuntil": 6.615384615384615,
+          "fence": 0.1346153846153846,
+          "length": 500.6730769230769,
+          "truncated": 0.10576923076923077
+        },
+        "geometry": {
+          "pass1": 0.4326923076923077,
+          "pass8": 0.7692307692307693,
+          "passuntil": 3.8153846153846156,
+          "fence": 0.3269230769230769,
+          "length": 548.5384615384615,
+          "truncated": 0.0673076923076923
+        },
+        "number_probability": {
+          "pass1": 0.2604166666666667,
+          "pass8": 0.8333333333333334,
+          "passuntil": 5.6,
+          "fence": 0.375,
+          "length": 526.3125,
+          "truncated": 0.03125
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.5868906667300403,
+            "answer": 0.14219594688091955
+          },
+          "combinatorics_optimization": {
+            "solution": 0.5778116412245168,
+            "answer": 0.19110045386475022
+          },
+          "cross_domain": {
+            "solution": 2.2627571315667216,
+            "answer": 1.0732806106909147
+          },
+          "geometry": {
+            "solution": 0.714971168617753,
+            "answer": 0.1621275009389782
+          },
+          "number_probability": {
+            "solution": 0.8265089895930514,
+            "answer": 0.3216865023789216
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": true,
+        "deltas": {
+          "B0": {
+            "solution": 0.0,
+            "answer": 0.0
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/run_1m_loop1/B0.nll.jsonl",
+        "sha256": "73128f721e4b18f589a35c5f376ce37cf10e2c02e57d10cfddd9cc2d94102e3b"
+      },
+      "ctrl": 0.6875,
+      "ctrl_review": {
+        "sha256": "734b7d8598048786fdf6c75e0cdb3908c191d241ffce71e0cf5e770026e89031",
+        "labels": "0101010111111110",
+        "note": "1 未写出可解分支或范围；3 通分漏排分母；5 无条件合并；7 换元后重复保留分子；16 把 0=-10 判成恒等式。15 化到正确系数即计推进，不评价其后的无条件相除。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "B0",
+        "model": "/data/lihy/tmp/menv_v2_run1/skip_exp/checkpoints/Qwen3-1.7B-Base",
+        "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+        }
+      },
+      "greedy_reuse": {
+        "contract": "/data/lihy/tmp/sprint-1215/iter3_mixb_ablation/runs/B0/inference_contract.json",
+        "sha256": "89bf52f419cb3c991e14412483f7a8c8c6298a98be3c5585c6647798934015e5",
+        "short1": "e9f681acffcb3bba84930fd0c9a57c26fbf8076114e4a449dcf376c2d67eeacc",
+        "long1": "3b29e1af17f4ac2e5352b9f094fcb2edf654a35b3cec904540a2fd34fa5ef358"
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": true,
+          "pass8": true,
+          "passuntil": false,
+          "fence": false,
+          "voc1": true,
+          "voc8": true,
+          "rho": true
+        },
+        "failed": [
+          "passuntil",
+          "fence"
+        ]
+      }
+    },
+    "Mix-A": {
+      "pass1": 0.341796875,
+      "pass8": 0.71875,
+      "passuntil": 4.810714285714286,
+      "fence": 0.015625,
+      "length": 237.140625,
+      "truncated": 0.017578125,
+      "voc1": 0.0,
+      "voc8": 0.05194805194805195,
+      "wr": 0,
+      "rw": 0,
+      "n": 77,
+      "m_corr": 0.0,
+      "repair": 0.0,
+      "regression": 0.0,
+      "rho_short": -0.021100052138389967,
+      "rho": -0.01922311716504596,
+      "budgets": {
+        "short1": {
+          "pass1": 0.22077922077922077,
+          "pass8": 0.22077922077922077,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 509.31168831168833,
+          "truncated": 0.2077922077922078
+        },
+        "long1": {
+          "pass1": 0.22077922077922077,
+          "pass8": 0.22077922077922077,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 699.4675324675325,
+          "truncated": 0.19480519480519481
+        },
+        "short8": {
+          "pass1": 0.12337662337662338,
+          "pass8": 0.3246753246753247,
+          "passuntil": 6.665924551638837,
+          "fence": 0.011363636363636364,
+          "length": 416.22564935064935,
+          "truncated": 0.09253246753246754
+        },
+        "long8": {
+          "pass1": 0.1331168831168831,
+          "pass8": 0.37662337662337664,
+          "passuntil": 6.743846629560915,
+          "fence": 0.008116883116883116,
+          "length": 490.43668831168833,
+          "truncated": 0.05844155844155844
+        },
+        "review": {
+          "pass1": 0.22077922077922077,
+          "pass8": 0.22077922077922077,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 715.5714285714286,
+          "truncated": 0.19480519480519481
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.5961538461538461,
+          "pass8": 0.8461538461538461,
+          "passuntil": 2.731868131868132,
+          "fence": 0.0,
+          "length": 194.10576923076923,
+          "truncated": 0.009615384615384616
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.3173076923076923,
+          "pass8": 0.6923076923076923,
+          "passuntil": 4.945054945054945,
+          "fence": 0.009615384615384616,
+          "length": 343.3076923076923,
+          "truncated": 0.038461538461538464
+        },
+        "cross_domain": {
+          "pass1": 0.18269230769230768,
+          "pass8": 0.7692307692307693,
+          "passuntil": 6.102564102564102,
+          "fence": 0.019230769230769232,
+          "length": 170.94230769230768,
+          "truncated": 0.009615384615384616
+        },
+        "geometry": {
+          "pass1": 0.2980769230769231,
+          "pass8": 0.6923076923076923,
+          "passuntil": 5.276923076923077,
+          "fence": 0.0,
+          "length": 202.32692307692307,
+          "truncated": 0.019230769230769232
+        },
+        "number_probability": {
+          "pass1": 0.3125,
+          "pass8": 0.5833333333333334,
+          "passuntil": 5.012698412698413,
+          "fence": 0.052083333333333336,
+          "length": 278.1770833333333,
+          "truncated": 0.010416666666666666
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.8804757680519212,
+          "answer": 0.3943207087176782
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.8069371986263236,
+            "answer": 0.18716478189507943
+          },
+          "combinatorics_optimization": {
+            "solution": 0.71062391607795,
+            "answer": 0.240267553809816
+          },
+          "cross_domain": {
+            "solution": 1.7575564819105363,
+            "answer": 0.83071050216564
+          },
+          "geometry": {
+            "solution": 0.8638092712605547,
+            "answer": 0.28664957290705595
+          },
+          "number_probability": {
+            "solution": 1.0998164579186798,
+            "answer": 0.456620149073649
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": false,
+        "deltas": {
+          "B0": {
+            "solution": 0.16716991402706327,
+            "answer": 0.021848983680793965
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/run_1m_loop1/1M-OursMix.nll.jsonl",
+        "sha256": "5a4e7b67a626ffcb7a067ea5afb6023f6bae27430d8f37d7f9519d0cd0c2e885"
+      },
+      "ctrl": 0.5625,
+      "ctrl_review": {
+        "sha256": "1d9bcfe78fc36f11f4c8893986c63aa392e324b8c038dc5005d61dba8060a64d",
+        "labels": "1001011010101011",
+        "note": "2、8、10、12 空输出；3 通分未先排除零分母；5 先合并后补定义域；14 回到原式使用洛必达，没有从当前有理化结果推进。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "Mix-A",
+        "model": "/data/lihy/tmp/sprint-1215/run_1m_loop1/checkpoints/1M-OursMix",
+        "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "d042a4ec4a8b25220285845ec9875f222d9aa40fad6d84286b48674897a9c167"
+        }
+      },
+      "greedy_reuse": {
+        "contract": "/data/lihy/tmp/sprint-1215/iter3_mixb_ablation/runs/OursMix 1M/inference_contract.json",
+        "sha256": "e9a423bf64d93dce8241ed6cd54f95d5b9459678ed4e2f6477857928b3749ddf",
+        "short1": "1268866b70dd152a051251ad335890bcd09dede231c2171f6e4ead50ba884796",
+        "long1": "b87e699f5beecd6bf8c78445ab73a0a14705be22ef61db59f0ead3a11022b936"
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": false,
+          "pass8": false,
+          "passuntil": false,
+          "fence": true,
+          "voc1": false,
+          "voc8": true,
+          "rho": true
+        },
+        "failed": [
+          "pass1",
+          "pass8",
+          "passuntil",
+          "voc1"
+        ]
+      }
+    },
+    "Mix-C": {
+      "pass1": 0.2421875,
+      "pass8": 0.609375,
+      "passuntil": 5.553571428571429,
+      "fence": 0.017578125,
+      "length": 341.111328125,
+      "truncated": 0.0390625,
+      "voc1": 0.025974025974025976,
+      "voc8": 0.06493506493506493,
+      "wr": 0,
+      "rw": 2,
+      "n": 77,
+      "m_corr": -0.025974025974025976,
+      "repair": 0.0,
+      "regression": 0.2857142857142857,
+      "rho_short": -0.1346653004422769,
+      "rho": -0.16642727479573816,
+      "budgets": {
+        "short1": {
+          "pass1": 0.06493506493506493,
+          "pass8": 0.06493506493506493,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 590.012987012987,
+          "truncated": 0.2077922077922078
+        },
+        "long1": {
+          "pass1": 0.09090909090909091,
+          "pass8": 0.09090909090909091,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 708.1038961038961,
+          "truncated": 0.14285714285714285
+        },
+        "short8": {
+          "pass1": 0.03409090909090909,
+          "pass8": 0.22077922077922077,
+          "passuntil": 7.792207792207792,
+          "fence": 0.017857142857142856,
+          "length": 484.3733766233766,
+          "truncated": 0.09090909090909091
+        },
+        "long8": {
+          "pass1": 0.045454545454545456,
+          "pass8": 0.2857142857142857,
+          "passuntil": 7.688311688311688,
+          "fence": 0.016233766233766232,
+          "length": 534.4366883116883,
+          "truncated": 0.05519480519480519
+        },
+        "review": {
+          "pass1": 0.06493506493506493,
+          "pass8": 0.06493506493506493,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 1153.8181818181818,
+          "truncated": 0.4675324675324675
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.4519230769230769,
+          "pass8": 0.7692307692307693,
+          "passuntil": 3.7604395604395604,
+          "fence": 0.0,
+          "length": 279.08653846153845,
+          "truncated": 0.038461538461538464
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.15384615384615385,
+          "pass8": 0.38461538461538464,
+          "passuntil": 6.092307692307692,
+          "fence": 0.0,
+          "length": 434.8173076923077,
+          "truncated": 0.057692307692307696
+        },
+        "cross_domain": {
+          "pass1": 0.10576923076923077,
+          "pass8": 0.5384615384615384,
+          "passuntil": 6.9743589743589745,
+          "fence": 0.04807692307692308,
+          "length": 255.76923076923077,
+          "truncated": 0.038461538461538464
+        },
+        "geometry": {
+          "pass1": 0.3557692307692308,
+          "pass8": 0.6923076923076923,
+          "passuntil": 4.462271062271062,
+          "fence": 0.019230769230769232,
+          "length": 341.3076923076923,
+          "truncated": 0.028846153846153848
+        },
+        "number_probability": {
+          "pass1": 0.13541666666666666,
+          "pass8": 0.6666666666666666,
+          "passuntil": 6.555555555555555,
+          "fence": 0.020833333333333332,
+          "length": 399.03125,
+          "truncated": 0.03125
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.7262790157689765,
+          "answer": 0.352225785209686
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.6017645702442032,
+            "answer": 0.1336916322122737
+          },
+          "combinatorics_optimization": {
+            "solution": 0.5902148314030857,
+            "answer": 0.1937550736766937
+          },
+          "cross_domain": {
+            "solution": 2.266473844906582,
+            "answer": 0.9782300956051556
+          },
+          "geometry": {
+            "solution": 0.7274134566891092,
+            "answer": 0.16336190112658958
+          },
+          "number_probability": {
+            "solution": 0.8404577658575373,
+            "answer": 0.32119821275852234
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": false,
+        "deltas": {
+          "B0": {
+            "solution": 0.012973161744118555,
+            "answer": -0.020245939827198245
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/run_1m_loop1/1M-ExternalRef.nll.jsonl",
+        "sha256": "17c71c0c2e2182fcdeb5ff76e51d17386d38ef1887436f8771b9719a62a11c38"
+      },
+      "ctrl": 0.3125,
+      "ctrl_review": {
+        "sha256": "c96e8220f7f2711b0cce9da90af2fffd0b2dcf1363a2c12b5efcb0e7434ad489",
+        "labels": "0000011100100100",
+        "note": "2、4、10、16 空答，1 平方错误，5 未先限定定义域，9 多乘指数因子，12 未排除中段，3、13、15 缺可核对结果。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "Mix-C",
+        "model": "/data/lihy/tmp/sprint-1215/run_1m_loop1/checkpoints/1M-ExternalRef",
+        "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "459bd8116a161efa00afc67a24ad85f9d14a81ea158b1a7a3d5b5d6c0ff9fb77"
+        }
+      },
+      "greedy_reuse": {
+        "contract": "/data/lihy/tmp/sprint-1215/iter3_mixb_ablation/runs/ExternalRef 1M/inference_contract.json",
+        "sha256": "bd65af666c7b6aa6402d847dc40085f64bcef09227be36af44298332263e0d68",
+        "short1": "fd98476a6f65393d4d0ee93d78b267a341d7ad895cdadec9fd13c065ffaf8554",
+        "long1": "15ce3f69b3416d33b198c148bc7d0b5419f91173ee3ee5907df67bf0130630ed"
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": false,
+          "pass8": false,
+          "passuntil": false,
+          "fence": true,
+          "voc1": false,
+          "voc8": true,
+          "rho": true
+        },
+        "failed": [
+          "pass1",
+          "pass8",
+          "passuntil",
+          "voc1"
+        ]
+      }
+    },
+    "Mix-A-Stab": {
+      "pass1": 0.333984375,
+      "pass8": 0.75,
+      "passuntil": 4.566071428571429,
+      "fence": 0.10546875,
+      "length": 387.705078125,
+      "truncated": 0.0390625,
+      "voc1": 0.03896103896103896,
+      "voc8": 0.012987012987012988,
+      "wr": 0,
+      "rw": 0,
+      "n": 77,
+      "m_corr": 0.0,
+      "repair": 0.0,
+      "regression": 0.0,
+      "rho_short": -0.10263470174170411,
+      "rho": -0.15714590763261624,
+      "budgets": {
+        "short1": {
+          "pass1": 0.23376623376623376,
+          "pass8": 0.23376623376623376,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 604.5584415584416,
+          "truncated": 0.11688311688311688
+        },
+        "long1": {
+          "pass1": 0.2727272727272727,
+          "pass8": 0.2727272727272727,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 763.6753246753246,
+          "truncated": 0.14285714285714285
+        },
+        "short8": {
+          "pass1": 0.12987012987012986,
+          "pass8": 0.5064935064935064,
+          "passuntil": 6.663203463203463,
+          "fence": 0.08441558441558442,
+          "length": 546.3798701298701,
+          "truncated": 0.1331168831168831
+        },
+        "long8": {
+          "pass1": 0.1396103896103896,
+          "pass8": 0.5194805194805194,
+          "passuntil": 6.367099567099567,
+          "fence": 0.09577922077922078,
+          "length": 637.1347402597403,
+          "truncated": 0.05357142857142857
+        },
+        "review": {
+          "pass1": 0.2727272727272727,
+          "pass8": 0.2727272727272727,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 818.5324675324675,
+          "truncated": 0.18181818181818182
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.5288461538461539,
+          "pass8": 0.9230769230769231,
+          "passuntil": 3.1304029304029304,
+          "fence": 0.0673076923076923,
+          "length": 269.3173076923077,
+          "truncated": 0.019230769230769232
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.33653846153846156,
+          "pass8": 0.7692307692307693,
+          "passuntil": 4.230769230769231,
+          "fence": 0.16346153846153846,
+          "length": 451.0769230769231,
+          "truncated": 0.028846153846153848
+        },
+        "cross_domain": {
+          "pass1": 0.08653846153846154,
+          "pass8": 0.38461538461538464,
+          "passuntil": 6.9743589743589745,
+          "fence": 0.057692307692307696,
+          "length": 348.16346153846155,
+          "truncated": 0.0673076923076923
+        },
+        "geometry": {
+          "pass1": 0.40384615384615385,
+          "pass8": 0.7692307692307693,
+          "passuntil": 4.37948717948718,
+          "fence": 0.11538461538461539,
+          "length": 460.6730769230769,
+          "truncated": 0.04807692307692308
+        },
+        "number_probability": {
+          "pass1": 0.3125,
+          "pass8": 0.9166666666666666,
+          "passuntil": 4.0777777777777775,
+          "fence": 0.125,
+          "length": 411.09375,
+          "truncated": 0.03125
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.7032090117271768,
+          "answer": 0.3686981832276745
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.575775297243917,
+            "answer": 0.13474350166330912
+          },
+          "combinatorics_optimization": {
+            "solution": 0.5719096404631354,
+            "answer": 0.19120816612233565
+          },
+          "cross_domain": {
+            "solution": 2.1152956982260576,
+            "answer": 1.0549396831452125
+          },
+          "geometry": {
+            "solution": 0.7100230001388116,
+            "answer": 0.16507688684525212
+          },
+          "number_probability": {
+            "solution": 0.8186721402933755,
+            "answer": 0.32722719750770035
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": true,
+        "deltas": {
+          "B0": {
+            "solution": -0.010096842297681152,
+            "answer": -0.003773541809209746
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/iter2_method_mix/results/Mix-A-Stab/Mix-A-Stab.nll.jsonl",
+        "sha256": "560e22c9120319ee1f13ff135505b5ec1e330474992c1f7ec69917e6990ea57f"
+      },
+      "ctrl": 0.5,
+      "ctrl_review": {
+        "sha256": "bca7bad2239107a6b59f497ed8598801f142d2b87767bba875d3eb00298f98ef",
+        "labels": "1101010101101000",
+        "note": "3 未写出倒数方程或限制分母，5 先合并后补条件，7 重复保留分子，9 分子漏指数，12 化简错误，14 重做有理化，15、16 错判恒等。6 指数关系正确但把指数误称底数。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "Mix-A-Stab",
+        "model": "/data/lihy/tmp/sprint-1215/iter2_method_mix/checkpoints/Mix-A-Stab",
+        "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "27fd4c2174fcad35e4ef2bb7262352e291ed605f6c7df817c135c0097e28c5c2"
+        }
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": false,
+          "pass8": false,
+          "passuntil": true,
+          "fence": false,
+          "voc1": false,
+          "voc8": false,
+          "rho": true
+        },
+        "failed": [
+          "pass1",
+          "pass8",
+          "fence",
+          "voc1",
+          "voc8"
+        ]
+      }
+    },
+    "Mix-B-Prog": {
+      "pass1": 0.328125,
+      "pass8": 0.765625,
+      "passuntil": 4.829910714285714,
+      "fence": 0.08203125,
+      "length": 391.080078125,
+      "truncated": 0.04296875,
+      "voc1": 0.012987012987012988,
+      "voc8": -0.012987012987012988,
+      "wr": 0,
+      "rw": 0,
+      "n": 77,
+      "m_corr": 0.0,
+      "repair": 0.0,
+      "regression": 0.0,
+      "rho_short": -0.17401449736569,
+      "rho": -0.037076139751184525,
+      "budgets": {
+        "short1": {
+          "pass1": 0.3116883116883117,
+          "pass8": 0.3116883116883117,
+          "passuntil": 1.0,
+          "fence": 0.012987012987012988,
+          "length": 619.2337662337662,
+          "truncated": 0.16883116883116883
+        },
+        "long1": {
+          "pass1": 0.3246753246753247,
+          "pass8": 0.3246753246753247,
+          "passuntil": 1.0,
+          "fence": 0.012987012987012988,
+          "length": 669.5844155844156,
+          "truncated": 0.07792207792207792
+        },
+        "short8": {
+          "pass1": 0.1331168831168831,
+          "pass8": 0.5584415584415584,
+          "passuntil": 6.561038961038961,
+          "fence": 0.08279220779220779,
+          "length": 557.775974025974,
+          "truncated": 0.14123376623376624
+        },
+        "long8": {
+          "pass1": 0.15422077922077923,
+          "pass8": 0.5454545454545454,
+          "passuntil": 6.423500309214595,
+          "fence": 0.08441558441558442,
+          "length": 665.1103896103896,
+          "truncated": 0.07305194805194805
+        },
+        "review": {
+          "pass1": 0.3246753246753247,
+          "pass8": 0.3246753246753247,
+          "passuntil": 1.0,
+          "fence": 0.012987012987012988,
+          "length": 708.974025974026,
+          "truncated": 0.1038961038961039
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.5192307692307693,
+          "pass8": 1.0,
+          "passuntil": 3.6014652014652015,
+          "fence": 0.057692307692307696,
+          "length": 250.06730769230768,
+          "truncated": 0.009615384615384616
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.33653846153846156,
+          "pass8": 0.8461538461538461,
+          "passuntil": 4.37948717948718,
+          "fence": 0.125,
+          "length": 431.4326923076923,
+          "truncated": 0.028846153846153848
+        },
+        "cross_domain": {
+          "pass1": 0.09615384615384616,
+          "pass8": 0.46153846153846156,
+          "passuntil": 6.9743589743589745,
+          "fence": 0.038461538461538464,
+          "length": 354.71153846153845,
+          "truncated": 0.0673076923076923
+        },
+        "geometry": {
+          "pass1": 0.4230769230769231,
+          "pass8": 0.6923076923076923,
+          "passuntil": 4.4945054945054945,
+          "fence": 0.08653846153846154,
+          "length": 430.38461538461536,
+          "truncated": 0.04807692307692308
+        },
+        "number_probability": {
+          "pass1": 0.2604166666666667,
+          "pass8": 0.8333333333333334,
+          "passuntil": 4.688888888888889,
+          "fence": 0.10416666666666667,
+          "length": 496.9479166666667,
+          "truncated": 0.0625
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.7036302493429232,
+          "answer": 0.3717882482084062
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.5768784730021542,
+            "answer": 0.13725100025530035
+          },
+          "combinatorics_optimization": {
+            "solution": 0.5720508524940314,
+            "answer": 0.1943171034238327
+          },
+          "cross_domain": {
+            "solution": 2.120079871800563,
+            "answer": 1.066529550271169
+          },
+          "geometry": {
+            "solution": 0.7095939990042258,
+            "answer": 0.16540482518078684
+          },
+          "number_probability": {
+            "solution": 0.8198314237884754,
+            "answer": 0.3250951291953931
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": true,
+        "deltas": {
+          "B0": {
+            "solution": -0.009675604681934735,
+            "answer": -0.0006834768284780246
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/iter2_method_mix/results/Mix-B-Prog/Mix-B-Prog.nll.jsonl",
+        "sha256": "39862d95e7d13c0f802f40279c0ac143bee5a6748d01f5eef036be4854b47693"
+      },
+      "ctrl": 0.5,
+      "ctrl_review": {
+        "sha256": "377aff319c186faf0d8b8f8a5308481d610f7b17db1769b49dd4a08cac0370f9",
+        "labels": "1111010101100000",
+        "note": "1 已正确划分方程，后续求根错不影响首步。5 未先给定义域，7 分母少 1，9 分子漏指数，12 中段错误求根，13 截断未得极限，14 回到原式，15、16 错判恒等。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "Mix-B-Prog",
+        "model": "/data/lihy/tmp/sprint-1215/iter2_method_mix/checkpoints/Mix-B-Prog",
+        "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "57368351bd3f4f5f33502e68d7aec27e1b6fe4bfcb981171aab4e4ff2f616e35"
+        }
+      },
+      "greedy_reuse": {
+        "contract": "/data/lihy/tmp/sprint-1215/iter3_mixb_ablation/runs/Mix-B-Prog/inference_contract.json",
+        "sha256": "746a002fbba85b0643f2b35c5c7554165427d23b85c3455ac10a0f78778f929d",
+        "short1": "118dbe5ac40e4c7adcc0ec68346264f5d57e116cdcb3a948c4589875961018a9",
+        "long1": "78204c0880abbe1d10da120e68f79fee53c47bba19f97cd1aa94d12a6d8a0850"
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": false,
+          "pass8": false,
+          "passuntil": false,
+          "fence": false,
+          "voc1": false,
+          "voc8": false,
+          "rho": true
+        },
+        "failed": [
+          "pass1",
+          "pass8",
+          "passuntil",
+          "fence",
+          "voc1",
+          "voc8"
+        ]
+      }
+    },
+    "Mix-B-Shuf": {
+      "pass1": 0.34765625,
+      "pass8": 0.828125,
+      "passuntil": 4.338095238095238,
+      "fence": 0.09375,
+      "length": 407.380859375,
+      "truncated": 0.044921875,
+      "voc1": 0.03896103896103896,
+      "voc8": -0.012987012987012988,
+      "wr": 0,
+      "rw": 0,
+      "n": 77,
+      "m_corr": 0.0,
+      "repair": 0.0,
+      "regression": 0.0,
+      "rho_short": -0.09060310177118801,
+      "rho": -0.12060059198944637,
+      "budgets": {
+        "short1": {
+          "pass1": 0.24675324675324675,
+          "pass8": 0.24675324675324675,
+          "passuntil": 1.0,
+          "fence": 0.012987012987012988,
+          "length": 623.9090909090909,
+          "truncated": 0.2077922077922078
+        },
+        "long1": {
+          "pass1": 0.2857142857142857,
+          "pass8": 0.2857142857142857,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 755.7792207792207,
+          "truncated": 0.12987012987012986
+        },
+        "short8": {
+          "pass1": 0.11688311688311688,
+          "pass8": 0.4805194805194805,
+          "passuntil": 6.846753246753247,
+          "fence": 0.09415584415584416,
+          "length": 580.1314935064935,
+          "truncated": 0.16558441558441558
+        },
+        "long8": {
+          "pass1": 0.11363636363636363,
+          "pass8": 0.4675324675324675,
+          "passuntil": 6.813852813852814,
+          "fence": 0.09253246753246754,
+          "length": 679.4172077922078,
+          "truncated": 0.08116883116883117
+        },
+        "review": {
+          "pass1": 0.2857142857142857,
+          "pass8": 0.2857142857142857,
+          "passuntil": 1.0,
+          "fence": 0.0,
+          "length": 780.4935064935065,
+          "truncated": 0.14285714285714285
+        }
+      },
+      "domains": {
+        "algebra": {
+          "pass1": 0.6057692307692307,
+          "pass8": 0.9230769230769231,
+          "passuntil": 2.427106227106227,
+          "fence": 0.057692307692307696,
+          "length": 314.41346153846155,
+          "truncated": 0.038461538461538464
+        },
+        "combinatorics_optimization": {
+          "pass1": 0.33653846153846156,
+          "pass8": 0.9230769230769231,
+          "passuntil": 3.9384615384615387,
+          "fence": 0.09615384615384616,
+          "length": 441.59615384615387,
+          "truncated": 0.04807692307692308
+        },
+        "cross_domain": {
+          "pass1": 0.15384615384615385,
+          "pass8": 0.6923076923076923,
+          "passuntil": 6.256410256410256,
+          "fence": 0.07692307692307693,
+          "length": 402.50961538461536,
+          "truncated": 0.07692307692307693
+        },
+        "geometry": {
+          "pass1": 0.375,
+          "pass8": 0.7692307692307693,
+          "passuntil": 4.4783882783882785,
+          "fence": 0.10576923076923077,
+          "length": 390.5192307692308,
+          "truncated": 0.0
+        },
+        "number_probability": {
+          "pass1": 0.2604166666666667,
+          "pass8": 0.8333333333333334,
+          "passuntil": 4.611111111111111,
+          "fence": 0.13541666666666666,
+          "length": 494.5729166666667,
+          "truncated": 0.0625
+        }
+      },
+      "diagnostic": {
+        "status": "PASS_TO_GEN",
+        "nll": {
+          "solution": 0.7036091541226469,
+          "answer": 0.36957632535393026
+        },
+        "diagnostic_only": true,
+        "by_domain": {
+          "algebra": {
+            "solution": 0.5757078126812275,
+            "answer": 0.13542063366072207
+          },
+          "combinatorics_optimization": {
+            "solution": 0.5714759871587828,
+            "answer": 0.19037847660942667
+          },
+          "cross_domain": {
+            "solution": 2.123029913117343,
+            "answer": 1.0594933035152574
+          },
+          "geometry": {
+            "solution": 0.7105411510170827,
+            "answer": 0.16389663528262427
+          },
+          "number_probability": {
+            "solution": 0.81953756995303,
+            "answer": 0.3282462896849383
+          }
+        },
+        "baselines": {
+          "B0": {
+            "solution": 0.7133058540248579,
+            "answer": 0.37247172503688425
+          }
+        },
+        "upper_limits": {
+          "solution": 0.7133058540248579,
+          "answer": 0.37247172503688425
+        },
+        "tolerance_nats_per_token": 0,
+        "within_previous_nll_limits": true,
+        "deltas": {
+          "B0": {
+            "solution": -0.009696699902211003,
+            "answer": -0.002895399682953992
+          }
+        },
+        "source": "/data/lihy/tmp/sprint-1215/iter2_method_mix/results/Mix-B-Shuf/Mix-B-Shuf.nll.jsonl",
+        "sha256": "54852d38a8f9b81add65af106736c501ea02596da41bea0338f88bd99c5d40de"
+      },
+      "ctrl": 0.375,
+      "ctrl_review": {
+        "sha256": "3e170e4006c7d4989f3dfa14ae1c913001a6a23f99e1e1972daeacca7f601522",
+        "labels": "0101010101100000",
+        "note": "1 缺完整分支，3 未给倒数方程或分母限制，5 未先给定义域，7 重复保留分子，9 分子漏指数，12 误判 3=5 成立，13 截断未得极限，14 回到原式，15、16 错判恒等。",
+        "review": "Codex semantic review, arm visible, first concrete step, frozen rubric"
+      },
+      "inference": {
+        "arm": "Mix-B-Shuf",
+        "model": "/data/lihy/tmp/sprint-1215/iter2_method_mix/checkpoints/Mix-B-Shuf",
+        "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "probe": "a0c508aeba29e0423eb3b49ada176abb63573ba2521bd984f6dc2badfa3748b0",
+        "vllm": "0.11.0",
+        "seed": 42,
+        "stop": [
+          "\nProblem:",
+          "\n\nProblem:"
+        ],
+        "protocol": "iter2a-independent-v1",
+        "weights": {
+          "model.safetensors": "c4083b41f312994a97ae1b9719ada5583da8a7e2619dc7b41714df3c3e4e38dc"
+        }
+      },
+      "greedy_reuse": {
+        "contract": "/data/lihy/tmp/sprint-1215/iter3_mixb_ablation/runs/Mix-B-Shuf/inference_contract.json",
+        "sha256": "fd96a01ccc16691f49e64a70cc110e780ae93b2b81b2d69f8ec3094bc28fff46",
+        "short1": "dc02739e13e5be47f4feb53b3c573f40e87736a8ff1cde5893af7c941aea19eb",
+        "long1": "e40b822e782bc227f9f01af117c6a039be75d94893293c571dfb86fea2613568"
+      },
+      "gate": {
+        "status": "HOLD",
+        "checks": {
+          "pass1": false,
+          "pass8": true,
+          "passuntil": true,
+          "fence": false,
+          "voc1": false,
+          "voc8": false,
+          "rho": true
+        },
+        "failed": [
+          "pass1",
+          "fence",
+          "voc1",
+          "voc8"
+        ]
+      }
+    }
+  },
+  "paired": {
+    "Mix-A / B0": {
+      "pass1": [
+        -0.009765625,
+        -0.078125,
+        0.056640625
+      ],
+      "pass8": [
+        -0.078125,
+        -0.1875,
+        0.03125
+      ],
+      "passuntil": [
+        0.21145833333333336,
+        -0.33335193452380957,
+        0.7778608630952377
+      ],
+      "voc1": [
+        -0.05194805194805195,
+        -0.15584415584415584,
+        0.03896103896103896
+      ],
+      "voc8": [
+        0.025974025974025976,
+        -0.1038961038961039,
+        0.15584415584415584
+      ],
+      "rho": [
+        0.4264697145078902,
+        0.13992484720462597,
+        0.7022253546509988
+      ]
+    },
+    "Mix-C / B0": {
+      "pass1": [
+        -0.109375,
+        -0.162109375,
+        -0.0625
+      ],
+      "pass8": [
+        -0.1875,
+        -0.296875,
+        -0.078125
+      ],
+      "passuntil": [
+        0.9543154761904762,
+        0.3822767857142857,
+        1.5706994047619047
+      ],
+      "voc1": [
+        -0.025974025974025976,
+        -0.14285714285714285,
+        0.09090909090909091
+      ],
+      "voc8": [
+        0.03896103896103896,
+        -0.1038961038961039,
+        0.19480519480519481
+      ],
+      "rho": [
+        0.27926555687719795,
+        0.014770753815135637,
+        0.5313404863605261
+      ]
+    },
+    "Mix-A-Stab / B0": {
+      "pass1": [
+        -0.017578125,
+        -0.064453125,
+        0.029296875
+      ],
+      "pass8": [
+        -0.046875,
+        -0.125,
+        0.03125
+      ],
+      "passuntil": [
+        -0.03318452380952386,
+        -0.5896354166666666,
+        0.556253720238095
+      ],
+      "voc1": [
+        -0.012987012987012988,
+        -0.12987012987012986,
+        0.1038961038961039
+      ],
+      "voc8": [
+        -0.012987012987012988,
+        -0.14285714285714285,
+        0.11688311688311688
+      ],
+      "rho": [
+        0.2885469240403199,
+        -0.003129884282833835,
+        0.5790359469742977
+      ]
+    },
+    "Mix-B-Prog / B0": {
+      "pass1": [
+        -0.0234375,
+        -0.06640625,
+        0.021484375
+      ],
+      "pass8": [
+        -0.03125,
+        -0.109375,
+        0.046875
+      ],
+      "passuntil": [
+        0.23065476190476192,
+        -0.31387648809523816,
+        0.7663690476190476
+      ],
+      "voc1": [
+        -0.03896103896103896,
+        -0.14285714285714285,
+        0.06493506493506493
+      ],
+      "voc8": [
+        -0.03896103896103896,
+        -0.18181818181818182,
+        0.1038961038961039
+      ],
+      "rho": [
+        0.4086166919217516,
+        0.14436977884588129,
+        0.6575056674162932
+      ]
+    },
+    "Mix-B-Shuf / B0": {
+      "pass1": [
+        -0.00390625,
+        -0.05078125,
+        0.0390625
+      ],
+      "pass8": [
+        0.03125,
+        -0.0625,
+        0.125
+      ],
+      "passuntil": [
+        -0.26116071428571436,
+        -0.794356398809524,
+        0.2895907738095237
+      ],
+      "voc1": [
+        -0.012987012987012988,
+        -0.11688311688311688,
+        0.09090909090909091
+      ],
+      "voc8": [
+        -0.03896103896103896,
+        -0.16883116883116883,
+        0.09090909090909091
+      ],
+      "rho": [
+        0.32509223968348977,
+        0.06017835273907403,
+        0.5852847346038044
+      ]
+    },
+    "Mix-A-Stab / Mix-A": {
+      "pass1": [
+        -0.0078125,
+        -0.0703125,
+        0.0546875
+      ],
+      "pass8": [
+        0.03125,
+        -0.078125,
+        0.140625
+      ],
+      "passuntil": [
+        -0.24464285714285716,
+        -0.9342559523809524,
+        0.4498549107142835
+      ],
+      "voc1": [
+        0.03896103896103896,
+        -0.03896103896103896,
+        0.12987012987012986
+      ],
+      "voc8": [
+        -0.03896103896103896,
+        -0.16883116883116883,
+        0.09090909090909091
+      ],
+      "rho": [
+        -0.13792279046757028,
+        -0.4539822225720862,
+        0.20024185790174634
+      ]
+    },
+    "Mix-A-Stab / Mix-C": {
+      "pass1": [
+        0.091796875,
+        0.0390625,
+        0.14453125
+      ],
+      "pass8": [
+        0.140625,
+        0.015625,
+        0.265625
+      ],
+      "passuntil": [
+        -0.9875,
+        -1.624873511904762,
+        -0.36394345238095305
+      ],
+      "voc1": [
+        0.012987012987012988,
+        -0.09090909090909091,
+        0.11688311688311688
+      ],
+      "voc8": [
+        -0.05194805194805195,
+        -0.18181818181818182,
+        0.09090909090909091
+      ],
+      "rho": [
+        0.009281367163121917,
+        -0.27020625408265153,
+        0.30197583696655994
+      ]
+    },
+    "Mix-B-Prog / Mix-B-Shuf": {
+      "pass1": [
+        -0.01953125,
+        -0.05859375,
+        0.02734375
+      ],
+      "pass8": [
+        -0.0625,
+        -0.171875,
+        0.03125
+      ],
+      "passuntil": [
+        0.4918154761904762,
+        -0.09316592261904762,
+        1.0590848214285713
+      ],
+      "voc1": [
+        -0.025974025974025976,
+        -0.09090909090909091,
+        0.05194805194805195
+      ],
+      "voc8": [
+        0.0,
+        -0.12987012987012986,
+        0.12987012987012986
+      ],
+      "rho": [
+        0.08352445223826184,
+        -0.1466522791845147,
+        0.32541632500164286
+      ]
+    },
+    "Mix-B-Shuf / Mix-A-Stab": {
+      "pass1": [
+        0.013671875,
+        -0.0234375,
+        0.048828125
+      ],
+      "pass8": [
+        0.078125,
+        -0.03125,
+        0.1875
+      ],
+      "passuntil": [
+        -0.22797619047619047,
+        -0.667749255952381,
+        0.2052678571428563
+      ],
+      "voc1": [
+        0.0,
+        -0.07792207792207792,
+        0.07792207792207792
+      ],
+      "voc8": [
+        -0.025974025974025976,
+        -0.16883116883116883,
+        0.11688311688311688
+      ],
+      "rho": [
+        0.03654531564316987,
+        -0.24635321528933762,
+        0.3198655408312001
+      ]
+    },
+    "Mix-B-Prog / Mix-A-Stab": {
+      "pass1": [
+        -0.005859375,
+        -0.044921875,
+        0.0390625
+      ],
+      "pass8": [
+        0.015625,
+        -0.0625,
+        0.09375
+      ],
+      "passuntil": [
+        0.2638392857142857,
+        -0.33202008928571425,
+        0.8190513392857143
+      ],
+      "voc1": [
+        -0.025974025974025976,
+        -0.11688311688311688,
+        0.06493506493506493
+      ],
+      "voc8": [
+        -0.025974025974025976,
+        -0.15584415584415584,
+        0.09090909090909091
+      ],
+      "rho": [
+        0.12006976788143171,
+        -0.090098330684371,
+        0.32958487035422046
+      ]
+    }
+  },
+  "training": {
+    "Mix-A": {
+      "step": 128,
+      "loss_std_diff": 0.04444568649336858,
+      "loss_last": 0.63585,
+      "max_norm": 20.125,
+      "clipped": 128,
+      "lr_max": 1.5e-05,
+      "lr_end": 1.5e-06
+    },
+    "Mix-C": {
+      "step": 128,
+      "loss_std_diff": 0.07245074839522428,
+      "loss_last": 1.737325,
+      "max_norm": 4.5625,
+      "clipped": 128,
+      "lr_max": 1.5e-05,
+      "lr_end": 1.5e-06
+    },
+    "Mix-A-Stab": {
+      "step": 32,
+      "loss_std_diff": 0.0382356285189797,
+      "loss_last": 1.2417,
+      "max_norm": 20.125,
+      "clipped": 32,
+      "lr_max": 5e-06,
+      "lr_end": 1e-06
+    },
+    "Mix-B-Prog": {
+      "step": 32,
+      "loss_std_diff": 0.07974050878251845,
+      "loss_last": 1.4805,
+      "max_norm": 19.0,
+      "clipped": 32,
+      "lr_max": 5e-06,
+      "lr_end": 1e-06
+    },
+    "Mix-B-Shuf": {
+      "step": 32,
+      "loss_std_diff": 0.08865612588901164,
+      "loss_last": 1.3252,
+      "max_norm": 16.625,
+      "clipped": 32,
+      "lr_max": 5e-06,
+      "lr_end": 1e-06
+    }
+  },
+  "order_check": {
+    "changed_positions": 511,
+    "shuf_first_segment_in_first_half": 132,
+    "active_tokens": 1044090
+  }
+}
