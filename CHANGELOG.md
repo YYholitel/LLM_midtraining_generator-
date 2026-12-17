@@ -2,6 +2,14 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-17 20:39:51+08:00] 同步六域 101.60M 语料清单与二次清洗审计 源 14bc297062f84b066d46274fe32cb2162f55e03f
+
+来源 YYholitel/Meta-scaling-verifier-@14bc297062f84b066d46274fe32cb2162f55e03f。101,595,615 tokens，Replay 占 20.272%。仅发布审计与清单，分片保留在集群。
+
+- `outputs/sprint-1215/scaleup_handoff_100m_enriched/corpus_100m_enriched_audit.md` SHA-256 `e633c1f736463fe6b5cec86bd35b0bb3aea5c4b47d1015b7cc340abc842f6fe0`
+- `outputs/sprint-1215/scaleup_handoff_100m_enriched/documents.json` SHA-256 `abac37bc7c9b0a3be502e93888d642c6aaf82ae786feac9726887deca7d984e5`
+- `outputs/sprint-1215/scaleup_handoff_100m_enriched/manifest.json` SHA-256 `daff5df407eb87b385bcabeebfd02baea8ae6ccce2fb88c43c74bde38e01181e`
+
 ## [2026-12-16 20:31:52+08:00] 同步 WSD 放行记录与原始联合诊断 源 efdd758b021ae63cc995ce59d93ce0ac87d3710a
 
 来源 YYholitel/Meta-scaling-verifier-@efdd758b021ae63cc995ce59d93ce0ac87d3710a。仅更新 Iter-2B 扩量授权，保留 1M 六臂测量值与 HOLD 诊断。未录入新训练成绩。

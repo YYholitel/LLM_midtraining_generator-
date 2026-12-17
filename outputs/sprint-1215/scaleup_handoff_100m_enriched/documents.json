@@ -1,0 +1,168 @@
+{
+  "rows": 698391,
+  "tokens": {
+    "probability": 13500096,
+    "combinatorics": 13500131,
+    "counting": 13500044,
+    "optimization": 13500004,
+    "sequences": 13500079,
+    "number_theory": 13500041,
+    "replay": 20595220
+  },
+  "records": [
+    {
+      "domain": "probability",
+      "documents": 96363,
+      "tokens": 13500096,
+      "templates": {
+        "probability-0": 25390,
+        "probability-1": 25883,
+        "probability-2": 25616,
+        "probability-3": 19474
+      },
+      "rejected": {
+        "duplicate_q": 7732
+      },
+      "sha256": "534778afd9bd6ce92e51c51cd831ea274ac10e3c28470c928f43880823665247",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "combinatorics",
+      "documents": 96611,
+      "tokens": 13500131,
+      "templates": {
+        "combinatorics-0": 31297,
+        "combinatorics-1": 32367,
+        "combinatorics-2": 20178,
+        "combinatorics-3": 12769
+      },
+      "rejected": {
+        "duplicate_q": 34846
+      },
+      "sha256": "0cdecbff7fd0762f00a16c47ecbc1af392580281dbc95eea6ba0475885e30175",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "counting",
+      "documents": 116635,
+      "tokens": 13500044,
+      "templates": {
+        "counting-0": 32141,
+        "counting-1": 32489,
+        "counting-2": 32412,
+        "counting-3": 19593
+      },
+      "rejected": {
+        "duplicate_q": 13073
+      },
+      "sha256": "5edd3bfc9465ffdcce51e87370a965b5972d5eca0131aae69d435c1e63c2e66e",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "optimization",
+      "documents": 110464,
+      "tokens": 13500004,
+      "templates": {
+        "optimization-0": 27852,
+        "optimization-1": 27147,
+        "optimization-2": 27909,
+        "optimization-3": 27556
+      },
+      "rejected": {
+        "duplicate_q": 1178
+      },
+      "sha256": "ecebf9779a78b8a126c9ff3ba11fc840f2b42c1d13c87cc1f3f4b5b55628c096",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "sequences",
+      "documents": 104460,
+      "tokens": 13500079,
+      "templates": {
+        "sequences-0": 26311,
+        "sequences-1": 25909,
+        "sequences-2": 25915,
+        "sequences-3": 26325
+      },
+      "rejected": {
+        "duplicate_q": 852
+      },
+      "sha256": "0ec4467fdaec03f8c89e8d1f5f845b6eb0ab8d297b2208f83cfa5025fe938aa7",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "number_theory",
+      "documents": 128358,
+      "tokens": 13500041,
+      "templates": {
+        "number_theory-0": 29531,
+        "number_theory-2": 24267,
+        "number_theory-3": 44802,
+        "number_theory-1": 29758
+      },
+      "rejected": {
+        "duplicate_q": 22945
+      },
+      "sha256": "e4f7eb1bdfe1e166eafaa046875ea532045794645dc7ebfe36fdec633e65ed1b",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ]
+    },
+    {
+      "domain": "replay",
+      "documents": 45500,
+      "tokens": 20595220,
+      "templates": {
+        "fineweb_edu": 45500
+      },
+      "rejected": {
+        "mcq_or_shell": 289,
+        "quiz_cue": 723,
+        "option_list": 422,
+        "question_set": 529
+      },
+      "sha256": "e899449e2c42dc0b084bcf47ee0102b6db7d7db596206903afbedc78848ac3cf",
+      "code": [
+        "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+        "696d1ccfbc348211a0ee50e130f1dbe649eeda3140a2390db7d062c0926c390a"
+      ],
+      "second_pass": "00846b1fa60a194888e14af869f7ee04c1828ddea6809a8916b51c5e837008c0",
+      "unfiltered_sha256": "59bcc8c3373aaf479008f661d742f5cd9a7de0831bb3ce198e77199a2673fa74"
+    }
+  ],
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "holdout": [
+    {
+      "rows": 500,
+      "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+    },
+    {
+      "rows": 241,
+      "sha256": "658a1db5703baaadbff53845c7a513d75fa2ef966b39389617943921db7fc2f1"
+    },
+    {
+      "rows": 500,
+      "sha256": "9d8c88fa3c8ccfc27806d6eed42405105e26846386dd0418d983c380da21baa2"
+    },
+    {
+      "rows": 120,
+      "sha256": "c16fb98169fb899a7b531925316d456ee2341a2220c9adbd0779727e81ad44a9"
+    }
+  ]
+}

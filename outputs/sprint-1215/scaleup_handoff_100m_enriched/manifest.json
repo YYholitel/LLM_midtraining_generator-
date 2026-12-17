@@ -1,0 +1,319 @@
+{
+  "status": "PASS",
+  "format": "ZSTD Parquet",
+  "seed": 20261217,
+  "seq_len": 2048,
+  "eos": 151643,
+  "docs": 698391,
+  "windows": 50157,
+  "tokens": 101595615,
+  "utilization": 0.9890390949761498,
+  "domains": {
+    "sequences": 13500079,
+    "optimization": 13500004,
+    "probability": 13500096,
+    "counting": 13500044,
+    "number_theory": 13500041,
+    "combinatorics": 13500131,
+    "replay": 20595220
+  },
+  "replay_fraction": 0.20271760744791986,
+  "source_sha256": "abac37bc7c9b0a3be502e93888d642c6aaf82ae786feac9726887deca7d984e5",
+  "packed": [
+    {
+      "path": "packed/shard_00000.parquet",
+      "sha256": "6c9359a4c571e7405157269279d22388d46623be38eabef95e26b013ddc9c301",
+      "rows": 1024,
+      "tokens": 2074195
+    },
+    {
+      "path": "packed/shard_00001.parquet",
+      "sha256": "5bcf6097718f33951f61a8bf851c9fb16f5413d232ed169b2c16da053b390d82",
+      "rows": 1024,
+      "tokens": 2076293
+    },
+    {
+      "path": "packed/shard_00002.parquet",
+      "sha256": "beb9ee8e8101faaf8a79e3830b17d8fa48214bc5da207368abcbd228fcfbf0a6",
+      "rows": 1024,
+      "tokens": 2072886
+    },
+    {
+      "path": "packed/shard_00003.parquet",
+      "sha256": "7b97102bb537b5d33dfa96a7478e0aa7e80b8fdce71cf08bffc74e8d26564ee0",
+      "rows": 1024,
+      "tokens": 2073965
+    },
+    {
+      "path": "packed/shard_00004.parquet",
+      "sha256": "21e63da13ad266f435dcab6426f2266093036e8e2e8fadda5fb680196f4e0c9d",
+      "rows": 1024,
+      "tokens": 2074024
+    },
+    {
+      "path": "packed/shard_00005.parquet",
+      "sha256": "4754135cdbd27e18160436bf61dd99560bf1d1a34a15d931555da3e826faf5d1",
+      "rows": 1024,
+      "tokens": 2074850
+    },
+    {
+      "path": "packed/shard_00006.parquet",
+      "sha256": "413295e0cdacaa5e2ea977d960e16caa05e8107284db9041351e00158f4cf0b0",
+      "rows": 1024,
+      "tokens": 2074343
+    },
+    {
+      "path": "packed/shard_00007.parquet",
+      "sha256": "3ba108565807a479cd739a6d9b980fab7491a174b8348e97a67a00f6ef5c2f02",
+      "rows": 1024,
+      "tokens": 2072166
+    },
+    {
+      "path": "packed/shard_00008.parquet",
+      "sha256": "f4de5c309b1b61043f01a4d83275c50c08fa1b8554db373e69b85cea20e4e329",
+      "rows": 1024,
+      "tokens": 2074811
+    },
+    {
+      "path": "packed/shard_00009.parquet",
+      "sha256": "5376f62107d7a4ee2777982fe8d6b328fec58c285d8d0164d534604f310dfbee",
+      "rows": 1024,
+      "tokens": 2075171
+    },
+    {
+      "path": "packed/shard_00010.parquet",
+      "sha256": "a372d324827ee57653b9d8ba4e532401cc3bdfc8fab5120f35ed7d204a845b5f",
+      "rows": 1024,
+      "tokens": 2074961
+    },
+    {
+      "path": "packed/shard_00011.parquet",
+      "sha256": "8b396ccab299edbed3e87c92734b9e150dd08f368a45d22eebc5e18b209e9ad2",
+      "rows": 1024,
+      "tokens": 2074163
+    },
+    {
+      "path": "packed/shard_00012.parquet",
+      "sha256": "a6965c17c5a3bfe939c2a90e54a4ada895ab347c85bdce457e0c8778941bc7b9",
+      "rows": 1024,
+      "tokens": 2073868
+    },
+    {
+      "path": "packed/shard_00013.parquet",
+      "sha256": "e91977e6c6c169c21b123f6477c6b7850778ae4b2cddd0d82bc15285d90b3e64",
+      "rows": 1024,
+      "tokens": 2072684
+    },
+    {
+      "path": "packed/shard_00014.parquet",
+      "sha256": "f115f1eb71a0880b9fdc835cf87ac9755c1cb92ddbed4f614f1f462b2078baf7",
+      "rows": 1024,
+      "tokens": 2073341
+    },
+    {
+      "path": "packed/shard_00015.parquet",
+      "sha256": "64da7321d5ad40481e19968eb31f8fe5066475e454f716e1e8e7fa8133950fd0",
+      "rows": 1024,
+      "tokens": 2074118
+    },
+    {
+      "path": "packed/shard_00016.parquet",
+      "sha256": "782ed67cd809dbf111724b1825bae7669c0e5d253f919d011b1e59c2371b1ab3",
+      "rows": 1024,
+      "tokens": 2074693
+    },
+    {
+      "path": "packed/shard_00017.parquet",
+      "sha256": "e6ebac286f67d7215797d7abed248c49bac220fa756ce9518ec69cdecffb3f90",
+      "rows": 1024,
+      "tokens": 2075045
+    },
+    {
+      "path": "packed/shard_00018.parquet",
+      "sha256": "520332258d7fb2b95abf4193cbe33e1f98e3cae56834573c25af5cbe4cc0cd49",
+      "rows": 1024,
+      "tokens": 2073516
+    },
+    {
+      "path": "packed/shard_00019.parquet",
+      "sha256": "88182427fdaf5741b13f484c2c04c53e778ead876deda6b0f7ce26da6ba958c9",
+      "rows": 1024,
+      "tokens": 2072941
+    },
+    {
+      "path": "packed/shard_00020.parquet",
+      "sha256": "0df9757cc800f38624af923dbf9824c539289a15a60eeb76f48bef6e7d8d6e14",
+      "rows": 1024,
+      "tokens": 2075822
+    },
+    {
+      "path": "packed/shard_00021.parquet",
+      "sha256": "179e8b2778b86df2b0956581a2ffaabe32f09865ce7776741806684af9b119e3",
+      "rows": 1024,
+      "tokens": 2074017
+    },
+    {
+      "path": "packed/shard_00022.parquet",
+      "sha256": "197b412b212f6a0a2e3ea57d6cbface69cbcec91dd207f27d1d28a40dee02320",
+      "rows": 1024,
+      "tokens": 2074675
+    },
+    {
+      "path": "packed/shard_00023.parquet",
+      "sha256": "b7dab76477fec54d3fd4199f59703152a6bad33d1e3a708e057c359d4bb00c2f",
+      "rows": 1024,
+      "tokens": 2073924
+    },
+    {
+      "path": "packed/shard_00024.parquet",
+      "sha256": "a2b9fa50b022cdc845068e0427c9c394ddd89bbef9e76ae597a5f90b7c93230d",
+      "rows": 1024,
+      "tokens": 2074656
+    },
+    {
+      "path": "packed/shard_00025.parquet",
+      "sha256": "ee8e1be7f39c0c19980485b718a6d220f1f54e1f1f86471d63327a29a1bafd8b",
+      "rows": 1024,
+      "tokens": 2074638
+    },
+    {
+      "path": "packed/shard_00026.parquet",
+      "sha256": "3b2f4f5325b0abb061036c0033cebc1de18f2cdb53e7cb6af380d04d4a672cef",
+      "rows": 1024,
+      "tokens": 2072903
+    },
+    {
+      "path": "packed/shard_00027.parquet",
+      "sha256": "ec6cba35a90d91d9e866414f29a6eb9f0b882c2129c2a29b12534aa1ac359065",
+      "rows": 1024,
+      "tokens": 2074637
+    },
+    {
+      "path": "packed/shard_00028.parquet",
+      "sha256": "0842b992627f63f641a41d46464f0df34aec3470035a0a1c8e07d79b3f16c3ef",
+      "rows": 1024,
+      "tokens": 2074842
+    },
+    {
+      "path": "packed/shard_00029.parquet",
+      "sha256": "bb0e653ded7a2ad9afc45f0cc04c13f45c9a9b18ff6f0438999794e75bdccd0f",
+      "rows": 1024,
+      "tokens": 2073772
+    },
+    {
+      "path": "packed/shard_00030.parquet",
+      "sha256": "c3963f5f1042214fd6b1274d5eff4438d404e2c1c4c19af033235b4a85ee3265",
+      "rows": 1024,
+      "tokens": 2074271
+    },
+    {
+      "path": "packed/shard_00031.parquet",
+      "sha256": "0a54e967f5c237ec58073d6a030b5313a4f3a33c1037b923748415a09f95e396",
+      "rows": 1024,
+      "tokens": 2074039
+    },
+    {
+      "path": "packed/shard_00032.parquet",
+      "sha256": "8d71bb6cac680cfd7b8ca1e6d57b54af04d11000ce1247d4075c410685d45140",
+      "rows": 1024,
+      "tokens": 2075468
+    },
+    {
+      "path": "packed/shard_00033.parquet",
+      "sha256": "dfb48397a64aa0dca0413d386f519adcfd46fc11e87e2b04a99ee1d80dc84c08",
+      "rows": 1024,
+      "tokens": 2074574
+    },
+    {
+      "path": "packed/shard_00034.parquet",
+      "sha256": "2e0e92023e6ba19e77c2d697b50c8a52d9a25f4c7a46b311dd9bcd5ee572e42f",
+      "rows": 1024,
+      "tokens": 2073926
+    },
+    {
+      "path": "packed/shard_00035.parquet",
+      "sha256": "9b835e2777931a1aab4c28e1fd1d45603bd4bd58e7032f484ca14058190d3792",
+      "rows": 1024,
+      "tokens": 2072904
+    },
+    {
+      "path": "packed/shard_00036.parquet",
+      "sha256": "868d265c41548c089b74fd9257843e9002ea57bbba44abd9515cab8f8124744e",
+      "rows": 1024,
+      "tokens": 2072269
+    },
+    {
+      "path": "packed/shard_00037.parquet",
+      "sha256": "df8d958b4b8e69e5837b690c7f4b939c81f5c711c7a687fb22875d3b9028ff1f",
+      "rows": 1024,
+      "tokens": 2073554
+    },
+    {
+      "path": "packed/shard_00038.parquet",
+      "sha256": "a4bec28e418becce10463c180c73891942359b5cb9dadecd28d9048948dbcc89",
+      "rows": 1024,
+      "tokens": 2074987
+    },
+    {
+      "path": "packed/shard_00039.parquet",
+      "sha256": "c250cc1689d746cce9e990be8fb3037eac7fd76d72be2e5f1ea0400a5a1c96d0",
+      "rows": 1024,
+      "tokens": 2074770
+    },
+    {
+      "path": "packed/shard_00040.parquet",
+      "sha256": "353a25e12f04dd27e01859bfe1625377aee2a7ca01c11e2dbf43613fa918337a",
+      "rows": 1024,
+      "tokens": 2075098
+    },
+    {
+      "path": "packed/shard_00041.parquet",
+      "sha256": "3f7f930a8701524b56e3b4e1540b7717d8328e91690f9968f901a31af78377cd",
+      "rows": 1024,
+      "tokens": 2074467
+    },
+    {
+      "path": "packed/shard_00042.parquet",
+      "sha256": "481375788fe94a4d5d14cb4f8ba4ce872e77d8c333ebe6b3d7c543ed3a02689f",
+      "rows": 1024,
+      "tokens": 2073893
+    },
+    {
+      "path": "packed/shard_00043.parquet",
+      "sha256": "a06625bc2221433818d269a4795255a22596a2cb88121685e28d9398eff78cdc",
+      "rows": 1024,
+      "tokens": 2073713
+    },
+    {
+      "path": "packed/shard_00044.parquet",
+      "sha256": "79dc419915659abd210490361aadd6ccec30f0ebefb18873aea7b03c6b45a5c8",
+      "rows": 1024,
+      "tokens": 2073750
+    },
+    {
+      "path": "packed/shard_00045.parquet",
+      "sha256": "d5de964c34e519173f1e312bc644078f85204be6d4e1bc8c8886c93df67aaada",
+      "rows": 1024,
+      "tokens": 2073978
+    },
+    {
+      "path": "packed/shard_00046.parquet",
+      "sha256": "dbb18b7e47f48a20af97ea618889f2966d71ad862dfaae49ac96c1e47aa8ccf9",
+      "rows": 1024,
+      "tokens": 2074699
+    },
+    {
+      "path": "packed/shard_00047.parquet",
+      "sha256": "d1adc51c7189451b3c9bd5a5e903273c68857fc44cd2b7d03ee0ce6d22a3f44e",
+      "rows": 1024,
+      "tokens": 2072363
+    },
+    {
+      "path": "packed/shard_00048.parquet",
+      "sha256": "67e87dc368a707ae1cd676c7983c3511b84b5a24c7449b15d4c8289653a484b0",
+      "rows": 1005,
+      "tokens": 2036972
+    }
+  ],
+  "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}
