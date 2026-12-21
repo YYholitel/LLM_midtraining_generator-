@@ -2,6 +2,21 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-22 00:03:07+08:00] 发布六域 24 题三模型实测与终值复核 源 153c1d28d98cd8195f964b29457a77ad1111ac64
+
+来源 YYholitel/Meta-scaling-verifier-@153c1d28d98cd8195f964b29457a77ad1111ac64。从已发布的六域 600 题中每模板取 1 题。Base、B2 50M 与 Ours-EnvFixed 50M 同题贪心生成，共 72 条。保留冻结裁判结果，终值复核另列。仅作小样本诊断，不含权重及永久考场数据。
+
+- `outputs/sprint-1215/six_domain_24_20261221/questions.jsonl` SHA-256 `1d88e2915d7b2d5aca9917b7bea492201401cc4eabd4b5ad6382088680ba039b`
+- `outputs/sprint-1215/six_domain_24_20261221/references.jsonl` SHA-256 `b9b2af961b856833d810b52c4142751d2817e009df069a338cdf1944c14c4e43`
+- `outputs/sprint-1215/six_domain_24_20261221/Base.raw.jsonl` SHA-256 `41feaaf68d9daccfc492ba3e1c1cfee0553b7558dd766649d83ee282f5d6b3db`
+- `outputs/sprint-1215/six_domain_24_20261221/Base.scores.jsonl` SHA-256 `987c644238625e824ed1becaeb659283b50f130c0c2e521119b19e7d0d15716a`
+- `outputs/sprint-1215/six_domain_24_20261221/B2-50M.raw.jsonl` SHA-256 `52dabf310b3a0c9d22891eaf3f00f3b8c4d9915960205bbcf24864b887de83da`
+- `outputs/sprint-1215/six_domain_24_20261221/B2-50M.scores.jsonl` SHA-256 `a42bdf644d92f35de08483f70a9f7df582cb2590a0487548a2aedd55fcbf76c4`
+- `outputs/sprint-1215/six_domain_24_20261221/Ours-EnvFixed-50M.raw.jsonl` SHA-256 `a5b0b3ea3d76d427c22688c5c65658bd85f0f32b2e5c2ad588907be9321d0285`
+- `outputs/sprint-1215/six_domain_24_20261221/Ours-EnvFixed-50M.scores.jsonl` SHA-256 `dbdad348cecd578cab3fbedd465a677406fa60e9fbefa16b1372592a0dec7d4f`
+- `outputs/sprint-1215/six_domain_24_20261221/terminal_review.jsonl` SHA-256 `c2ea3313ead187394f53b4a913d9343b54230e5072b744b99abca541d2794c72`
+- `outputs/sprint-1215/six_domain_24_20261221/evaluation.json` SHA-256 `fb8f77ec4e5a81dca57b3dd2444aa1d96df2c09fe843a910138fdcb44c63c44a`
+
 ## [2026-12-21 23:38:26+08:00] 同步 14 组同池选答统计与 3.74M 配对分片清单 源 153c1d28d98cd8195f964b29457a77ad1111ac64
 
 仅含历史探针汇总与配对清单，CAPS 及新训练尚待实测。

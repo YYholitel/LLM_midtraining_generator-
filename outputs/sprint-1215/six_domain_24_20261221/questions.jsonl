@@ -1,0 +1,24 @@
+{"id": "six600-probability-0-21", "problem": "From 36 red, 42 blue and 31 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-1-04", "problem": "Two urns contain respectively 25 white and 40 black balls, and 10 white and 4 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-2-01", "problem": "Roll independent fair dice labeled 1 through 84 and 1 through 45. What is the probability that their sum is at most 33?"}
+{"id": "six600-probability-3-24", "problem": "A population of 30 items has 4 marked red and 4 marked green, with possible overlap. A uniform sample of 2 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-combinatorics-0-09", "problem": "A committee of 6 is chosen from three disjoint departments of sizes 26, 18, 25. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-1-08", "problem": "Count the shortest east-north lattice paths from (0,0) to (45,34) avoiding the point (17,23)."}
+{"id": "six600-combinatorics-2-08", "problem": "Arrange 7 identical red and 36 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-3-05", "problem": "From 54 labeled books, of which 7 are rare, choose 7 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-counting-0-24", "problem": "How many integers from 204 to 1607 inclusive are divisible by exactly one of 9 and 34?"}
+{"id": "six600-counting-1-04", "problem": "Count the ordered nonnegative integer triples with x+y+z=18 and upper bounds x≤57, y≤20, z≤32."}
+{"id": "six600-counting-2-22", "problem": "How many ordered pairs 1≤x≤85, 1≤y≤27 satisfy x+y congruent to 4 modulo 16?"}
+{"id": "six600-counting-3-24", "problem": "Among 19-digit base-13 positive integers, how many have exactly 14 occurrences of digit 9?"}
+{"id": "six600-optimization-0-18", "problem": "Split 44 units into nonnegative integer quantities x and y. Minimize 48x² + 35y² + 5x subject to x+y=44."}
+{"id": "six600-optimization-1-03", "problem": "A rectangle has positive integer side lengths x and y. Given 16x+23y≤830, what is the largest possible area?"}
+{"id": "six600-optimization-2-19", "problem": "Find the minimum of |x-36|+|x-105|+|x-135|+|x-271| over real x."}
+{"id": "six600-optimization-3-14", "problem": "Write 3858 as a sum of 21 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-sequences-0-02", "problem": "Let a_1=37 and a_(k+1)=a_k+12k+29 for k≥1. Find a_248."}
+{"id": "six600-sequences-1-01", "problem": "The recurrence u_(k+1)=4u_k+56 starts at u_0=79. Determine u_27."}
+{"id": "six600-sequences-2-03", "problem": "A sequence starts with x_1=127, x_2=41 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 51 terms."}
+{"id": "six600-sequences-3-07", "problem": "Find the sum of 1/((k+23)(k+63)) for k=103, 143, ..., 2903, with step 40."}
+{"id": "six600-number_theory-0-08", "problem": "Find the least nonnegative integer congruent to 54 modulo 90 and 3 modulo 19."}
+{"id": "six600-number_theory-1-17", "problem": "How many pairs of nonnegative integers (x,y) satisfy 79x+27y=8299?"}
+{"id": "six600-number_theory-2-20", "problem": "Find the largest integer e≥0 for which (31^8)^e divides 404!."}
+{"id": "six600-number_theory-3-01", "problem": "How many positive square divisors does 3^4 times 17^3 times 19^2 have?"}

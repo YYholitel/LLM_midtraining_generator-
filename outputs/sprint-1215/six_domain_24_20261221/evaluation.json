@@ -1,0 +1,317 @@
+{
+  "sample": {
+    "parent": "six_domain_600_20261221",
+    "original_questions_sha256": "a83e8bb4854b4968509340e2b2ccc14373485dba254364e2fb35a9299b79f5b3",
+    "questions": 24,
+    "per_template": 1,
+    "seed": 42,
+    "hashes": {
+      "questions.jsonl": "1d88e2915d7b2d5aca9917b7bea492201401cc4eabd4b5ad6382088680ba039b",
+      "references.jsonl": "b9b2af961b856833d810b52c4142751d2817e009df069a338cdf1944c14c4e43"
+    }
+  },
+  "models": {
+    "Base": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+    "B2-50M": "add6b52910abf4cb01b545ef665692802469dc91692ab7352c75bb058cfa6e1c",
+    "Ours-EnvFixed-50M": "2eb76c1bbc7573bec17abfe72ffcf74c4bd62173cdb63fb4e6d7dca8ea3eb37e"
+  },
+  "backend": "NVIDIA RTX 5070 Laptop GPU / PyTorch 2.11.0+cu128 / Transformers 4.57.1 / bf16 / static KV cache",
+  "batch_size": 4,
+  "decoding": {
+    "prompt": "Problem:\n{problem}\n\nSolution:\n",
+    "temperature": 0,
+    "max_tokens": 2048,
+    "stop": [
+      "\nProblem:",
+      "\n\nProblem:"
+    ],
+    "seed": 42
+  },
+  "verifier": "verifier_v1.0",
+  "verifier_sha256": "84f71e41d96709bea41ccd21d9bcedfd075a1e435e8a19abb4999c8f7d648e5e",
+  "process_gates": false,
+  "method": "One generated answer per question. The frozen verdict is preserved. Separate terminal review checks explicit, unambiguous answers in plain text and math expressions against the independent solution. No credit for intermediate numbers or unfinished computations. No CPU generations counted.",
+  "results": {
+    "Base": {
+      "probability": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 1,
+        "avg_tokens": 295.25,
+        "grades": {
+          "FORMAT_FAIL": 2,
+          "WRONG": 2
+        }
+      },
+      "combinatorics": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 3,
+        "avg_tokens": 710,
+        "grades": {
+          "WRONG": 4
+        }
+      },
+      "counting": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 2,
+        "avg_tokens": 434,
+        "grades": {
+          "WRONG": 3,
+          "FORMAT_FAIL": 1
+        }
+      },
+      "optimization": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 1,
+        "avg_tokens": 324.25,
+        "grades": {
+          "WRONG": 1,
+          "FORMAT_FAIL": 3
+        }
+      },
+      "sequences": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 1,
+        "fenced": 0,
+        "avg_tokens": 1064.5,
+        "grades": {
+          "TRUNCATED": 1,
+          "WRONG": 1,
+          "FORMAT_FAIL": 2
+        }
+      },
+      "number_theory": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 2,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 463.5,
+        "grades": {
+          "FORMAT_FAIL": 3,
+          "EQUIV": 1
+        }
+      },
+      "all": {
+        "n": 24,
+        "accepted": 1,
+        "terminal_review": 2,
+        "truncated": 1,
+        "fenced": 7,
+        "avg_tokens": 548.58,
+        "grades": {
+          "FORMAT_FAIL": 11,
+          "WRONG": 11,
+          "TRUNCATED": 1,
+          "EQUIV": 1
+        }
+      }
+    },
+    "B2-50M": {
+      "probability": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 1,
+        "fenced": 0,
+        "avg_tokens": 1025.5,
+        "grades": {
+          "WRONG": 1,
+          "EQUIV": 1,
+          "TRUNCATED": 1,
+          "FORMAT_FAIL": 1
+        }
+      },
+      "combinatorics": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 690,
+        "grades": {
+          "WRONG": 3,
+          "FORMAT_FAIL": 1
+        }
+      },
+      "counting": {
+        "n": 4,
+        "accepted": 2,
+        "terminal_review": 2,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 710.75,
+        "grades": {
+          "EQUIV": 2,
+          "WRONG": 2
+        }
+      },
+      "optimization": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 1,
+        "fenced": 1,
+        "avg_tokens": 1029.25,
+        "grades": {
+          "WRONG": 2,
+          "EQUIV": 1,
+          "TRUNCATED": 1
+        }
+      },
+      "sequences": {
+        "n": 4,
+        "accepted": 2,
+        "terminal_review": 2,
+        "truncated": 1,
+        "fenced": 0,
+        "avg_tokens": 1045.75,
+        "grades": {
+          "EQUIV": 2,
+          "WRONG": 1,
+          "TRUNCATED": 1
+        }
+      },
+      "number_theory": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 0,
+        "fenced": 1,
+        "avg_tokens": 619,
+        "grades": {
+          "WRONG": 3,
+          "EQUIV": 1
+        }
+      },
+      "all": {
+        "n": 24,
+        "accepted": 7,
+        "terminal_review": 7,
+        "truncated": 3,
+        "fenced": 2,
+        "avg_tokens": 853.38,
+        "grades": {
+          "WRONG": 12,
+          "EQUIV": 7,
+          "TRUNCATED": 3,
+          "FORMAT_FAIL": 2
+        }
+      }
+    },
+    "Ours-EnvFixed-50M": {
+      "probability": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 1,
+        "truncated": 1,
+        "fenced": 0,
+        "avg_tokens": 999,
+        "grades": {
+          "WRONG": 2,
+          "TRUNCATED": 1,
+          "FORMAT_FAIL": 1
+        }
+      },
+      "combinatorics": {
+        "n": 4,
+        "accepted": 0,
+        "terminal_review": 0,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 605,
+        "grades": {
+          "WRONG": 3,
+          "FORMAT_FAIL": 1
+        }
+      },
+      "counting": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 1,
+        "fenced": 0,
+        "avg_tokens": 960.5,
+        "grades": {
+          "WRONG": 2,
+          "EQUIV": 1,
+          "TRUNCATED": 1
+        }
+      },
+      "optimization": {
+        "n": 4,
+        "accepted": 2,
+        "terminal_review": 2,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 830.75,
+        "grades": {
+          "EQUIV": 2,
+          "WRONG": 2
+        }
+      },
+      "sequences": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 732.5,
+        "grades": {
+          "WRONG": 3,
+          "EQUIV": 1
+        }
+      },
+      "number_theory": {
+        "n": 4,
+        "accepted": 1,
+        "terminal_review": 1,
+        "truncated": 0,
+        "fenced": 0,
+        "avg_tokens": 717,
+        "grades": {
+          "WRONG": 3,
+          "EQUIV": 1
+        }
+      },
+      "all": {
+        "n": 24,
+        "accepted": 5,
+        "terminal_review": 6,
+        "truncated": 2,
+        "fenced": 0,
+        "avg_tokens": 807.46,
+        "grades": {
+          "WRONG": 15,
+          "TRUNCATED": 2,
+          "FORMAT_FAIL": 2,
+          "EQUIV": 5
+        }
+      }
+    }
+  },
+  "sha256": {
+    "questions.jsonl": "1d88e2915d7b2d5aca9917b7bea492201401cc4eabd4b5ad6382088680ba039b",
+    "references.jsonl": "b9b2af961b856833d810b52c4142751d2817e009df069a338cdf1944c14c4e43",
+    "Base.raw.jsonl": "41feaaf68d9daccfc492ba3e1c1cfee0553b7558dd766649d83ee282f5d6b3db",
+    "Base.scores.jsonl": "987c644238625e824ed1becaeb659283b50f130c0c2e521119b19e7d0d15716a",
+    "B2-50M.raw.jsonl": "52dabf310b3a0c9d22891eaf3f00f3b8c4d9915960205bbcf24864b887de83da",
+    "B2-50M.scores.jsonl": "a42bdf644d92f35de08483f70a9f7df582cb2590a0487548a2aedd55fcbf76c4",
+    "Ours-EnvFixed-50M.raw.jsonl": "a5b0b3ea3d76d427c22688c5c65658bd85f0f32b2e5c2ad588907be9321d0285",
+    "Ours-EnvFixed-50M.scores.jsonl": "dbdad348cecd578cab3fbedd465a677406fa60e9fbefa16b1372592a0dec7d4f",
+    "terminal_review.jsonl": "c2ea3313ead187394f53b4a913d9343b54230e5072b744b99abca541d2794c72"
+  }
+}
