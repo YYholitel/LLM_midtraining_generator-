@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-21 22:33:40+08:00] 发布六域 600 题终值自检与 2400 次裁判记录 源 fb21c4497bc704379eee1e09a489aee4cab7ea3c
+
+来源 YYholitel/Meta-scaling-verifier-@fb21c4497bc704379eee1e09a489aee4cab7ea3c。每域四个模板各取 25 题，规范化题面排除原 652,891 篇数学语料与此前 240 题。每题校验参考解、等值分数、错答与空答。仅用于终值判分自检，未包含模型生成成绩和永久考场数据。
+
+- `outputs/sprint-1215/six_domain_600_20261221/questions.jsonl` SHA-256 `a83e8bb4854b4968509340e2b2ccc14373485dba254364e2fb35a9299b79f5b3`
+- `outputs/sprint-1215/six_domain_600_20261221/references.jsonl` SHA-256 `94f13a3aa1490437123d8ccc74892dafcb64dfaf5a544fc1fe64daa992564d81`
+- `outputs/sprint-1215/six_domain_600_20261221/grades.csv` SHA-256 `fbdc1c0d7d275f2432b2aa8c759faf11fcd28c0dc30d126087dd478c57a2e63a`
+- `outputs/sprint-1215/six_domain_600_20261221/audit.json` SHA-256 `4b96ddbae550718ce15f6fcdc6791e409ef306a60b2679b697be9739674978d9`
+
 ## [2026-12-17 20:39:51+08:00] 同步六域 101.60M 语料清单与二次清洗审计 源 14bc297062f84b066d46274fe32cb2162f55e03f
 
 来源 YYholitel/Meta-scaling-verifier-@14bc297062f84b066d46274fe32cb2162f55e03f。101,595,615 tokens，Replay 占 20.272%。仅发布审计与清单，分片保留在集群。

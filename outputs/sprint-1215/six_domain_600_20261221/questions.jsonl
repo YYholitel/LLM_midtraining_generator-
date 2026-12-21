@@ -1,0 +1,600 @@
+{"id": "six600-probability-0-01", "problem": "From 47 red, 30 blue and 9 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-02", "problem": "From 51 red, 37 blue and 20 gold beads, 7 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-03", "problem": "From 33 red, 23 blue and 13 gold beads, 8 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-04", "problem": "From 49 red, 42 blue and 21 gold beads, 8 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-05", "problem": "From 21 red, 8 blue and 14 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-06", "problem": "From 54 red, 12 blue and 16 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-07", "problem": "From 35 red, 12 blue and 39 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-08", "problem": "From 25 red, 25 blue and 25 gold beads, 8 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-09", "problem": "From 36 red, 48 blue and 36 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-10", "problem": "From 46 red, 23 blue and 20 gold beads, 9 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-11", "problem": "From 28 red, 28 blue and 9 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-12", "problem": "From 38 red, 35 blue and 19 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-13", "problem": "From 46 red, 20 blue and 26 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-14", "problem": "From 34 red, 35 blue and 23 gold beads, 5 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-15", "problem": "From 53 red, 41 blue and 36 gold beads, 5 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-16", "problem": "From 36 red, 20 blue and 20 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-17", "problem": "From 16 red, 43 blue and 18 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-18", "problem": "From 11 red, 43 blue and 10 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-19", "problem": "From 42 red, 46 blue and 38 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-20", "problem": "From 33 red, 41 blue and 39 gold beads, 9 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-21", "problem": "From 36 red, 42 blue and 31 gold beads, 3 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-22", "problem": "From 46 red, 17 blue and 28 gold beads, 8 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-23", "problem": "From 33 red, 35 blue and 39 gold beads, 6 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-24", "problem": "From 25 red, 46 blue and 35 gold beads, 7 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-0-25", "problem": "From 22 red, 9 blue and 40 gold beads, 5 are chosen uniformly without replacement. Given that no gold bead was chosen, what is the probability that both remaining colors occur?"}
+{"id": "six600-probability-1-01", "problem": "Two urns contain respectively 15 white and 22 black balls, and 21 white and 28 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-02", "problem": "Two urns contain respectively 39 white and 7 black balls, and 18 white and 31 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-03", "problem": "Two urns contain respectively 23 white and 29 black balls, and 13 white and 29 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-04", "problem": "Two urns contain respectively 25 white and 40 black balls, and 10 white and 4 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-05", "problem": "Two urns contain respectively 5 white and 14 black balls, and 32 white and 16 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-06", "problem": "Two urns contain respectively 37 white and 31 black balls, and 32 white and 31 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-07", "problem": "Two urns contain respectively 20 white and 34 black balls, and 6 white and 25 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-08", "problem": "Two urns contain respectively 17 white and 11 black balls, and 26 white and 15 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-09", "problem": "Two urns contain respectively 26 white and 24 black balls, and 33 white and 22 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-10", "problem": "Two urns contain respectively 28 white and 19 black balls, and 19 white and 37 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-11", "problem": "Two urns contain respectively 23 white and 37 black balls, and 12 white and 38 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-12", "problem": "Two urns contain respectively 29 white and 8 black balls, and 20 white and 17 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-13", "problem": "Two urns contain respectively 20 white and 13 black balls, and 37 white and 2 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-14", "problem": "Two urns contain respectively 15 white and 10 black balls, and 17 white and 13 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-15", "problem": "Two urns contain respectively 18 white and 6 black balls, and 35 white and 32 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-16", "problem": "Two urns contain respectively 16 white and 39 black balls, and 28 white and 8 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-17", "problem": "Two urns contain respectively 30 white and 4 black balls, and 29 white and 2 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-18", "problem": "Two urns contain respectively 22 white and 8 black balls, and 28 white and 14 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-19", "problem": "Two urns contain respectively 20 white and 32 black balls, and 37 white and 3 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-20", "problem": "Two urns contain respectively 2 white and 10 black balls, and 39 white and 26 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-21", "problem": "Two urns contain respectively 33 white and 2 black balls, and 30 white and 9 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-22", "problem": "Two urns contain respectively 11 white and 18 black balls, and 27 white and 6 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-23", "problem": "Two urns contain respectively 12 white and 7 black balls, and 14 white and 27 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-24", "problem": "Two urns contain respectively 2 white and 23 black balls, and 37 white and 6 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-1-25", "problem": "Two urns contain respectively 7 white and 32 black balls, and 16 white and 13 black balls. Choose an urn by a fair coin and draw two balls without replacement. Given opposite colors, what is the probability that the first urn was selected?"}
+{"id": "six600-probability-2-01", "problem": "Roll independent fair dice labeled 1 through 84 and 1 through 45. What is the probability that their sum is at most 33?"}
+{"id": "six600-probability-2-02", "problem": "Roll independent fair dice labeled 1 through 105 and 1 through 38. What is the probability that their sum is at most 8?"}
+{"id": "six600-probability-2-03", "problem": "Roll independent fair dice labeled 1 through 35 and 1 through 78. What is the probability that their sum is at most 37?"}
+{"id": "six600-probability-2-04", "problem": "Roll independent fair dice labeled 1 through 63 and 1 through 91. What is the probability that their sum is at most 111?"}
+{"id": "six600-probability-2-05", "problem": "Roll independent fair dice labeled 1 through 14 and 1 through 99. What is the probability that their sum is at most 12?"}
+{"id": "six600-probability-2-06", "problem": "Roll independent fair dice labeled 1 through 38 and 1 through 55. What is the probability that their sum is at most 40?"}
+{"id": "six600-probability-2-07", "problem": "Roll independent fair dice labeled 1 through 25 and 1 through 101. What is the probability that their sum is at most 37?"}
+{"id": "six600-probability-2-08", "problem": "Roll independent fair dice labeled 1 through 93 and 1 through 38. What is the probability that their sum is at most 57?"}
+{"id": "six600-probability-2-09", "problem": "Roll independent fair dice labeled 1 through 60 and 1 through 92. What is the probability that their sum is at most 8?"}
+{"id": "six600-probability-2-10", "problem": "Roll independent fair dice labeled 1 through 16 and 1 through 95. What is the probability that their sum is at most 54?"}
+{"id": "six600-probability-2-11", "problem": "Roll independent fair dice labeled 1 through 26 and 1 through 49. What is the probability that their sum is at most 71?"}
+{"id": "six600-probability-2-12", "problem": "Roll independent fair dice labeled 1 through 39 and 1 through 105. What is the probability that their sum is at most 64?"}
+{"id": "six600-probability-2-13", "problem": "Roll independent fair dice labeled 1 through 91 and 1 through 82. What is the probability that their sum is at most 90?"}
+{"id": "six600-probability-2-14", "problem": "Roll independent fair dice labeled 1 through 83 and 1 through 51. What is the probability that their sum is at most 125?"}
+{"id": "six600-probability-2-15", "problem": "Roll independent fair dice labeled 1 through 27 and 1 through 54. What is the probability that their sum is at most 38?"}
+{"id": "six600-probability-2-16", "problem": "Roll independent fair dice labeled 1 through 73 and 1 through 95. What is the probability that their sum is at most 138?"}
+{"id": "six600-probability-2-17", "problem": "Roll independent fair dice labeled 1 through 41 and 1 through 88. What is the probability that their sum is at most 95?"}
+{"id": "six600-probability-2-18", "problem": "Roll independent fair dice labeled 1 through 105 and 1 through 96. What is the probability that their sum is at most 75?"}
+{"id": "six600-probability-2-19", "problem": "Roll independent fair dice labeled 1 through 96 and 1 through 71. What is the probability that their sum is at most 141?"}
+{"id": "six600-probability-2-20", "problem": "Roll independent fair dice labeled 1 through 66 and 1 through 22. What is the probability that their sum is at most 64?"}
+{"id": "six600-probability-2-21", "problem": "Roll independent fair dice labeled 1 through 67 and 1 through 62. What is the probability that their sum is at most 104?"}
+{"id": "six600-probability-2-22", "problem": "Roll independent fair dice labeled 1 through 71 and 1 through 29. What is the probability that their sum is at most 54?"}
+{"id": "six600-probability-2-23", "problem": "Roll independent fair dice labeled 1 through 31 and 1 through 76. What is the probability that their sum is at most 68?"}
+{"id": "six600-probability-2-24", "problem": "Roll independent fair dice labeled 1 through 16 and 1 through 40. What is the probability that their sum is at most 51?"}
+{"id": "six600-probability-2-25", "problem": "Roll independent fair dice labeled 1 through 80 and 1 through 49. What is the probability that their sum is at most 116?"}
+{"id": "six600-probability-3-01", "problem": "A population of 48 items has 5 marked red and 4 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-02", "problem": "A population of 26 items has 9 marked red and 8 marked green, with possible overlap. A uniform sample of 2 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-03", "problem": "A population of 87 items has 6 marked red and 6 marked green, with possible overlap. A uniform sample of 3 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-04", "problem": "A population of 36 items has 9 marked red and 6 marked green, with possible overlap. A uniform sample of 7 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-05", "problem": "A population of 42 items has 9 marked red and 7 marked green, with possible overlap. A uniform sample of 4 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-06", "problem": "A population of 45 items has 3 marked red and 8 marked green, with possible overlap. A uniform sample of 3 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-07", "problem": "A population of 24 items has 4 marked red and 5 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-08", "problem": "A population of 48 items has 6 marked red and 4 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-09", "problem": "A population of 20 items has 8 marked red and 9 marked green, with possible overlap. A uniform sample of 4 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-10", "problem": "A population of 81 items has 3 marked red and 3 marked green, with possible overlap. A uniform sample of 6 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-11", "problem": "A population of 76 items has 9 marked red and 7 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-12", "problem": "A population of 49 items has 8 marked red and 2 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-13", "problem": "A population of 76 items has 6 marked red and 4 marked green, with possible overlap. A uniform sample of 5 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-14", "problem": "A population of 70 items has 8 marked red and 6 marked green, with possible overlap. A uniform sample of 7 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-15", "problem": "A population of 52 items has 5 marked red and 5 marked green, with possible overlap. A uniform sample of 6 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-16", "problem": "A population of 37 items has 9 marked red and 9 marked green, with possible overlap. A uniform sample of 8 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-17", "problem": "A population of 67 items has 1 marked red and 3 marked green, with possible overlap. A uniform sample of 3 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-18", "problem": "A population of 49 items has 6 marked red and 3 marked green, with possible overlap. A uniform sample of 7 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-19", "problem": "A population of 83 items has 9 marked red and 4 marked green, with possible overlap. A uniform sample of 4 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-20", "problem": "A population of 69 items has 7 marked red and 9 marked green, with possible overlap. A uniform sample of 5 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-21", "problem": "A population of 33 items has 2 marked red and 10 marked green, with possible overlap. A uniform sample of 6 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-22", "problem": "A population of 47 items has 1 marked red and 6 marked green, with possible overlap. A uniform sample of 4 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-23", "problem": "A population of 64 items has 8 marked red and 6 marked green, with possible overlap. A uniform sample of 2 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-24", "problem": "A population of 30 items has 4 marked red and 4 marked green, with possible overlap. A uniform sample of 2 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-probability-3-25", "problem": "A population of 80 items has 4 marked red and 10 marked green, with possible overlap. A uniform sample of 3 distinct items scores 2 per red mark and 3 per green mark. Find its expected score."}
+{"id": "six600-combinatorics-0-01", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 14, 13, 11. How many committees include exactly 1 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-02", "problem": "A committee of 11 is chosen from three disjoint departments of sizes 25, 22, 21. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-03", "problem": "A committee of 6 is chosen from three disjoint departments of sizes 19, 14, 14. How many committees include exactly 1 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-04", "problem": "A committee of 11 is chosen from three disjoint departments of sizes 29, 34, 19. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-05", "problem": "A committee of 7 is chosen from three disjoint departments of sizes 10, 22, 10. How many committees include exactly 1 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-06", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 20, 35, 21. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-07", "problem": "A committee of 10 is chosen from three disjoint departments of sizes 27, 31, 12. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-08", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 13, 31, 18. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-09", "problem": "A committee of 6 is chosen from three disjoint departments of sizes 26, 18, 25. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-10", "problem": "A committee of 8 is chosen from three disjoint departments of sizes 13, 20, 21. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-11", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 11, 21, 27. How many committees include exactly 1 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-12", "problem": "A committee of 7 is chosen from three disjoint departments of sizes 18, 20, 21. How many committees include exactly 1 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-13", "problem": "A committee of 10 is chosen from three disjoint departments of sizes 15, 35, 18. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-14", "problem": "A committee of 11 is chosen from three disjoint departments of sizes 29, 17, 25. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-15", "problem": "A committee of 8 is chosen from three disjoint departments of sizes 33, 25, 16. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-16", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 13, 13, 30. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-17", "problem": "A committee of 10 is chosen from three disjoint departments of sizes 17, 27, 27. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-18", "problem": "A committee of 8 is chosen from three disjoint departments of sizes 17, 20, 28. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-19", "problem": "A committee of 7 is chosen from three disjoint departments of sizes 18, 21, 17. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-20", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 20, 18, 11. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-21", "problem": "A committee of 9 is chosen from three disjoint departments of sizes 34, 12, 17. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-22", "problem": "A committee of 8 is chosen from three disjoint departments of sizes 28, 13, 11. How many committees include exactly 2 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-23", "problem": "A committee of 6 is chosen from three disjoint departments of sizes 34, 26, 20. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-24", "problem": "A committee of 10 is chosen from three disjoint departments of sizes 22, 34, 10. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-0-25", "problem": "A committee of 11 is chosen from three disjoint departments of sizes 33, 26, 17. How many committees include exactly 3 people from the first and at least one from each other department?"}
+{"id": "six600-combinatorics-1-01", "problem": "Count the shortest east-north lattice paths from (0,0) to (21,37) avoiding the point (20,27)."}
+{"id": "six600-combinatorics-1-02", "problem": "Count the shortest east-north lattice paths from (0,0) to (23,30) avoiding the point (21,22)."}
+{"id": "six600-combinatorics-1-03", "problem": "Count the shortest east-north lattice paths from (0,0) to (28,14) avoiding the point (18,8)."}
+{"id": "six600-combinatorics-1-04", "problem": "Count the shortest east-north lattice paths from (0,0) to (41,17) avoiding the point (11,1)."}
+{"id": "six600-combinatorics-1-05", "problem": "Count the shortest east-north lattice paths from (0,0) to (43,45) avoiding the point (9,39)."}
+{"id": "six600-combinatorics-1-06", "problem": "Count the shortest east-north lattice paths from (0,0) to (29,38) avoiding the point (13,34)."}
+{"id": "six600-combinatorics-1-07", "problem": "Count the shortest east-north lattice paths from (0,0) to (27,36) avoiding the point (23,4)."}
+{"id": "six600-combinatorics-1-08", "problem": "Count the shortest east-north lattice paths from (0,0) to (45,34) avoiding the point (17,23)."}
+{"id": "six600-combinatorics-1-09", "problem": "Count the shortest east-north lattice paths from (0,0) to (38,30) avoiding the point (15,2)."}
+{"id": "six600-combinatorics-1-10", "problem": "Count the shortest east-north lattice paths from (0,0) to (23,34) avoiding the point (22,8)."}
+{"id": "six600-combinatorics-1-11", "problem": "Count the shortest east-north lattice paths from (0,0) to (45,13) avoiding the point (1,3)."}
+{"id": "six600-combinatorics-1-12", "problem": "Count the shortest east-north lattice paths from (0,0) to (26,19) avoiding the point (21,12)."}
+{"id": "six600-combinatorics-1-13", "problem": "Count the shortest east-north lattice paths from (0,0) to (44,29) avoiding the point (26,11)."}
+{"id": "six600-combinatorics-1-14", "problem": "Count the shortest east-north lattice paths from (0,0) to (21,26) avoiding the point (9,22)."}
+{"id": "six600-combinatorics-1-15", "problem": "Count the shortest east-north lattice paths from (0,0) to (23,23) avoiding the point (18,22)."}
+{"id": "six600-combinatorics-1-16", "problem": "Count the shortest east-north lattice paths from (0,0) to (26,42) avoiding the point (22,11)."}
+{"id": "six600-combinatorics-1-17", "problem": "Count the shortest east-north lattice paths from (0,0) to (39,38) avoiding the point (35,35)."}
+{"id": "six600-combinatorics-1-18", "problem": "Count the shortest east-north lattice paths from (0,0) to (14,25) avoiding the point (8,13)."}
+{"id": "six600-combinatorics-1-19", "problem": "Count the shortest east-north lattice paths from (0,0) to (27,43) avoiding the point (11,38)."}
+{"id": "six600-combinatorics-1-20", "problem": "Count the shortest east-north lattice paths from (0,0) to (31,23) avoiding the point (19,14)."}
+{"id": "six600-combinatorics-1-21", "problem": "Count the shortest east-north lattice paths from (0,0) to (43,30) avoiding the point (17,1)."}
+{"id": "six600-combinatorics-1-22", "problem": "Count the shortest east-north lattice paths from (0,0) to (25,29) avoiding the point (11,5)."}
+{"id": "six600-combinatorics-1-23", "problem": "Count the shortest east-north lattice paths from (0,0) to (31,27) avoiding the point (6,19)."}
+{"id": "six600-combinatorics-1-24", "problem": "Count the shortest east-north lattice paths from (0,0) to (11,28) avoiding the point (9,7)."}
+{"id": "six600-combinatorics-1-25", "problem": "Count the shortest east-north lattice paths from (0,0) to (12,18) avoiding the point (7,10)."}
+{"id": "six600-combinatorics-2-01", "problem": "Arrange 3 identical red and 47 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 3 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-02", "problem": "Arrange 12 identical red and 46 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 4 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-03", "problem": "Arrange 7 identical red and 76 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 8 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-04", "problem": "Arrange 11 identical red and 105 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-05", "problem": "Arrange 9 identical red and 115 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 3 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-06", "problem": "Arrange 9 identical red and 93 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 8 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-07", "problem": "Arrange 3 identical red and 29 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 5 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-08", "problem": "Arrange 7 identical red and 36 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-09", "problem": "Arrange 6 identical red and 84 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 2 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-10", "problem": "Arrange 6 identical red and 95 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 2 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-11", "problem": "Arrange 8 identical red and 88 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 8 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-12", "problem": "Arrange 3 identical red and 25 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 4 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-13", "problem": "Arrange 4 identical red and 109 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 3 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-14", "problem": "Arrange 6 identical red and 101 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 8 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-15", "problem": "Arrange 10 identical red and 102 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 0 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-16", "problem": "Arrange 9 identical red and 29 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 1 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-17", "problem": "Arrange 6 identical red and 31 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-18", "problem": "Arrange 12 identical red and 50 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-19", "problem": "Arrange 5 identical red and 77 identical blue tiles in a row. At least 3 blue tiles separate consecutive red tiles and at least 2 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-20", "problem": "Arrange 12 identical red and 110 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 4 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-21", "problem": "Arrange 9 identical red and 76 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 6 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-22", "problem": "Arrange 4 identical red and 39 identical blue tiles in a row. At least 2 blue tiles separate consecutive red tiles and at least 7 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-23", "problem": "Arrange 12 identical red and 41 identical blue tiles in a row. At least 1 blue tiles separate consecutive red tiles and at least 7 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-24", "problem": "Arrange 4 identical red and 63 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 2 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-2-25", "problem": "Arrange 5 identical red and 79 identical blue tiles in a row. At least 4 blue tiles separate consecutive red tiles and at least 4 blue tiles precede the first red tile. How many rows are possible?"}
+{"id": "six600-combinatorics-3-01", "problem": "From 60 labeled books, of which 4 are rare, choose 10 and put them in a line. In how many lineups do exactly 4 rare books appear?"}
+{"id": "six600-combinatorics-3-02", "problem": "From 88 labeled books, of which 7 are rare, choose 9 and put them in a line. In how many lineups do exactly 6 rare books appear?"}
+{"id": "six600-combinatorics-3-03", "problem": "From 44 labeled books, of which 5 are rare, choose 5 and put them in a line. In how many lineups do exactly 3 rare books appear?"}
+{"id": "six600-combinatorics-3-04", "problem": "From 69 labeled books, of which 5 are rare, choose 11 and put them in a line. In how many lineups do exactly 5 rare books appear?"}
+{"id": "six600-combinatorics-3-05", "problem": "From 54 labeled books, of which 7 are rare, choose 7 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-06", "problem": "From 28 labeled books, of which 6 are rare, choose 10 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-07", "problem": "From 57 labeled books, of which 6 are rare, choose 7 and put them in a line. In how many lineups do exactly 3 rare books appear?"}
+{"id": "six600-combinatorics-3-08", "problem": "From 72 labeled books, of which 7 are rare, choose 4 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-09", "problem": "From 61 labeled books, of which 5 are rare, choose 5 and put them in a line. In how many lineups do exactly 4 rare books appear?"}
+{"id": "six600-combinatorics-3-10", "problem": "From 27 labeled books, of which 6 are rare, choose 9 and put them in a line. In how many lineups do exactly 6 rare books appear?"}
+{"id": "six600-combinatorics-3-11", "problem": "From 44 labeled books, of which 3 are rare, choose 5 and put them in a line. In how many lineups do exactly 2 rare books appear?"}
+{"id": "six600-combinatorics-3-12", "problem": "From 44 labeled books, of which 6 are rare, choose 10 and put them in a line. In how many lineups do exactly 3 rare books appear?"}
+{"id": "six600-combinatorics-3-13", "problem": "From 47 labeled books, of which 5 are rare, choose 10 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-14", "problem": "From 33 labeled books, of which 6 are rare, choose 11 and put them in a line. In how many lineups do exactly 5 rare books appear?"}
+{"id": "six600-combinatorics-3-15", "problem": "From 76 labeled books, of which 6 are rare, choose 5 and put them in a line. In how many lineups do exactly 2 rare books appear?"}
+{"id": "six600-combinatorics-3-16", "problem": "From 48 labeled books, of which 4 are rare, choose 5 and put them in a line. In how many lineups do exactly 2 rare books appear?"}
+{"id": "six600-combinatorics-3-17", "problem": "From 87 labeled books, of which 3 are rare, choose 9 and put them in a line. In how many lineups do exactly 2 rare books appear?"}
+{"id": "six600-combinatorics-3-18", "problem": "From 51 labeled books, of which 7 are rare, choose 7 and put them in a line. In how many lineups do exactly 6 rare books appear?"}
+{"id": "six600-combinatorics-3-19", "problem": "From 66 labeled books, of which 4 are rare, choose 11 and put them in a line. In how many lineups do exactly 3 rare books appear?"}
+{"id": "six600-combinatorics-3-20", "problem": "From 44 labeled books, of which 7 are rare, choose 8 and put them in a line. In how many lineups do exactly 7 rare books appear?"}
+{"id": "six600-combinatorics-3-21", "problem": "From 87 labeled books, of which 5 are rare, choose 4 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-22", "problem": "From 21 labeled books, of which 7 are rare, choose 11 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-23", "problem": "From 59 labeled books, of which 6 are rare, choose 7 and put them in a line. In how many lineups do exactly 2 rare books appear?"}
+{"id": "six600-combinatorics-3-24", "problem": "From 67 labeled books, of which 5 are rare, choose 10 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-combinatorics-3-25", "problem": "From 77 labeled books, of which 6 are rare, choose 10 and put them in a line. In how many lineups do exactly 1 rare books appear?"}
+{"id": "six600-counting-0-01", "problem": "How many integers from 650 to 4721 inclusive are divisible by exactly one of 80 and 87?"}
+{"id": "six600-counting-0-02", "problem": "How many integers from 1 to 2696 inclusive are divisible by exactly one of 60 and 63?"}
+{"id": "six600-counting-0-03", "problem": "How many integers from 441 to 5360 inclusive are divisible by exactly one of 30 and 6?"}
+{"id": "six600-counting-0-04", "problem": "How many integers from 326 to 2373 inclusive are divisible by exactly one of 47 and 3?"}
+{"id": "six600-counting-0-05", "problem": "How many integers from 572 to 3519 inclusive are divisible by exactly one of 39 and 68?"}
+{"id": "six600-counting-0-06", "problem": "How many integers from 396 to 1544 inclusive are divisible by exactly one of 52 and 50?"}
+{"id": "six600-counting-0-07", "problem": "How many integers from 117 to 2089 inclusive are divisible by exactly one of 32 and 22?"}
+{"id": "six600-counting-0-08", "problem": "How many integers from 353 to 1015 inclusive are divisible by exactly one of 85 and 52?"}
+{"id": "six600-counting-0-09", "problem": "How many integers from 119 to 2822 inclusive are divisible by exactly one of 53 and 40?"}
+{"id": "six600-counting-0-10", "problem": "How many integers from 677 to 3921 inclusive are divisible by exactly one of 21 and 61?"}
+{"id": "six600-counting-0-11", "problem": "How many integers from 407 to 5252 inclusive are divisible by exactly one of 25 and 59?"}
+{"id": "six600-counting-0-12", "problem": "How many integers from 186 to 1440 inclusive are divisible by exactly one of 25 and 12?"}
+{"id": "six600-counting-0-13", "problem": "How many integers from 321 to 4972 inclusive are divisible by exactly one of 44 and 55?"}
+{"id": "six600-counting-0-14", "problem": "How many integers from 663 to 2825 inclusive are divisible by exactly one of 33 and 59?"}
+{"id": "six600-counting-0-15", "problem": "How many integers from 274 to 3631 inclusive are divisible by exactly one of 88 and 38?"}
+{"id": "six600-counting-0-16", "problem": "How many integers from 11 to 2799 inclusive are divisible by exactly one of 55 and 72?"}
+{"id": "six600-counting-0-17", "problem": "How many integers from 627 to 4620 inclusive are divisible by exactly one of 5 and 59?"}
+{"id": "six600-counting-0-18", "problem": "How many integers from 374 to 949 inclusive are divisible by exactly one of 30 and 86?"}
+{"id": "six600-counting-0-19", "problem": "How many integers from 47 to 2898 inclusive are divisible by exactly one of 44 and 79?"}
+{"id": "six600-counting-0-20", "problem": "How many integers from 272 to 4114 inclusive are divisible by exactly one of 64 and 55?"}
+{"id": "six600-counting-0-21", "problem": "How many integers from 518 to 3045 inclusive are divisible by exactly one of 71 and 13?"}
+{"id": "six600-counting-0-22", "problem": "How many integers from 671 to 1868 inclusive are divisible by exactly one of 77 and 53?"}
+{"id": "six600-counting-0-23", "problem": "How many integers from 140 to 4109 inclusive are divisible by exactly one of 11 and 12?"}
+{"id": "six600-counting-0-24", "problem": "How many integers from 204 to 1607 inclusive are divisible by exactly one of 9 and 34?"}
+{"id": "six600-counting-0-25", "problem": "How many integers from 95 to 550 inclusive are divisible by exactly one of 65 and 36?"}
+{"id": "six600-counting-1-01", "problem": "Count the ordered nonnegative integer triples with x+y+z=20 and upper bounds x≤37, y≤7, z≤22."}
+{"id": "six600-counting-1-02", "problem": "Count the ordered nonnegative integer triples with x+y+z=76 and upper bounds x≤59, y≤14, z≤27."}
+{"id": "six600-counting-1-03", "problem": "Count the ordered nonnegative integer triples with x+y+z=46 and upper bounds x≤52, y≤38, z≤45."}
+{"id": "six600-counting-1-04", "problem": "Count the ordered nonnegative integer triples with x+y+z=18 and upper bounds x≤57, y≤20, z≤32."}
+{"id": "six600-counting-1-05", "problem": "Count the ordered nonnegative integer triples with x+y+z=10 and upper bounds x≤10, y≤12, z≤29."}
+{"id": "six600-counting-1-06", "problem": "Count the ordered nonnegative integer triples with x+y+z=42 and upper bounds x≤21, y≤7, z≤28."}
+{"id": "six600-counting-1-07", "problem": "Count the ordered nonnegative integer triples with x+y+z=27 and upper bounds x≤26, y≤33, z≤35."}
+{"id": "six600-counting-1-08", "problem": "Count the ordered nonnegative integer triples with x+y+z=30 and upper bounds x≤6, y≤21, z≤52."}
+{"id": "six600-counting-1-09", "problem": "Count the ordered nonnegative integer triples with x+y+z=116 and upper bounds x≤58, y≤21, z≤58."}
+{"id": "six600-counting-1-10", "problem": "Count the ordered nonnegative integer triples with x+y+z=56 and upper bounds x≤3, y≤45, z≤43."}
+{"id": "six600-counting-1-11", "problem": "Count the ordered nonnegative integer triples with x+y+z=56 and upper bounds x≤3, y≤27, z≤42."}
+{"id": "six600-counting-1-12", "problem": "Count the ordered nonnegative integer triples with x+y+z=79 and upper bounds x≤25, y≤29, z≤35."}
+{"id": "six600-counting-1-13", "problem": "Count the ordered nonnegative integer triples with x+y+z=115 and upper bounds x≤21, y≤44, z≤57."}
+{"id": "six600-counting-1-14", "problem": "Count the ordered nonnegative integer triples with x+y+z=60 and upper bounds x≤49, y≤26, z≤53."}
+{"id": "six600-counting-1-15", "problem": "Count the ordered nonnegative integer triples with x+y+z=31 and upper bounds x≤12, y≤19, z≤54."}
+{"id": "six600-counting-1-16", "problem": "Count the ordered nonnegative integer triples with x+y+z=8 and upper bounds x≤28, y≤3, z≤10."}
+{"id": "six600-counting-1-17", "problem": "Count the ordered nonnegative integer triples with x+y+z=53 and upper bounds x≤25, y≤41, z≤59."}
+{"id": "six600-counting-1-18", "problem": "Count the ordered nonnegative integer triples with x+y+z=27 and upper bounds x≤26, y≤9, z≤26."}
+{"id": "six600-counting-1-19", "problem": "Count the ordered nonnegative integer triples with x+y+z=98 and upper bounds x≤59, y≤4, z≤48."}
+{"id": "six600-counting-1-20", "problem": "Count the ordered nonnegative integer triples with x+y+z=71 and upper bounds x≤51, y≤29, z≤56."}
+{"id": "six600-counting-1-21", "problem": "Count the ordered nonnegative integer triples with x+y+z=64 and upper bounds x≤34, y≤15, z≤56."}
+{"id": "six600-counting-1-22", "problem": "Count the ordered nonnegative integer triples with x+y+z=19 and upper bounds x≤32, y≤50, z≤17."}
+{"id": "six600-counting-1-23", "problem": "Count the ordered nonnegative integer triples with x+y+z=12 and upper bounds x≤52, y≤7, z≤48."}
+{"id": "six600-counting-1-24", "problem": "Count the ordered nonnegative integer triples with x+y+z=18 and upper bounds x≤21, y≤42, z≤30."}
+{"id": "six600-counting-1-25", "problem": "Count the ordered nonnegative integer triples with x+y+z=73 and upper bounds x≤48, y≤45, z≤29."}
+{"id": "six600-counting-2-01", "problem": "How many ordered pairs 1≤x≤96, 1≤y≤35 satisfy x+y congruent to 2 modulo 6?"}
+{"id": "six600-counting-2-02", "problem": "How many ordered pairs 1≤x≤80, 1≤y≤36 satisfy x+y congruent to 11 modulo 17?"}
+{"id": "six600-counting-2-03", "problem": "How many ordered pairs 1≤x≤44, 1≤y≤48 satisfy x+y congruent to 17 modulo 30?"}
+{"id": "six600-counting-2-04", "problem": "How many ordered pairs 1≤x≤34, 1≤y≤59 satisfy x+y congruent to 20 modulo 33?"}
+{"id": "six600-counting-2-05", "problem": "How many ordered pairs 1≤x≤99, 1≤y≤37 satisfy x+y congruent to 7 modulo 9?"}
+{"id": "six600-counting-2-06", "problem": "How many ordered pairs 1≤x≤16, 1≤y≤104 satisfy x+y congruent to 2 modulo 11?"}
+{"id": "six600-counting-2-07", "problem": "How many ordered pairs 1≤x≤82, 1≤y≤20 satisfy x+y congruent to 13 modulo 21?"}
+{"id": "six600-counting-2-08", "problem": "How many ordered pairs 1≤x≤90, 1≤y≤29 satisfy x+y congruent to 14 modulo 22?"}
+{"id": "six600-counting-2-09", "problem": "How many ordered pairs 1≤x≤84, 1≤y≤16 satisfy x+y congruent to 9 modulo 25?"}
+{"id": "six600-counting-2-10", "problem": "How many ordered pairs 1≤x≤50, 1≤y≤91 satisfy x+y congruent to 1 modulo 14?"}
+{"id": "six600-counting-2-11", "problem": "How many ordered pairs 1≤x≤62, 1≤y≤79 satisfy x+y congruent to 15 modulo 30?"}
+{"id": "six600-counting-2-12", "problem": "How many ordered pairs 1≤x≤28, 1≤y≤46 satisfy x+y congruent to 15 modulo 36?"}
+{"id": "six600-counting-2-13", "problem": "How many ordered pairs 1≤x≤87, 1≤y≤104 satisfy x+y congruent to 22 modulo 27?"}
+{"id": "six600-counting-2-14", "problem": "How many ordered pairs 1≤x≤53, 1≤y≤60 satisfy x+y congruent to 35 modulo 37?"}
+{"id": "six600-counting-2-15", "problem": "How many ordered pairs 1≤x≤62, 1≤y≤66 satisfy x+y congruent to 28 modulo 37?"}
+{"id": "six600-counting-2-16", "problem": "How many ordered pairs 1≤x≤82, 1≤y≤82 satisfy x+y congruent to 3 modulo 12?"}
+{"id": "six600-counting-2-17", "problem": "How many ordered pairs 1≤x≤26, 1≤y≤32 satisfy x+y congruent to 25 modulo 30?"}
+{"id": "six600-counting-2-18", "problem": "How many ordered pairs 1≤x≤30, 1≤y≤16 satisfy x+y congruent to 2 modulo 37?"}
+{"id": "six600-counting-2-19", "problem": "How many ordered pairs 1≤x≤31, 1≤y≤45 satisfy x+y congruent to 17 modulo 23?"}
+{"id": "six600-counting-2-20", "problem": "How many ordered pairs 1≤x≤75, 1≤y≤51 satisfy x+y congruent to 22 modulo 39?"}
+{"id": "six600-counting-2-21", "problem": "How many ordered pairs 1≤x≤68, 1≤y≤88 satisfy x+y congruent to 15 modulo 31?"}
+{"id": "six600-counting-2-22", "problem": "How many ordered pairs 1≤x≤85, 1≤y≤27 satisfy x+y congruent to 4 modulo 16?"}
+{"id": "six600-counting-2-23", "problem": "How many ordered pairs 1≤x≤23, 1≤y≤55 satisfy x+y congruent to 4 modulo 7?"}
+{"id": "six600-counting-2-24", "problem": "How many ordered pairs 1≤x≤89, 1≤y≤58 satisfy x+y congruent to 6 modulo 28?"}
+{"id": "six600-counting-2-25", "problem": "How many ordered pairs 1≤x≤54, 1≤y≤106 satisfy x+y congruent to 24 modulo 25?"}
+{"id": "six600-counting-3-01", "problem": "Among 18-digit base-14 positive integers, how many have exactly 2 occurrences of digit 9?"}
+{"id": "six600-counting-3-02", "problem": "Among 22-digit base-16 positive integers, how many have exactly 6 occurrences of digit 8?"}
+{"id": "six600-counting-3-03", "problem": "Among 23-digit base-5 positive integers, how many have exactly 11 occurrences of digit 3?"}
+{"id": "six600-counting-3-04", "problem": "Among 9-digit base-10 positive integers, how many have exactly 7 occurrences of digit 7?"}
+{"id": "six600-counting-3-05", "problem": "Among 14-digit base-9 positive integers, how many have exactly 1 occurrences of digit 8?"}
+{"id": "six600-counting-3-06", "problem": "Among 20-digit base-24 positive integers, how many have exactly 4 occurrences of digit 5?"}
+{"id": "six600-counting-3-07", "problem": "Among 18-digit base-10 positive integers, how many have exactly 3 occurrences of digit 8?"}
+{"id": "six600-counting-3-08", "problem": "Among 22-digit base-17 positive integers, how many have exactly 9 occurrences of digit 2?"}
+{"id": "six600-counting-3-09", "problem": "Among 10-digit base-24 positive integers, how many have exactly 5 occurrences of digit 5?"}
+{"id": "six600-counting-3-10", "problem": "Among 11-digit base-9 positive integers, how many have exactly 6 occurrences of digit 2?"}
+{"id": "six600-counting-3-11", "problem": "Among 14-digit base-10 positive integers, how many have exactly 7 occurrences of digit 1?"}
+{"id": "six600-counting-3-12", "problem": "Among 21-digit base-8 positive integers, how many have exactly 3 occurrences of digit 4?"}
+{"id": "six600-counting-3-13", "problem": "Among 13-digit base-19 positive integers, how many have exactly 6 occurrences of digit 3?"}
+{"id": "six600-counting-3-14", "problem": "Among 13-digit base-14 positive integers, how many have exactly 1 occurrences of digit 9?"}
+{"id": "six600-counting-3-15", "problem": "Among 21-digit base-8 positive integers, how many have exactly 3 occurrences of digit 1?"}
+{"id": "six600-counting-3-16", "problem": "Among 13-digit base-23 positive integers, how many have exactly 4 occurrences of digit 6?"}
+{"id": "six600-counting-3-17", "problem": "Among 21-digit base-5 positive integers, how many have exactly 9 occurrences of digit 4?"}
+{"id": "six600-counting-3-18", "problem": "Among 11-digit base-23 positive integers, how many have exactly 9 occurrences of digit 6?"}
+{"id": "six600-counting-3-19", "problem": "Among 23-digit base-11 positive integers, how many have exactly 1 occurrences of digit 2?"}
+{"id": "six600-counting-3-20", "problem": "Among 10-digit base-14 positive integers, how many have exactly 4 occurrences of digit 9?"}
+{"id": "six600-counting-3-21", "problem": "Among 19-digit base-15 positive integers, how many have exactly 1 occurrences of digit 2?"}
+{"id": "six600-counting-3-22", "problem": "Among 22-digit base-21 positive integers, how many have exactly 12 occurrences of digit 4?"}
+{"id": "six600-counting-3-23", "problem": "Among 16-digit base-16 positive integers, how many have exactly 1 occurrences of digit 2?"}
+{"id": "six600-counting-3-24", "problem": "Among 19-digit base-13 positive integers, how many have exactly 14 occurrences of digit 9?"}
+{"id": "six600-counting-3-25", "problem": "Among 18-digit base-7 positive integers, how many have exactly 9 occurrences of digit 3?"}
+{"id": "six600-optimization-0-01", "problem": "Split 45 units into nonnegative integer quantities x and y. Minimize 46x² + 9y² + 7x subject to x+y=45."}
+{"id": "six600-optimization-0-02", "problem": "Split 78 units into nonnegative integer quantities x and y. Minimize 19x² + 5y² + 13x subject to x+y=78."}
+{"id": "six600-optimization-0-03", "problem": "Split 43 units into nonnegative integer quantities x and y. Minimize 3x² + 35y² + 10x subject to x+y=43."}
+{"id": "six600-optimization-0-04", "problem": "Split 138 units into nonnegative integer quantities x and y. Minimize 16x² + 17y² + 18x subject to x+y=138."}
+{"id": "six600-optimization-0-05", "problem": "Split 59 units into nonnegative integer quantities x and y. Minimize 4x² + 13y² + 11x subject to x+y=59."}
+{"id": "six600-optimization-0-06", "problem": "Split 30 units into nonnegative integer quantities x and y. Minimize 38x² + 28y² + 14x subject to x+y=30."}
+{"id": "six600-optimization-0-07", "problem": "Split 141 units into nonnegative integer quantities x and y. Minimize 37x² + 20y² + 13x subject to x+y=141."}
+{"id": "six600-optimization-0-08", "problem": "Split 87 units into nonnegative integer quantities x and y. Minimize 15x² + 38y² + 14x subject to x+y=87."}
+{"id": "six600-optimization-0-09", "problem": "Split 113 units into nonnegative integer quantities x and y. Minimize 14x² + 18y² + 14x subject to x+y=113."}
+{"id": "six600-optimization-0-10", "problem": "Split 203 units into nonnegative integer quantities x and y. Minimize 43x² + 17y² + 17x subject to x+y=203."}
+{"id": "six600-optimization-0-11", "problem": "Split 105 units into nonnegative integer quantities x and y. Minimize 4x² + 32y² + 16x subject to x+y=105."}
+{"id": "six600-optimization-0-12", "problem": "Split 164 units into nonnegative integer quantities x and y. Minimize 41x² + 36y² + 3x subject to x+y=164."}
+{"id": "six600-optimization-0-13", "problem": "Split 43 units into nonnegative integer quantities x and y. Minimize 16x² + 33y² + 16x subject to x+y=43."}
+{"id": "six600-optimization-0-14", "problem": "Split 157 units into nonnegative integer quantities x and y. Minimize 29x² + 33y² + 9x subject to x+y=157."}
+{"id": "six600-optimization-0-15", "problem": "Split 182 units into nonnegative integer quantities x and y. Minimize 4x² + 29y² + 3x subject to x+y=182."}
+{"id": "six600-optimization-0-16", "problem": "Split 51 units into nonnegative integer quantities x and y. Minimize 44x² + 45y² + 11x subject to x+y=51."}
+{"id": "six600-optimization-0-17", "problem": "Split 40 units into nonnegative integer quantities x and y. Minimize 19x² + 11y² + 18x subject to x+y=40."}
+{"id": "six600-optimization-0-18", "problem": "Split 44 units into nonnegative integer quantities x and y. Minimize 48x² + 35y² + 5x subject to x+y=44."}
+{"id": "six600-optimization-0-19", "problem": "Split 115 units into nonnegative integer quantities x and y. Minimize 40x² + 19y² + 3x subject to x+y=115."}
+{"id": "six600-optimization-0-20", "problem": "Split 44 units into nonnegative integer quantities x and y. Minimize 46x² + 39y² + 8x subject to x+y=44."}
+{"id": "six600-optimization-0-21", "problem": "Split 71 units into nonnegative integer quantities x and y. Minimize 10x² + 49y² + 16x subject to x+y=71."}
+{"id": "six600-optimization-0-22", "problem": "Split 85 units into nonnegative integer quantities x and y. Minimize 37x² + 37y² + 4x subject to x+y=85."}
+{"id": "six600-optimization-0-23", "problem": "Split 78 units into nonnegative integer quantities x and y. Minimize 9x² + 25y² + 12x subject to x+y=78."}
+{"id": "six600-optimization-0-24", "problem": "Split 131 units into nonnegative integer quantities x and y. Minimize 46x² + 30y² + 16x subject to x+y=131."}
+{"id": "six600-optimization-0-25", "problem": "Split 34 units into nonnegative integer quantities x and y. Minimize 12x² + 25y² + 9x subject to x+y=34."}
+{"id": "six600-optimization-1-01", "problem": "A rectangle has positive integer side lengths x and y. Given 10x+4y≤461, what is the largest possible area?"}
+{"id": "six600-optimization-1-02", "problem": "A rectangle has positive integer side lengths x and y. Given 5x+18y≤444, what is the largest possible area?"}
+{"id": "six600-optimization-1-03", "problem": "A rectangle has positive integer side lengths x and y. Given 16x+23y≤830, what is the largest possible area?"}
+{"id": "six600-optimization-1-04", "problem": "A rectangle has positive integer side lengths x and y. Given 2x+13y≤951, what is the largest possible area?"}
+{"id": "six600-optimization-1-05", "problem": "A rectangle has positive integer side lengths x and y. Given 18x+6y≤263, what is the largest possible area?"}
+{"id": "six600-optimization-1-06", "problem": "A rectangle has positive integer side lengths x and y. Given 13x+17y≤789, what is the largest possible area?"}
+{"id": "six600-optimization-1-07", "problem": "A rectangle has positive integer side lengths x and y. Given 14x+9y≤175, what is the largest possible area?"}
+{"id": "six600-optimization-1-08", "problem": "A rectangle has positive integer side lengths x and y. Given 4x+19y≤909, what is the largest possible area?"}
+{"id": "six600-optimization-1-09", "problem": "A rectangle has positive integer side lengths x and y. Given 8x+13y≤134, what is the largest possible area?"}
+{"id": "six600-optimization-1-10", "problem": "A rectangle has positive integer side lengths x and y. Given 9x+6y≤145, what is the largest possible area?"}
+{"id": "six600-optimization-1-11", "problem": "A rectangle has positive integer side lengths x and y. Given 13x+5y≤776, what is the largest possible area?"}
+{"id": "six600-optimization-1-12", "problem": "A rectangle has positive integer side lengths x and y. Given 17x+7y≤880, what is the largest possible area?"}
+{"id": "six600-optimization-1-13", "problem": "A rectangle has positive integer side lengths x and y. Given 22x+12y≤489, what is the largest possible area?"}
+{"id": "six600-optimization-1-14", "problem": "A rectangle has positive integer side lengths x and y. Given 11x+11y≤798, what is the largest possible area?"}
+{"id": "six600-optimization-1-15", "problem": "A rectangle has positive integer side lengths x and y. Given 24x+6y≤651, what is the largest possible area?"}
+{"id": "six600-optimization-1-16", "problem": "A rectangle has positive integer side lengths x and y. Given 3x+12y≤212, what is the largest possible area?"}
+{"id": "six600-optimization-1-17", "problem": "A rectangle has positive integer side lengths x and y. Given 25x+3y≤555, what is the largest possible area?"}
+{"id": "six600-optimization-1-18", "problem": "A rectangle has positive integer side lengths x and y. Given 16x+21y≤962, what is the largest possible area?"}
+{"id": "six600-optimization-1-19", "problem": "A rectangle has positive integer side lengths x and y. Given 15x+25y≤785, what is the largest possible area?"}
+{"id": "six600-optimization-1-20", "problem": "A rectangle has positive integer side lengths x and y. Given 18x+20y≤392, what is the largest possible area?"}
+{"id": "six600-optimization-1-21", "problem": "A rectangle has positive integer side lengths x and y. Given 18x+20y≤325, what is the largest possible area?"}
+{"id": "six600-optimization-1-22", "problem": "A rectangle has positive integer side lengths x and y. Given 6x+11y≤588, what is the largest possible area?"}
+{"id": "six600-optimization-1-23", "problem": "A rectangle has positive integer side lengths x and y. Given 17x+13y≤418, what is the largest possible area?"}
+{"id": "six600-optimization-1-24", "problem": "A rectangle has positive integer side lengths x and y. Given 21x+9y≤423, what is the largest possible area?"}
+{"id": "six600-optimization-1-25", "problem": "A rectangle has positive integer side lengths x and y. Given 3x+3y≤898, what is the largest possible area?"}
+{"id": "six600-optimization-2-01", "problem": "Find the minimum of |x-36|+|x-47|+|x-127|+|x-131| over real x."}
+{"id": "six600-optimization-2-02", "problem": "Find the minimum of |x-79|+|x-89|+|x-183|+|x-243| over real x."}
+{"id": "six600-optimization-2-03", "problem": "Find the minimum of |x-17|+|x-76|+|x-152|+|x-240| over real x."}
+{"id": "six600-optimization-2-04", "problem": "Find the minimum of |x-19|+|x-73|+|x-187|+|x-233| over real x."}
+{"id": "six600-optimization-2-05", "problem": "Find the minimum of |x-76|+|x-123|+|x-163|+|x-213| over real x."}
+{"id": "six600-optimization-2-06", "problem": "Find the minimum of |x-1|+|x-65|+|x-241|+|x-252| over real x."}
+{"id": "six600-optimization-2-07", "problem": "Find the minimum of |x-124|+|x-144|+|x-187|+|x-205| over real x."}
+{"id": "six600-optimization-2-08", "problem": "Find the minimum of |x-52|+|x-131|+|x-208|+|x-209| over real x."}
+{"id": "six600-optimization-2-09", "problem": "Find the minimum of |x-96|+|x-119|+|x-185|+|x-246| over real x."}
+{"id": "six600-optimization-2-10", "problem": "Find the minimum of |x-5|+|x-24|+|x-53|+|x-246| over real x."}
+{"id": "six600-optimization-2-11", "problem": "Find the minimum of |x-65|+|x-80|+|x-97|+|x-159| over real x."}
+{"id": "six600-optimization-2-12", "problem": "Find the minimum of |x-13|+|x-78|+|x-114|+|x-274| over real x."}
+{"id": "six600-optimization-2-13", "problem": "Find the minimum of |x-56|+|x-92|+|x-100|+|x-184| over real x."}
+{"id": "six600-optimization-2-14", "problem": "Find the minimum of |x-16|+|x-16|+|x-32|+|x-142| over real x."}
+{"id": "six600-optimization-2-15", "problem": "Find the minimum of |x-47|+|x-140|+|x-253|+|x-262| over real x."}
+{"id": "six600-optimization-2-16", "problem": "Find the minimum of |x-135|+|x-226|+|x-237|+|x-249| over real x."}
+{"id": "six600-optimization-2-17", "problem": "Find the minimum of |x-124|+|x-134|+|x-142|+|x-210| over real x."}
+{"id": "six600-optimization-2-18", "problem": "Find the minimum of |x-99|+|x-252|+|x-276|+|x-278| over real x."}
+{"id": "six600-optimization-2-19", "problem": "Find the minimum of |x-36|+|x-105|+|x-135|+|x-271| over real x."}
+{"id": "six600-optimization-2-20", "problem": "Find the minimum of |x-34|+|x-134|+|x-136|+|x-173| over real x."}
+{"id": "six600-optimization-2-21", "problem": "Find the minimum of |x-39|+|x-84|+|x-90|+|x-263| over real x."}
+{"id": "six600-optimization-2-22", "problem": "Find the minimum of |x-75|+|x-93|+|x-122|+|x-143| over real x."}
+{"id": "six600-optimization-2-23", "problem": "Find the minimum of |x-20|+|x-171|+|x-241|+|x-250| over real x."}
+{"id": "six600-optimization-2-24", "problem": "Find the minimum of |x-13|+|x-179|+|x-179|+|x-227| over real x."}
+{"id": "six600-optimization-2-25", "problem": "Find the minimum of |x-7|+|x-123|+|x-171|+|x-221| over real x."}
+{"id": "six600-optimization-3-01", "problem": "Write 7291 as a sum of 22 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-02", "problem": "Write 2253 as a sum of 16 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-03", "problem": "Write 6055 as a sum of 7 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-04", "problem": "Write 4407 as a sum of 7 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-05", "problem": "Write 6890 as a sum of 14 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-06", "problem": "Write 3888 as a sum of 26 integers each at least 1. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-07", "problem": "Write 1257 as a sum of 20 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-08", "problem": "Write 7686 as a sum of 7 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-09", "problem": "Write 3060 as a sum of 24 integers each at least 3. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-10", "problem": "Write 2930 as a sum of 14 integers each at least 1. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-11", "problem": "Write 2317 as a sum of 19 integers each at least 1. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-12", "problem": "Write 3482 as a sum of 10 integers each at least 5. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-13", "problem": "Write 745 as a sum of 18 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-14", "problem": "Write 3858 as a sum of 21 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-15", "problem": "Write 3841 as a sum of 27 integers each at least 3. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-16", "problem": "Write 7134 as a sum of 18 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-17", "problem": "Write 4797 as a sum of 10 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-18", "problem": "Write 4804 as a sum of 3 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-19", "problem": "Write 1172 as a sum of 22 integers each at least 1. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-20", "problem": "Write 4948 as a sum of 7 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-21", "problem": "Write 5032 as a sum of 10 integers each at least 5. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-22", "problem": "Write 5901 as a sum of 4 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-23", "problem": "Write 4635 as a sum of 19 integers each at least 3. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-24", "problem": "Write 2035 as a sum of 23 integers each at least 4. Find the smallest sum of their squares."}
+{"id": "six600-optimization-3-25", "problem": "Write 3131 as a sum of 9 integers each at least 2. Find the smallest sum of their squares."}
+{"id": "six600-sequences-0-01", "problem": "Let a_1=88 and a_(k+1)=a_k+17k+23 for k≥1. Find a_67."}
+{"id": "six600-sequences-0-02", "problem": "Let a_1=37 and a_(k+1)=a_k+12k+29 for k≥1. Find a_248."}
+{"id": "six600-sequences-0-03", "problem": "Let a_1=15 and a_(k+1)=a_k+22k+12 for k≥1. Find a_157."}
+{"id": "six600-sequences-0-04", "problem": "Let a_1=21 and a_(k+1)=a_k+12k+20 for k≥1. Find a_68."}
+{"id": "six600-sequences-0-05", "problem": "Let a_1=69 and a_(k+1)=a_k+17k+14 for k≥1. Find a_149."}
+{"id": "six600-sequences-0-06", "problem": "Let a_1=22 and a_(k+1)=a_k+13k+21 for k≥1. Find a_202."}
+{"id": "six600-sequences-0-07", "problem": "Let a_1=63 and a_(k+1)=a_k+20k+26 for k≥1. Find a_53."}
+{"id": "six600-sequences-0-08", "problem": "Let a_1=80 and a_(k+1)=a_k+20k+9 for k≥1. Find a_22."}
+{"id": "six600-sequences-0-09", "problem": "Let a_1=44 and a_(k+1)=a_k+27k+22 for k≥1. Find a_206."}
+{"id": "six600-sequences-0-10", "problem": "Let a_1=38 and a_(k+1)=a_k+8k+8 for k≥1. Find a_134."}
+{"id": "six600-sequences-0-11", "problem": "Let a_1=39 and a_(k+1)=a_k+21k+25 for k≥1. Find a_184."}
+{"id": "six600-sequences-0-12", "problem": "Let a_1=68 and a_(k+1)=a_k+5k+5 for k≥1. Find a_120."}
+{"id": "six600-sequences-0-13", "problem": "Let a_1=80 and a_(k+1)=a_k+6k+21 for k≥1. Find a_198."}
+{"id": "six600-sequences-0-14", "problem": "Let a_1=20 and a_(k+1)=a_k+20k+26 for k≥1. Find a_171."}
+{"id": "six600-sequences-0-15", "problem": "Let a_1=56 and a_(k+1)=a_k+32k+28 for k≥1. Find a_205."}
+{"id": "six600-sequences-0-16", "problem": "Let a_1=83 and a_(k+1)=a_k+12k+12 for k≥1. Find a_232."}
+{"id": "six600-sequences-0-17", "problem": "Let a_1=46 and a_(k+1)=a_k+2k+15 for k≥1. Find a_232."}
+{"id": "six600-sequences-0-18", "problem": "Let a_1=58 and a_(k+1)=a_k+21k+20 for k≥1. Find a_254."}
+{"id": "six600-sequences-0-19", "problem": "Let a_1=67 and a_(k+1)=a_k+4k+20 for k≥1. Find a_73."}
+{"id": "six600-sequences-0-20", "problem": "Let a_1=87 and a_(k+1)=a_k+3k+11 for k≥1. Find a_42."}
+{"id": "six600-sequences-0-21", "problem": "Let a_1=28 and a_(k+1)=a_k+16k+21 for k≥1. Find a_258."}
+{"id": "six600-sequences-0-22", "problem": "Let a_1=5 and a_(k+1)=a_k+14k+23 for k≥1. Find a_29."}
+{"id": "six600-sequences-0-23", "problem": "Let a_1=16 and a_(k+1)=a_k+21k+19 for k≥1. Find a_198."}
+{"id": "six600-sequences-0-24", "problem": "Let a_1=81 and a_(k+1)=a_k+10k+5 for k≥1. Find a_108."}
+{"id": "six600-sequences-0-25", "problem": "Let a_1=29 and a_(k+1)=a_k+11k+25 for k≥1. Find a_72."}
+{"id": "six600-sequences-1-01", "problem": "The recurrence u_(k+1)=4u_k+56 starts at u_0=79. Determine u_27."}
+{"id": "six600-sequences-1-02", "problem": "The recurrence u_(k+1)=5u_k+7 starts at u_0=46. Determine u_20."}
+{"id": "six600-sequences-1-03", "problem": "The recurrence u_(k+1)=6u_k+39 starts at u_0=5. Determine u_15."}
+{"id": "six600-sequences-1-04", "problem": "The recurrence u_(k+1)=6u_k+1 starts at u_0=65. Determine u_10."}
+{"id": "six600-sequences-1-05", "problem": "The recurrence u_(k+1)=2u_k+24 starts at u_0=58. Determine u_5."}
+{"id": "six600-sequences-1-06", "problem": "The recurrence u_(k+1)=4u_k+54 starts at u_0=45. Determine u_9."}
+{"id": "six600-sequences-1-07", "problem": "The recurrence u_(k+1)=5u_k+60 starts at u_0=41. Determine u_18."}
+{"id": "six600-sequences-1-08", "problem": "The recurrence u_(k+1)=2u_k+3 starts at u_0=61. Determine u_18."}
+{"id": "six600-sequences-1-09", "problem": "The recurrence u_(k+1)=5u_k+65 starts at u_0=64. Determine u_19."}
+{"id": "six600-sequences-1-10", "problem": "The recurrence u_(k+1)=3u_k+35 starts at u_0=70. Determine u_5."}
+{"id": "six600-sequences-1-11", "problem": "The recurrence u_(k+1)=2u_k+2 starts at u_0=86. Determine u_24."}
+{"id": "six600-sequences-1-12", "problem": "The recurrence u_(k+1)=2u_k+60 starts at u_0=54. Determine u_14."}
+{"id": "six600-sequences-1-13", "problem": "The recurrence u_(k+1)=3u_k+15 starts at u_0=72. Determine u_22."}
+{"id": "six600-sequences-1-14", "problem": "The recurrence u_(k+1)=7u_k+51 starts at u_0=67. Determine u_14."}
+{"id": "six600-sequences-1-15", "problem": "The recurrence u_(k+1)=3u_k+55 starts at u_0=60. Determine u_11."}
+{"id": "six600-sequences-1-16", "problem": "The recurrence u_(k+1)=3u_k+7 starts at u_0=21. Determine u_12."}
+{"id": "six600-sequences-1-17", "problem": "The recurrence u_(k+1)=6u_k+18 starts at u_0=27. Determine u_6."}
+{"id": "six600-sequences-1-18", "problem": "The recurrence u_(k+1)=5u_k+53 starts at u_0=63. Determine u_22."}
+{"id": "six600-sequences-1-19", "problem": "The recurrence u_(k+1)=4u_k+9 starts at u_0=16. Determine u_5."}
+{"id": "six600-sequences-1-20", "problem": "The recurrence u_(k+1)=3u_k+43 starts at u_0=11. Determine u_26."}
+{"id": "six600-sequences-1-21", "problem": "The recurrence u_(k+1)=5u_k+38 starts at u_0=13. Determine u_9."}
+{"id": "six600-sequences-1-22", "problem": "The recurrence u_(k+1)=7u_k+31 starts at u_0=78. Determine u_16."}
+{"id": "six600-sequences-1-23", "problem": "The recurrence u_(k+1)=4u_k+36 starts at u_0=47. Determine u_15."}
+{"id": "six600-sequences-1-24", "problem": "The recurrence u_(k+1)=4u_k+22 starts at u_0=36. Determine u_24."}
+{"id": "six600-sequences-1-25", "problem": "The recurrence u_(k+1)=2u_k+33 starts at u_0=13. Determine u_20."}
+{"id": "six600-sequences-2-01", "problem": "A sequence starts with x_1=124, x_2=121 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 48 terms."}
+{"id": "six600-sequences-2-02", "problem": "A sequence starts with x_1=76, x_2=51 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 38 terms."}
+{"id": "six600-sequences-2-03", "problem": "A sequence starts with x_1=127, x_2=41 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 51 terms."}
+{"id": "six600-sequences-2-04", "problem": "A sequence starts with x_1=27, x_2=91 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 14 terms."}
+{"id": "six600-sequences-2-05", "problem": "A sequence starts with x_1=89, x_2=123 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 26 terms."}
+{"id": "six600-sequences-2-06", "problem": "A sequence starts with x_1=72, x_2=2 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 21 terms."}
+{"id": "six600-sequences-2-07", "problem": "A sequence starts with x_1=61, x_2=44 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 46 terms."}
+{"id": "six600-sequences-2-08", "problem": "A sequence starts with x_1=21, x_2=11 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 51 terms."}
+{"id": "six600-sequences-2-09", "problem": "A sequence starts with x_1=40, x_2=22 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 48 terms."}
+{"id": "six600-sequences-2-10", "problem": "A sequence starts with x_1=78, x_2=24 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 41 terms."}
+{"id": "six600-sequences-2-11", "problem": "A sequence starts with x_1=17, x_2=42 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 27 terms."}
+{"id": "six600-sequences-2-12", "problem": "A sequence starts with x_1=32, x_2=88 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 20 terms."}
+{"id": "six600-sequences-2-13", "problem": "A sequence starts with x_1=46, x_2=127 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 18 terms."}
+{"id": "six600-sequences-2-14", "problem": "A sequence starts with x_1=85, x_2=72 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 45 terms."}
+{"id": "six600-sequences-2-15", "problem": "A sequence starts with x_1=25, x_2=46 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 10 terms."}
+{"id": "six600-sequences-2-16", "problem": "A sequence starts with x_1=32, x_2=83 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 17 terms."}
+{"id": "six600-sequences-2-17", "problem": "A sequence starts with x_1=134, x_2=21 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 25 terms."}
+{"id": "six600-sequences-2-18", "problem": "A sequence starts with x_1=99, x_2=14 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 23 terms."}
+{"id": "six600-sequences-2-19", "problem": "A sequence starts with x_1=53, x_2=20 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 40 terms."}
+{"id": "six600-sequences-2-20", "problem": "A sequence starts with x_1=121, x_2=61 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 5 terms."}
+{"id": "six600-sequences-2-21", "problem": "A sequence starts with x_1=48, x_2=80 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 6 terms."}
+{"id": "six600-sequences-2-22", "problem": "A sequence starts with x_1=23, x_2=12 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 42 terms."}
+{"id": "six600-sequences-2-23", "problem": "A sequence starts with x_1=47, x_2=60 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 9 terms."}
+{"id": "six600-sequences-2-24", "problem": "A sequence starts with x_1=35, x_2=128 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 21 terms."}
+{"id": "six600-sequences-2-25", "problem": "A sequence starts with x_1=77, x_2=104 and satisfies x_(k+2)=x_(k+1)+x_k. Find the sum of its first 6 terms."}
+{"id": "six600-sequences-3-01", "problem": "Find the sum of 1/((k+60)(k+100)) for k=9, 49, ..., 3129, with step 40."}
+{"id": "six600-sequences-3-02", "problem": "Find the sum of 1/((k+45)(k+88)) for k=43, 86, ..., 3655, with step 43."}
+{"id": "six600-sequences-3-03", "problem": "Find the sum of 1/((k+23)(k+47)) for k=12, 36, ..., 732, with step 24."}
+{"id": "six600-sequences-3-04", "problem": "Find the sum of 1/((k+29)(k+51)) for k=104, 126, ..., 2414, with step 22."}
+{"id": "six600-sequences-3-05", "problem": "Find the sum of 1/((k+25)(k+32)) for k=50, 57, ..., 148, with step 7."}
+{"id": "six600-sequences-3-06", "problem": "Find the sum of 1/((k+72)(k+106)) for k=55, 89, ..., 1721, with step 34."}
+{"id": "six600-sequences-3-07", "problem": "Find the sum of 1/((k+23)(k+63)) for k=103, 143, ..., 2903, with step 40."}
+{"id": "six600-sequences-3-08", "problem": "Find the sum of 1/((k+13)(k+18)) for k=12, 17, ..., 382, with step 5."}
+{"id": "six600-sequences-3-09", "problem": "Find the sum of 1/((k+63)(k+69)) for k=55, 61, ..., 403, with step 6."}
+{"id": "six600-sequences-3-10", "problem": "Find the sum of 1/((k+43)(k+77)) for k=36, 70, ..., 2348, with step 34."}
+{"id": "six600-sequences-3-11", "problem": "Find the sum of 1/((k+80)(k+118)) for k=52, 90, ..., 2294, with step 38."}
+{"id": "six600-sequences-3-12", "problem": "Find the sum of 1/((k+57)(k+102)) for k=81, 126, ..., 4941, with step 45."}
+{"id": "six600-sequences-3-13", "problem": "Find the sum of 1/((k+7)(k+29)) for k=62, 84, ..., 1272, with step 22."}
+{"id": "six600-sequences-3-14", "problem": "Find the sum of 1/((k+30)(k+58)) for k=73, 101, ..., 1865, with step 28."}
+{"id": "six600-sequences-3-15", "problem": "Find the sum of 1/((k+58)(k+89)) for k=5, 36, ..., 2702, with step 31."}
+{"id": "six600-sequences-3-16", "problem": "Find the sum of 1/((k+37)(k+40)) for k=71, 74, ..., 284, with step 3."}
+{"id": "six600-sequences-3-17", "problem": "Find the sum of 1/((k+37)(k+81)) for k=39, 83, ..., 787, with step 44."}
+{"id": "six600-sequences-3-18", "problem": "Find the sum of 1/((k+37)(k+60)) for k=49, 72, ..., 2579, with step 23."}
+{"id": "six600-sequences-3-19", "problem": "Find the sum of 1/((k+82)(k+125)) for k=99, 142, ..., 1561, with step 43."}
+{"id": "six600-sequences-3-20", "problem": "Find the sum of 1/((k+38)(k+41)) for k=55, 58, ..., 163, with step 3."}
+{"id": "six600-sequences-3-21", "problem": "Find the sum of 1/((k+56)(k+72)) for k=90, 106, ..., 1162, with step 16."}
+{"id": "six600-sequences-3-22", "problem": "Find the sum of 1/((k+54)(k+65)) for k=69, 80, ..., 652, with step 11."}
+{"id": "six600-sequences-3-23", "problem": "Find the sum of 1/((k+21)(k+28)) for k=33, 40, ..., 376, with step 7."}
+{"id": "six600-sequences-3-24", "problem": "Find the sum of 1/((k+63)(k+103)) for k=95, 135, ..., 1015, with step 40."}
+{"id": "six600-sequences-3-25", "problem": "Find the sum of 1/((k+92)(k+121)) for k=10, 39, ..., 764, with step 29."}
+{"id": "six600-number_theory-0-01", "problem": "Find the least nonnegative integer congruent to 16 modulo 56 and 65 modulo 117."}
+{"id": "six600-number_theory-0-02", "problem": "Find the least nonnegative integer congruent to 42 modulo 101 and 4 modulo 9."}
+{"id": "six600-number_theory-0-03", "problem": "Find the least nonnegative integer congruent to 8 modulo 81 and 8 modulo 47."}
+{"id": "six600-number_theory-0-04", "problem": "Find the least nonnegative integer congruent to 39 modulo 51 and 101 modulo 107."}
+{"id": "six600-number_theory-0-05", "problem": "Find the least nonnegative integer congruent to 21 modulo 59 and 27 modulo 36."}
+{"id": "six600-number_theory-0-06", "problem": "Find the least nonnegative integer congruent to 3 modulo 67 and 53 modulo 54."}
+{"id": "six600-number_theory-0-07", "problem": "Find the least nonnegative integer congruent to 4 modulo 96 and 11 modulo 35."}
+{"id": "six600-number_theory-0-08", "problem": "Find the least nonnegative integer congruent to 54 modulo 90 and 3 modulo 19."}
+{"id": "six600-number_theory-0-09", "problem": "Find the least nonnegative integer congruent to 7 modulo 87 and 0 modulo 8."}
+{"id": "six600-number_theory-0-10", "problem": "Find the least nonnegative integer congruent to 92 modulo 97 and 57 modulo 79."}
+{"id": "six600-number_theory-0-11", "problem": "Find the least nonnegative integer congruent to 2 modulo 97 and 33 modulo 35."}
+{"id": "six600-number_theory-0-12", "problem": "Find the least nonnegative integer congruent to 13 modulo 74 and 74 modulo 109."}
+{"id": "six600-number_theory-0-13", "problem": "Find the least nonnegative integer congruent to 27 modulo 101 and 6 modulo 42."}
+{"id": "six600-number_theory-0-14", "problem": "Find the least nonnegative integer congruent to 70 modulo 115 and 81 modulo 84."}
+{"id": "six600-number_theory-0-15", "problem": "Find the least nonnegative integer congruent to 28 modulo 36 and 50 modulo 89."}
+{"id": "six600-number_theory-0-16", "problem": "Find the least nonnegative integer congruent to 36 modulo 57 and 9 modulo 34."}
+{"id": "six600-number_theory-0-17", "problem": "Find the least nonnegative integer congruent to 0 modulo 6 and 42 modulo 55."}
+{"id": "six600-number_theory-0-18", "problem": "Find the least nonnegative integer congruent to 28 modulo 33 and 100 modulo 118."}
+{"id": "six600-number_theory-0-19", "problem": "Find the least nonnegative integer congruent to 57 modulo 60 and 25 modulo 47."}
+{"id": "six600-number_theory-0-20", "problem": "Find the least nonnegative integer congruent to 23 modulo 59 and 32 modulo 44."}
+{"id": "six600-number_theory-0-21", "problem": "Find the least nonnegative integer congruent to 17 modulo 62 and 82 modulo 85."}
+{"id": "six600-number_theory-0-22", "problem": "Find the least nonnegative integer congruent to 42 modulo 109 and 19 modulo 117."}
+{"id": "six600-number_theory-0-23", "problem": "Find the least nonnegative integer congruent to 55 modulo 83 and 37 modulo 63."}
+{"id": "six600-number_theory-0-24", "problem": "Find the least nonnegative integer congruent to 11 modulo 39 and 8 modulo 107."}
+{"id": "six600-number_theory-0-25", "problem": "Find the least nonnegative integer congruent to 13 modulo 34 and 4 modulo 13."}
+{"id": "six600-number_theory-1-01", "problem": "How many pairs of nonnegative integers (x,y) satisfy 14x+67y=386?"}
+{"id": "six600-number_theory-1-02", "problem": "How many pairs of nonnegative integers (x,y) satisfy 103x+74y=5855?"}
+{"id": "six600-number_theory-1-03", "problem": "How many pairs of nonnegative integers (x,y) satisfy 106x+69y=3257?"}
+{"id": "six600-number_theory-1-04", "problem": "How many pairs of nonnegative integers (x,y) satisfy 51x+56y=3983?"}
+{"id": "six600-number_theory-1-05", "problem": "How many pairs of nonnegative integers (x,y) satisfy 65x+36y=7988?"}
+{"id": "six600-number_theory-1-06", "problem": "How many pairs of nonnegative integers (x,y) satisfy 76x+13y=1123?"}
+{"id": "six600-number_theory-1-07", "problem": "How many pairs of nonnegative integers (x,y) satisfy 81x+91y=3102?"}
+{"id": "six600-number_theory-1-08", "problem": "How many pairs of nonnegative integers (x,y) satisfy 20x+57y=7095?"}
+{"id": "six600-number_theory-1-09", "problem": "How many pairs of nonnegative integers (x,y) satisfy 37x+50y=7732?"}
+{"id": "six600-number_theory-1-10", "problem": "How many pairs of nonnegative integers (x,y) satisfy 61x+75y=189?"}
+{"id": "six600-number_theory-1-11", "problem": "How many pairs of nonnegative integers (x,y) satisfy 17x+12y=5728?"}
+{"id": "six600-number_theory-1-12", "problem": "How many pairs of nonnegative integers (x,y) satisfy 89x+107y=6377?"}
+{"id": "six600-number_theory-1-13", "problem": "How many pairs of nonnegative integers (x,y) satisfy 103x+94y=9773?"}
+{"id": "six600-number_theory-1-14", "problem": "How many pairs of nonnegative integers (x,y) satisfy 29x+75y=8854?"}
+{"id": "six600-number_theory-1-15", "problem": "How many pairs of nonnegative integers (x,y) satisfy 25x+54y=9430?"}
+{"id": "six600-number_theory-1-16", "problem": "How many pairs of nonnegative integers (x,y) satisfy 34x+77y=2713?"}
+{"id": "six600-number_theory-1-17", "problem": "How many pairs of nonnegative integers (x,y) satisfy 79x+27y=8299?"}
+{"id": "six600-number_theory-1-18", "problem": "How many pairs of nonnegative integers (x,y) satisfy 76x+49y=5124?"}
+{"id": "six600-number_theory-1-19", "problem": "How many pairs of nonnegative integers (x,y) satisfy 4x+103y=9330?"}
+{"id": "six600-number_theory-1-20", "problem": "How many pairs of nonnegative integers (x,y) satisfy 43x+84y=7372?"}
+{"id": "six600-number_theory-1-21", "problem": "How many pairs of nonnegative integers (x,y) satisfy 83x+35y=9824?"}
+{"id": "six600-number_theory-1-22", "problem": "How many pairs of nonnegative integers (x,y) satisfy 49x+69y=5407?"}
+{"id": "six600-number_theory-1-23", "problem": "How many pairs of nonnegative integers (x,y) satisfy 46x+9y=3440?"}
+{"id": "six600-number_theory-1-24", "problem": "How many pairs of nonnegative integers (x,y) satisfy 52x+27y=5871?"}
+{"id": "six600-number_theory-1-25", "problem": "How many pairs of nonnegative integers (x,y) satisfy 100x+7y=3740?"}
+{"id": "six600-number_theory-2-01", "problem": "Find the largest integer e≥0 for which (2^1)^e divides 93!."}
+{"id": "six600-number_theory-2-02", "problem": "Find the largest integer e≥0 for which (31^8)^e divides 440!."}
+{"id": "six600-number_theory-2-03", "problem": "Find the largest integer e≥0 for which (7^5)^e divides 394!."}
+{"id": "six600-number_theory-2-04", "problem": "Find the largest integer e≥0 for which (29^6)^e divides 415!."}
+{"id": "six600-number_theory-2-05", "problem": "Find the largest integer e≥0 for which (13^7)^e divides 332!."}
+{"id": "six600-number_theory-2-06", "problem": "Find the largest integer e≥0 for which (31^6)^e divides 237!."}
+{"id": "six600-number_theory-2-07", "problem": "Find the largest integer e≥0 for which (23^3)^e divides 279!."}
+{"id": "six600-number_theory-2-08", "problem": "Find the largest integer e≥0 for which (31^2)^e divides 344!."}
+{"id": "six600-number_theory-2-09", "problem": "Find the largest integer e≥0 for which (5^4)^e divides 393!."}
+{"id": "six600-number_theory-2-10", "problem": "Find the largest integer e≥0 for which (2^4)^e divides 51!."}
+{"id": "six600-number_theory-2-11", "problem": "Find the largest integer e≥0 for which (5^4)^e divides 289!."}
+{"id": "six600-number_theory-2-12", "problem": "Find the largest integer e≥0 for which (13^3)^e divides 180!."}
+{"id": "six600-number_theory-2-13", "problem": "Find the largest integer e≥0 for which (13^8)^e divides 232!."}
+{"id": "six600-number_theory-2-14", "problem": "Find the largest integer e≥0 for which (19^4)^e divides 341!."}
+{"id": "six600-number_theory-2-15", "problem": "Find the largest integer e≥0 for which (3^1)^e divides 259!."}
+{"id": "six600-number_theory-2-16", "problem": "Find the largest integer e≥0 for which (11^2)^e divides 74!."}
+{"id": "six600-number_theory-2-17", "problem": "Find the largest integer e≥0 for which (19^4)^e divides 94!."}
+{"id": "six600-number_theory-2-18", "problem": "Find the largest integer e≥0 for which (11^1)^e divides 69!."}
+{"id": "six600-number_theory-2-19", "problem": "Find the largest integer e≥0 for which (5^3)^e divides 259!."}
+{"id": "six600-number_theory-2-20", "problem": "Find the largest integer e≥0 for which (31^8)^e divides 404!."}
+{"id": "six600-number_theory-2-21", "problem": "Find the largest integer e≥0 for which (11^1)^e divides 435!."}
+{"id": "six600-number_theory-2-22", "problem": "Find the largest integer e≥0 for which (5^3)^e divides 415!."}
+{"id": "six600-number_theory-2-23", "problem": "Find the largest integer e≥0 for which (2^8)^e divides 89!."}
+{"id": "six600-number_theory-2-24", "problem": "Find the largest integer e≥0 for which (11^4)^e divides 45!."}
+{"id": "six600-number_theory-2-25", "problem": "Find the largest integer e≥0 for which (17^6)^e divides 375!."}
+{"id": "six600-number_theory-3-01", "problem": "How many positive square divisors does 3^4 times 17^3 times 19^2 have?"}
+{"id": "six600-number_theory-3-02", "problem": "How many positive square divisors does 7^9 times 11^5 times 29^12 have?"}
+{"id": "six600-number_theory-3-03", "problem": "How many positive square divisors does 2^4 times 3^4 times 13^8 have?"}
+{"id": "six600-number_theory-3-04", "problem": "How many positive square divisors does 7^5 times 11^11 times 17^10 have?"}
+{"id": "six600-number_theory-3-05", "problem": "How many positive square divisors does 2^5 times 3^3 times 19^10 have?"}
+{"id": "six600-number_theory-3-06", "problem": "How many positive square divisors does 2^5 times 5^12 times 7^7 have?"}
+{"id": "six600-number_theory-3-07", "problem": "How many positive square divisors does 5^5 times 19^9 times 23^1 have?"}
+{"id": "six600-number_theory-3-08", "problem": "How many positive square divisors does 2^1 times 3^12 times 11^1 have?"}
+{"id": "six600-number_theory-3-09", "problem": "How many positive square divisors does 5^2 times 11^9 times 29^9 have?"}
+{"id": "six600-number_theory-3-10", "problem": "How many positive square divisors does 7^1 times 11^9 times 19^2 have?"}
+{"id": "six600-number_theory-3-11", "problem": "How many positive square divisors does 2^12 times 7^5 times 29^3 have?"}
+{"id": "six600-number_theory-3-12", "problem": "How many positive square divisors does 2^2 times 3^8 times 19^13 have?"}
+{"id": "six600-number_theory-3-13", "problem": "How many positive square divisors does 2^14 times 7^2 times 29^6 have?"}
+{"id": "six600-number_theory-3-14", "problem": "How many positive square divisors does 2^8 times 11^12 times 19^1 have?"}
+{"id": "six600-number_theory-3-15", "problem": "How many positive square divisors does 3^4 times 13^9 times 17^6 have?"}
+{"id": "six600-number_theory-3-16", "problem": "How many positive square divisors does 5^3 times 7^3 times 19^12 have?"}
+{"id": "six600-number_theory-3-17", "problem": "How many positive square divisors does 3^14 times 7^7 times 11^6 have?"}
+{"id": "six600-number_theory-3-18", "problem": "How many positive square divisors does 7^5 times 13^12 times 19^1 have?"}
+{"id": "six600-number_theory-3-19", "problem": "How many positive square divisors does 3^13 times 11^7 times 19^2 have?"}
+{"id": "six600-number_theory-3-20", "problem": "How many positive square divisors does 17^5 times 19^5 times 29^4 have?"}
+{"id": "six600-number_theory-3-21", "problem": "How many positive square divisors does 5^14 times 7^3 times 29^9 have?"}
+{"id": "six600-number_theory-3-22", "problem": "How many positive square divisors does 2^5 times 3^3 times 11^9 have?"}
+{"id": "six600-number_theory-3-23", "problem": "How many positive square divisors does 2^7 times 7^12 times 13^3 have?"}
+{"id": "six600-number_theory-3-24", "problem": "How many positive square divisors does 5^2 times 13^9 times 23^3 have?"}
+{"id": "six600-number_theory-3-25", "problem": "How many positive square divisors does 13^2 times 23^1 times 29^12 have?"}

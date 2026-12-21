@@ -1,0 +1,75 @@
+{
+  "rejected": {
+    "training_overlap": 351,
+    "invalid_params": 38
+  },
+  "training_count": 652891,
+  "proofs_sha256": "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+  "seed": "20261221/{domain}/{template}",
+  "source": "fb21c4497bc704379eee1e09a489aee4cab7ea3c",
+  "mode": "synthetic_outcome_test_only",
+  "model_generation": false,
+  "process_gates": false,
+  "verifier": "verifier_v1.0",
+  "per_template": 25,
+  "questions": 600,
+  "templates": 24,
+  "by_domain": {
+    "probability": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    },
+    "combinatorics": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    },
+    "counting": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    },
+    "optimization": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    },
+    "sequences": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    },
+    "number_theory": {
+      "independent_match": 100,
+      "correct": 100,
+      "equivalent": 100,
+      "wrong": 100,
+      "empty": 100
+    }
+  },
+  "case_rules": {
+    "correct": "reference",
+    "equivalent": "unreduced LaTeX fraction",
+    "wrong": "gold + 1",
+    "empty": "empty string"
+  },
+  "tests": 2400,
+  "passed": 2400,
+  "errors": [],
+  "hashes": {
+    "questions.jsonl": "a83e8bb4854b4968509340e2b2ccc14373485dba254364e2fb35a9299b79f5b3",
+    "references.jsonl": "94f13a3aa1490437123d8ccc74892dafcb64dfaf5a544fc1fe64daa992564d81",
+    "grades.csv": "fbdc1c0d7d275f2432b2aa8c759faf11fcd28c0dc30d126087dd478c57a2e63a"
+  }
+}
