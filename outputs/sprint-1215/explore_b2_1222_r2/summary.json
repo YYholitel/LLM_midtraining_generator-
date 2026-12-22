@@ -1,0 +1,380 @@
+{
+  "dev": {
+    "B2": {
+      "correct": 87,
+      "total": 164,
+      "groups": {
+        "modeling": 13,
+        "pattern_substitution": 15,
+        "equiv_transform": 21,
+        "purposeful_construction": 12,
+        "graph_pathfinding": 16,
+        "finite_automaton_execution": 10
+      },
+      "truncated": 18,
+      "mean_tokens": 573.8,
+      "paired": {
+        "B2": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "Ours-Check": {
+      "correct": 88,
+      "total": 164,
+      "groups": {
+        "modeling": 13,
+        "pattern_substitution": 12,
+        "equiv_transform": 23,
+        "purposeful_construction": 14,
+        "graph_pathfinding": 13,
+        "finite_automaton_execution": 13
+      },
+      "truncated": 17,
+      "mean_tokens": 597.3,
+      "paired": {
+        "B2": {
+          "wins": 18,
+          "losses": 17,
+          "delta_pp": 0.61,
+          "ci95_pp": [
+            -6.71,
+            7.93
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "Mix25": {
+      "correct": 87,
+      "total": 164,
+      "groups": {
+        "modeling": 12,
+        "pattern_substitution": 14,
+        "equiv_transform": 17,
+        "purposeful_construction": 13,
+        "graph_pathfinding": 16,
+        "finite_automaton_execution": 15
+      },
+      "truncated": 20,
+      "mean_tokens": 634.0,
+      "paired": {
+        "B2": {
+          "wins": 16,
+          "losses": 16,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.71,
+            6.71
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "Mix50": {
+      "correct": 91,
+      "total": 164,
+      "groups": {
+        "modeling": 11,
+        "pattern_substitution": 16,
+        "equiv_transform": 22,
+        "purposeful_construction": 12,
+        "graph_pathfinding": 15,
+        "finite_automaton_execution": 15
+      },
+      "truncated": 17,
+      "mean_tokens": 580.1,
+      "paired": {
+        "B2": {
+          "wins": 20,
+          "losses": 16,
+          "delta_pp": 2.44,
+          "ci95_pp": [
+            -4.88,
+            9.76
+          ],
+          "exact_p": 0.61772
+        }
+      }
+    },
+    "Mix75": {
+      "correct": 88,
+      "total": 164,
+      "groups": {
+        "modeling": 10,
+        "pattern_substitution": 16,
+        "equiv_transform": 21,
+        "purposeful_construction": 14,
+        "graph_pathfinding": 16,
+        "finite_automaton_execution": 11
+      },
+      "truncated": 19,
+      "mean_tokens": 581.2,
+      "paired": {
+        "B2": {
+          "wins": 19,
+          "losses": 18,
+          "delta_pp": 0.61,
+          "ci95_pp": [
+            -6.71,
+            7.93
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "B2-Check": {
+      "correct": 82,
+      "total": 164,
+      "groups": {
+        "modeling": 9,
+        "pattern_substitution": 12,
+        "equiv_transform": 21,
+        "purposeful_construction": 11,
+        "graph_pathfinding": 18,
+        "finite_automaton_execution": 11
+      },
+      "truncated": 26,
+      "mean_tokens": 580.2,
+      "paired": {
+        "B2": {
+          "wins": 14,
+          "losses": 19,
+          "delta_pp": -3.05,
+          "ci95_pp": [
+            -9.76,
+            3.66
+          ],
+          "exact_p": 0.48685
+        }
+      }
+    },
+    "B2-Trace": {
+      "correct": 70,
+      "total": 164,
+      "groups": {
+        "modeling": 3,
+        "pattern_substitution": 13,
+        "equiv_transform": 20,
+        "purposeful_construction": 14,
+        "graph_pathfinding": 12,
+        "finite_automaton_execution": 8
+      },
+      "truncated": 17,
+      "mean_tokens": 466.8,
+      "paired": {
+        "B2": {
+          "wins": 12,
+          "losses": 29,
+          "delta_pp": -10.37,
+          "ci95_pp": [
+            -17.68,
+            -3.05
+          ],
+          "exact_p": 0.01151
+        }
+      }
+    },
+    "Check-Trace": {
+      "correct": 72,
+      "total": 164,
+      "groups": {
+        "modeling": 5,
+        "pattern_substitution": 18,
+        "equiv_transform": 21,
+        "purposeful_construction": 11,
+        "graph_pathfinding": 9,
+        "finite_automaton_execution": 8
+      },
+      "truncated": 16,
+      "mean_tokens": 459.5,
+      "paired": {
+        "B2": {
+          "wins": 11,
+          "losses": 26,
+          "delta_pp": -9.15,
+          "ci95_pp": [
+            -16.46,
+            -1.83
+          ],
+          "exact_p": 0.02007
+        },
+        "Ours-Check": {
+          "wins": 11,
+          "losses": 27,
+          "delta_pp": -9.76,
+          "ci95_pp": [
+            -17.07,
+            -2.44
+          ],
+          "exact_p": 0.01385
+        }
+      }
+    }
+  },
+  "confirm": {
+    "B2": {
+      "correct": 50,
+      "total": 128,
+      "groups": {
+        "graph_pathfinding": 30,
+        "finite_automaton_execution": 20
+      },
+      "truncated": 3,
+      "mean_tokens": 285.9,
+      "paired": {
+        "B2": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "Ours-Check": {
+      "correct": 44,
+      "total": 128,
+      "groups": {
+        "graph_pathfinding": 26,
+        "finite_automaton_execution": 18
+      },
+      "truncated": 5,
+      "mean_tokens": 312.5,
+      "paired": {
+        "B2": {
+          "wins": 9,
+          "losses": 15,
+          "delta_pp": -4.69,
+          "ci95_pp": [
+            -12.5,
+            3.12
+          ],
+          "exact_p": 0.30746
+        }
+      }
+    },
+    "B2-Trace": {
+      "correct": 45,
+      "total": 128,
+      "groups": {
+        "graph_pathfinding": 21,
+        "finite_automaton_execution": 24
+      },
+      "truncated": 2,
+      "mean_tokens": 141.9,
+      "paired": {
+        "B2": {
+          "wins": 14,
+          "losses": 19,
+          "delta_pp": -3.91,
+          "ci95_pp": [
+            -12.5,
+            4.69
+          ],
+          "exact_p": 0.48685
+        }
+      }
+    },
+    "Check-Trace": {
+      "correct": 40,
+      "total": 128,
+      "groups": {
+        "graph_pathfinding": 19,
+        "finite_automaton_execution": 21
+      },
+      "truncated": 5,
+      "mean_tokens": 149.7,
+      "paired": {
+        "B2": {
+          "wins": 14,
+          "losses": 24,
+          "delta_pp": -7.81,
+          "ci95_pp": [
+            -17.19,
+            1.56
+          ],
+          "exact_p": 0.14331
+        },
+        "Ours-Check": {
+          "wins": 13,
+          "losses": 17,
+          "delta_pp": -3.12,
+          "ci95_pp": [
+            -11.72,
+            5.47
+          ],
+          "exact_p": 0.58466
+        }
+      }
+    }
+  },
+  "replication": {
+    "B2": {
+      "correct": 40,
+      "total": 160,
+      "groups": {
+        "combinatorics": 2,
+        "counting": 1,
+        "number_theory": 7,
+        "optimization": 3,
+        "probability": 0,
+        "sequences": 5,
+        "graph_pathfinding": 16,
+        "finite_automaton_execution": 6
+      },
+      "truncated": 22,
+      "mean_tokens": 514.0,
+      "paired": {
+        "B2": {
+          "wins": 0,
+          "losses": 0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "exact_p": 1.0
+        }
+      }
+    },
+    "Mix50": {
+      "correct": 40,
+      "total": 160,
+      "groups": {
+        "combinatorics": 0,
+        "counting": 1,
+        "number_theory": 9,
+        "optimization": 5,
+        "probability": 1,
+        "sequences": 5,
+        "graph_pathfinding": 12,
+        "finite_automaton_execution": 7
+      },
+      "truncated": 19,
+      "mean_tokens": 527.8,
+      "paired": {
+        "B2": {
+          "wins": 14,
+          "losses": 14,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.25,
+            6.25
+          ],
+          "exact_p": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "pool_sha": "9d045231cdd4686085b1610a46e1127fa4aac5850d5150eaaa41c060320de1c2",
+  "production_script_sha": "a32d81e932ac54d4510e98c37c79c0d66724a5682c0d39bab351702f9883feae",
+  "source_types": {
+    "b2_frozen_unpruned": 88155
+  },
+  "arms": {
+    "Mix25": {
+      "tokens": {
+        "replay": 216000,
+        "abc": 302400,
+        "symbolic": 201600
+      },
+      "mathematics": 504000,
+      "abc_tokens": {
+        "A": 95000,
+        "C": 105400,
+        "B": 102000
+      },
+      "distinct_abc": 100,
+      "trajectories": 567,
+      "docs": 1616,
+      "active_targets": 718384,
+      "shared_sha": "5a69a66c4f170f2ff9b15d5c563051564f7717e1bbada9de0cd8e0111cb5fc1f",
+      "question_counts_sha": "44040202bf93dd152a3179377f7345f2bc3ee5ab0926bc71008cc6808ff8c0f1",
+      "shard_sha": "e7135f61ee872236bdf44753b2ac96788919f88082e7dc900965d9c9c78e0462"
+    },
+    "Mix50": {
+      "tokens": {
+        "replay": 216000,
+        "abc": 302400,
+        "symbolic": 201600
+      },
+      "mathematics": 504000,
+      "abc_tokens": {
+        "C": 105400,
+        "B": 102000,
+        "A": 95000
+      },
+      "distinct_abc": 100,
+      "trajectories": 567,
+      "docs": 1616,
+      "active_targets": 718384,
+      "shared_sha": "5a69a66c4f170f2ff9b15d5c563051564f7717e1bbada9de0cd8e0111cb5fc1f",
+      "question_counts_sha": "44040202bf93dd152a3179377f7345f2bc3ee5ab0926bc71008cc6808ff8c0f1",
+      "shard_sha": "86f5e9d14aec63966884aff1554cfdad2a06f62d0c71fcc18312a8bafd42e106"
+    },
+    "Mix75": {
+      "tokens": {
+        "replay": 216000,
+        "abc": 302400,
+        "symbolic": 201600
+      },
+      "mathematics": 504000,
+      "abc_tokens": {
+        "B": 102000,
+        "C": 105400,
+        "A": 95000
+      },
+      "distinct_abc": 100,
+      "trajectories": 567,
+      "docs": 1616,
+      "active_targets": 718384,
+      "shared_sha": "5a69a66c4f170f2ff9b15d5c563051564f7717e1bbada9de0cd8e0111cb5fc1f",
+      "question_counts_sha": "44040202bf93dd152a3179377f7345f2bc3ee5ab0926bc71008cc6808ff8c0f1",
+      "shard_sha": "28ddf36c8cd56f018878a104064bf8ac9cee1c159de6d40ac20145132855fe25"
+    },
+    "B2-Check": {
+      "tokens": {
+        "replay": 216000,
+        "abc": 302400,
+        "symbolic": 201600
+      },
+      "mathematics": 504000,
+      "abc_tokens": {
+        "A": 95000,
+        "B": 102000,
+        "C": 105400
+      },
+      "distinct_abc": 100,
+      "trajectories": 567,
+      "docs": 1616,
+      "active_targets": 718384,
+      "shared_sha": "5a69a66c4f170f2ff9b15d5c563051564f7717e1bbada9de0cd8e0111cb5fc1f",
+      "question_counts_sha": "44040202bf93dd152a3179377f7345f2bc3ee5ab0926bc71008cc6808ff8c0f1",
+      "shard_sha": "8edc5691e0d226c4bcdf4eb75d10d02f7db2a812b077b61cc4d6a19d71894262"
+    }
+  },
+  "historical_b2_math": {
+    "b2_frozen_unpruned": 34692
+  }
+}

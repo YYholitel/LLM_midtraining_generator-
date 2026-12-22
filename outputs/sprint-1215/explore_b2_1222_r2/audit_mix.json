@@ -1,0 +1,50 @@
+{
+  "source": {
+    "original_match": 581,
+    "unparsed": 18,
+    "recovered": 18,
+    "mismatch": 4,
+    "tie_conflicts": 4
+  },
+  "features": {
+    "B2": {
+      "docs": 567,
+      "check_tokens": 0,
+      "check_cues": 358,
+      "explicit_backsub_or_derivative_cues": 189
+    },
+    "Ours-Check": {
+      "docs": 567,
+      "check_tokens": 302400,
+      "check_cues": 519,
+      "explicit_backsub_or_derivative_cues": 221
+    },
+    "Mix25": {
+      "docs": 567,
+      "check_tokens": 75738,
+      "check_cues": 400,
+      "explicit_backsub_or_derivative_cues": 203
+    },
+    "Mix50": {
+      "docs": 567,
+      "check_tokens": 150977,
+      "check_cues": 440,
+      "explicit_backsub_or_derivative_cues": 208
+    },
+    "Mix75": {
+      "docs": 567,
+      "check_tokens": 226625,
+      "check_cues": 479,
+      "explicit_backsub_or_derivative_cues": 214
+    },
+    "B2-Check": {
+      "docs": 567,
+      "check_tokens": 0,
+      "check_cues": 393,
+      "explicit_backsub_or_derivative_cues": 210
+    }
+  },
+  "edit_sha256": "2355b0a4cd5038b889c177c3eb2c01425c29d6469080d19daa990f222ec59235",
+  "trace_edits": 254,
+  "trace_document_tokens": 56858
+}

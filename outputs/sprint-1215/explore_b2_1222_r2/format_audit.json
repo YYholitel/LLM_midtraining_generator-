@@ -1,0 +1,114 @@
+{
+  "B2": {
+    "counts": {
+      "matched": 6,
+      "different": 2
+    },
+    "format_fail": [
+      {
+        "id": "six600-combinatorics-1-17",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-20",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-10",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-15",
+        "rule": "count_difference",
+        "result": "different"
+      },
+      {
+        "id": "six600-probability-3-23",
+        "rule": "scalar",
+        "result": "different"
+      },
+      {
+        "id": "six600-probability-3-09",
+        "rule": "scalar",
+        "result": "matched"
+      },
+      {
+        "id": "six600-probability-3-04",
+        "rule": "scalar",
+        "result": "matched"
+      },
+      {
+        "id": "six600-probability-3-10",
+        "rule": "scalar",
+        "result": "matched"
+      }
+    ]
+  },
+  "Mix50": {
+    "counts": {
+      "matched": 6,
+      "different": 4,
+      "unresolved": 1
+    },
+    "format_fail": [
+      {
+        "id": "six600-combinatorics-1-17",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-20",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-10",
+        "rule": "count_difference",
+        "result": "matched"
+      },
+      {
+        "id": "six600-combinatorics-1-15",
+        "rule": "count_difference",
+        "result": "different"
+      },
+      {
+        "id": "six600-combinatorics-2-10",
+        "rule": "integer_or_binomial",
+        "result": "matched"
+      },
+      {
+        "id": "six600-probability-0-04",
+        "rule": "unresolved",
+        "result": "unresolved"
+      },
+      {
+        "id": "six600-probability-0-03",
+        "rule": "complement",
+        "result": "different"
+      },
+      {
+        "id": "six600-probability-3-23",
+        "rule": "scalar",
+        "result": "different"
+      },
+      {
+        "id": "six600-probability-3-09",
+        "rule": "scalar",
+        "result": "matched"
+      },
+      {
+        "id": "six600-probability-3-04",
+        "rule": "scalar",
+        "result": "matched"
+      },
+      {
+        "id": "six600-probability-3-10",
+        "rule": "scalar",
+        "result": "different"
+      }
+    ]
+  }
+}

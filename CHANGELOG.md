@@ -2,6 +2,18 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-22 10:00:44+08:00] 发布数学配比初筛、独立复查与离散数学步骤对照 源 5687ffa235b5d5f16304586acc2d2a3ce5f5eb99
+
+源提交 YYholitel/Meta-scaling-verifier-@5687ffa235b5d5f16304586acc2d2a3ce5f5eb99。每组 720,000 tokens，含数学 504,000 和通用 Replay 216,000。164 道开发题 × 8 组，160 道混合迁移题 × 2 组，128 道离散数学新题 × 4 组。单种子探索，保留冻结判分和独立错因记录。保留匿名任务标识、逐题判定、长度、截断与汇总，不含权重、训练分片、题面或参考答案。
+
+- outputs/sprint-1215/explore_b2_1222_r2/audit.json SHA-256 0d3d3b5b99b5043515e7e8a4008c7d18d21b1b93437dbb2f9f9003369904e2b8
+- outputs/sprint-1215/explore_b2_1222_r2/audit_mix.json SHA-256 c6dd128e94abe5f864d453a003870e76e5b9b8becf9a82ed5840480e7dcf6c7c
+- outputs/sprint-1215/explore_b2_1222_r2/format_audit.json SHA-256 b8bc22a53c3418875ff025e28c0474dae328b09170312e6cc3e0c4ac244c1d69
+- outputs/sprint-1215/explore_b2_1222_r2/trials.json SHA-256 fb152dd8ca011fa22eb420f216bf804fac836640ee0b1f2fc189aad17775cb4c
+- outputs/sprint-1215/explore_b2_1222_r2/summary.json SHA-256 47b56fbac254447d5057a474ba2726c101361444522dd864609425ea8779f2b5
+- outputs/sprint-1215/explore_b2_1222_r2/trace_errors.json SHA-256 9d1a087f902607484221c70dd468b53f862f6675f430ebf61a7612f765479c4d
+- outputs/sprint-1215/explore_b2_1222_r2/path_audit.json SHA-256 252fe800062c9b1944045e98e2c23073b9c411af839795c6f5bd25fa0570d6fa
+
 ## [2026-12-22 09:37:37+08:00] 发布数学 70% 四组中训的配对开发评测与输入核验 源 b10cc052568358910068502bd70ac25e5443cb1f
 
 源提交 YYholitel/Meta-scaling-verifier-@b10cc052568358910068502bd70ac25e5443cb1f。每组 720,000 tokens，含数学 504,000 和通用 Replay 216,000。164 道开发题按题等权，四组共 656 条记录，使用同一基座和单个训练种子。仅作筛选。保留匿名任务标识、逐题判定、长度、截断与汇总，不含权重、训练分片、题面或参考答案。

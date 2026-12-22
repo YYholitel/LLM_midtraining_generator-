@@ -1,0 +1,230 @@
+{
+  "discrete": {
+    "B2": {
+      "counts": {
+        "total": 32,
+        "official_correct": 16
+      },
+      "recovered": []
+    },
+    "Ours-Check": {
+      "counts": {
+        "total": 32,
+        "official_correct": 13,
+        "unparsed_finished": 1
+      },
+      "recovered": []
+    },
+    "Mix25": {
+      "counts": {
+        "total": 32,
+        "official_correct": 16
+      },
+      "recovered": []
+    },
+    "Mix50": {
+      "counts": {
+        "total": 32,
+        "official_correct": 15,
+        "unparsed_finished": 3
+      },
+      "recovered": []
+    },
+    "Mix75": {
+      "counts": {
+        "total": 32,
+        "official_correct": 16,
+        "unparsed_finished": 1
+      },
+      "recovered": []
+    },
+    "B2-Check": {
+      "counts": {
+        "total": 32,
+        "official_correct": 18
+      },
+      "recovered": []
+    },
+    "B2-Trace": {
+      "counts": {
+        "total": 32,
+        "unparsed_finished": 6,
+        "missed_path": 5,
+        "cost_wrong": 5,
+        "official_correct": 12,
+        "parsed_wrong": 1
+      },
+      "recovered": [
+        [
+          "discrete-0",
+          "wrong"
+        ],
+        [
+          "discrete-3",
+          "wrong"
+        ],
+        [
+          "discrete-5",
+          "wrong"
+        ],
+        [
+          "discrete-12",
+          "wrong"
+        ],
+        [
+          "discrete-30",
+          "wrong"
+        ]
+      ]
+    },
+    "Check-Trace": {
+      "counts": {
+        "total": 32,
+        "unparsed_finished": 8,
+        "missed_path": 5,
+        "cost_wrong": 4,
+        "official_correct": 9,
+        "parsed_wrong": 3,
+        "cost_consistent": 1
+      },
+      "recovered": [
+        [
+          "discrete-0",
+          "wrong"
+        ],
+        [
+          "discrete-5",
+          "wrong"
+        ],
+        [
+          "discrete-8",
+          "consistent"
+        ],
+        [
+          "discrete-12",
+          "wrong"
+        ],
+        [
+          "discrete-30",
+          "wrong"
+        ]
+      ]
+    }
+  },
+  "confirm": {
+    "B2": {
+      "counts": {
+        "total": 64,
+        "official_correct": 30
+      },
+      "recovered": []
+    },
+    "Ours-Check": {
+      "counts": {
+        "total": 64,
+        "official_correct": 26,
+        "unparsed_finished": 2
+      },
+      "recovered": []
+    },
+    "B2-Trace": {
+      "counts": {
+        "total": 64,
+        "official_correct": 21,
+        "unparsed_finished": 9,
+        "missed_path": 5,
+        "cost_wrong": 4,
+        "cost_consistent": 1,
+        "parsed_wrong": 4
+      },
+      "recovered": [
+        [
+          "confirm-3",
+          "wrong"
+        ],
+        [
+          "confirm-7",
+          "consistent"
+        ],
+        [
+          "confirm-22",
+          "wrong"
+        ],
+        [
+          "confirm-24",
+          "wrong"
+        ],
+        [
+          "confirm-93",
+          "wrong"
+        ]
+      ]
+    },
+    "Check-Trace": {
+      "counts": {
+        "total": 64,
+        "official_correct": 19,
+        "unparsed_finished": 16,
+        "missed_path": 9,
+        "cost_wrong": 4,
+        "cost_consistent": 1,
+        "cost_not_stated": 4,
+        "parsed_wrong": 5
+      },
+      "recovered": [
+        [
+          "confirm-3",
+          "wrong"
+        ],
+        [
+          "confirm-7",
+          "consistent"
+        ],
+        [
+          "confirm-11",
+          "not_stated"
+        ],
+        [
+          "confirm-12",
+          "not_stated"
+        ],
+        [
+          "confirm-22",
+          "wrong"
+        ],
+        [
+          "confirm-24",
+          "not_stated"
+        ],
+        [
+          "confirm-65",
+          "not_stated"
+        ],
+        [
+          "confirm-88",
+          "wrong"
+        ],
+        [
+          "confirm-93",
+          "wrong"
+        ]
+      ]
+    }
+  },
+  "replication": {
+    "B2": {
+      "counts": {
+        "total": 32,
+        "official_correct": 16
+      },
+      "recovered": []
+    },
+    "Mix50": {
+      "counts": {
+        "total": 32,
+        "official_correct": 12
+      },
+      "recovered": []
+    }
+  }
+}

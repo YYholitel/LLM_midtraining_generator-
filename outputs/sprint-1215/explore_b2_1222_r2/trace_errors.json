@@ -1,0 +1,76 @@
+{
+  "B2": {
+    "graph": {
+      "missing_edge": 23,
+      "higher_cost": 9,
+      "correct": 30,
+      "cycle": 1,
+      "truncated": 1
+    },
+    "count": {
+      "incorrect_count": 21,
+      "correct": 11
+    },
+    "maximum": {
+      "incorrect_maximum": 21,
+      "correct": 9,
+      "truncated": 2
+    }
+  },
+  "Ours-Check": {
+    "graph": {
+      "missing_edge": 21,
+      "higher_cost": 8,
+      "correct": 26,
+      "unparsed": 2,
+      "cycle": 1,
+      "truncated": 5,
+      "wrong_endpoints": 1
+    },
+    "count": {
+      "incorrect_count": 20,
+      "correct": 12
+    },
+    "maximum": {
+      "correct": 6,
+      "incorrect_maximum": 23,
+      "unparsed": 3
+    }
+  },
+  "B2-Trace": {
+    "graph": {
+      "missing_edge": 23,
+      "higher_cost": 9,
+      "unparsed": 9,
+      "correct": 21,
+      "truncated": 2
+    },
+    "count": {
+      "correct": 12,
+      "incorrect_count": 20
+    },
+    "maximum": {
+      "correct": 12,
+      "incorrect_maximum": 19,
+      "unparsed": 1
+    }
+  },
+  "Check-Trace": {
+    "graph": {
+      "missing_edge": 17,
+      "higher_cost": 7,
+      "unparsed": 16,
+      "correct": 19,
+      "truncated": 5
+    },
+    "count": {
+      "incorrect_count": 19,
+      "correct": 13
+    },
+    "maximum": {
+      "unparsed": 11,
+      "correct": 8,
+      "incorrect_maximum": 13
+    }
+  }
+}
