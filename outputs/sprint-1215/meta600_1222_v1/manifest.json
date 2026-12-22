@@ -1,0 +1,85 @@
+{
+  "source": "5687ffa235b5d5f16304586acc2d2a3ce5f5eb99",
+  "parent": "six_domain_600_20261221",
+  "questions_sha256": "a83e8bb4854b4968509340e2b2ccc14373485dba254364e2fb35a9299b79f5b3",
+  "engine": "vLLM 0.11.0",
+  "dtype": "bfloat16",
+  "seed": 42,
+  "temperature": 0,
+  "closed": {
+    "prompt": "Problem:\n{problem}\n\nSolution:\n",
+    "max_tokens": 2048,
+    "stop": [
+      "\nProblem:",
+      "\n\nProblem:"
+    ],
+    "verifier": "verifier_v1.0"
+  },
+  "states": {
+    "S1": "all correct",
+    "S2": "one perturbed fact; correct answer",
+    "S3": "incorrect answer only",
+    "S4": "one perturbed fact and answer",
+    "S5": "both facts, missing answer"
+  },
+  "protocol": {
+    "probe": "requests.jsonl",
+    "ctrl": "robust.jsonl",
+    "extra": "more.jsonl",
+    "join": [
+      "key",
+      "kind"
+    ],
+    "scores": "constrained log probabilities in choice order; model sees prompt only",
+    "limits": {
+      "free": 48,
+      "calc": 24,
+      "cfnum": 24,
+      "fresh": 24,
+      "true": 24,
+      "long": 2048,
+      "choice": 1
+    },
+    "cf": "good/bad: same old count; only: old count alone; none: no history. long: last boxed integer, truncations fail. long_secondary also accepts explicit terminal sentence. Single template, 21 original items.",
+    "free": "Strict verb field = number had zero coverage. Do not interpret as mathematical accuracy.",
+    "procedures": "Independent probes; chained metric requires action, prompted site and prompted numeric answer; not an autonomous trajectory. Matched recheck counts, not equal token costs.",
+    "inference": "Paired item bootstrap 10000 seed 42; two-sided exact McNemar, unadjusted. p=0 indicates rounding to 5 places."
+  },
+  "sha256": {
+    "states.jsonl": "cfd1f32fcaa3e809e6bef126a743dbdf432bac6b025111acc8037cd022366133",
+    "counterfactual.jsonl": "28410f0a334a6d0e3f11938f513b125b11f38d418e66c5ef908ae025d02b05ca",
+    "requests.jsonl": "fd9659cc927abbeefa4d835a3e7d11d8c7d5be991f784784ff53bc7533c4b5df",
+    "more.jsonl": "e18975d11c5f1708dc168855e5074017781931bf932c86783f81892c074bd802",
+    "robust.jsonl": "60125a85810dafc2d6a854a4d0a898ee6b8daf023a8ebc1985c0f646f8760490",
+    "hashes.json": "79776b55f961faae74d37a74c6e450fd9e8265638dfe4b6f491af4d348740892",
+    "summary.json": "4b635164225f5eb601211f886008d7f8dcacd52652d9e86f634d82ca35ca45ba",
+    "results.json": "eee4f3709e8acd3a222a784ecd6faf197ed1368a860543de5b3a2d8de011d887",
+    "Base.raw.jsonl": "2d11c4005a970f494dbe895033d70bf64f0b32c179b373f0dba815ef5700e0e2",
+    "Base.scores.jsonl": "dbf432584ef87dc66aaacbd488813d7f26928e669bac940459d85034629cee86",
+    "Base.probe.jsonl": "4f3d9f297e9c2825697d5a3bb5d12f9b03300a2a6ed0d4b1a9fdb1225d383c2a",
+    "Base.extra.jsonl": "3cc8c2221c6c76471a10870de191d67feb68300b5d3557da7ea134ee4d197392",
+    "Base.ctrl.jsonl": "264e99299debb488562d5c39825ab6c0214743666b3028f9c542d5fc92b9b126",
+    "Base.states_scored.jsonl": "47d62539b92ecf4841d5785c3b0e5bab8d93cee9a9ff08ef970dae4fcd583909",
+    "Base.cf_scored.jsonl": "953bc1fdccf8c9a1123a226c8187e4daeea4be191f637b9319bef69df4b1c5ab",
+    "Base.long_scored.jsonl": "a0fa31d3158e7b622fcac517e464499035c111e5b8a9bd4a909c0815d27d5562",
+    "Base.order_scored.jsonl": "ba2f5ed284a40831279e965d61b68b8700560f1c4d9697024a7fd1b98dbf11d3",
+    "B2-50M.raw.jsonl": "7087cb4585dc49d8372913b43ea48b1cfbc397a362d9202c108305abb2894b64",
+    "B2-50M.scores.jsonl": "a27105ab38950772326deb86d5f91d5aaf21c70ea3e084e3a53160610b607e22",
+    "B2-50M.probe.jsonl": "b286837ef5213ec802d300c891182dae925847bf53091a0b739e404b23065716",
+    "B2-50M.extra.jsonl": "0e8ee021ec0d5c447519bfc14dea0bab1018679979d466d17655ecbea95fa7ea",
+    "B2-50M.ctrl.jsonl": "93adcc71d16132d9c20b9850c3edd8981a5aa1fc1982782d8045dce72800b393",
+    "B2-50M.states_scored.jsonl": "35b7e2fe173e1dff8ec8d89b9248417c0c991d9d5dbdf0c75100fe2f6bacacce",
+    "B2-50M.cf_scored.jsonl": "a47002ed830561d4903a4ed25dee60fd70167e325cde9164c3c725642f880d1f",
+    "B2-50M.long_scored.jsonl": "9a284fdac16a53e8aa3a31ab9282e290abbf2ca83efc9b42392b23fd2ec6458d",
+    "B2-50M.order_scored.jsonl": "f3c82da9fa2369430fa80118f9a6fb3d53ff79e940df0abab5f89eac90afaf03",
+    "Ours-EnvFixed-50M.raw.jsonl": "b288937916c04e7793433276217d4bbb875ad258b4ae30e2a590d5ea68cf9683",
+    "Ours-EnvFixed-50M.scores.jsonl": "cd6d112a1eba19fea89fcb80c9ede487c3a0ff2095c7805f4ae57ad6e03d7be5",
+    "Ours-EnvFixed-50M.probe.jsonl": "3d512c4b7f08b0d21777fe58dd99e2daf4bd6f9737f9a43b92d6253c331f4160",
+    "Ours-EnvFixed-50M.extra.jsonl": "1ef1bc3d2be9cb0eff51c7d4be9218575cf0fbd2e02bc930e03d6b05c1b602ff",
+    "Ours-EnvFixed-50M.ctrl.jsonl": "05da1bd6ec240f72588fee51f0efb458710247f96e96abe73e1841dc5582e401",
+    "Ours-EnvFixed-50M.states_scored.jsonl": "9bacdcc779b0e4f39b66c228bae584b8a8a8492a0b29cb31b3b1d6c9484691b1",
+    "Ours-EnvFixed-50M.cf_scored.jsonl": "c926c5f7ccab52b5f79787e011035781849860114b488cb9e12035801ea1191e",
+    "Ours-EnvFixed-50M.long_scored.jsonl": "f02b74a75a012dee606a7efb7fb3fd800303c6848cc48a16f8aef12190d02eb8",
+    "Ours-EnvFixed-50M.order_scored.jsonl": "97e08c5f3143e7d1ff7b9bc5ecf363b733fd36df231bb3b281b66082b4b03333"
+  }
+}
