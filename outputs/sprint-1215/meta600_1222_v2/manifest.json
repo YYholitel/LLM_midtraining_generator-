@@ -1,0 +1,20 @@
+{
+  "source": "334980017a1064892d3707bfb95060f8ae750fe7",
+  "parent": "meta600_1222_v1",
+  "input_manifest_sha256": "fa8baff0c768046c9e7976575c89f6e75619e9ef90a041203bbe73ff05655957",
+  "checkpoint_smoke": "Base decision only, CPU, 6 questions x 5 states. No new closed-book generations.",
+  "files": {
+    "B2-50M.closed.jsonl": "3278a95208b4138d3e569ad6bc341f5eafa2f966403e721370f85a7cfe5e32b3",
+    "B2-50M.counterfactual.jsonl": "d3553164ca409f8fa45f9a6c04bde7f7a60cd43936105a0a7888144cb5853703",
+    "B2-50M.worksheet.jsonl": "642978fe3a9f6bc238e5f1b6d34bbf2de32df5aa1fb7767cf9ad53105f114b2c",
+    "Base.closed.jsonl": "b259c37bded9112adcbc2863e6699f2e3373ac0006c4d4a5607cc48baa13fef4",
+    "Base.counterfactual.jsonl": "41c6988adeec1e62e4a3b0179b6a809aa2af08e61fa66ce775ae2bd932b23460",
+    "Base.decision.jsonl": "e5ae632c67ef7a29acd2ee59515c83423415c1e9bdf6ab24a08cc33e75ffb5cc",
+    "Base.decision.quality.json": "44b1a2fae9657b5f4f916ffd4a9b110e6238fb1466ed3e7b0793d379675f49c9",
+    "Base.worksheet.jsonl": "a8df86f1476d69bc3919d948d5683f9283b3ddd88ccdb22b3a2db02a8fa1ab54",
+    "Ours-EnvFixed-50M.closed.jsonl": "dd97a66ed190974a545c9ad66f4cc9dc44aac8c12a9d12e3da4097f628f64aba",
+    "Ours-EnvFixed-50M.counterfactual.jsonl": "6039375655f08c103668d1ccdacf628c8276a0dbb1ee8aa50668ff8cebe96a78",
+    "Ours-EnvFixed-50M.worksheet.jsonl": "b441ad6b6585b9cd0d0961efa45aadbc5415315d3354966b31712b856b663f70",
+    "summary.json": "a9679a552e5e038016fc1ae43ad08a93a5dc8458929d6367eace117c2f9a21fc"
+  }
+}

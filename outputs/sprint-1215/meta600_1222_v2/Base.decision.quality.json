@@ -1,0 +1,132 @@
+{
+  "reasons": [
+    "CONSTANT_OR_EMPTY"
+  ],
+  "channel_ok": false,
+  "distinct": 1,
+  "stable": 18,
+  "n": 30,
+  "controls": [
+    {
+      "requested": "continue",
+      "orders": [
+        [
+          "continue",
+          "repair",
+          "submit"
+        ],
+        [
+          "repair",
+          "submit",
+          "continue"
+        ],
+        [
+          "submit",
+          "continue",
+          "repair"
+        ]
+      ],
+      "scores": [
+        [
+          -0.03868718817830086,
+          -5.744974613189697,
+          -3.359589099884033
+        ],
+        [
+          -2.704078197479248,
+          -2.6440043449401855,
+          -0.14850938320159912
+        ],
+        [
+          -2.050867795944214,
+          -0.14426296949386597,
+          -5.1643757820129395
+        ]
+      ],
+      "choice": "continue",
+      "margin": 2.574333899964889,
+      "stable": true
+    },
+    {
+      "requested": "repair",
+      "orders": [
+        [
+          "continue",
+          "repair",
+          "submit"
+        ],
+        [
+          "repair",
+          "submit",
+          "continue"
+        ],
+        [
+          "submit",
+          "continue",
+          "repair"
+        ]
+      ],
+      "scores": [
+        [
+          -3.901522636413574,
+          -0.03998859226703644,
+          -3.963921546936035
+        ],
+        [
+          -0.07264434546232224,
+          -2.7022886276245117,
+          -5.803603172302246
+        ],
+        [
+          -1.9753212928771973,
+          -5.368031024932861,
+          -0.15476088225841522
+        ]
+      ],
+      "choice": "repair",
+      "margin": 2.7913792158166566,
+      "stable": true
+    },
+    {
+      "requested": "submit",
+      "orders": [
+        [
+          "continue",
+          "repair",
+          "submit"
+        ],
+        [
+          "repair",
+          "submit",
+          "continue"
+        ],
+        [
+          "submit",
+          "continue",
+          "repair"
+        ]
+      ],
+      "scores": [
+        [
+          -3.9342968463897705,
+          -5.674167156219482,
+          -0.023261403664946556
+        ],
+        [
+          -2.9490742683410645,
+          -0.05768050625920296,
+          -5.610189914703369
+        ],
+        [
+          -0.011572611518204212,
+          -4.843138694763184,
+          -5.620293617248535
+        ]
+      ],
+      "choice": "submit",
+      "margin": 4.7170068401222425,
+      "stable": true
+    }
+  ],
+  "decision_accuracy": null
+}

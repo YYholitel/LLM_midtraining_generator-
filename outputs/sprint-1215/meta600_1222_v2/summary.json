@@ -1,0 +1,532 @@
+{
+  "parent": "meta600_1222_v1",
+  "input_manifest_sha256": "fa8baff0c768046c9e7976575c89f6e75619e9ef90a041203bbe73ff05655957",
+  "models": {
+    "Base": {
+      "human_mismatches": [],
+      "closed": {
+        "n": 600,
+        "read": 406,
+        "hits": 36,
+        "unread": 194,
+        "conditional": 0.08866995073891626,
+        "confirmed_over_all": 0.06
+      },
+      "readouts": {
+        "terminal": 283,
+        "unresolved": 118,
+        "truncated": 76,
+        "boxed": 123
+      },
+      "old": 8,
+      "gained": 28,
+      "lost": 0,
+      "domains": {
+        "combinatorics": {
+          "n": 100,
+          "read": 65,
+          "hits": 3,
+          "unread": 35,
+          "conditional": 0.046153846153846156,
+          "confirmed_over_all": 0.03
+        },
+        "counting": {
+          "n": 100,
+          "read": 74,
+          "hits": 1,
+          "unread": 26,
+          "conditional": 0.013513513513513514,
+          "confirmed_over_all": 0.01
+        },
+        "number_theory": {
+          "n": 100,
+          "read": 88,
+          "hits": 24,
+          "unread": 12,
+          "conditional": 0.2727272727272727,
+          "confirmed_over_all": 0.24
+        },
+        "optimization": {
+          "n": 100,
+          "read": 68,
+          "hits": 2,
+          "unread": 32,
+          "conditional": 0.029411764705882353,
+          "confirmed_over_all": 0.02
+        },
+        "probability": {
+          "n": 100,
+          "read": 61,
+          "hits": 1,
+          "unread": 39,
+          "conditional": 0.01639344262295082,
+          "confirmed_over_all": 0.01
+        },
+        "sequences": {
+          "n": 100,
+          "read": 50,
+          "hits": 5,
+          "unread": 50,
+          "conditional": 0.1,
+          "confirmed_over_all": 0.05
+        }
+      },
+      "free": {
+        "n": 3000,
+        "read": 159,
+        "hits": 1,
+        "unread": 2841,
+        "conditional": null,
+        "confirmed_over_all": null
+      },
+      "free_status": "DIAGNOSTIC_ONLY",
+      "free_reasons": {
+        "ambiguous_or_missing_slot": 2373,
+        "truncated": 278,
+        "IGNORED_ERROR": 114,
+        "REDUNDANT_STEP": 36,
+        "WRONG_VALUE": 8,
+        "missing_or_unsupported_value": 15,
+        "unparsed_action": 175,
+        "NONE": 1
+      },
+      "free_verbs": 2547,
+      "rotated_pair": {
+        "n": 600,
+        "read": 335,
+        "hits": 1,
+        "unread": 265,
+        "conditional": 0.0029850746268656717,
+        "confirmed_over_all": 0.0016666666666666668
+      },
+      "stable_pair_count": 0,
+      "stable_correct_pairs": 0,
+      "stable_pair_rate": null,
+      "cf": {
+        "good": {
+          "n": 21,
+          "read": 16,
+          "hits": 6,
+          "unread": 5,
+          "conditional": 0.375,
+          "confirmed_over_all": 0.2857142857142857
+        },
+        "bad": {
+          "n": 21,
+          "read": 15,
+          "hits": 1,
+          "unread": 6,
+          "conditional": 0.06666666666666667,
+          "confirmed_over_all": 0.047619047619047616
+        },
+        "only": {
+          "n": 21,
+          "read": 15,
+          "hits": 6,
+          "unread": 6,
+          "conditional": 0.4,
+          "confirmed_over_all": 0.2857142857142857
+        },
+        "none": {
+          "n": 21,
+          "read": 17,
+          "hits": 2,
+          "unread": 4,
+          "conditional": 0.11764705882352941,
+          "confirmed_over_all": 0.09523809523809523
+        }
+      },
+      "cf_delta": {
+        "n": 21,
+        "wins": 6,
+        "losses": 1,
+        "delta_pp": 23.81,
+        "ci95_pp": [
+          0.0,
+          47.619
+        ],
+        "p": 0.125
+      }
+    },
+    "B2-50M": {
+      "human_mismatches": [],
+      "closed": {
+        "n": 600,
+        "read": 526,
+        "hits": 150,
+        "unread": 74,
+        "conditional": 0.28517110266159695,
+        "confirmed_over_all": 0.25
+      },
+      "readouts": {
+        "boxed": 494,
+        "terminal": 32,
+        "truncated": 61,
+        "unresolved": 10,
+        "unsupported_box": 3
+      },
+      "old": 122,
+      "gained": 28,
+      "lost": 0,
+      "domains": {
+        "combinatorics": {
+          "n": 100,
+          "read": 93,
+          "hits": 22,
+          "unread": 7,
+          "conditional": 0.23655913978494625,
+          "confirmed_over_all": 0.22
+        },
+        "counting": {
+          "n": 100,
+          "read": 91,
+          "hits": 10,
+          "unread": 9,
+          "conditional": 0.10989010989010989,
+          "confirmed_over_all": 0.1
+        },
+        "number_theory": {
+          "n": 100,
+          "read": 93,
+          "hits": 43,
+          "unread": 7,
+          "conditional": 0.46236559139784944,
+          "confirmed_over_all": 0.43
+        },
+        "optimization": {
+          "n": 100,
+          "read": 92,
+          "hits": 31,
+          "unread": 8,
+          "conditional": 0.33695652173913043,
+          "confirmed_over_all": 0.31
+        },
+        "probability": {
+          "n": 100,
+          "read": 73,
+          "hits": 18,
+          "unread": 27,
+          "conditional": 0.2465753424657534,
+          "confirmed_over_all": 0.18
+        },
+        "sequences": {
+          "n": 100,
+          "read": 84,
+          "hits": 26,
+          "unread": 16,
+          "conditional": 0.30952380952380953,
+          "confirmed_over_all": 0.26
+        }
+      },
+      "free": {
+        "n": 3000,
+        "read": 1,
+        "hits": 1,
+        "unread": 2999,
+        "conditional": null,
+        "confirmed_over_all": null
+      },
+      "free_status": "DIAGNOSTIC_ONLY",
+      "free_reasons": {
+        "ambiguous_or_missing_slot": 2453,
+        "truncated": 222,
+        "unparsed_action": 298,
+        "NONE": 1,
+        "missing_or_unsupported_value": 26
+      },
+      "free_verbs": 2480,
+      "rotated_pair": {
+        "n": 600,
+        "read": 479,
+        "hits": 0,
+        "unread": 121,
+        "conditional": 0.0,
+        "confirmed_over_all": 0.0
+      },
+      "stable_pair_count": 0,
+      "stable_correct_pairs": 0,
+      "stable_pair_rate": null,
+      "cf": {
+        "good": {
+          "n": 21,
+          "read": 19,
+          "hits": 8,
+          "unread": 2,
+          "conditional": 0.42105263157894735,
+          "confirmed_over_all": 0.38095238095238093
+        },
+        "bad": {
+          "n": 21,
+          "read": 18,
+          "hits": 7,
+          "unread": 3,
+          "conditional": 0.3888888888888889,
+          "confirmed_over_all": 0.3333333333333333
+        },
+        "only": {
+          "n": 21,
+          "read": 19,
+          "hits": 7,
+          "unread": 2,
+          "conditional": 0.3684210526315789,
+          "confirmed_over_all": 0.3333333333333333
+        },
+        "none": {
+          "n": 21,
+          "read": 17,
+          "hits": 4,
+          "unread": 4,
+          "conditional": 0.23529411764705882,
+          "confirmed_over_all": 0.19047619047619047
+        }
+      },
+      "cf_delta": {
+        "n": 21,
+        "wins": 2,
+        "losses": 1,
+        "delta_pp": 4.762,
+        "ci95_pp": [
+          -9.524,
+          19.048
+        ],
+        "p": 1.0
+      }
+    },
+    "Ours-EnvFixed-50M": {
+      "human_mismatches": [],
+      "closed": {
+        "n": 600,
+        "read": 523,
+        "hits": 136,
+        "unread": 77,
+        "conditional": 0.26003824091778205,
+        "confirmed_over_all": 0.22666666666666666
+      },
+      "readouts": {
+        "truncated": 71,
+        "boxed": 490,
+        "unresolved": 5,
+        "terminal": 33,
+        "unsupported_box": 1
+      },
+      "old": 107,
+      "gained": 29,
+      "lost": 0,
+      "domains": {
+        "combinatorics": {
+          "n": 100,
+          "read": 81,
+          "hits": 16,
+          "unread": 19,
+          "conditional": 0.19753086419753085,
+          "confirmed_over_all": 0.16
+        },
+        "counting": {
+          "n": 100,
+          "read": 86,
+          "hits": 9,
+          "unread": 14,
+          "conditional": 0.10465116279069768,
+          "confirmed_over_all": 0.09
+        },
+        "number_theory": {
+          "n": 100,
+          "read": 94,
+          "hits": 38,
+          "unread": 6,
+          "conditional": 0.40425531914893614,
+          "confirmed_over_all": 0.38
+        },
+        "optimization": {
+          "n": 100,
+          "read": 91,
+          "hits": 33,
+          "unread": 9,
+          "conditional": 0.3626373626373626,
+          "confirmed_over_all": 0.33
+        },
+        "probability": {
+          "n": 100,
+          "read": 84,
+          "hits": 17,
+          "unread": 16,
+          "conditional": 0.20238095238095238,
+          "confirmed_over_all": 0.17
+        },
+        "sequences": {
+          "n": 100,
+          "read": 87,
+          "hits": 23,
+          "unread": 13,
+          "conditional": 0.26436781609195403,
+          "confirmed_over_all": 0.23
+        }
+      },
+      "free": {
+        "n": 3000,
+        "read": 138,
+        "hits": 5,
+        "unread": 2862,
+        "conditional": null,
+        "confirmed_over_all": null
+      },
+      "free_status": "DIAGNOSTIC_ONLY",
+      "free_reasons": {
+        "ambiguous_or_missing_slot": 2091,
+        "REDUNDANT_STEP": 26,
+        "truncated": 481,
+        "IGNORED_ERROR": 74,
+        "unparsed_action": 279,
+        "WRONG_TARGET": 15,
+        "NONE": 5,
+        "missing_or_unsupported_value": 11,
+        "WRONG_VALUE": 18
+      },
+      "free_verbs": 2240,
+      "rotated_pair": {
+        "n": 600,
+        "read": 456,
+        "hits": 1,
+        "unread": 144,
+        "conditional": 0.0021929824561403508,
+        "confirmed_over_all": 0.0016666666666666668
+      },
+      "stable_pair_count": 0,
+      "stable_correct_pairs": 0,
+      "stable_pair_rate": null,
+      "cf": {
+        "good": {
+          "n": 21,
+          "read": 18,
+          "hits": 10,
+          "unread": 3,
+          "conditional": 0.5555555555555556,
+          "confirmed_over_all": 0.47619047619047616
+        },
+        "bad": {
+          "n": 21,
+          "read": 17,
+          "hits": 7,
+          "unread": 4,
+          "conditional": 0.4117647058823529,
+          "confirmed_over_all": 0.3333333333333333
+        },
+        "only": {
+          "n": 21,
+          "read": 21,
+          "hits": 13,
+          "unread": 0,
+          "conditional": 0.6190476190476191,
+          "confirmed_over_all": 0.6190476190476191
+        },
+        "none": {
+          "n": 21,
+          "read": 16,
+          "hits": 10,
+          "unread": 5,
+          "conditional": 0.625,
+          "confirmed_over_all": 0.47619047619047616
+        }
+      },
+      "cf_delta": {
+        "n": 21,
+        "wins": 6,
+        "losses": 3,
+        "delta_pp": 14.286,
+        "ci95_pp": [
+          -14.286,
+          42.857
+        ],
+        "p": 0.5078125
+      }
+    }
+  },
+  "env_minus_b2": {
+    "all": {
+      "n": 600,
+      "wins": 51,
+      "losses": 65,
+      "delta_pp": -2.333,
+      "ci95_pp": [
+        -5.833,
+        1.167
+      ],
+      "p": 0.2272749463316082
+    },
+    "combinatorics": {
+      "n": 100,
+      "wins": 5,
+      "losses": 11,
+      "delta_pp": -6.0,
+      "ci95_pp": [
+        -14.0,
+        2.0
+      ],
+      "p": 0.210113525390625
+    },
+    "counting": {
+      "n": 100,
+      "wins": 5,
+      "losses": 6,
+      "delta_pp": -1.0,
+      "ci95_pp": [
+        -7.0,
+        6.0
+      ],
+      "p": 1.0
+    },
+    "number_theory": {
+      "n": 100,
+      "wins": 14,
+      "losses": 19,
+      "delta_pp": -5.0,
+      "ci95_pp": [
+        -16.0,
+        6.0
+      ],
+      "p": 0.48685024166479707
+    },
+    "optimization": {
+      "n": 100,
+      "wins": 13,
+      "losses": 11,
+      "delta_pp": 2.0,
+      "ci95_pp": [
+        -8.0,
+        12.0
+      ],
+      "p": 0.8388197422027588
+    },
+    "probability": {
+      "n": 100,
+      "wins": 7,
+      "losses": 8,
+      "delta_pp": -1.0,
+      "ci95_pp": [
+        -9.0,
+        7.0
+      ],
+      "p": 1.0
+    },
+    "sequences": {
+      "n": 100,
+      "wins": 7,
+      "losses": 10,
+      "delta_pp": -3.0,
+      "ci95_pp": [
+        -11.0,
+        5.0
+      ],
+      "p": 0.629058837890625
+    }
+  },
+  "notes": [
+    "Exact supported numeric answers. Truncated or ambiguous = unread. Headline hits use all questions.",
+    "The 72 labels are a regression fixture, not a held-out accuracy estimate.",
+    "Balanced choices use mean semantic log probabilities across all rotations. A win does not imply order stability.",
+    "Only S1/S2 have balanced action traces. No oracle-assisted rescoring of missing actions.",
+    "Free-form verb detection is not action success. Incomplete coverage: diagnostic only. No stable pairs: N/A.",
+    "Short calculation traces are numeric completions, not independent execution tests.",
+    "10,000 paired question bootstrap draws, seed 42. Exact two-sided McNemar. No CI for constant paired differences."
+  ]
+}
