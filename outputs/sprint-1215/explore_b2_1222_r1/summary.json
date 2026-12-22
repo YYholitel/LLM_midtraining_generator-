@@ -1,0 +1,94 @@
+{
+  "B2": {
+    "tasks": {
+      "modeling": 13,
+      "pattern_substitution": 15,
+      "equiv_transform": 21,
+      "purposeful_construction": 12,
+      "graph_pathfinding": 16,
+      "finite_automaton_execution": 10
+    },
+    "math_164": 87,
+    "truncated": 18,
+    "mean_tokens": 573.8,
+    "vs_b2": {
+      "wins": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "exact_p": 1.0
+    }
+  },
+  "Ours-Check": {
+    "tasks": {
+      "modeling": 13,
+      "pattern_substitution": 12,
+      "equiv_transform": 23,
+      "purposeful_construction": 14,
+      "graph_pathfinding": 13,
+      "finite_automaton_execution": 13
+    },
+    "math_164": 88,
+    "truncated": 17,
+    "mean_tokens": 597.3,
+    "vs_b2": {
+      "wins": 18,
+      "losses": 17,
+      "delta_pp": 0.61,
+      "ci95_pp": [
+        -6.71,
+        7.93
+      ],
+      "exact_p": 1.0
+    }
+  },
+  "Ours-Diverse": {
+    "tasks": {
+      "modeling": 12,
+      "pattern_substitution": 18,
+      "equiv_transform": 15,
+      "purposeful_construction": 7,
+      "graph_pathfinding": 17,
+      "finite_automaton_execution": 13
+    },
+    "math_164": 82,
+    "truncated": 22,
+    "mean_tokens": 561.2,
+    "vs_b2": {
+      "wins": 19,
+      "losses": 24,
+      "delta_pp": -3.05,
+      "ci95_pp": [
+        -10.98,
+        4.88
+      ],
+      "exact_p": 0.54238
+    }
+  },
+  "Ours-Interleave": {
+    "tasks": {
+      "modeling": 6,
+      "pattern_substitution": 13,
+      "equiv_transform": 18,
+      "purposeful_construction": 11,
+      "graph_pathfinding": 15,
+      "finite_automaton_execution": 7
+    },
+    "math_164": 70,
+    "truncated": 19,
+    "mean_tokens": 610.4,
+    "vs_b2": {
+      "wins": 15,
+      "losses": 32,
+      "delta_pp": -10.37,
+      "ci95_pp": [
+        -18.29,
+        -2.44
+      ],
+      "exact_p": 0.01862
+    }
+  }
+}

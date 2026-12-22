@@ -2,6 +2,14 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-22 09:37:37+08:00] 发布数学 70% 四组中训的配对开发评测与输入核验 源 b10cc052568358910068502bd70ac25e5443cb1f
+
+源提交 YYholitel/Meta-scaling-verifier-@b10cc052568358910068502bd70ac25e5443cb1f。每组 720,000 tokens，含数学 504,000 和通用 Replay 216,000。164 道开发题按题等权，四组共 656 条记录，使用同一基座和单个训练种子。仅作筛选。保留匿名任务标识、逐题判定、长度、截断与汇总，不含权重、训练分片、题面或参考答案。
+
+- outputs/sprint-1215/explore_b2_1222_r1/audit.json SHA-256 676243f826414c09288822da159df77ffe9fe7e2cdd7cea3a7e985bf05de6b22
+- outputs/sprint-1215/explore_b2_1222_r1/trials.json SHA-256 c811ec272e5c30fb1e91f3c8c04fccf78a52c0d11530b7b7dfce5731470830c1
+- outputs/sprint-1215/explore_b2_1222_r1/summary.json SHA-256 b0d45af68c5f7f4d972cbb4a55dbfcc3f7b41581b07a71ff15ad8c868344f2c6
+
 ## [2026-12-22 09:01:55+08:00] 发布六域 24 题的 72 条逐答诊断 源 153c1d28d98cd8195f964b29457a77ad1111ac64
 
 数据基线 0ba003e，源代码 YYholitel/Meta-scaling-verifier-@153c1d28d98cd8195f964b29457a77ad1111ac64。逐条核对 57 条终值错答与 15 条终值正确回答。按首个实质错误归类，单列 2 条漏判。原推理和裁判分数保持不变。
