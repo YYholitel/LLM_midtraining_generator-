@@ -2,6 +2,13 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-22 12:34:48+08:00] 发布 B2 与 Mix50 的 1M 三种子复现结果 源 e7325e8af0bb805004c0a5bca4cbde0740cdc746
+
+源提交 YYholitel/Meta-scaling-verifier-@e7325e8af0bb805004c0a5bca4cbde0740cdc746。6 组完成，逐题复核 1,944 条。Mix50 相对 B2 在 164 题开发面板平均 +2.85 个百分点，在 160 题复测面板平均 −2.71 个百分点。按题重采样的两个 95% 区间均覆盖零。仅含匿名逐题判定、长度、截断、判分标签与汇总。
+
+- outputs/sprint-1215/mix50_1m_1222_v1/summary.json SHA-256 d0fb95736a03c8890445f3dc4568ab49cf5cd1cf185ae9d26751623ad625b0ae
+- outputs/sprint-1215/mix50_1m_1222_v1/trials.json SHA-256 8afcb0a7004e5822eb966469e163ad533df6f56780a4167df4941185e6fd1c47
+
 ## [2026-12-22 10:43:36+08:00] 发布六域评测 v2 回放和选步正控 源 334980017a1064892d3707bfb95060f8ae750fe7
 
 源提交 YYholitel/Meta-scaling-verifier-@334980017a1064892d3707bfb95060f8ae750fe7。outputs/sprint-1215/meta600_1222_v2 包含 1800 条闭卷、9000 条状态、252 条反事实长回答的离线回放和 Base 30 状态 CPU 冒烟。修复 85 条漏判，选步退化不发布能力分。保留 v1，未上传权重。
