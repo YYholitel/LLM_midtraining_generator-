@@ -1,0 +1,106 @@
+{
+  "tokens": 1000000,
+  "seq_len": 1024,
+  "grad_accum": 12,
+  "optimizer_steps": 83,
+  "panel_sha": "04b3bc0ed4d621367cb0bd52c2940cf398e6112e3f71a5790e5f8761383b0b52",
+  "discrete_sha": "b458df7e16840795082e52e5b9c3498a03e50e49c87601eac3ea29b6260a521c",
+  "replication_sha": "9c741a3377dd3d63b61d342cdce72e36901e3274a44dcdad2b219d0c9169fbe4",
+  "check_tokens": {
+    "A": 65889,
+    "B": 70939,
+    "C": 73260
+  },
+  "arms": {
+    "B2-s42": {
+      "seed": 42,
+      "sha256": "b27d06ea6168e7c52fc7014e2f501d3ec0722ff6ac4544bfbc767ff1bccba0e5",
+      "totals": {
+        "symbolic": 280000,
+        "replay": 300000,
+        "C": 146389,
+        "A": 131944,
+        "B": 141667
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "9c08b5d82a22df65e263622342abecfbb4de7d01eebb6a1f7c9dc371da83a447"
+    },
+    "Mix50-s42": {
+      "seed": 42,
+      "sha256": "2cb631b53c1de8025df506002713ef8978a54826856416e6f33ff9456feaa5a7",
+      "totals": {
+        "symbolic": 280000,
+        "replay": 300000,
+        "B": 141667,
+        "C": 146389,
+        "A": 131944
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "9c08b5d82a22df65e263622342abecfbb4de7d01eebb6a1f7c9dc371da83a447"
+    },
+    "B2-s43": {
+      "seed": 43,
+      "sha256": "6ac1317d2ac6ca40c64631ecc59b156bc4e0447aee4f5ddba61230ffcdf8e8cb",
+      "totals": {
+        "C": 146389,
+        "symbolic": 280000,
+        "B": 141667,
+        "A": 131944,
+        "replay": 300000
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "e711352f68379d85a40ab5a6e84fb0920d21775b4f5a31368491d032223ef3bc"
+    },
+    "Mix50-s43": {
+      "seed": 43,
+      "sha256": "ce1f367e4251dd6a82f03215fb2d26af5823014e3e46dc2ce0eb0b404b1b824c",
+      "totals": {
+        "A": 131944,
+        "symbolic": 280000,
+        "B": 141667,
+        "replay": 300000,
+        "C": 146389
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "e711352f68379d85a40ab5a6e84fb0920d21775b4f5a31368491d032223ef3bc"
+    },
+    "B2-s44": {
+      "seed": 44,
+      "sha256": "a7a3534c9674994421ef02e0407dca736bb1a88abd76848f90a5129ba37c75b6",
+      "totals": {
+        "B": 141667,
+        "symbolic": 280000,
+        "replay": 300000,
+        "A": 131944,
+        "C": 146389
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "74afda9f7991e9c245d161fc395145b60655d6415529ce7e36bcc40ec9621563"
+    },
+    "Mix50-s44": {
+      "seed": 44,
+      "sha256": "d186848bf86d74cad10685840e58c63a27baa04d41d3c620ac088d63a9363848",
+      "totals": {
+        "B": 141667,
+        "C": 146389,
+        "symbolic": 280000,
+        "replay": 300000,
+        "A": 131944
+      },
+      "docs": 2309,
+      "active": 997691,
+      "abc_docs": 829,
+      "shared_sha": "74afda9f7991e9c245d161fc395145b60655d6415529ce7e36bcc40ec9621563"
+    }
+  }
+}
