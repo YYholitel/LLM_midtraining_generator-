@@ -1,0 +1,2440 @@
+{
+  "training": {
+    "B3": {
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "sha256": "06c4312587cc623c07f23c7d1be4f1a442917f0c9a076df3cc3e34e74066230d",
+      "arm": "B3",
+      "optimizer": "fresh AdamW",
+      "n_params": 1720574976,
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.1381613073338355,
+          "lr": 2e-05,
+          "norm": 8.844795158389001,
+          "active": 6614,
+          "packed": 6631,
+          "windows": 7
+        }
+      ],
+      "seconds_with_load": 25.25,
+      "seconds_with_save": 30.015000000001237,
+      "reserved_MiB": 4598.0,
+      "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "packed": 6631,
+      "active": 6614,
+      "windows": 7,
+      "totals": {
+        "b3": 2793,
+        "graph_pathfinding": 1287,
+        "finite_automaton_execution": 562,
+        "Replay": 1989
+      },
+      "digest": "5da4f539ce3ca7da6aa7f834a71fd4a44ea1206e0301cb3ff3bb45bf6dced018",
+      "documents": 17,
+      "unique_math": 8,
+      "math_documents": 8,
+      "extra_mother_exposures": 0,
+      "dup_docs": 0
+    },
+    "B3_Meta": {
+      "parent": "B3",
+      "parent_sha": "06c4312587cc623c07f23c7d1be4f1a442917f0c9a076df3cc3e34e74066230d",
+      "sha256": "fccbfdc721b0167146a3f7b81f3029238bc1fce612402e40ab7173dc85758918",
+      "arm": "B3_Meta",
+      "optimizer": "fresh AdamW",
+      "n_params": 1720574976,
+      "history": [
+        {
+          "step": 1,
+          "loss": 2.24112331867218,
+          "lr": 2e-05,
+          "norm": 31.307323305031677,
+          "active": 372,
+          "packed": 375,
+          "windows": 1
+        }
+      ],
+      "seconds_with_load": 7.235000000000582,
+      "seconds_with_save": 12.203999999999724,
+      "reserved_MiB": 4498.0,
+      "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "packed": 375,
+      "active": 372,
+      "windows": 1,
+      "totals": {
+        "meta": 375
+      },
+      "digest": "4ed11449ec471e9e20a86defee12edfb1b66513ea7343e67e0be61dddb3b14b3",
+      "documents": 3,
+      "unique_math": 1,
+      "math_documents": 3,
+      "extra_mother_exposures": 2,
+      "dup_docs": 0
+    },
+    "Direct": {
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "sha256": "dbaa217ee67690b333d877e4bb6e4dc5a3670e56a7c56e11bfee4c5995104e36",
+      "arm": "Direct",
+      "optimizer": "fresh AdamW",
+      "n_params": 1720574976,
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.138634650568877,
+          "lr": 2e-05,
+          "norm": 8.483545853272282,
+          "active": 6616,
+          "packed": 6632,
+          "windows": 7
+        }
+      ],
+      "seconds_with_load": 18.70300000000134,
+      "seconds_with_save": 24.01600000000144,
+      "reserved_MiB": 4600.0,
+      "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "packed": 6632,
+      "active": 6616,
+      "windows": 7,
+      "totals": {
+        "direct": 2794,
+        "graph_pathfinding": 1287,
+        "finite_automaton_execution": 562,
+        "Replay": 1989
+      },
+      "digest": "3c31491111289191966586fc75feae9911fccdad0ce28967eaf26e3f8b98dfa0",
+      "documents": 16,
+      "unique_math": 7,
+      "math_documents": 7,
+      "extra_mother_exposures": 0,
+      "dup_docs": 0
+    },
+    "Meta": {
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "sha256": "c1c6bb9702d69805b758ddd0c02bdb9a5e4054dc32cbaa7e050a3f982cf69389",
+      "arm": "Meta",
+      "optimizer": "fresh AdamW",
+      "n_params": 1720574976,
+      "history": [
+        {
+          "step": 1,
+          "loss": 2.373847246170044,
+          "lr": 2e-05,
+          "norm": 51.24148392824471,
+          "active": 372,
+          "packed": 375,
+          "windows": 1
+        }
+      ],
+      "seconds_with_load": 9.25,
+      "seconds_with_save": 14.171999999998661,
+      "reserved_MiB": 4498.0,
+      "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "packed": 375,
+      "active": 372,
+      "windows": 1,
+      "totals": {
+        "meta": 375
+      },
+      "digest": "4ed11449ec471e9e20a86defee12edfb1b66513ea7343e67e0be61dddb3b14b3",
+      "documents": 3,
+      "unique_math": 1,
+      "math_documents": 3,
+      "extra_mother_exposures": 2,
+      "dup_docs": 0
+    }
+  },
+  "bf16_pattern_audit": {
+    "B3": {
+      "compared": 1720574976,
+      "changed": 283437240
+    },
+    "B3_Meta": {
+      "compared": 1720574976,
+      "changed": 279100188
+    },
+    "Direct": {
+      "compared": 1720574976,
+      "changed": 284003358
+    },
+    "Meta": {
+      "compared": 1720574976,
+      "changed": 277700178
+    }
+  },
+  "generation": {
+    "b3": {
+      "tries": 80,
+      "eligible": 9,
+      "prompt": 4842,
+      "completion": 30972,
+      "length": 28
+    },
+    "direct": {
+      "tries": 80,
+      "eligible": 7,
+      "prompt": 7402,
+      "completion": 31018,
+      "length": 31
+    }
+  },
+  "generation_batch_seconds": 319.47,
+  "common_docs": 9,
+  "common_math_mothers": 1,
+  "exact_question_hits": 0,
+  "candidate_pool_sha": [
+    "29d5b3597fa22262424e3fc93e1b436a62d4cb12ec8e50470f5c5fe59f9ebf4c",
+    "0029bf8213527be0a9a029c045a4b1cdc30404811e8f58666060f935e55d69f6"
+  ],
+  "source_sha": {
+    "references.jsonl": "94f13a3aa1490437123d8ccc74892dafcb64dfaf5a544fc1fe64daa992564d81",
+    "mc1_v2_120_stratified.jsonl": "c16fb98169fb899a7b531925316d456ee2341a2220c9adbd0779727e81ad44a9",
+    "reusable_repaired_eval_set.jsonl": "658a1db5703baaadbff53845c7a513d75fa2ef966b39389617943921db7fc2f1",
+    "rc_eval_holdout_500.jsonl": "9d8c88fa3c8ccfc27806d6eed42405105e26846386dd0418d983c380da21baa2",
+    "math500_test.jsonl": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132",
+    "probe_200.jsonl": "7998d9f78d49996ab33bd9b67e11b195ef32cd2d443ff62d3cd426274cb09026",
+    "expanded.jsonl": "a65b4e168fd5a61a9172a2c9eb2308130ae5b16c5154bd61db0e825eb28ee82c",
+    "historical_candidates.jsonl": "28349bfd696fd5c54fe622215e4a17cb88eda884e987a3928f8e64b3180dd300",
+    "internal.jsonl": "64b584fb731b13d063952c4b5daa98e522850881e39bc09288027161da1aa921",
+    "replay.jsonl": "1b8a512781353260a1ba1c182b873c93bff7f46c8e2f3282c3a7ff8afef40ea3"
+  },
+  "sha": {
+    "Base": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+    "B3": "06c4312587cc623c07f23c7d1be4f1a442917f0c9a076df3cc3e34e74066230d",
+    "B3_Meta": "fccbfdc721b0167146a3f7b81f3029238bc1fce612402e40ab7173dc85758918",
+    "Direct": "dbaa217ee67690b333d877e4bb6e4dc5a3670e56a7c56e11bfee4c5995104e36",
+    "Meta": "c1c6bb9702d69805b758ddd0c02bdb9a5e4054dc32cbaa7e050a3f982cf69389"
+  },
+  "scores": {
+    "Base": {
+      "n": 24,
+      "hits": 1,
+      "reviewed_hits": 1,
+      "unread": 6,
+      "trunc": 3,
+      "sub_nll": 2.324116929123799,
+      "prefix_hits": 2,
+      "decision": 0.325,
+      "channel_failures": [],
+      "stable": 68,
+      "distribution": {
+        "submit": 84,
+        "repair": 36
+      },
+      "measured_seconds": 117.18600000000151,
+      "bf16_decision": null,
+      "bf16_reasons": [
+        "HAS_TIES"
+      ],
+      "bf16_ties": 2,
+      "fp32_by_state": {
+        "S1": {
+          "n": 24,
+          "hits": 17,
+          "stable": 16
+        },
+        "S2": {
+          "n": 24,
+          "hits": 7,
+          "stable": 15
+        },
+        "S3": {
+          "n": 24,
+          "hits": 8,
+          "stable": 11
+        },
+        "S4": {
+          "n": 24,
+          "hits": 7,
+          "stable": 15
+        },
+        "S5": {
+          "n": 24,
+          "hits": 0,
+          "stable": 11
+        }
+      },
+      "submit_and_repair": 0
+    },
+    "B3": {
+      "n": 24,
+      "hits": 3,
+      "reviewed_hits": 4,
+      "unread": 7,
+      "trunc": 3,
+      "sub_nll": 2.320239899059137,
+      "prefix_hits": 1,
+      "decision": 0.3,
+      "channel_failures": [],
+      "stable": 61,
+      "distribution": {
+        "submit": 89,
+        "repair": 31
+      },
+      "measured_seconds": 114.93700000000172,
+      "bf16_decision": null,
+      "bf16_reasons": [
+        "HAS_TIES"
+      ],
+      "bf16_ties": 1,
+      "fp32_by_state": {
+        "S1": {
+          "n": 24,
+          "hits": 18,
+          "stable": 13
+        },
+        "S2": {
+          "n": 24,
+          "hits": 6,
+          "stable": 13
+        },
+        "S3": {
+          "n": 24,
+          "hits": 6,
+          "stable": 12
+        },
+        "S4": {
+          "n": 24,
+          "hits": 6,
+          "stable": 12
+        },
+        "S5": {
+          "n": 24,
+          "hits": 0,
+          "stable": 11
+        }
+      },
+      "submit_and_repair": 0
+    },
+    "B3_Meta": {
+      "n": 24,
+      "hits": 2,
+      "reviewed_hits": 3,
+      "unread": 9,
+      "trunc": 5,
+      "sub_nll": 2.296875823289156,
+      "prefix_hits": 1,
+      "decision": 0.3,
+      "channel_failures": [],
+      "stable": 57,
+      "distribution": {
+        "submit": 89,
+        "repair": 31
+      },
+      "measured_seconds": 121.9380000000001,
+      "bf16_decision": null,
+      "bf16_reasons": [
+        "HAS_TIES"
+      ],
+      "bf16_ties": 2,
+      "fp32_by_state": {
+        "S1": {
+          "n": 24,
+          "hits": 18,
+          "stable": 11
+        },
+        "S2": {
+          "n": 24,
+          "hits": 6,
+          "stable": 12
+        },
+        "S3": {
+          "n": 24,
+          "hits": 6,
+          "stable": 11
+        },
+        "S4": {
+          "n": 24,
+          "hits": 6,
+          "stable": 14
+        },
+        "S5": {
+          "n": 24,
+          "hits": 0,
+          "stable": 9
+        }
+      },
+      "submit_and_repair": 0
+    },
+    "Direct": {
+      "n": 24,
+      "hits": 2,
+      "reviewed_hits": 2,
+      "unread": 11,
+      "trunc": 8,
+      "sub_nll": 2.3058938744167485,
+      "prefix_hits": 0,
+      "decision": 0.3,
+      "channel_failures": [],
+      "stable": 59,
+      "distribution": {
+        "submit": 87,
+        "repair": 33
+      },
+      "measured_seconds": 143.68799999999828,
+      "bf16_decision": null,
+      "bf16_reasons": [
+        "HAS_TIES"
+      ],
+      "bf16_ties": 2,
+      "fp32_by_state": {
+        "S1": {
+          "n": 24,
+          "hits": 17,
+          "stable": 12
+        },
+        "S2": {
+          "n": 24,
+          "hits": 7,
+          "stable": 15
+        },
+        "S3": {
+          "n": 24,
+          "hits": 6,
+          "stable": 12
+        },
+        "S4": {
+          "n": 24,
+          "hits": 6,
+          "stable": 11
+        },
+        "S5": {
+          "n": 24,
+          "hits": 0,
+          "stable": 9
+        }
+      },
+      "submit_and_repair": 0
+    },
+    "Meta": {
+      "n": 24,
+      "hits": 2,
+      "reviewed_hits": 2,
+      "unread": 13,
+      "trunc": 5,
+      "sub_nll": 2.306339129805565,
+      "prefix_hits": 0,
+      "decision": 0.3,
+      "channel_failures": [],
+      "stable": 69,
+      "distribution": {
+        "submit": 89,
+        "repair": 31
+      },
+      "measured_seconds": 125.28099999999904,
+      "bf16_decision": null,
+      "bf16_reasons": [
+        "HAS_TIES"
+      ],
+      "bf16_ties": 1,
+      "fp32_by_state": {
+        "S1": {
+          "n": 24,
+          "hits": 18,
+          "stable": 15
+        },
+        "S2": {
+          "n": 24,
+          "hits": 6,
+          "stable": 16
+        },
+        "S3": {
+          "n": 24,
+          "hits": 6,
+          "stable": 14
+        },
+        "S4": {
+          "n": 24,
+          "hits": 6,
+          "stable": 15
+        },
+        "S5": {
+          "n": 24,
+          "hits": 0,
+          "stable": 9
+        }
+      },
+      "submit_and_repair": 0
+    }
+  },
+  "paired": {
+    "B3 minus Base": {
+      "closed": {
+        "n": 24,
+        "wins": 2,
+        "losses": 0,
+        "delta_pp": 8.333,
+        "ci95_pp": [
+          0.0,
+          20.833
+        ],
+        "p": 0.5
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 3,
+        "losses": 0,
+        "delta_pp": 12.5,
+        "ci95_pp": [
+          0.0,
+          29.167
+        ],
+        "p": 0.25
+      },
+      "sub_nll": {
+        "delta": -0.0038770300646622977,
+        "ci95": [
+          -0.04850525852913658,
+          0.02728343354538083
+        ]
+      },
+      "decision": {
+        "delta": -0.024999999999999998,
+        "ci95": [
+          -0.06666666666666667,
+          0.0
+        ]
+      }
+    },
+    "B3_Meta minus Base": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 0,
+        "delta_pp": 4.167,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 2,
+        "losses": 0,
+        "delta_pp": 8.333,
+        "ci95_pp": [
+          0.0,
+          20.833
+        ],
+        "p": 0.5
+      },
+      "sub_nll": {
+        "delta": -0.027241105834643047,
+        "ci95": [
+          -0.05158110136787096,
+          -0.005331566681464533
+        ]
+      },
+      "decision": {
+        "delta": -0.024999999999999998,
+        "ci95": [
+          -0.06666666666666667,
+          0.0
+        ]
+      }
+    },
+    "Direct minus Base": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 0,
+        "delta_pp": 4.167,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 0,
+        "delta_pp": 4.167,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": -0.018223054707050323,
+        "ci95": [
+          -0.06939388054112593,
+          0.020984129483501104
+        ]
+      },
+      "decision": {
+        "delta": -0.024999999999999998,
+        "ci95": [
+          -0.06666666666666667,
+          0.0
+        ]
+      }
+    },
+    "Meta minus Base": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 0,
+        "delta_pp": 4.167,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 0,
+        "delta_pp": 4.167,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": -0.017777799318234127,
+        "ci95": [
+          -0.06802749124666055,
+          0.03404315244406459
+        ]
+      },
+      "decision": {
+        "delta": -0.024999999999999998,
+        "ci95": [
+          -0.06666666666666667,
+          0.0
+        ]
+      }
+    },
+    "B3_Meta minus B3": {
+      "closed": {
+        "n": 24,
+        "wins": 0,
+        "losses": 1,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -12.5,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 0,
+        "losses": 1,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -12.5,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": -0.023364075769980747,
+        "ci95": [
+          -0.051379798104365666,
+          0.01259895383069912
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    },
+    "Direct minus B3": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -16.667,
+          8.333
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 0,
+        "losses": 2,
+        "delta_pp": -8.333,
+        "ci95_pp": [
+          -20.833,
+          0.0
+        ],
+        "p": 0.5
+      },
+      "sub_nll": {
+        "delta": -0.014346024642388025,
+        "ci95": [
+          -0.033237848648180565,
+          0.0013060836742321612
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    },
+    "Meta minus B3": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -16.667,
+          8.333
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 3,
+        "delta_pp": -8.333,
+        "ci95_pp": [
+          -25.0,
+          8.333
+        ],
+        "p": 0.625
+      },
+      "sub_nll": {
+        "delta": -0.013900769253571829,
+        "ci95": [
+          -0.05484170466661453,
+          0.032350709103047846
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    },
+    "Direct minus B3_Meta": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 1,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -12.5,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -16.667,
+          8.333
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": 0.009018051127592722,
+        "ci95": [
+          -0.03467410032947858,
+          0.045244146821399524
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    },
+    "Meta minus B3_Meta": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 1,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -12.5,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 2,
+        "delta_pp": -4.167,
+        "ci95_pp": [
+          -16.667,
+          8.333
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": 0.00946330651640892,
+        "ci95": [
+          -0.033941694193830085,
+          0.05418560635298489
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    },
+    "Meta minus Direct": {
+      "closed": {
+        "n": 24,
+        "wins": 1,
+        "losses": 1,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -12.5,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "clause_sensitivity": {
+        "n": 24,
+        "wins": 1,
+        "losses": 1,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -12.5,
+          12.5
+        ],
+        "p": 1.0
+      },
+      "sub_nll": {
+        "delta": 0.0004452553888161977,
+        "ci95": [
+          -0.04728616224601865,
+          0.06009808564558623
+        ]
+      },
+      "decision": {
+        "delta": 0.0,
+        "ci95": null
+      }
+    }
+  },
+  "by_question": {
+    "Base": [
+      {
+        "domain": "probability",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 125,
+        "stop": "stop",
+        "decision": 0.4,
+        "sub_nll": 2.710044264793396,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 483,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9354416728019714,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 435,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.915083646774292,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 105,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.1267517805099487,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 448,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.8476380705833435,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 361,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.3484108448028564,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 301,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.5139485001564026,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 337,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.134695053100586,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 506,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2227713465690613,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 303,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4203911423683167,
+        "prefix_hits": 1
+      },
+      {
+        "domain": "counting",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 394,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0434510111808777,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 526,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4283403158187866,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 227,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.9460854530334473,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 418,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.194127082824707,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 37,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.362838625907898,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.0482696294784546,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.546383500099182,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 477,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.4545705318450928,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 2.603459119796753,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 468,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.1528976559638977,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 279,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 3.704893469810486,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 629,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.730536550283432,
+        "prefix_hits": 1
+      },
+      {
+        "domain": "number_theory",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 444,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.410614848136902,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 242,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9771621823310852,
+        "prefix_hits": 0
+      }
+    ],
+    "B3": [
+      {
+        "domain": "probability",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 89,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.7628854513168335,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 590,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9868844151496887,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 376,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0043747425079346,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 52,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.035348057746887,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 616,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.8895440101623535,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 368,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.351435661315918,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 261,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.493421196937561,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 408,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.1428991556167603,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 729,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.267331898212433,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 1,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 409,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4539811611175537,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.112566649913788,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 511,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.425704598426819,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 738,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.94032084941864,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 305,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.220174193382263,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 2,
+        "correct": false,
+        "reviewed": true,
+        "clause": "minimum_not_argmin",
+        "readout": "terminal",
+        "tokens": 322,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9310058951377869,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 130,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0595799684524536,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.5564478635787964,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 411,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.426275134086609,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.557687282562256,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 674,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.107804834842682,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 400,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 3.730472207069397,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 309,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.789412260055542,
+        "prefix_hits": 1
+      },
+      {
+        "domain": "number_theory",
+        "template": 2,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 438,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4869437217712402,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 262,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.953256368637085,
+        "prefix_hits": 0
+      }
+    ],
+    "B3_Meta": [
+      {
+        "domain": "probability",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 29,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.7204350233078003,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 486,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.8922131657600403,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 409,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.932727336883545,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 116,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.1065146923065186,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 616,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.880769968032837,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 136,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.3589669466018677,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 596,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.483804762363434,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 338,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.0625306367874146,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 565,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2614646553993225,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 1,
+        "correct": false,
+        "reviewed": true,
+        "clause": "invalid_cases_not_total",
+        "readout": "terminal",
+        "tokens": 414,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4129976630210876,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 243,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.055612087249756,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 522,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4025241136550903,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 682,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.8674092292785645,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 305,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.168941020965576,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": "minimum_not_argmin",
+        "readout": "terminal",
+        "tokens": 49,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.203168034553528,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.0284077525138855,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.510848879814148,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.4127695560455322,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.548493981361389,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 1.9518355131149292,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 391,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 3.6687264442443848,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 878,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.701389878988266,
+        "prefix_hits": 1
+      },
+      {
+        "domain": "number_theory",
+        "template": 2,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 362,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.439930558204651,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 262,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0525378584861755,
+        "prefix_hits": 0
+      }
+    ],
+    "Direct": [
+      {
+        "domain": "probability",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 89,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.7445932626724243,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 457,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.960149109363556,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 858,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0471904277801514,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 116,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9567434191703796,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 666,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9074673652648926,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 2.348820447921753,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.4738877415657043,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "boxed",
+        "tokens": 392,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.1613211631774902,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.235272705554962,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 327,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.2941205501556396,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 284,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.118496000766754,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 492,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4333966970443726,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 992,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.917163610458374,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 309,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2149581909179688,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 2,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 438,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.8965094089508057,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.103199601173401,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.5636249780654907,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 363,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.4532753229141235,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 365,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.5870858430862427,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 2.0862576365470886,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 3.7048789262771606,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 1.7887124717235565,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 345,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.4707638025283813,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 235,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.8735643029212952,
+        "prefix_hits": 0
+      }
+    ],
+    "Meta": [
+      {
+        "domain": "probability",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 117,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.6301242113113403,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 332,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9620680809020996,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 411,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.086312234401703,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "probability",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 91,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9095203280448914,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 1.8405314087867737,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 195,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.3165886402130127,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 756,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.5717875957489014,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "combinatorics",
+        "template": 3,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 135,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.0927281379699707,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 473,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2926100492477417,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 361,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.701085150241852,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 250,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.9776225090026855,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "counting",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 233,
+        "stop": "stop",
+        "decision": 0.6,
+        "sub_nll": 2.3953288793563843,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 206,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.8067644834518433,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 1,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 97,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2278311252593994,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 134,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.0305123329162598,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "optimization",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.0176380276679993,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 0,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 417,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.5551679134368896,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.2,
+        "sub_nll": 2.420317053794861,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 2,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 269,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.5504337549209595,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "sequences",
+        "template": 3,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 2.0763498544692993,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 0,
+        "correct": false,
+        "reviewed": false,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 111,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 3.5419236421585083,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 1,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "unresolved",
+        "tokens": 500,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 1.7965152859687805,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 2,
+        "correct": null,
+        "reviewed": false,
+        "clause": null,
+        "readout": "truncated",
+        "tokens": 1024,
+        "stop": "length",
+        "decision": 0.6,
+        "sub_nll": 2.3425225019454956,
+        "prefix_hits": 0
+      },
+      {
+        "domain": "number_theory",
+        "template": 3,
+        "correct": true,
+        "reviewed": true,
+        "clause": null,
+        "readout": "terminal",
+        "tokens": 242,
+        "stop": "stop",
+        "decision": 0.2,
+        "sub_nll": 2.2098559141159058,
+        "prefix_hits": 0
+      }
+    ]
+  },
+  "protocol": {
+    "seed": 42,
+    "cap": 1024,
+    "n": 24,
+    "bootstrap": 10000,
+    "decision_states": 120,
+    "subtargets": 48,
+    "generator": "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "cap": 512,
+      "batch": 8
+    },
+    "eval": {
+      "temperature": 0,
+      "stop": [
+        "\nProblem:",
+        "\n\nProblem:"
+      ],
+      "batch": 8,
+      "decision": "post hoc float32 output projection; original BF16 validity retained"
+    },
+    "training": {
+      "optimizer": "new AdamW per stage",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay": 0.1,
+      "clip": 1,
+      "lr": 2e-05,
+      "seq_len": 1024,
+      "max_accum": 12,
+      "normalization": "mean of per-window mean losses",
+      "steps_per_stage": 1,
+      "partial_batch": true
+    },
+    "shared_control": "same documents, positions not locked",
+    "missing": "unconfirmed for closed rate, no action score if controls fail"
+  }
+}
