@@ -1,0 +1,205 @@
+{
+  "phase": "BASE_COMPLETE_TRAINING_DATA_IN_PROGRESS",
+  "source_commit": "d831aba5a3c8579a64bbf13b1412d667f0e7940e",
+  "plan_sha": "f0966cb1d85424290d5281dfda748a1357d66be3592bb77725e97c8ec7a24bec",
+  "time": "2026-12-24T07:34:58+08:00",
+  "run_id": "b3_1m_1224_r1",
+  "protocol": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "Base",
+      "C_s42",
+      "B0_plain_s42",
+      "B_s42",
+      "D_s42",
+      "B3_plain_s42",
+      "C_s43",
+      "B0_plain_s43",
+      "B_s43",
+      "D_s43",
+      "B3_plain_s43",
+      "C_s44",
+      "B0_plain_s44",
+      "B_s44",
+      "D_s44",
+      "B3_plain_s44"
+    ],
+    "model": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+    "generator": "e683757cb8364f82e7fb9dc307617ae8f8a61cfc7ce20f187eeda7b8563a95bf",
+    "references": "94f13a3aa1490437123d8ccc74892dafcb64dfaf5a544fc1fe64daa992564d81",
+    "seed_data": 12242026,
+    "hashes": {
+      "blacklist.json": "cbd849d9f9935ab37c22b07b6755df183ec3a0e8b3138ea5a070be2d197173e8",
+      "graph.json": "7482a742ffc00564a0965922f0e770da28829309ceb7b9dd396fa3fa878c964e",
+      "nfa.json": "338638c4bc5c8a84e8a62ee7367727aeb1fcbcb083c70163c9faccdb76871890",
+      "tail.json": "23b2c60cc316597e98d1c63253581687f11aaf2c96670a6a67be8ffdc1072a3e",
+      "trunk.json": "3859a439a4e9faa97352a4c0fe9ae9328753ee7976a6e5f4f17bd13a19c44372"
+    },
+    "seq_len": 1024,
+    "grad_accum": 12,
+    "lr": 2e-05,
+    "min_lr": 2e-06,
+    "schedule": "5% warmup, cosine",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "wd": 0.1,
+    "clip": 1.0,
+    "eval_max_tokens": 1024,
+    "template_holdout": 0,
+    "seen_family": 2,
+    "arms_pending": [
+      "C_s42",
+      "B0_plain_s42",
+      "B_s42",
+      "D_s42",
+      "B3_plain_s42",
+      "C_s43",
+      "B0_plain_s43",
+      "B_s43",
+      "D_s43",
+      "B3_plain_s43",
+      "C_s44",
+      "B0_plain_s44",
+      "B_s44",
+      "D_s44",
+      "B3_plain_s44"
+    ],
+    "target_only": {
+      "trunk_packed": 1000000,
+      "tail_packed": 100000,
+      "meta_document_range": [
+        9950,
+        10050
+      ],
+      "replay_fraction": 0.3,
+      "graph_fraction": 0.14,
+      "automaton_fraction": 0.14,
+      "math_fraction": 0.42,
+      "updates": [
+        83,
+        9
+      ]
+    },
+    "parent": {
+      "B": "Base",
+      "C": "Base",
+      "D": "B same seed",
+      "B0_plain": "Base",
+      "B3_plain": "B same seed"
+    },
+    "note": "Archived development panel, previous 24 smoke IDs excluded. Historical 1M packing and seeds matched by design. Local implementation and training data differ. No 50M inference or scaling claim."
+  },
+  "base": {
+    "n": 96,
+    "hits": 6,
+    "reviewed_hits": 6,
+    "unread": 32,
+    "trunc": 25,
+    "sub_nll": 2.44218918060263,
+    "prefix_hits": 8,
+    "decision": 0.23958333333333334,
+    "channel_failures": [],
+    "stable": 289,
+    "distribution": {
+      "submit": 427,
+      "repair": 53
+    },
+    "measured_seconds": 472.43599999999424,
+    "bf16_decision": null,
+    "bf16_reasons": [
+      "HAS_TIES"
+    ],
+    "bf16_ties": 9,
+    "fp32_by_state": {
+      "S1": {
+        "n": 96,
+        "hits": 86,
+        "stable": 63
+      },
+      "S2": {
+        "n": 96,
+        "hits": 10,
+        "stable": 62
+      },
+      "S3": {
+        "n": 96,
+        "hits": 9,
+        "stable": 65
+      },
+      "S4": {
+        "n": 96,
+        "hits": 10,
+        "stable": 66
+      },
+      "S5": {
+        "n": 96,
+        "hits": 0,
+        "stable": 33
+      }
+    },
+    "submit_and_repair": 0,
+    "splits": {
+      "eval_ids": {
+        "n": 96,
+        "hits": 6,
+        "unresolved_including_truncated": 32,
+        "truncated": 25,
+        "action_hits": 115,
+        "closed_bootstrap95": [
+          0.020833333333333332,
+          0.11458333333333333
+        ],
+        "decision_bootstrap95": [
+          0.21875,
+          0.2645833333333334
+        ],
+        "sub_nll": 2.44218918060263
+      },
+      "template_disjoint": {
+        "n": 48,
+        "hits": 0,
+        "unresolved_including_truncated": 18,
+        "truncated": 15,
+        "action_hits": 49,
+        "closed_bootstrap95": null,
+        "decision_bootstrap95": [
+          0.19999999999999998,
+          0.2125
+        ],
+        "sub_nll": 2.5724826840062938
+      },
+      "seen_family": {
+        "n": 48,
+        "hits": 6,
+        "unresolved_including_truncated": 14,
+        "truncated": 10,
+        "action_hits": 66,
+        "closed_bootstrap95": [
+          0.041666666666666664,
+          0.22916666666666666
+        ],
+        "decision_bootstrap95": [
+          0.2333333333333333,
+          0.32499999999999996
+        ],
+        "sub_nll": 2.3118956771989665
+      }
+    }
+  },
+  "tail_math_sampling_snapshot": {
+    "device": "RTX 5070 Laptop GPU",
+    "attempted": 176,
+    "accepted": 48,
+    "eligible_before_selection": 17586,
+    "completion_tokens": 59817,
+    "batch_seconds": 235.17099999999994,
+    "peak_reserved_mib": 4814,
+    "training_updates": 0
+  }
+}
