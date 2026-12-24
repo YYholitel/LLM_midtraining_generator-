@@ -1,0 +1,515 @@
+{
+  "source": "57357fa7e81976e3d517d25d95dfdc79ccfbe0b3",
+  "asof": "2026-12-24T12:49:06+08:00",
+  "scope": "partial same-device 3090 control results, missing arms unknown. Not a scaling or causal comparison.",
+  "protocol": "f0966cb1d85424290d5281dfda748a1357d66be3592bb77725e97c8ec7a24bec",
+  "measure": "FP32 projection, 96 paired mothers x 5 states; bootstrap 10000 across mothers; one training seed only",
+  "training": {
+    "B0_plain_s42": {
+      "arm": "B0_plain_s42",
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "seed": 42,
+      "sha256": "849b797ffb9b846873400487c8ba4f159dd336f51771b9f27197406b69ed6ecf",
+      "data_sha": "1d62b163a5661a7b9d400b4129f54b18c0a16e881e4bc7991078ac2220d72e99",
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.0186,
+          "norm": 8.4375,
+          "lr": 2e-05,
+          "packed": 11388,
+          "active": 11356
+        },
+        {
+          "step": 2,
+          "loss": 1.0352,
+          "norm": 5.1562,
+          "lr": 2e-05,
+          "packed": 22507,
+          "active": 22440
+        },
+        {
+          "step": 3,
+          "loss": 1.0485,
+          "norm": 3.0781,
+          "lr": 1.91e-05,
+          "packed": 33694,
+          "active": 33594
+        },
+        {
+          "step": 4,
+          "loss": 1.07,
+          "norm": 3.0469,
+          "lr": 1.66e-05,
+          "packed": 44791,
+          "active": 44657
+        },
+        {
+          "step": 5,
+          "loss": 0.9701,
+          "norm": 2.6719,
+          "lr": 1.3e-05,
+          "packed": 55832,
+          "active": 55668
+        },
+        {
+          "step": 6,
+          "loss": 0.9824,
+          "norm": 2.9062,
+          "lr": 9e-06,
+          "packed": 66822,
+          "active": 66625
+        },
+        {
+          "step": 7,
+          "loss": 0.9255,
+          "norm": 2.9844,
+          "lr": 5.39e-06,
+          "packed": 78060,
+          "active": 77830
+        },
+        {
+          "step": 8,
+          "loss": 0.9251,
+          "norm": 3.3906,
+          "lr": 2.89e-06,
+          "packed": 89144,
+          "active": 88882
+        },
+        {
+          "step": 9,
+          "loss": 0.9635,
+          "norm": 3.4062,
+          "lr": 2e-06,
+          "packed": 100000,
+          "active": 99708
+        }
+      ],
+      "seconds_with_save": 60.462747955694795,
+      "reserved_MiB": 15924.0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "gpu": "6",
+      "optimizer": "fresh AdamW"
+    },
+    "C_s42": {
+      "arm": "C_s42",
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "seed": 42,
+      "sha256": "dbb3e0edfa76b41ff54d608791ee2acd00d7e21be40447b28f74b4acb4c925a3",
+      "data_sha": "22b374501620142cc29969fb21a44e85d959916cfb3b49f2a0b0109d5b23f5b9",
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.2051,
+          "norm": 8.625,
+          "lr": 2e-05,
+          "packed": 11255,
+          "active": 11223
+        },
+        {
+          "step": 2,
+          "loss": 1.1468,
+          "norm": 5.4688,
+          "lr": 2e-05,
+          "packed": 22305,
+          "active": 22238
+        },
+        {
+          "step": 3,
+          "loss": 1.1507,
+          "norm": 3.1094,
+          "lr": 1.91e-05,
+          "packed": 33428,
+          "active": 33328
+        },
+        {
+          "step": 4,
+          "loss": 1.1305,
+          "norm": 3.0,
+          "lr": 1.66e-05,
+          "packed": 44551,
+          "active": 44417
+        },
+        {
+          "step": 5,
+          "loss": 1.0404,
+          "norm": 2.75,
+          "lr": 1.3e-05,
+          "packed": 55489,
+          "active": 55325
+        },
+        {
+          "step": 6,
+          "loss": 1.0778,
+          "norm": 2.9531,
+          "lr": 9e-06,
+          "packed": 66547,
+          "active": 66350
+        },
+        {
+          "step": 7,
+          "loss": 1.0124,
+          "norm": 3.0312,
+          "lr": 5.39e-06,
+          "packed": 77821,
+          "active": 77591
+        },
+        {
+          "step": 8,
+          "loss": 1.0299,
+          "norm": 3.4531,
+          "lr": 2.89e-06,
+          "packed": 89014,
+          "active": 88752
+        },
+        {
+          "step": 9,
+          "loss": 1.0745,
+          "norm": 3.4531,
+          "lr": 2e-06,
+          "packed": 100000,
+          "active": 99708
+        }
+      ],
+      "seconds_with_save": 58.08404434705153,
+      "reserved_MiB": 15924.0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "gpu": "6",
+      "optimizer": "fresh AdamW"
+    },
+    "C_s43": {
+      "arm": "C_s43",
+      "parent": "Base",
+      "parent_sha": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841",
+      "seed": 43,
+      "sha256": "23134242cc55b5c354483273cc798ca9395b73f22de788a4378a4b7a4c552eb6",
+      "data_sha": "22b374501620142cc29969fb21a44e85d959916cfb3b49f2a0b0109d5b23f5b9",
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.0625,
+          "norm": 8.1875,
+          "lr": 2e-05,
+          "packed": 11132,
+          "active": 11101
+        },
+        {
+          "step": 2,
+          "loss": 0.9622,
+          "norm": 4.6562,
+          "lr": 2e-05,
+          "packed": 22221,
+          "active": 22157
+        },
+        {
+          "step": 3,
+          "loss": 1.1123,
+          "norm": 3.2812,
+          "lr": 1.91e-05,
+          "packed": 33319,
+          "active": 33222
+        },
+        {
+          "step": 4,
+          "loss": 1.1162,
+          "norm": 3.5,
+          "lr": 1.66e-05,
+          "packed": 44374,
+          "active": 44245
+        },
+        {
+          "step": 5,
+          "loss": 1.1283,
+          "norm": 3.1719,
+          "lr": 1.3e-05,
+          "packed": 55497,
+          "active": 55333
+        },
+        {
+          "step": 6,
+          "loss": 1.1611,
+          "norm": 3.6562,
+          "lr": 9e-06,
+          "packed": 66535,
+          "active": 66340
+        },
+        {
+          "step": 7,
+          "loss": 1.0951,
+          "norm": 3.0156,
+          "lr": 5.39e-06,
+          "packed": 77542,
+          "active": 77317
+        },
+        {
+          "step": 8,
+          "loss": 1.2012,
+          "norm": 3.4531,
+          "lr": 2.89e-06,
+          "packed": 88722,
+          "active": 88463
+        },
+        {
+          "step": 9,
+          "loss": 1.0228,
+          "norm": 2.8438,
+          "lr": 2e-06,
+          "packed": 100000,
+          "active": 99708
+        }
+      ],
+      "seconds_with_save": 55.30499387299642,
+      "reserved_MiB": 15924.0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "gpu": "5",
+      "optimizer": "fresh AdamW"
+    }
+  },
+  "base": {
+    "n": 96,
+    "hits": 5,
+    "reviewed_hits": 5,
+    "unread": 24,
+    "trunc": 13,
+    "sub_nll": 2.446283381742736,
+    "prefix_hits": 7,
+    "decision": 0.2375,
+    "channel_failures": [],
+    "stable": 288,
+    "distribution": {
+      "submit": 424,
+      "repair": 56
+    },
+    "measured_seconds": 211.6262109624222,
+    "bf16_decision": null,
+    "bf16_reasons": [
+      "HAS_TIES"
+    ],
+    "bf16_ties": 9,
+    "fp32_by_state": {
+      "S1": {
+        "n": 96,
+        "hits": 85,
+        "stable": 64
+      },
+      "S2": {
+        "n": 96,
+        "hits": 9,
+        "stable": 63
+      },
+      "S3": {
+        "n": 96,
+        "hits": 10,
+        "stable": 61
+      },
+      "S4": {
+        "n": 96,
+        "hits": 10,
+        "stable": 63
+      },
+      "S5": {
+        "n": 96,
+        "hits": 0,
+        "stable": 37
+      }
+    },
+    "submit_and_repair": 0
+  },
+  "paired_C42_minus_Base": {
+    "eval_ids": {
+      "decision": {
+        "n": 96,
+        "Base": 0.23749999999999996,
+        "C_s42": 0.2833333333333334,
+        "better": 15,
+        "worse": 1,
+        "ties": 80,
+        "delta": 0.04583333333333334,
+        "ci95": [
+          0.020833333333333332,
+          0.075
+        ]
+      },
+      "sub_nll": {
+        "n": 96,
+        "Base": 2.446283381742736,
+        "C_s42": 2.386363320828726,
+        "better": 61,
+        "worse": 35,
+        "ties": 0,
+        "delta": -0.05992006091400981,
+        "ci95": [
+          -0.08779930630310749,
+          -0.034116694478628536
+        ]
+      }
+    },
+    "template_disjoint": {
+      "decision": {
+        "n": 48,
+        "Base": 0.19999999999999998,
+        "C_s42": 0.2916666666666667,
+        "better": 14,
+        "worse": 0,
+        "ties": 34,
+        "delta": 0.09166666666666667,
+        "ci95": [
+          0.049999999999999996,
+          0.13749999999999998
+        ]
+      },
+      "sub_nll": {
+        "n": 48,
+        "Base": 2.574800773213307,
+        "C_s42": 2.5385551502307258,
+        "better": 29,
+        "worse": 19,
+        "ties": 0,
+        "delta": -0.03624562298258146,
+        "ci95": [
+          -0.06825228643914064,
+          -0.007178614381700756
+        ]
+      }
+    },
+    "seen_family": {
+      "decision": {
+        "n": 48,
+        "Base": 0.275,
+        "C_s42": 0.275,
+        "better": 1,
+        "worse": 1,
+        "ties": 46,
+        "delta": 0.0,
+        "ci95": [
+          -0.024999999999999998,
+          0.024999999999999998
+        ]
+      },
+      "sub_nll": {
+        "n": 48,
+        "Base": 2.3177659902721643,
+        "C_s42": 2.2341714914267263,
+        "better": 32,
+        "worse": 16,
+        "ties": 0,
+        "delta": -0.08359449884543817,
+        "ci95": [
+          -0.12898545287704716,
+          -0.03973913812078536
+        ]
+      }
+    }
+  },
+  "by_state_action_and_hits_Base_C42": {
+    "S1": [
+      "submit",
+      85,
+      80
+    ],
+    "S2": [
+      "repair",
+      9,
+      21
+    ],
+    "S3": [
+      "repair",
+      10,
+      17
+    ],
+    "S4": [
+      "repair",
+      10,
+      18
+    ],
+    "S5": [
+      "continue",
+      0,
+      0
+    ]
+  },
+  "C42_actions": {
+    "submit": 363,
+    "repair": 117
+  },
+  "C42_stable": 242,
+  "C42_closed": null,
+  "unretrieved": "other arms and repeats",
+  "packets": {
+    "plain": {
+      "hash": "1d62b163a5661a7b9d400b4129f54b18c0a16e881e4bc7991078ac2220d72e99",
+      "packed": 100000,
+      "active": 99708,
+      "totals": {
+        "graph": 14000,
+        "Replay": 30000,
+        "nfa": 14000,
+        "math": 42000
+      },
+      "active_by_source": {
+        "graph": 13957,
+        "Replay": 29892,
+        "nfa": 13973,
+        "math": 41886
+      },
+      "docs": 292,
+      "windows": 108,
+      "actions": {},
+      "solution_sources": {},
+      "math_tokens_by_template": {
+        "optimization/2": 12328,
+        "number_theory/2": 15321,
+        "sequences/2": 7777,
+        "number_theory/3": 5611,
+        "probability/2": 713,
+        "combinatorics/3": 250
+      },
+      "unique_mothers": 114,
+      "duplicate_mothers": 0,
+      "duplicate_docs": 0
+    },
+    "meta": {
+      "hash": "22b374501620142cc29969fb21a44e85d959916cfb3b49f2a0b0109d5b23f5b9",
+      "packed": 100000,
+      "active": 99708,
+      "totals": {
+        "graph": 14000,
+        "Replay": 30000,
+        "nfa": 14000,
+        "meta": 10030,
+        "math": 31970
+      },
+      "active_by_source": {
+        "graph": 13957,
+        "Replay": 29892,
+        "nfa": 13973,
+        "meta": 9999,
+        "math": 31887
+      },
+      "docs": 292,
+      "windows": 108,
+      "actions": {
+        "continue": 11,
+        "repair": 10,
+        "submit": 10
+      },
+      "solution_sources": {
+        "base_verified": 9,
+        "proofs.case": 22
+      },
+      "math_tokens_by_template": {
+        "optimization/2": 12522,
+        "number_theory/2": 15562,
+        "sequences/2": 7518,
+        "number_theory/3": 5476,
+        "probability/2": 713,
+        "combinatorics/3": 209
+      },
+      "unique_mothers": 114,
+      "duplicate_mothers": 0,
+      "duplicate_docs": 0
+    }
+  }
+}

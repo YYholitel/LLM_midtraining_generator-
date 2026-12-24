@@ -2,6 +2,12 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-24 22:07:15+08:00] 发布 3090 同机基线和种子 42 短训部分配对结果 源 57357fa7e81976e3d517d25d95dfdc79ccfbe0b3
+
+源提交 YYholitel/Meta-scaling-verifier-@57357fa7e81976e3d517d25d95dfdc79ccfbe0b3。截至北京时间 12:49 的三份训练回执、B0 及 C 组动作与 NLL。未取回成绩留空。
+
+- outputs/sprint-1215/b3_1m_1224_v1/lihy_partial_1249.json SHA-256 6844be15d5d4c94fb9e1ae333bbaceb66b798eea9bc97681cc5fdd11beaf21cf
+
 ## [2026-12-24 07:35:07+08:00] 发布 B3 1M 冻结清单与 B0 的 96 题基线 源 d831aba5a3c8579a64bbf13b1412d667f0e7940e
 
 源提交 YYholitel/Meta-scaling-verifier-@d831aba5a3c8579a64bbf13b1412d667f0e7940e。包含六组协议与哈希、B0 分层结果、按题置信区间和首批真实采样进度。其余训练组未出分，未发布题目、模型或语料。
