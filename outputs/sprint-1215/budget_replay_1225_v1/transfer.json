@@ -1,0 +1,404 @@
+{
+  "hash": {
+    "hashes": {
+      "generated_3000_problems_seed2026.jsonl": "f58744e8874723bc0dc54ac4d2819bcd9b062ad6a6d590f96a8e5cd5559c69ec",
+      "B0_raw_verified.jsonl": "21fedf9232d871c69bfa7cffc6ea9227d677a4f2fbe4fda7b3665605cd4f9f55",
+      "B0_auto_cue_verified.jsonl": "1e9633179a671e304840d8be628233f79d638ab44f0a2eb10fcb9ff195ce4c49",
+      "B0_structured_cue_verified.jsonl": "40b966a86ad182d7da00cee4c83fd092558cff83599f4e0186b1a8b8881b2ccf",
+      "hash-decision.csv": "49a2f0407c0f53c3da01050bccd779bd4c0bf36d44a71b0911c5007c9c4bf2b7"
+    },
+    "initial_correct": 2001,
+    "n": 3000,
+    "initial_tokens": 1808355,
+    "folds": {
+      "0": {
+        "n": 600,
+        "families": [
+          "domain_constrained_eq",
+          "parametric_simplification",
+          "transcendental_sub_integral"
+        ],
+        "cap": 36595,
+        "initial_correct": 404,
+        "results": {
+          "ranked": {
+            "retries": 49,
+            "fix": 10,
+            "harm": 0,
+            "net": 10,
+            "extra_tokens": 36595
+          },
+          "length": {
+            "retries": 14,
+            "fix": 3,
+            "harm": 0,
+            "net": 3,
+            "extra_tokens": 11329
+          },
+          "no_box": {
+            "retries": 20,
+            "fix": 3,
+            "harm": 3,
+            "net": 0,
+            "extra_tokens": 14321
+          },
+          "random": {
+            "retries": 70.337890625,
+            "fix": 6.462890625,
+            "harm": 17.240234375,
+            "net": -10.77734375,
+            "extra_tokens": 36594.953125
+          }
+        }
+      },
+      "1": {
+        "n": 600,
+        "families": [
+          "domain_constrained_eq",
+          "parametric_simplification",
+          "transcendental_sub_integral"
+        ],
+        "cap": 36016,
+        "initial_correct": 389,
+        "results": {
+          "ranked": {
+            "retries": 48,
+            "fix": 17,
+            "harm": 3,
+            "net": 14,
+            "extra_tokens": 36016
+          },
+          "length": {
+            "retries": 15,
+            "fix": 7,
+            "harm": 0,
+            "net": 7,
+            "extra_tokens": 11126
+          },
+          "no_box": {
+            "retries": 25,
+            "fix": 9,
+            "harm": 3,
+            "net": 6,
+            "extra_tokens": 17516
+          },
+          "random": {
+            "retries": 67.533203125,
+            "fix": 8.80859375,
+            "harm": 16.0859375,
+            "net": -7.27734375,
+            "extra_tokens": 36016.0
+          }
+        }
+      },
+      "2": {
+        "n": 600,
+        "families": [
+          "domain_constrained_eq",
+          "parametric_simplification",
+          "transcendental_sub_integral"
+        ],
+        "cap": 35767,
+        "initial_correct": 407,
+        "results": {
+          "ranked": {
+            "retries": 43,
+            "fix": 9,
+            "harm": 3,
+            "net": 6,
+            "extra_tokens": 35767
+          },
+          "length": {
+            "retries": 12,
+            "fix": 4,
+            "harm": 0,
+            "net": 4,
+            "extra_tokens": 10419
+          },
+          "no_box": {
+            "retries": 18,
+            "fix": 6,
+            "harm": 0,
+            "net": 6,
+            "extra_tokens": 13251
+          },
+          "random": {
+            "retries": 66.38671875,
+            "fix": 6.98828125,
+            "harm": 16.119140625,
+            "net": -9.130859375,
+            "extra_tokens": 35050.509765625
+          }
+        }
+      },
+      "3": {
+        "n": 600,
+        "families": [
+          "domain_constrained_eq",
+          "parametric_simplification",
+          "transcendental_sub_integral"
+        ],
+        "cap": 36654,
+        "initial_correct": 390,
+        "results": {
+          "ranked": {
+            "retries": 49,
+            "fix": 15,
+            "harm": 3,
+            "net": 12,
+            "extra_tokens": 36654
+          },
+          "length": {
+            "retries": 13,
+            "fix": 5,
+            "harm": 0,
+            "net": 5,
+            "extra_tokens": 9853
+          },
+          "no_box": {
+            "retries": 19,
+            "fix": 8,
+            "harm": 1,
+            "net": 7,
+            "extra_tokens": 12085
+          },
+          "random": {
+            "retries": 67.53125,
+            "fix": 8.951171875,
+            "harm": 18.3828125,
+            "net": -9.431640625,
+            "extra_tokens": 36610.41015625
+          }
+        }
+      },
+      "4": {
+        "n": 600,
+        "families": [
+          "domain_constrained_eq",
+          "parametric_simplification",
+          "transcendental_sub_integral"
+        ],
+        "cap": 35800,
+        "initial_correct": 411,
+        "results": {
+          "ranked": {
+            "retries": 38,
+            "fix": 10,
+            "harm": 4,
+            "net": 6,
+            "extra_tokens": 35800
+          },
+          "length": {
+            "retries": 16,
+            "fix": 6,
+            "harm": 0,
+            "net": 6,
+            "extra_tokens": 15470
+          },
+          "no_box": {
+            "retries": 18,
+            "fix": 6,
+            "harm": 1,
+            "net": 5,
+            "extra_tokens": 16340
+          },
+          "random": {
+            "retries": 68.962890625,
+            "fix": 8.5078125,
+            "harm": 17.728515625,
+            "net": -9.220703125,
+            "extra_tokens": 35773.580078125
+          }
+        }
+      }
+    },
+    "total": {
+      "ranked": {
+        "retries": 227,
+        "fix": 61,
+        "harm": 13,
+        "net": 48,
+        "extra_tokens": 180832
+      },
+      "length": {
+        "retries": 70,
+        "fix": 25,
+        "harm": 0,
+        "net": 25,
+        "extra_tokens": 58197
+      },
+      "no_box": {
+        "retries": 100,
+        "fix": 32,
+        "harm": 8,
+        "net": 24,
+        "extra_tokens": 73513
+      },
+      "random": {
+        "retries": 340.751953125,
+        "fix": 39.71875,
+        "harm": 85.556640625,
+        "net": -45.837890625,
+        "extra_tokens": 180045.453125
+      }
+    }
+  },
+  "family": {
+    "hashes": {
+      "generated_3000_problems_seed2026.jsonl": "f58744e8874723bc0dc54ac4d2819bcd9b062ad6a6d590f96a8e5cd5559c69ec",
+      "B0_raw_verified.jsonl": "21fedf9232d871c69bfa7cffc6ea9227d677a4f2fbe4fda7b3665605cd4f9f55",
+      "B0_auto_cue_verified.jsonl": "1e9633179a671e304840d8be628233f79d638ab44f0a2eb10fcb9ff195ce4c49",
+      "B0_structured_cue_verified.jsonl": "40b966a86ad182d7da00cee4c83fd092558cff83599f4e0186b1a8b8881b2ccf",
+      "family-decision.csv": "9cbb0582fc57661efcd59ec648c3185f11661a726e75786b4a1b2fbea494c8a6"
+    },
+    "initial_correct": 2001,
+    "n": 3000,
+    "initial_tokens": 1808355,
+    "folds": {
+      "0": {
+        "n": 1000,
+        "families": [
+          "transcendental_sub_integral"
+        ],
+        "cap": 62182,
+        "initial_correct": 425,
+        "results": {
+          "ranked": {
+            "retries": 0,
+            "fix": 0,
+            "harm": 0,
+            "net": 0,
+            "extra_tokens": 0
+          },
+          "length": {
+            "retries": 64,
+            "fix": 22,
+            "harm": 0,
+            "net": 22,
+            "extra_tokens": 55796
+          },
+          "no_box": {
+            "retries": 76,
+            "fix": 26,
+            "harm": 1,
+            "net": 25,
+            "extra_tokens": 62182
+          },
+          "random": {
+            "retries": 0.0,
+            "fix": 0.0,
+            "harm": 0.0,
+            "net": 0.0,
+            "extra_tokens": 0.0
+          }
+        }
+      },
+      "1": {
+        "n": 1000,
+        "families": [
+          "parametric_simplification"
+        ],
+        "cap": 52426,
+        "initial_correct": 819,
+        "results": {
+          "ranked": {
+            "retries": 104,
+            "fix": 10,
+            "harm": 41,
+            "net": -31,
+            "extra_tokens": 52426
+          },
+          "length": {
+            "retries": 4,
+            "fix": 2,
+            "harm": 0,
+            "net": 2,
+            "extra_tokens": 1193
+          },
+          "no_box": {
+            "retries": 16,
+            "fix": 2,
+            "harm": 6,
+            "net": -4,
+            "extra_tokens": 5812
+          },
+          "random": {
+            "retries": 118.6015625,
+            "fix": 8.650390625,
+            "harm": 41.478515625,
+            "net": -32.828125,
+            "extra_tokens": 52426.0
+          }
+        }
+      },
+      "2": {
+        "n": 1000,
+        "families": [
+          "domain_constrained_eq"
+        ],
+        "cap": 66226,
+        "initial_correct": 757,
+        "results": {
+          "ranked": {
+            "retries": 109,
+            "fix": 11,
+            "harm": 39,
+            "net": -28,
+            "extra_tokens": 66226
+          },
+          "length": {
+            "retries": 2,
+            "fix": 1,
+            "harm": 0,
+            "net": 1,
+            "extra_tokens": 1208
+          },
+          "no_box": {
+            "retries": 3,
+            "fix": 1,
+            "harm": 0,
+            "net": 1,
+            "extra_tokens": 1563
+          },
+          "random": {
+            "retries": 128.951171875,
+            "fix": 11.81640625,
+            "harm": 30.447265625,
+            "net": -18.630859375,
+            "extra_tokens": 66226.0
+          }
+        }
+      }
+    },
+    "total": {
+      "ranked": {
+        "retries": 213,
+        "fix": 21,
+        "harm": 80,
+        "net": -59,
+        "extra_tokens": 118652
+      },
+      "length": {
+        "retries": 70,
+        "fix": 25,
+        "harm": 0,
+        "net": 25,
+        "extra_tokens": 58197
+      },
+      "no_box": {
+        "retries": 95,
+        "fix": 29,
+        "harm": 7,
+        "net": 22,
+        "extra_tokens": 69557
+      },
+      "random": {
+        "retries": 247.552734375,
+        "fix": 20.466796875,
+        "harm": 71.92578125,
+        "net": -51.458984375,
+        "extra_tokens": 118652.0
+      }
+    }
+  }
+}

@@ -2,6 +2,13 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-25 08:50:49+08:00] 发布等生成预算分配及跨题型重试汇总 源 373b60d39aece74c6da0def1875f598c596d0fe1
+
+源提交 YYholitel/Meta-scaling-verifier-@373b60d39aece74c6da0def1875f598c596d0fe1。仅发布 77 题、160 题的策略回放和 3000 题折外迁移统计，含来源哈希与区间。
+
+- outputs/sprint-1215/budget_replay_1225_v1/summary.json SHA-256 730019e41961e0aa329bf616f103e92b868a3b144dbd04b0462f60bc7a103fa8
+- outputs/sprint-1215/budget_replay_1225_v1/transfer.json SHA-256 bbaf8f663acbf6daba77c2a58d8a0aab158832d6788ff82331c40698af5e05fc
+
 ## [2026-12-24 22:07:15+08:00] 发布 3090 同机基线和种子 42 短训部分配对结果 源 57357fa7e81976e3d517d25d95dfdc79ccfbe0b3
 
 源提交 YYholitel/Meta-scaling-verifier-@57357fa7e81976e3d517d25d95dfdc79ccfbe0b3。截至北京时间 12:49 的三份训练回执、B0 及 C 组动作与 NLL。未取回成绩留空。
