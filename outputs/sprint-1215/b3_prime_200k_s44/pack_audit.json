@@ -1,0 +1,85 @@
+{
+  "status": "PACKED_NOT_SCORED",
+  "seed": 44,
+  "source_commit": "f957c031228187e78760a8cf07d6b32e1d39889d",
+  "parent_sha256": "6bc5ffd1fc55380a33db2ca053907aecfa16aea319ddcd9f7ce3a206c9e1611b",
+  "original_plan_sha256": "f0966cb1d85424290d5281dfda748a1357d66be3592bb77725e97c8ec7a24bec",
+  "domains": {
+    "probability": 40,
+    "combinatorics": 40,
+    "counting": 40,
+    "optimization": 40,
+    "sequences": 40,
+    "number_theory": 40
+  },
+  "arms": {
+    "Control": {
+      "windows": 216,
+      "packed": 200000,
+      "active": 199071,
+      "hash": "ff23d1e468be00d1d6588a1a6925782c864a7dc60888a734a74cb0352a9ba9ba",
+      "totals": {
+        "Control": 100000,
+        "graph": 20000,
+        "Replay": 60000,
+        "nfa": 20000
+      },
+      "math_docs": 720,
+      "unique_mothers": 240,
+      "unique_math_docs": 720,
+      "matched_full_proofs": 240,
+      "math_active": 99280
+    },
+    "Selection": {
+      "windows": 216,
+      "packed": 200000,
+      "active": 199071,
+      "hash": "eac7201fa59b3afc85e04bde973ecb2368a84adf82074e948c122512a6e0ca9c",
+      "totals": {
+        "Selection": 100000,
+        "graph": 20000,
+        "Replay": 60000,
+        "nfa": 20000
+      },
+      "math_docs": 720,
+      "unique_mothers": 240,
+      "unique_math_docs": 720,
+      "matched_full_proofs": 240,
+      "math_active": 99280
+    },
+    "Detection": {
+      "windows": 216,
+      "packed": 200000,
+      "active": 199071,
+      "hash": "0549487ae1db12cc8b28c00334c1c66bdad70f8a9972f3089c31fd5643ecf421",
+      "totals": {
+        "Detection": 100000,
+        "graph": 20000,
+        "Replay": 60000,
+        "nfa": 20000
+      },
+      "math_docs": 720,
+      "unique_mothers": 240,
+      "unique_math_docs": 720,
+      "matched_full_proofs": 240,
+      "math_active": 99280
+    },
+    "Joint": {
+      "windows": 216,
+      "packed": 200000,
+      "active": 199071,
+      "hash": "c3cea20e97268306d68f9f9128513540f84c144d0136afb949c0663211a4b83b",
+      "totals": {
+        "Joint": 100000,
+        "graph": 20000,
+        "Replay": 60000,
+        "nfa": 20000
+      },
+      "math_docs": 720,
+      "unique_mothers": 240,
+      "unique_math_docs": 720,
+      "matched_full_proofs": 240,
+      "math_active": 99280
+    }
+  }
+}
