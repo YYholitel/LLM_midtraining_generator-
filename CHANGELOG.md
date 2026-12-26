@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-26 15:46:52+08:00] 归档2026年12月全量中训与机理实验报告(含polya_min/WSD/DAPO/OOD/B3-B4)
+
+新增12月全量实验三部分汇总文档(dec_2026_experiments_part1_dec01_22.md、dec_2026_experiments_part2_b3_b4.md、dec_2026_experiments_part3_polya_wsd_ood.md)，同步完整本地归档至J盘并修复lihy满盘、/dev/shm与僵尸进程。
+
+- **Changed files:**
+  - `A` `docs/dec_2026_experiments_part1_dec01_22.md`
+  - `A` `docs/dec_2026_experiments_part2_b3_b4.md`
+  - `A` `docs/dec_2026_experiments_part3_polya_wsd_ood.md`
+
 ## [2026-12-26 12:35:11+08:00] 发布 200 题对照与千题配方、60 题开发集及校验清单 源 c2bebc4333364216d10dbba31f24244e13ede868
 
 experiments/dec25_mixed，17 份 JSONL 已核对 SHA-256。未包含永久考场与权重。
