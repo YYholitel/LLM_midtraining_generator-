@@ -1,0 +1,63 @@
+{
+  "file": "backflow_v3_clean_12897.jsonl.gz",
+  "n_rows": 12897,
+  "est_total_tokens": 11785698,
+  "pools": {
+    "reasoning_backflow": 5254,
+    "external_backflow": 7643
+  },
+  "n_domains": 16,
+  "top_domains": [
+    [
+      "math_ext_olympiads",
+      2815
+    ],
+    [
+      "math_ext_orca_math",
+      2184
+    ],
+    [
+      "math_domain_constrained_eq",
+      1976
+    ],
+    [
+      "math_parametric_simplification",
+      1701
+    ],
+    [
+      "math_ext_cn_k12",
+      1616
+    ],
+    [
+      "math_transcendental_sub_integral",
+      1383
+    ],
+    [
+      "math_ext_aops_forum",
+      336
+    ],
+    [
+      "math_ext_amc_aime",
+      242
+    ],
+    [
+      "math_ext_gsm8k",
+      190
+    ],
+    [
+      "graph_pathfinding",
+      141
+    ],
+    [
+      "math_ext_cn_contest",
+      133
+    ],
+    [
+      "math_ext_synthetic_amc",
+      98
+    ]
+  ],
+  "gz_size_bytes": 9478738,
+  "gz_sha256": "d4825056120ffdcbb482e40288e2b66217e8070867031e47eda0562b75cab95e",
+  "uncompressed_sha256": "c3f70fde3a289b4874d7217779b9736dcb6d0b53bf040673c61009064eea73d5"
+}
