@@ -57,7 +57,7 @@ if has_stage 1; then
     --batch-size "${BATCH_LOGIT}" \
     --threads 16 \
     --resume \
-    "$@"
+    "$@" || echo "[WARN] Stage 1 exited non-zero; packing partial results and continuing..."
   pack_snapshot "Stage1"
 fi
 
@@ -71,7 +71,7 @@ if has_stage 2; then
     --batch-size "${BATCH_LOGIT}" \
     --with-verbalized \
     --resume \
-    "$@"
+    "$@" || echo "[WARN] Stage 2 exited non-zero; packing partial results and continuing..."
   pack_snapshot "Stage2"
 fi
 
@@ -82,9 +82,9 @@ if has_stage 3; then
     --out-dir "${OUT_DIR}/stage3_layer_probe" \
     --device auto \
     --dtype "${DTYPE_LOGIT}" \
-    --batch-size 16 \
+    --batch-size 4 \
     --resume \
-    "$@"
+    "$@" || echo "[WARN] Stage 3 exited non-zero; packing partial results and continuing..."
   pack_snapshot "Stage3"
 fi
 
@@ -100,7 +100,7 @@ if has_stage 4; then
     --sc-k 8 \
     --chat-only \
     --resume \
-    "$@"
+    "$@" || echo "[WARN] Stage 4 exited non-zero; packing partial results and continuing..."
   pack_snapshot "Stage4"
 fi
 
@@ -116,7 +116,7 @@ if has_stage 5; then
     --max-new-tokens 768 \
     --chat-only \
     --resume \
-    "$@"
+    "$@" || echo "[WARN] Stage 5 exited non-zero; packing partial results and continuing..."
   pack_snapshot "Stage5"
 fi
 

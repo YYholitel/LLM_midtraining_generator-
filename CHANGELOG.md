@@ -2,6 +2,18 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 22:31:34+08:00] 加固 A100 五阶段套件（自动 BF16 降级、全阶段 OOM 自动减半、R1 think 闭环、单模型容错与端到端实测通过）
+
+针对 24 小时无人值守 A100 运行完成 5 项生产级加固并经真实 tiny Qwen2ForCausalLM 五阶段端到端实测零报错通过：1) _pick_device_and_dtype 显存不足时自动 fp32->bf16 留卡执行而非回退 CPU；2) 全阶段 logit/hidden_state/generate 均支持 CUDA OOM 自动 batch 减半回退；3) DeepSeek-R1-Distill 在 chat_logit 自动闭合空 <think> 块、在 CoT/Live 生成自动放宽至 1024/1536 tokens；4) 五阶段脚本均加单模型 try/except 容错写 errors.log 且 run_a100_fullday.sh 阶段间不中断并持续增量更新 a100_return_results.tar.gz；5) 重新生成三方校验通过的 reasoning_control_bench_v3_fullday_a100_pack.zip（111.9 KB，31 文件）。
+
+- **Changed files:**
+  - `M` `benchmark/reasoning_control_bench/cot_and_sc_eval.py`
+  - `M` `benchmark/reasoning_control_bench/layer_probe.py`
+  - `M` `benchmark/reasoning_control_bench/live_allocation_eval.py`
+  - `M` `benchmark/reasoning_control_bench/mitigation_eval.py`
+  - `M` `benchmark/reasoning_control_bench/run_a100_fullday.sh`
+  - `M` `benchmark/reasoning_control_bench/run_eval.py`
+
 ## [2026-12-27 22:22:04+08:00] 发布 Reasoning Control & Calibration Benchmark v3（24小时 A100 五阶段满血套件）
 
 在 v2 基础上扩展 24h A100 五阶段一键套件：1) metrics.py 与 run_eval.py 新增跨题方差分解 ICC(mu)=Var(mu)/(Var(mu)+Var(delta)) 与 SNR（实测 B0 的 ICC=0.894）；2) 新增 Stage 2 mitigation_eval.py（问题条件零锚点相减 s(x,y)-s(x,y_null) 零训练缓解 + 4-Shot ICL + 去位置偏置两两 AB/BA + 0-100 口述置信度）；3) 新增 Stage 3 layer_probe.py（无 sklearn 依赖纯 PyTorch 逐层 5 折成对分组 CV 几何探针与 unembedding 余弦对齐）；4) 新增 Stage 4 cot_and_sc_eval.py（全量 1,704 条贪心 CoT + SC-8 自洽投票校准分解）；5) 新增 Stage 5 live_allocation_eval.py（120 道六域真题实采 N=8 精确有理数判分 + 512 排列等预算分配 + 6 域 LOFO 重试）；6) 新增 run_a100_fullday.sh 每阶段增量打包交接，并生成三方校验通过的 reasoning_control_bench_v3_fullday_a100_pack.zip。

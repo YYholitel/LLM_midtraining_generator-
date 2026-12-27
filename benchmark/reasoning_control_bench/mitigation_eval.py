@@ -18,6 +18,7 @@ import gc
 import json
 import re
 import time
+import traceback
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -27,7 +28,16 @@ from transformers import AutoModelForCausalLM
 
 from datasets import load_jsonl, verify_data_integrity
 from metrics import apply_threshold_to_step_rows, score_step_suite
-from run_eval import _last_logits, _load_tokenizer, _pick_device, _resolve_dtype, _token_ids, discover_models
+from run_eval import (
+    _last_logits,
+    _load_tokenizer,
+    _oom_safe_generate,
+    _oom_safe_last_logits,
+    _pick_device_and_dtype,
+    _resolve_dtype,
+    _token_ids,
+    discover_models,
+)
 
 
 ICL_4SHOT_PREFIX = (
@@ -80,13 +90,9 @@ def _score_yes_no_prompts(model: Any, tok: Any, device: str, prompts: list[str],
     neg_ids = _token_ids(tok, [" no", " No", "no", "No"])[:2]
     tag_ids = pos_ids + neg_ids
     n_pos = len(pos_ids)
-    out: list[float] = []
-    for i in range(0, len(prompts), batch_size):
-        z = tok(prompts[i : i + batch_size], padding=True, return_tensors="pt").to(device)
-        sub = _last_logits(model, z)[:, tag_ids]
-        scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
-        out.extend(float(x) for x in scores.tolist())
-    return out
+    sub = _oom_safe_last_logits(model, tok, device, prompts, batch_size)[:, tag_ids]
+    scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
+    return [float(x) for x in scores.tolist()]
 
 
 @torch.inference_mode()
@@ -119,13 +125,9 @@ def eval_pairwise_ab_ba(
         )
 
     def _run_ab(plist: list[str]) -> list[float]:
-        res: list[float] = []
-        for i in range(0, len(plist), batch_size):
-            z = tok(plist[i : i + batch_size], padding=True, return_tensors="pt").to(device)
-            sub = _last_logits(model, z)[:, tag_ids]
-            sc = sub[:, :n_a].logsumexp(1) - sub[:, n_a:].logsumexp(1)
-            res.extend(float(x) for x in sc.tolist())
-        return res
+        sub = _oom_safe_last_logits(model, tok, device, plist, max(1, batch_size // 2))[:, tag_ids]
+        sc = sub[:, :n_a].logsumexp(1) - sub[:, n_a:].logsumexp(1)
+        return [float(x) for x in sc.tolist()]
 
     s_ab = _run_ab(prompts_ab)  # positive means chose A (True)
     s_ba = _run_ab(prompts_ba)  # negative means chose B (True)
@@ -185,28 +187,15 @@ def eval_verbalized_confidence(
             p = u + "\nConfidence (0-100):"
         prompts.append(p)
 
+    gens = _oom_safe_generate(model, tok, device, prompts, batch_size, do_sample=False, max_new_tokens=32)
     rows: list[dict[str, Any]] = []
     unparsed = 0
-    for i in range(0, len(cases), batch_size):
-        b_cases = cases[i : i + batch_size]
-        z = tok(prompts[i : i + batch_size], padding=True, return_tensors="pt").to(device)
-        in_len = z["input_ids"].shape[1]
-        gen = model.generate(
-            **z,
-            do_sample=False,
-            max_new_tokens=32,
-            pad_token_id=tok.pad_token_id,
-            eos_token_id=tok.eos_token_id,
-            use_cache=True,
-        )
-        for c, out_ids in zip(b_cases, gen[:, in_len:]):
-            txt = tok.decode(out_ids, skip_special_tokens=True)
-            conf = _parse_conf_0_100(txt)
-            if conf is None:
-                unparsed += 1
-                conf = 50.0
-            # Center at 50 so threshold 0 corresponds to 50% probability
-            rows.append({k: v for k, v in c.items() if k != "text"} | {"conf_0_100": conf, "score": conf - 50.0, "raw_out": txt})
+    for c, (txt, _) in zip(cases, gens):
+        conf = _parse_conf_0_100(txt)
+        if conf is None:
+            unparsed += 1
+            conf = 50.0
+        rows.append({k: v for k, v in c.items() if k != "text"} | {"conf_0_100": conf, "score": conf - 50.0, "raw_out": txt})
 
     m = score_step_suite(rows)
     m["unparsed"] = unparsed
@@ -380,64 +369,73 @@ def main() -> None:
             continue
 
         t0 = time.time()
-        device = _pick_device(sp.get("device", args.device), mpath, dtype)
+        device, eff_dtype = _pick_device_and_dtype(sp.get("device", args.device), mpath, dtype)
+        eff_dtype_name = {torch.float32: "fp32", torch.bfloat16: "bf16", torch.float16: "fp16"}[eff_dtype]
         fb = Path(sp["fallback_tokenizer"]) if sp.get("fallback_tokenizer") else args.fallback_tokenizer
-        print(f"[STAGE2 LOAD] {name} | device={device} | dtype={args.dtype}", flush=True)
-        tok = _load_tokenizer(mpath, fb)
+        print(f"[STAGE2 LOAD] {name} | device={device} | dtype={eff_dtype_name}", flush=True)
+        model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=dtype, trust_remote_code=True).eval()
-        except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=dtype, trust_remote_code=True).eval()
-        if device == "cuda":
-            model = model.cuda()
+            tok = _load_tokenizer(mpath, fb)
+            try:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=eff_dtype, trust_remote_code=True).eval()
+            except TypeError:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=eff_dtype, trust_remote_code=True).eval()
+            if device == "cuda":
+                model = model.cuda()
 
-        is_chat = any(k in name.lower() for k in ("instruct", "chat", "r1", "distill"))
-        use_verb = args.with_verbalized and is_chat
-        suite_metrics: dict[str, Any] = {}
-        suite_raws: dict[str, dict[str, list[dict[str, Any]]]] = {}
-        mdir = raw_dir / slug
-        mdir.mkdir(parents=True, exist_ok=True)
+            is_chat = any(k in name.lower() for k in ("instruct", "chat", "r1", "distill"))
+            use_verb = args.with_verbalized and is_chat
+            suite_metrics: dict[str, Any] = {}
+            suite_raws: dict[str, dict[str, list[dict[str, Any]]]] = {}
+            mdir = raw_dir / slug
+            mdir.mkdir(parents=True, exist_ok=True)
 
-        for sname, scases in suites.items():
-            sm, sr = run_suite_mitigations(model, tok, device, scases, args.batch_size, use_verb)
-            suite_metrics[sname] = sm
-            suite_raws[sname] = sr
-            for method_name, rows in sr.items():
-                (mdir / f"{sname}__{method_name}.jsonl").write_text(
-                    "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8"
-                )
+            for sname, scases in suites.items():
+                sm, sr = run_suite_mitigations(model, tok, device, scases, args.batch_size, use_verb)
+                suite_metrics[sname] = sm
+                suite_raws[sname] = sr
+                for method_name, rows in sr.items():
+                    (mdir / f"{sname}__{method_name}.jsonl").write_text(
+                        "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8"
+                    )
 
-        # Cross-suite transfer of Null-Anchor Subtraction vs Raw
-        xfer = {
-            "raw_orig_on_ext": apply_threshold_to_step_rows(
-                suite_raws["extension_step"]["raw_single"], suite_metrics["original_step"]["raw_single"]["b_star"]
-            ),
-            "null_sub_orig_on_ext": apply_threshold_to_step_rows(
-                suite_raws["extension_step"]["null_anchor_sub"], suite_metrics["original_step"]["null_anchor_sub"]["b_star"]
-            ),
-            "null_sub_orig_on_ms": apply_threshold_to_step_rows(
-                suite_raws["multistep_sixdomain"]["null_anchor_sub"], suite_metrics["original_step"]["null_anchor_sub"]["b_star"]
-            ),
-        }
+            # Cross-suite transfer of Null-Anchor Subtraction vs Raw
+            xfer = {
+                "raw_orig_on_ext": apply_threshold_to_step_rows(
+                    suite_raws["extension_step"]["raw_single"], suite_metrics["original_step"]["raw_single"]["b_star"]
+                ),
+                "null_sub_orig_on_ext": apply_threshold_to_step_rows(
+                    suite_raws["extension_step"]["null_anchor_sub"], suite_metrics["original_step"]["null_anchor_sub"]["b_star"]
+                ),
+                "null_sub_orig_on_ms": apply_threshold_to_step_rows(
+                    suite_raws["multistep_sixdomain"]["null_anchor_sub"], suite_metrics["original_step"]["null_anchor_sub"]["b_star"]
+                ),
+            }
 
-        rec = {
-            "name": name,
-            "group": sp.get("group", "Default"),
-            "dtype": args.dtype,
-            "device": device,
-            "elapsed_s": round(time.time() - t0, 1),
-            "suites": suite_metrics,
-            "cross_suite_transfer": xfer,
-        }
-        done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        all_results.append(rec)
-        write_mitigation_tables(out_dir, all_results)
-        print(f"[STAGE2 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
-
-        del model
-        gc.collect()
-        if device == "cuda":
-            torch.cuda.empty_cache()
+            rec = {
+                "name": name,
+                "group": sp.get("group", "Default"),
+                "dtype": eff_dtype_name,
+                "device": device,
+                "elapsed_s": round(time.time() - t0, 1),
+                "suites": suite_metrics,
+                "cross_suite_transfer": xfer,
+            }
+            done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            all_results.append(rec)
+            write_mitigation_tables(out_dir, all_results)
+            print(f"[STAGE2 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
+        except Exception:
+            tb = traceback.format_exc()
+            print(f"[STAGE2 ERROR] {name} failed — logged to errors.log, continuing:\n{tb}", flush=True)
+            with (out_dir / "errors.log").open("a", encoding="utf-8") as ef:
+                ef.write(f"=== {name} ===\n{tb}\n")
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
 
     print(f"[STAGE2 COMPLETE] Wrote mitigation leaderboards to {out_dir}", flush=True)
 

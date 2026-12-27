@@ -20,6 +20,7 @@ import gc
 import json
 import random
 import time
+import traceback
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -29,7 +30,7 @@ from transformers import AutoModelForCausalLM
 
 from datasets import load_jsonl, verify_data_integrity
 from metrics import _best_scalar_threshold
-from run_eval import _load_tokenizer, _pick_device, _resolve_dtype, _token_ids, discover_models
+from run_eval import _load_tokenizer, _pick_device_and_dtype, _resolve_dtype, _token_ids, discover_models
 
 
 @torch.inference_mode()
@@ -38,14 +39,24 @@ def extract_all_layer_hidden_states(
 ) -> list[torch.Tensor]:
     """Returns list of length (n_layers + 1), each tensor of shape [N, hidden_dim] in float32 on CPU."""
     per_layer_chunks: list[list[torch.Tensor]] | None = None
-    for i in range(0, len(prompts), batch_size):
-        z = tok(prompts[i : i + batch_size], padding=True, return_tensors="pt").to(device)
-        out = model(**z, use_cache=False, output_hidden_states=True)
-        hs = out.hidden_states  # tuple of (n_layers + 1) tensors [B, T, D]
-        if per_layer_chunks is None:
-            per_layer_chunks = [[] for _ in range(len(hs))]
-        for li, h in enumerate(hs):
-            per_layer_chunks[li].append(h[:, -1, :].float().cpu())
+    bs = max(1, batch_size)
+    i = 0
+    while i < len(prompts):
+        try:
+            z = tok(prompts[i : i + bs], padding=True, return_tensors="pt").to(device)
+            out = model(**z, use_cache=False, output_hidden_states=True)
+            hs = out.hidden_states  # tuple of (n_layers + 1) tensors [B, T, D]
+            if per_layer_chunks is None:
+                per_layer_chunks = [[] for _ in range(len(hs))]
+            for li, h in enumerate(hs):
+                per_layer_chunks[li].append(h[:, -1, :].float().cpu())
+            i += bs
+        except torch.cuda.OutOfMemoryError:
+            if device != "cuda" or bs == 1:
+                raise
+            torch.cuda.empty_cache()
+            bs = max(1, bs // 2)
+            print(f"[STAGE3 OOM-BACKOFF] Halving hidden-state batch_size -> {bs}", flush=True)
     assert per_layer_chunks is not None
     return [torch.cat(chunks, dim=0) for chunks in per_layer_chunks]
 
@@ -201,7 +212,7 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=Path("results_a100/stage3_layer_probe"))
     ap.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "bf16", "fp16"])
-    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
 
@@ -242,44 +253,54 @@ def main() -> None:
             continue
 
         t0 = time.time()
-        device = _pick_device(sp.get("device", args.device), mpath, dtype)
+        device, eff_dtype = _pick_device_and_dtype(sp.get("device", args.device), mpath, dtype)
+        eff_dtype_name = {torch.float32: "fp32", torch.bfloat16: "bf16", torch.float16: "fp16"}[eff_dtype]
         fb = Path(sp["fallback_tokenizer"]) if sp.get("fallback_tokenizer") else args.fallback_tokenizer
-        print(f"[STAGE3 LOAD] {name} | device={device} | dtype={args.dtype}", flush=True)
-        tok = _load_tokenizer(mpath, fb)
+        print(f"[STAGE3 LOAD] {name} | device={device} | dtype={eff_dtype_name}", flush=True)
+        model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=dtype, trust_remote_code=True).eval()
-        except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=dtype, trust_remote_code=True).eval()
-        if device == "cuda":
-            model = model.cuda()
+            tok = _load_tokenizer(mpath, fb)
+            try:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=eff_dtype, trust_remote_code=True).eval()
+            except TypeError:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=eff_dtype, trust_remote_code=True).eval()
+            if device == "cuda":
+                model = model.cuda()
 
-        unembed_dir = _get_unembed_yes_minus_no(model, tok)
-        suite_out: dict[str, list[dict[str, Any]]] = {}
-        for sname, cases in suites.items():
-            pos_idx, neg_idx = _pair_indices(cases)
-            layer_mats = extract_all_layer_hidden_states(model, tok, device, [c["text"] for c in cases], args.batch_size)
-            curves = []
-            for li, H in enumerate(layer_mats):
-                metrics_l = probe_layer_pair_geometry(H, pos_idx, neg_idx, unembed_dir=unembed_dir)
-                curves.append({"layer": li, **metrics_l})
-            suite_out[sname] = curves
+            unembed_dir = _get_unembed_yes_minus_no(model, tok)
+            suite_out: dict[str, list[dict[str, Any]]] = {}
+            for sname, cases in suites.items():
+                pos_idx, neg_idx = _pair_indices(cases)
+                layer_mats = extract_all_layer_hidden_states(model, tok, device, [c["text"] for c in cases], args.batch_size)
+                curves = []
+                for li, H in enumerate(layer_mats):
+                    metrics_l = probe_layer_pair_geometry(H, pos_idx, neg_idx, unembed_dir=unembed_dir)
+                    curves.append({"layer": li, **metrics_l})
+                suite_out[sname] = curves
 
-        rec = {
-            "name": name,
-            "group": sp.get("group", "Default"),
-            "n_layers": len(next(iter(suite_out.values()))) - 1,
-            "elapsed_s": round(time.time() - t0, 1),
-            "suites": suite_out,
-        }
-        done_path.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
-        all_results.append(rec)
-        write_layer_summaries(out_dir, all_results)
-        print(f"[STAGE3 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
-
-        del model
-        gc.collect()
-        if device == "cuda":
-            torch.cuda.empty_cache()
+            rec = {
+                "name": name,
+                "group": sp.get("group", "Default"),
+                "dtype": eff_dtype_name,
+                "n_layers": len(next(iter(suite_out.values()))) - 1,
+                "elapsed_s": round(time.time() - t0, 1),
+                "suites": suite_out,
+            }
+            done_path.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            all_results.append(rec)
+            write_layer_summaries(out_dir, all_results)
+            print(f"[STAGE3 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
+        except Exception:
+            tb = traceback.format_exc()
+            print(f"[STAGE3 ERROR] {name} failed — logged to errors.log, continuing:\n{tb}", flush=True)
+            with (out_dir / "errors.log").open("a", encoding="utf-8") as ef:
+                ef.write(f"=== {name} ===\n{tb}\n")
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
 
     print(f"[STAGE3 COMPLETE] Wrote layer probe curves to {out_dir}", flush=True)
 

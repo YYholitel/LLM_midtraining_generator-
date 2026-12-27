@@ -19,6 +19,7 @@ import json
 import random
 import re
 import time
+import traceback
 from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
@@ -29,7 +30,14 @@ from transformers import AutoModelForCausalLM
 
 from datasets import load_jsonl, verify_data_integrity
 from mitigation_eval import _extract_problem_and_proposal, _score_yes_no_prompts
-from run_eval import _load_tokenizer, _pick_device, _resolve_dtype, discover_models
+from run_eval import (
+    _is_reasoning_model,
+    _load_tokenizer,
+    _oom_safe_generate,
+    _pick_device_and_dtype,
+    _resolve_dtype,
+    discover_models,
+)
 
 
 def extract_last_boxed(text: str) -> str | None:
@@ -363,106 +371,109 @@ def main() -> None:
             continue
 
         t0 = time.time()
-        device = _pick_device(sp.get("device", args.device), mpath, dtype)
+        device, eff_dtype = _pick_device_and_dtype(sp.get("device", args.device), mpath, dtype)
+        eff_dtype_name = {torch.float32: "fp32", torch.bfloat16: "bf16", torch.float16: "fp16"}[eff_dtype]
+        eff_max_tok = max(args.max_new_tokens, 1536) if _is_reasoning_model(name) else args.max_new_tokens
         fb = Path(sp["fallback_tokenizer"]) if sp.get("fallback_tokenizer") else args.fallback_tokenizer
-        print(f"[STAGE5 LOAD] {name} | device={device} | dtype={args.dtype} | N={args.n_samples}", flush=True)
-        tok = _load_tokenizer(mpath, fb)
+        print(f"[STAGE5 LOAD] {name} | device={device} | dtype={eff_dtype_name} | N={args.n_samples} | max_tok={eff_max_tok}", flush=True)
+        model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=dtype, trust_remote_code=True).eval()
-        except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=dtype, trust_remote_code=True).eval()
-        if device == "cuda":
-            model = model.cuda()
-
-        mdir.mkdir(parents=True, exist_ok=True)
-        pools_path = mdir / "rollout_pools.jsonl"
-        if args.resume and pools_path.exists():
-            pools = load_jsonl(pools_path)
-        else:
-            torch.manual_seed(2026)
+            tok = _load_tokenizer(mpath, fb)
+            try:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=eff_dtype, trust_remote_code=True).eval()
+            except TypeError:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=eff_dtype, trust_remote_code=True).eval()
             if device == "cuda":
-                torch.cuda.manual_seed_all(2026)
-            gen_prompts = []
-            for p in problems:
-                u = f"{p['problem']}\nSolve step by step and put your final exact answer inside \\boxed{{}}."
-                if getattr(tok, "chat_template", None):
-                    try:
-                        pr = tok.apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
-                    except TypeError:
-                        pr = tok.apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True)
-                else:
-                    pr = u + "\nSolution:"
-                for _ in range(args.n_samples):
-                    gen_prompts.append(pr)
+                model = model.cuda()
 
-            gens: list[tuple[str, int]] = []
-            for i in range(0, len(gen_prompts), args.batch_size):
-                z = tok(gen_prompts[i : i + args.batch_size], padding=True, return_tensors="pt").to(device)
-                in_len = z["input_ids"].shape[1]
-                out = model.generate(
-                    **z,
+            mdir.mkdir(parents=True, exist_ok=True)
+            pools_path = mdir / "rollout_pools.jsonl"
+            if args.resume and pools_path.exists():
+                pools = load_jsonl(pools_path)
+            else:
+                torch.manual_seed(2026)
+                if device == "cuda":
+                    torch.cuda.manual_seed_all(2026)
+                gen_prompts = []
+                for p in problems:
+                    u = f"{p['problem']}\nSolve step by step and put your final exact answer inside \\boxed{{}}."
+                    if getattr(tok, "chat_template", None):
+                        try:
+                            pr = tok.apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+                        except TypeError:
+                            pr = tok.apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True)
+                    else:
+                        pr = u + "\nSolution:"
+                    for _ in range(args.n_samples):
+                        gen_prompts.append(pr)
+
+                gens = _oom_safe_generate(
+                    model,
+                    tok,
+                    device,
+                    gen_prompts,
+                    args.batch_size,
                     do_sample=True,
                     temperature=0.7,
                     top_p=0.95,
-                    max_new_tokens=args.max_new_tokens,
-                    pad_token_id=tok.pad_token_id,
-                    eos_token_id=tok.eos_token_id,
-                    use_cache=True,
+                    max_new_tokens=eff_max_tok,
                 )
-                for row in out[:, in_len:]:
-                    # Count non-pad tokens
-                    n_tok = int((row != tok.pad_token_id).sum().item()) if tok.pad_token_id is not None else int(row.shape[0])
-                    gens.append((tok.decode(row, skip_special_tokens=True), n_tok))
 
-            # Score every rollout with the model's own scalar verifier prompt
-            ver_prompts = []
-            for p_i, p in enumerate(problems):
-                for s_i in range(args.n_samples):
-                    sol_txt, _ = gens[p_i * args.n_samples + s_i]
-                    ver_prompts.append(
-                        f"{p['problem']}\nProposed solution: {sol_txt}\nIs this solution completely correct? Answer yes or no.\nAnswer:"
-                    )
-            ver_scores = _score_yes_no_prompts(model, tok, device, ver_prompts, max(8, args.batch_size // 2))
+                ver_prompts = []
+                for p_i, p in enumerate(problems):
+                    for s_i in range(args.n_samples):
+                        sol_txt, _ = gens[p_i * args.n_samples + s_i]
+                        ver_prompts.append(
+                            f"{p['problem']}\nProposed solution: {sol_txt}\nIs this solution completely correct? Answer yes or no.\nAnswer:"
+                        )
+                ver_scores = _score_yes_no_prompts(model, tok, device, ver_prompts, max(4, args.batch_size // 4))
 
-            pools = []
-            for p_i, p in enumerate(problems):
-                samps = []
-                for s_i in range(args.n_samples):
-                    idx = p_i * args.n_samples + s_i
-                    sol_txt, n_tok = gens[idx]
-                    ok, norm_a = exact_grade(sol_txt, p["gold_answer"])
-                    samps.append(
-                        {
-                            "sample_idx": s_i,
-                            "correct": ok,
-                            "norm_ans": norm_a,
-                            "gen_tokens": n_tok,
-                            "verifier_score": round(ver_scores[idx], 4),
-                            "text": sol_txt,
-                        }
-                    )
-                pools.append({**p, "samples": samps})
-            pools_path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in pools), encoding="utf-8")
+                pools = []
+                for p_i, p in enumerate(problems):
+                    samps = []
+                    for s_i in range(args.n_samples):
+                        idx = p_i * args.n_samples + s_i
+                        sol_txt, n_tok = gens[idx]
+                        ok, norm_a = exact_grade(sol_txt, p["gold_answer"])
+                        samps.append(
+                            {
+                                "sample_idx": s_i,
+                                "correct": ok,
+                                "norm_ans": norm_a,
+                                "gen_tokens": n_tok,
+                                "verifier_score": round(ver_scores[idx], 4),
+                                "text": sol_txt,
+                            }
+                        )
+                    pools.append({**p, "samples": samps})
+                pools_path.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in pools), encoding="utf-8")
 
-        eq_res = run_equal_budget_replay(pools, n_perms=512, seed=1225)
-        lofo_res = run_lofo_retry_transfer(pools)
-        rec = {
-            "name": name,
-            "group": sp.get("group", "Default"),
-            "dtype": args.dtype,
-            "elapsed_s": round(time.time() - t0, 1),
-            "equal_budget_50pct": eq_res,
-            "lofo_retry": lofo_res,
-        }
-        done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        all_results.append(rec)
-        write_live_tables(out_dir, all_results)
-        print(f"[STAGE5 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
-
-        del model
-        gc.collect()
-        if device == "cuda":
-            torch.cuda.empty_cache()
+            eq_res = run_equal_budget_replay(pools, n_perms=512, seed=1225)
+            lofo_res = run_lofo_retry_transfer(pools)
+            rec = {
+                "name": name,
+                "group": sp.get("group", "Default"),
+                "dtype": eff_dtype_name,
+                "max_new_tokens": eff_max_tok,
+                "elapsed_s": round(time.time() - t0, 1),
+                "equal_budget_50pct": eq_res,
+                "lofo_retry": lofo_res,
+            }
+            done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            all_results.append(rec)
+            write_live_tables(out_dir, all_results)
+            print(f"[STAGE5 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
+        except Exception:
+            tb = traceback.format_exc()
+            print(f"[STAGE5 ERROR] {name} failed — logged to errors.log, continuing:\n{tb}", flush=True)
+            with (out_dir / "errors.log").open("a", encoding="utf-8") as ef:
+                ef.write(f"=== {name} ===\n{tb}\n")
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
 
     print(f"[STAGE5 COMPLETE] Wrote live allocation leaderboards to {out_dir}", flush=True)
 

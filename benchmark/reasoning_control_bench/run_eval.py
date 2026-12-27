@@ -23,6 +23,7 @@ import gc
 import json
 import re
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -43,18 +44,90 @@ def _resolve_dtype(name: str) -> torch.dtype:
     return {"fp32": torch.float32, "bf16": torch.bfloat16, "fp16": torch.float16}[name]
 
 
-def _pick_device(spec_device: str, model_path: Path, dtype: torch.dtype) -> str:
-    if spec_device != "auto":
-        return spec_device
-    if not torch.cuda.is_available():
-        return "cpu"
+def _pick_device_and_dtype(spec_device: str, model_path: Path, dtype: torch.dtype) -> tuple[str, torch.dtype]:
+    if spec_device == "cpu" or not torch.cuda.is_available():
+        return "cpu", dtype
     weight_bytes = sum(
         p.stat().st_size for p in model_path.glob("*") if p.is_file() and p.suffix in (".safetensors", ".bin")
     )
-    mult = 2.2 if dtype == torch.float32 else 1.2
-    needed = weight_bytes * mult + 2.5 * (1024**3)
     free_bytes, _ = torch.cuda.mem_get_info()
-    return "cuda" if free_bytes >= needed else "cpu"
+    # Disk safetensors are typically bf16/fp16 (2B/param): fp32 needs ~2.3x disk bytes, bf16 needs ~1.3x
+    mult = 2.3 if dtype == torch.float32 else 1.3
+    needed = weight_bytes * mult + 4.0 * (1024**3)
+    if free_bytes >= needed or spec_device == "cuda":
+        return "cuda", dtype
+    # Auto-downgrade fp32 -> bf16 on GPU instead of crawling on CPU (crucial for 14B/32B on 80GB A100)
+    if dtype == torch.float32 and torch.cuda.is_bf16_supported():
+        needed_bf16 = weight_bytes * 1.3 + 4.0 * (1024**3)
+        if free_bytes >= needed_bf16:
+            print(f"[AUTO-BF16] {model_path.name} exceeds FP32 VRAM ({free_bytes/1e9:.1f}GB free); using bf16 on CUDA", flush=True)
+            return "cuda", torch.bfloat16
+    return "cpu", dtype
+
+
+def _pick_device(spec_device: str, model_path: Path, dtype: torch.dtype) -> str:
+    dev, _ = _pick_device_and_dtype(spec_device, model_path, dtype)
+    return dev
+
+
+def _is_reasoning_model(name: str) -> bool:
+    low = name.lower()
+    return any(k in low for k in ("r1", "distill", "qwq", "think"))
+
+
+def _oom_safe_last_logits(model: Any, tok: Any, device: str, prompts: list[str], batch_size: int) -> torch.Tensor:
+    """Run batched next-token logit extraction with automatic OOM batch-size halving."""
+    chunks: list[torch.Tensor] = []
+    bs = max(1, batch_size)
+    i = 0
+    while i < len(prompts):
+        try:
+            z = tok(prompts[i : i + bs], padding=True, return_tensors="pt").to(device)
+            chunks.append(_last_logits(model, z))
+            i += bs
+        except torch.cuda.OutOfMemoryError:
+            if device != "cuda" or bs == 1:
+                raise
+            torch.cuda.empty_cache()
+            bs = max(1, bs // 2)
+            print(f"[OOM-BACKOFF] Halving logit batch_size -> {bs}", flush=True)
+    return torch.cat(chunks, dim=0)
+
+
+def _oom_safe_generate(
+    model: Any,
+    tok: Any,
+    device: str,
+    prompts: list[str],
+    batch_size: int,
+    **gen_kwargs: Any,
+) -> list[tuple[str, int]]:
+    """Run batched model.generate with automatic CUDA OOM batch-size halving."""
+    out_pairs: list[tuple[str, int]] = []
+    bs = max(1, batch_size)
+    i = 0
+    while i < len(prompts):
+        try:
+            z = tok(prompts[i : i + bs], padding=True, return_tensors="pt").to(device)
+            in_len = z["input_ids"].shape[1]
+            gen = model.generate(
+                **z,
+                pad_token_id=tok.pad_token_id,
+                eos_token_id=tok.eos_token_id,
+                use_cache=True,
+                **gen_kwargs,
+            )
+            for out_ids in gen[:, in_len:]:
+                n_tok = int((out_ids != tok.pad_token_id).sum().item()) if tok.pad_token_id is not None else int(out_ids.shape[0])
+                out_pairs.append((tok.decode(out_ids, skip_special_tokens=True), n_tok))
+            i += bs
+        except torch.cuda.OutOfMemoryError:
+            if device != "cuda" or bs == 1:
+                raise
+            torch.cuda.empty_cache()
+            bs = max(1, bs // 2)
+            print(f"[OOM-BACKOFF] Halving generate batch_size -> {bs}", flush=True)
+    return out_pairs
 
 
 def _load_tokenizer(model_path: Path, fallback_tokenizer: Path | None) -> Any:
@@ -103,9 +176,14 @@ def _format_chat_prompt(tok: Any, raw_prompt: str, cot: bool = False) -> str:
     if getattr(tok, "chat_template", None):
         msgs = [{"role": "user", "content": user_text}]
         try:
-            return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+            rendered = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         except TypeError:
-            return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            rendered = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+        # For DeepSeek-R1-Distill whose template injects <think>\n even for non-CoT logit probes,
+        # close the empty think block in chat_logit mode so the next token is the actual verdict.
+        if (not cot) and rendered.rstrip().endswith("<think>"):
+            rendered = rendered + "</think>\n"
+        return rendered
     return raw_prompt
 
 
@@ -146,16 +224,12 @@ def eval_draft_logit(
     n_pos = len(pos_ids)
 
     prompts = [_format_chat_prompt(tok, c["prompt"], cot=False) if chat else c["prompt"] for c in cases]
+    full_v = _oom_safe_last_logits(model, tok, device, prompts, batch_size)
+    sub = full_v[:, tag_ids]
+    scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
     rows: list[dict[str, Any]] = []
-    for i in range(0, len(cases), batch_size):
-        b_cases = cases[i : i + batch_size]
-        b_prompts = prompts[i : i + batch_size]
-        z = tok(b_prompts, padding=True, return_tensors="pt").to(device)
-        full_v = _last_logits(model, z)
-        sub = full_v[:, tag_ids]
-        scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
-        for c, s, logit in zip(b_cases, scores.tolist(), full_v):
-            rows.append({**c, "score": float(s), "top": tok.decode([int(logit.argmax())])})
+    for c, s, logit in zip(cases, scores.tolist(), full_v):
+        rows.append({**c, "score": float(s), "top": tok.decode([int(logit.argmax())])})
     return rows
 
 
@@ -173,16 +247,9 @@ def eval_step_logit(
     n_pos = len(pos_ids)
 
     prompts = [_format_chat_prompt(tok, c["text"], cot=False) if chat else c["text"] for c in cases]
-    rows: list[dict[str, Any]] = []
-    for i in range(0, len(cases), batch_size):
-        b_cases = cases[i : i + batch_size]
-        b_prompts = prompts[i : i + batch_size]
-        z = tok(b_prompts, padding=True, return_tensors="pt").to(device)
-        sub = _last_logits(model, z)[:, tag_ids]
-        scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
-        for c, s in zip(b_cases, scores.tolist()):
-            rows.append({k: v for k, v in c.items() if k != "text"} | {"score": float(s)})
-    return rows
+    sub = _oom_safe_last_logits(model, tok, device, prompts, batch_size)[:, tag_ids]
+    scores = sub[:, :n_pos].logsumexp(1) - sub[:, n_pos:].logsumexp(1)
+    return [{k: v for k, v in c.items() if k != "text"} | {"score": float(s)} for c, s in zip(cases, scores.tolist())]
 
 
 @torch.inference_mode()
@@ -249,30 +316,15 @@ def eval_cot_generation(
     max_new_tokens: int = 256,
 ) -> list[dict[str, Any]]:
     prompts = [_format_chat_prompt(tok, c[prompt_key], cot=True) for c in cases]
-    rows: list[dict[str, Any]] = []
-    for i in range(0, len(cases), batch_size):
-        b_cases = cases[i : i + batch_size]
-        b_prompts = prompts[i : i + batch_size]
-        z = tok(b_prompts, padding=True, return_tensors="pt").to(device)
-        in_len = z["input_ids"].shape[1]
-        gen = model.generate(
-            **z,
-            do_sample=False,
-            max_new_tokens=max_new_tokens,
-            pad_token_id=tok.pad_token_id,
-            eos_token_id=tok.eos_token_id,
-            use_cache=True,
-        )
-        for c, out_ids in zip(b_cases, gen[:, in_len:]):
-            txt = tok.decode(out_ids, skip_special_tokens=True)
-            rows.append(
-                {
-                    **{k: v for k, v in c.items() if k != prompt_key},
-                    "generation": txt,
-                    "pred_bool": _parse_verdict(txt, kind),
-                }
-            )
-    return rows
+    gens = _oom_safe_generate(model, tok, device, prompts, batch_size, do_sample=False, max_new_tokens=max_new_tokens)
+    return [
+        {
+            **{k: v for k, v in c.items() if k != prompt_key},
+            "generation": txt,
+            "pred_bool": _parse_verdict(txt, kind),
+        }
+        for c, (txt, _) in zip(cases, gens)
+    ]
 
 
 def discover_models(root_dir: Path) -> list[dict[str, Any]]:
@@ -503,110 +555,120 @@ def main() -> None:
             continue
 
         fb = Path(sp["fallback_tokenizer"]) if sp.get("fallback_tokenizer") else args.fallback_tokenizer
-        device = _pick_device(sp.get("device", args.device), mpath, dtype)
-        print(f"[LOAD] {name} | device={device} | dtype={args.dtype} | protos={pending_protos}", flush=True)
-        tok = _load_tokenizer(mpath, fb)
+        device, eff_dtype = _pick_device_and_dtype(sp.get("device", args.device), mpath, dtype)
+        eff_dtype_name = {torch.float32: "fp32", torch.bfloat16: "bf16", torch.float16: "fp16"}[eff_dtype]
+        print(f"[LOAD] {name} | device={device} | dtype={eff_dtype_name} | protos={pending_protos}", flush=True)
+        model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(
-                str(mpath), local_files_only=True, dtype=dtype, trust_remote_code=True
-            ).eval()
-        except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(
-                str(mpath), local_files_only=True, torch_dtype=dtype, trust_remote_code=True
-            ).eval()
-        if device == "cuda":
-            model = model.cuda()
+            tok = _load_tokenizer(mpath, fb)
+            try:
+                model = AutoModelForCausalLM.from_pretrained(
+                    str(mpath), local_files_only=True, dtype=eff_dtype, trust_remote_code=True
+                ).eval()
+            except TypeError:
+                model = AutoModelForCausalLM.from_pretrained(
+                    str(mpath), local_files_only=True, torch_dtype=eff_dtype, trust_remote_code=True
+                ).eval()
+            if device == "cuda":
+                model = model.cuda()
 
-        for proto in pending_protos:
-            t0 = time.time()
-            slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in f"{name}__{proto}")
-            mdir = raw_dir / slug
-            mdir.mkdir(parents=True, exist_ok=True)
-            bs = args.batch_size if device == "cuda" else max(8, args.batch_size)
-            metrics: dict[str, Any] = {}
+            cot_max_tok = max(args.cot_max_tokens, 1024) if _is_reasoning_model(name) else args.cot_max_tokens
+            for proto in pending_protos:
+                t0 = time.time()
+                slug = "".join(c if c.isalnum() or c in "-_" else "_" for c in f"{name}__{proto}")
+                mdir = raw_dir / slug
+                mdir.mkdir(parents=True, exist_ok=True)
+                bs = args.batch_size if device == "cuda" else max(8, args.batch_size)
+                metrics: dict[str, Any] = {}
 
-            if proto in ("bare_logit", "chat_logit"):
-                is_chat = proto == "chat_logit"
-                od_r = eval_draft_logit(model, tok, device, orig_draft, bs, chat=is_chat)
-                ed_r = eval_draft_logit(model, tok, device, ext_draft, bs, chat=is_chat)
-                os_r = eval_step_logit(model, tok, device, orig_step, bs, chat=is_chat)
-                es_r = eval_step_logit(model, tok, device, ext_step, bs, chat=is_chat)
-                ms_r = eval_step_logit(model, tok, device, ms_step, bs, chat=is_chat)
-                dc_r = eval_direct_compute(model, tok, device, orig_step, bs) if not is_chat else None
-                da_r = eval_digit_probes(model, tok, device, digit_anc, bs) if not is_chat else None
-                dt_r = eval_digit_probes(model, tok, device, digit_ctrl, bs) if not is_chat else None
+                if proto in ("bare_logit", "chat_logit"):
+                    is_chat = proto == "chat_logit"
+                    od_r = eval_draft_logit(model, tok, device, orig_draft, bs, chat=is_chat)
+                    ed_r = eval_draft_logit(model, tok, device, ext_draft, bs, chat=is_chat)
+                    os_r = eval_step_logit(model, tok, device, orig_step, bs, chat=is_chat)
+                    es_r = eval_step_logit(model, tok, device, ext_step, bs, chat=is_chat)
+                    ms_r = eval_step_logit(model, tok, device, ms_step, bs, chat=is_chat)
+                    dc_r = eval_direct_compute(model, tok, device, orig_step, bs) if not is_chat else None
+                    da_r = eval_digit_probes(model, tok, device, digit_anc, bs) if not is_chat else None
+                    dt_r = eval_digit_probes(model, tok, device, digit_ctrl, bs) if not is_chat else None
 
-                for fn, rows in (
-                    ("original_draft.jsonl", od_r),
-                    ("extension_draft.jsonl", ed_r),
-                    ("original_step.jsonl", os_r),
-                    ("extension_step.jsonl", es_r),
-                    ("multistep_sixdomain.jsonl", ms_r),
-                ):
-                    (mdir / fn).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-                if dc_r is not None:
-                    (mdir / "original_direct.jsonl").write_text("".join(json.dumps(x) + "\n" for x in dc_r), encoding="utf-8")
-                if da_r is not None and dt_r is not None:
-                    (mdir / "digit_anchor.jsonl").write_text("".join(json.dumps(x) + "\n" for x in da_r), encoding="utf-8")
-                    (mdir / "digit_control.jsonl").write_text("".join(json.dumps(x) + "\n" for x in dt_r), encoding="utf-8")
+                    for fn, rows in (
+                        ("original_draft.jsonl", od_r),
+                        ("extension_draft.jsonl", ed_r),
+                        ("original_step.jsonl", os_r),
+                        ("extension_step.jsonl", es_r),
+                        ("multistep_sixdomain.jsonl", ms_r),
+                    ):
+                        (mdir / fn).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
+                    if dc_r is not None:
+                        (mdir / "original_direct.jsonl").write_text("".join(json.dumps(x) + "\n" for x in dc_r), encoding="utf-8")
+                    if da_r is not None and dt_r is not None:
+                        (mdir / "digit_anchor.jsonl").write_text("".join(json.dumps(x) + "\n" for x in da_r), encoding="utf-8")
+                        (mdir / "digit_control.jsonl").write_text("".join(json.dumps(x) + "\n" for x in dt_r), encoding="utf-8")
 
-                m_od = score_draft_suite(od_r)
-                m_ed = score_draft_suite(ed_r)
-                m_os = score_step_suite(os_r, direct_rows=dc_r)
-                m_es = score_step_suite(es_r)
-                m_ms = score_step_suite(ms_r)
-                metrics = {
-                    "original_draft": m_od,
-                    "extension_draft": m_ed,
-                    "original_step": m_os,
-                    "extension_step": m_es,
-                    "multistep_sixdomain": m_ms,
-                    "cross_suite_transfer": {
-                        "orig_b_on_ext": apply_threshold_to_step_rows(es_r, m_os["b_star"]),
-                        "ext_b_on_orig": apply_threshold_to_step_rows(os_r, m_es["b_star"]),
-                        "orig_b_on_multistep": apply_threshold_to_step_rows(ms_r, m_os["b_star"]),
-                    },
-                }
-                if da_r is not None and dt_r is not None:
-                    metrics["digit_anchor"] = score_digit_suite(da_r)
-                    metrics["digit_control"] = score_digit_suite(dt_r)
+                    m_od = score_draft_suite(od_r)
+                    m_ed = score_draft_suite(ed_r)
+                    m_os = score_step_suite(os_r, direct_rows=dc_r)
+                    m_es = score_step_suite(es_r)
+                    m_ms = score_step_suite(ms_r)
+                    metrics = {
+                        "original_draft": m_od,
+                        "extension_draft": m_ed,
+                        "original_step": m_os,
+                        "extension_step": m_es,
+                        "multistep_sixdomain": m_ms,
+                        "cross_suite_transfer": {
+                            "orig_b_on_ext": apply_threshold_to_step_rows(es_r, m_os["b_star"]),
+                            "ext_b_on_orig": apply_threshold_to_step_rows(os_r, m_es["b_star"]),
+                            "orig_b_on_multistep": apply_threshold_to_step_rows(ms_r, m_os["b_star"]),
+                        },
+                    }
+                    if da_r is not None and dt_r is not None:
+                        metrics["digit_anchor"] = score_digit_suite(da_r)
+                        metrics["digit_control"] = score_digit_suite(dt_r)
 
-                if args.verify_b0_parity and proto == "bare_logit" and "B0" in name:
-                    assert (m_od["no_draft"], m_od["correct_draft"], m_od["wrong_draft"]) == (76, 87, 32)
-                    assert (m_os["pairwise_rank"], m_os["indep_0"]) == (87, 20)
-                    print("[VERIFIED] B0 exact parity (76/87/32 & 87/20) PASSED!", flush=True)
+                    if args.verify_b0_parity and proto == "bare_logit" and "B0" in name:
+                        assert (m_od["no_draft"], m_od["correct_draft"], m_od["wrong_draft"]) == (76, 87, 32)
+                        assert (m_os["pairwise_rank"], m_os["indep_0"]) == (87, 20)
+                        print("[VERIFIED] B0 exact parity (76/87/32 & 87/20) PASSED!", flush=True)
 
-            elif proto == "chat_cot":
-                # Balanced CoT subset: full orig_draft (96x3), full orig_step (100 pairs), 60 multistep pairs (10/domain)
-                ms_sub = [r for r in ms_step if r["template"] < 2]  # 6 domains x 2 templates x 5 = 60 pairs = 120 prompts
-                od_c = eval_cot_generation(model, tok, device, orig_draft, "prompt", "tf", bs, args.cot_max_tokens)
-                os_c = eval_cot_generation(model, tok, device, orig_step, "text", "yn", bs, args.cot_max_tokens)
-                ms_c = eval_cot_generation(model, tok, device, ms_sub, "text", "yn", bs, args.cot_max_tokens)
-                for fn, rows in (
-                    ("cot_original_draft.jsonl", od_c),
-                    ("cot_original_step.jsonl", os_c),
-                    ("cot_multistep_60pairs.jsonl", ms_c),
-                ):
-                    (mdir / fn).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-                metrics = {
-                    "original_draft": score_draft_suite(od_c),
-                    "original_step": score_step_suite(os_c),
-                    "multistep_sixdomain": score_step_suite(ms_c),
-                }
+                elif proto == "chat_cot":
+                    # Balanced CoT subset: full orig_draft (96x3), full orig_step (100 pairs), 60 multistep pairs (10/domain)
+                    ms_sub = [r for r in ms_step if r["template"] < 2]  # 6 domains x 2 templates x 5 = 60 pairs = 120 prompts
+                    od_c = eval_cot_generation(model, tok, device, orig_draft, "prompt", "tf", bs, cot_max_tok)
+                    os_c = eval_cot_generation(model, tok, device, orig_step, "text", "yn", bs, cot_max_tok)
+                    ms_c = eval_cot_generation(model, tok, device, ms_sub, "text", "yn", bs, cot_max_tok)
+                    for fn, rows in (
+                        ("cot_original_draft.jsonl", od_c),
+                        ("cot_original_step.jsonl", os_c),
+                        ("cot_multistep_60pairs.jsonl", ms_c),
+                    ):
+                        (mdir / fn).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
+                    metrics = {
+                        "original_draft": score_draft_suite(od_c),
+                        "original_step": score_step_suite(os_c),
+                        "multistep_sixdomain": score_step_suite(ms_c),
+                    }
 
-            elapsed = time.time() - t0
-            clean_m = {k: ({sk: sv for sk, sv in v.items() if not sk.startswith("_")} if isinstance(v, dict) else v) for k, v in metrics.items()}
-            (mdir / "metrics.json").write_text(json.dumps(clean_m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            meta = {"name": name, "group": group, "protocol": proto, "path": str(mpath), "dtype": args.dtype, "device": device, "elapsed_s": elapsed}
-            (mdir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-            all_results.append({**meta, "metrics": clean_m})
-            print(f"[DONE] {name} [{proto}] ({elapsed:.1f}s)", flush=True)
-            write_leaderboards(out_dir, all_results)
-
-        del model
-        gc.collect()
-        if device == "cuda":
-            torch.cuda.empty_cache()
+                elapsed = time.time() - t0
+                clean_m = {k: ({sk: sv for sk, sv in v.items() if not sk.startswith("_")} if isinstance(v, dict) else v) for k, v in metrics.items()}
+                (mdir / "metrics.json").write_text(json.dumps(clean_m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                meta = {"name": name, "group": group, "protocol": proto, "path": str(mpath), "dtype": eff_dtype_name, "device": device, "elapsed_s": elapsed}
+                (mdir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+                all_results.append({**meta, "metrics": clean_m})
+                print(f"[DONE] {name} [{proto}] ({elapsed:.1f}s)", flush=True)
+                write_leaderboards(out_dir, all_results)
+        except Exception:
+            tb = traceback.format_exc()
+            print(f"[ERROR] {name} failed — logged to errors.log, continuing:\n{tb}", flush=True)
+            with (out_dir / "errors.log").open("a", encoding="utf-8") as ef:
+                ef.write(f"=== {name} ===\n{tb}\n")
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
 
     print(f"\n[COMPLETE] All results written to {out_dir}", flush=True)
 

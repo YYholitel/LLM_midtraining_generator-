@@ -16,6 +16,7 @@ import csv
 import gc
 import json
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -26,9 +27,11 @@ from datasets import load_jsonl, verify_data_integrity
 from metrics import score_draft_suite, score_step_suite
 from run_eval import (
     _format_chat_prompt,
+    _is_reasoning_model,
     _load_tokenizer,
+    _oom_safe_generate,
     _parse_verdict,
-    _pick_device,
+    _pick_device_and_dtype,
     _resolve_dtype,
     discover_models,
     eval_cot_generation,
@@ -53,24 +56,21 @@ def eval_self_consistency_step(
         torch.cuda.manual_seed_all(seed)
 
     prompts = [_format_chat_prompt(tok, c["text"], cot=True) for c in cases]
-    # Expand each prompt k_samples times and batch cleanly
     expanded_prompts = [p for p in prompts for _ in range(k_samples)]
-    all_texts: list[str] = []
-    for i in range(0, len(expanded_prompts), batch_size):
-        z = tok(expanded_prompts[i : i + batch_size], padding=True, return_tensors="pt").to(device)
-        in_len = z["input_ids"].shape[1]
-        gen = model.generate(
-            **z,
+    all_texts = [
+        txt
+        for txt, _ in _oom_safe_generate(
+            model,
+            tok,
+            device,
+            expanded_prompts,
+            batch_size,
             do_sample=True,
             temperature=temperature,
             top_p=top_p,
             max_new_tokens=max_new_tokens,
-            pad_token_id=tok.pad_token_id,
-            eos_token_id=tok.eos_token_id,
-            use_cache=True,
         )
-        for out_ids in gen[:, in_len:]:
-            all_texts.append(tok.decode(out_ids, skip_special_tokens=True))
+    ]
 
     rows: list[dict[str, Any]] = []
     total_unparsed = 0
@@ -214,73 +214,84 @@ def main() -> None:
             continue
 
         t0 = time.time()
-        device = _pick_device(sp.get("device", args.device), mpath, dtype)
+        device, eff_dtype = _pick_device_and_dtype(sp.get("device", args.device), mpath, dtype)
+        eff_dtype_name = {torch.float32: "fp32", torch.bfloat16: "bf16", torch.float16: "fp16"}[eff_dtype]
+        eff_max_tok = max(args.max_new_tokens, 1024) if _is_reasoning_model(name) else args.max_new_tokens
         fb = Path(sp["fallback_tokenizer"]) if sp.get("fallback_tokenizer") else args.fallback_tokenizer
-        print(f"[STAGE4 LOAD] {name} | device={device} | dtype={args.dtype} | sc_k={args.sc_k}", flush=True)
-        tok = _load_tokenizer(mpath, fb)
+        print(f"[STAGE4 LOAD] {name} | device={device} | dtype={eff_dtype_name} | sc_k={args.sc_k} | max_tok={eff_max_tok}", flush=True)
+        model = None
         try:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=dtype, trust_remote_code=True).eval()
-        except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=dtype, trust_remote_code=True).eval()
-        if device == "cuda":
-            model = model.cuda()
+            tok = _load_tokenizer(mpath, fb)
+            try:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, dtype=eff_dtype, trust_remote_code=True).eval()
+            except TypeError:
+                model = AutoModelForCausalLM.from_pretrained(str(mpath), local_files_only=True, torch_dtype=eff_dtype, trust_remote_code=True).eval()
+            if device == "cuda":
+                model = model.cuda()
 
-        mdir.mkdir(parents=True, exist_ok=True)
+            mdir.mkdir(parents=True, exist_ok=True)
 
-        # Full greedy CoT across ALL 1,704 probes
-        cot_metrics: dict[str, Any] = {}
-        for sname, cases, pkey, kind, scorer in (
-            ("original_draft", orig_draft, "prompt", "tf", score_draft_suite),
-            ("extension_draft", ext_draft, "prompt", "tf", score_draft_suite),
-            ("original_step", orig_step, "text", "yn", score_step_suite),
-            ("extension_step", ext_step, "text", "yn", score_step_suite),
-            ("multistep_sixdomain", ms_step, "text", "yn", score_step_suite),
-        ):
-            out_f = mdir / f"cot_{sname}.jsonl"
-            if args.resume and out_f.exists():
-                rows = load_jsonl(out_f)
-            else:
-                rows = eval_cot_generation(model, tok, device, cases, pkey, kind, args.batch_size, args.max_new_tokens)
-                out_f.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-            m = scorer(rows)
-            cot_metrics[sname] = {k: v for k, v in m.items() if not k.startswith("_")}
-            print(f"  [STAGE4 CoT] {name} | {sname} done", flush=True)
-
-        # Self-Consistency (k samples @ T=0.7) on original_step & multistep_sixdomain
-        sc_metrics: dict[str, Any] = {}
-        if args.sc_k > 1:
-            for sname, cases in (("original_step", orig_step), ("multistep_sixdomain", ms_step)):
-                out_f = mdir / f"sc{args.sc_k}_{sname}.jsonl"
+            # Full greedy CoT across ALL 1,704 probes
+            cot_metrics: dict[str, Any] = {}
+            for sname, cases, pkey, kind, scorer in (
+                ("original_draft", orig_draft, "prompt", "tf", score_draft_suite),
+                ("extension_draft", ext_draft, "prompt", "tf", score_draft_suite),
+                ("original_step", orig_step, "text", "yn", score_step_suite),
+                ("extension_step", ext_step, "text", "yn", score_step_suite),
+                ("multistep_sixdomain", ms_step, "text", "yn", score_step_suite),
+            ):
+                out_f = mdir / f"cot_{sname}.jsonl"
                 if args.resume and out_f.exists():
                     rows = load_jsonl(out_f)
-                    m = score_step_suite(rows)
-                    sc_metrics[sname] = {k: v for k, v in m.items() if not k.startswith("_")}
                 else:
-                    m, rows = eval_self_consistency_step(
-                        model, tok, device, cases, k_samples=args.sc_k, batch_size=args.batch_size, max_new_tokens=args.max_new_tokens
-                    )
+                    rows = eval_cot_generation(model, tok, device, cases, pkey, kind, args.batch_size, eff_max_tok)
                     out_f.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
-                    sc_metrics[sname] = m
-                print(f"  [STAGE4 SC-{args.sc_k}] {name} | {sname} done", flush=True)
+                m = scorer(rows)
+                cot_metrics[sname] = {k: v for k, v in m.items() if not k.startswith("_")}
+                print(f"  [STAGE4 CoT] {name} | {sname} done", flush=True)
 
-        rec = {
-            "name": name,
-            "group": sp.get("group", "Default"),
-            "dtype": args.dtype,
-            "sc_k": args.sc_k,
-            "elapsed_s": round(time.time() - t0, 1),
-            "full_cot": cot_metrics,
-            "self_consistency": sc_metrics,
-        }
-        done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        all_results.append(rec)
-        write_cot_sc_tables(out_dir, all_results)
-        print(f"[STAGE4 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
+            # Self-Consistency (k samples @ T=0.7) on original_step & multistep_sixdomain
+            sc_metrics: dict[str, Any] = {}
+            if args.sc_k > 1:
+                for sname, cases in (("original_step", orig_step), ("multistep_sixdomain", ms_step)):
+                    out_f = mdir / f"sc{args.sc_k}_{sname}.jsonl"
+                    if args.resume and out_f.exists():
+                        rows = load_jsonl(out_f)
+                        m = score_step_suite(rows)
+                        sc_metrics[sname] = {k: v for k, v in m.items() if not k.startswith("_")}
+                    else:
+                        m, rows = eval_self_consistency_step(
+                            model, tok, device, cases, k_samples=args.sc_k, batch_size=args.batch_size, max_new_tokens=eff_max_tok
+                        )
+                        out_f.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
+                        sc_metrics[sname] = m
+                    print(f"  [STAGE4 SC-{args.sc_k}] {name} | {sname} done", flush=True)
 
-        del model
-        gc.collect()
-        if device == "cuda":
-            torch.cuda.empty_cache()
+            rec = {
+                "name": name,
+                "group": sp.get("group", "Default"),
+                "dtype": eff_dtype_name,
+                "sc_k": args.sc_k,
+                "max_new_tokens": eff_max_tok,
+                "elapsed_s": round(time.time() - t0, 1),
+                "full_cot": cot_metrics,
+                "self_consistency": sc_metrics,
+            }
+            done_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            all_results.append(rec)
+            write_cot_sc_tables(out_dir, all_results)
+            print(f"[STAGE4 DONE] {name} ({rec['elapsed_s']}s)", flush=True)
+        except Exception:
+            tb = traceback.format_exc()
+            print(f"[STAGE4 ERROR] {name} failed — logged to errors.log, continuing:\n{tb}", flush=True)
+            with (out_dir / "errors.log").open("a", encoding="utf-8") as ef:
+                ef.write(f"=== {name} ===\n{tb}\n")
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            if device == "cuda":
+                torch.cuda.empty_cache()
 
     print(f"[STAGE4 COMPLETE] Wrote full CoT + SC tables to {out_dir}", flush=True)
 
