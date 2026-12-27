@@ -2,6 +2,14 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 12:37:08+08:00] 记录2026-12-27科研日志、顶会Benchmark设计蓝图与14模型校准二分量分解及ICML模拟评审
+
+新增 docs/research_log_20261227.md 与 docs/top_venue_bench_blueprint.md，记录14模型首榜与l2_math_1227互核结论、Rank/AUROC/Calib@b*/5折OOF二分量分解及A100冲刺4.0/5待办清单。
+
+- **Changed files:**
+  - `A` `docs/research_log_20261227.md`
+  - `A` `docs/top_venue_bench_blueprint.md`
+
 ## [2026-12-27 11:04:21+08:00] 发布 Reasoning Control & Calibration Benchmark 独立套件及 14 模型精确 FP32 跨家族总榜
 
 新增 A100 可移植评测套件 benchmark/reasoning_control_bench/（812 冻结探针、SHA-256 清单、BENCHMARK_CARD.md、run_eval.py、run_a100_template.sh），完成 14 模型（Qwen3-1.7B 全生命周期/4B/8B + Qwen2/2.5-Math-1.5B/7B）精确 FP32 实测并校验 B0 原表一致，揭示 8B 错草稿 96/96 与独立校准 0/100 的严格正交性及 EnvFixed+DAPO 抗错草稿 54/96 显著反超 B2+DAPO (27/96)。
