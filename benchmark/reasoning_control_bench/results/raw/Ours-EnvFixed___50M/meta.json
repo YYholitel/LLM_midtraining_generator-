@@ -1,0 +1,8 @@
+{
+  "name": "Ours-EnvFixed @ 50M",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/stage2-ours-envfixed-50m/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 77.4206371307373
+}

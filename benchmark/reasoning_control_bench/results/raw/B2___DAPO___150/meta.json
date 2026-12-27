@@ -1,0 +1,8 @@
+{
+  "name": "B2 + DAPO @ 150",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/stage2d-1204-dapo-3090/runs/B2/ckpt_final",
+  "dtype": "fp32",
+  "device": "cpu",
+  "elapsed_s": 148.59293031692505
+}

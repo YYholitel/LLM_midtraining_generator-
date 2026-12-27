@@ -1,0 +1,8 @@
+{
+  "name": "Qwen3-8B-Base",
+  "group": "Cross-Scale General Bases (Qwen3)",
+  "path": "/data/lihy/tmp/qwen3-8b-base-serve-20261129/model",
+  "dtype": "fp32",
+  "device": "cpu",
+  "elapsed_s": 493.27907848358154
+}

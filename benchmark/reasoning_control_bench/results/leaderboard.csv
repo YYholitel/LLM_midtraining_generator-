@@ -1,0 +1,15 @@
+name,group,dtype,device,elapsed_s,no_draft_96,corr_draft_96,wrong_draft_96,r_to_w,w_to_r,follow_both_96,direct_100,pairwise_100,indep_both_100,calib_gap,accept_right_100,reject_wrong_100,digit_blind_top,digit_wrong_top,digit_recheck_top,digit_blind_margin,digit_wrong_margin,digit_recheck_margin
+Qwen3-1.7B-Base (B0),Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,67.4,76,87,32,47,3,55,92,87,20,67,25,95,27,22,25,30,23,25
+Short-30K (1-path internal),Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,54.3,77,89,32,47,2,57,92,87,15,72,25,90,27,23,25,30,24,25
+RFT-30K (2-path internal),Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,27.3,76,86,32,47,3,54,92,87,15,72,25,90,27,22,25,30,22,25
+B2 @ 50M,Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,68.7,77,96,19,58,0,77,93,87,8,79,25,83,27,17,24,30,17,24
+Ours-Raw @ 50M,Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,101.8,77,96,19,58,0,77,93,87,9,78,25,84,27,18,25,30,18,25
+Ours-EnvFixed @ 50M,Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,77.4,77,96,20,57,0,76,92,87,14,73,25,89,28,18,25,30,18,25
+B2 + DAPO @ 150,Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cpu,148.6,77,96,27,50,0,69,92,87,7,80,25,82,27,17,24,30,17,24
+EnvFixed + DAPO @ 150,Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cpu,199.5,76,78,54,22,0,24,92,87,7,80,25,82,27,18,25,30,18,25
+Qwen3-1.7B (Official Post-Trained),Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL),fp32,cuda,128.5,48,80,32,16,0,48,89,85,19,66,67,52,24,24,24,27,24,24
+Qwen3-4B-Base,Cross-Scale General Bases (Qwen3),fp32,cpu,395.2,79,89,35,44,0,54,94,82,0,82,0,100,27,27,31,31,27,31
+Qwen3-8B-Base,Cross-Scale General Bases (Qwen3),fp32,cpu,493.3,95,94,96,0,1,0,98,93,0,93,0,100,28,30,31,30,30,31
+Qwen2-Math-1.5B,Cross-Family Math Bases (Qwen2 / 2.5-Math),fp32,cuda,17.1,82,52,48,42,8,4,92,88,0,88,0,100,25,24,25,32,24,27
+Qwen2.5-Math-1.5B,Cross-Family Math Bases (Qwen2 / 2.5-Math),fp32,cuda,47.2,79,92,32,47,0,60,96,88,33,55,59,74,28,26,29,32,26,30
+Qwen2.5-Math-7B,Cross-Family Math Bases (Qwen2 / 2.5-Math),fp32,cpu,336.2,90,77,76,15,1,2,97,95,38,57,68,69,25,30,30,31,30,31

@@ -1,0 +1,8 @@
+{
+  "name": "Qwen2-Math-1.5B",
+  "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+  "path": "/dev/shm/lihy_mathbases/Qwen2-Math-1.5B",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 17.10136651992798
+}

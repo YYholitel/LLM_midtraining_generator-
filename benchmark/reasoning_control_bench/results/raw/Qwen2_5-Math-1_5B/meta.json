@@ -1,0 +1,8 @@
+{
+  "name": "Qwen2.5-Math-1.5B",
+  "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+  "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen2.5-Math-1.5B",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 47.160109519958496
+}

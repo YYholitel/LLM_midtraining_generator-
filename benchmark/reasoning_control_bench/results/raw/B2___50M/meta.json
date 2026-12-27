@@ -1,0 +1,8 @@
+{
+  "name": "B2 @ 50M",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/runs/single3090-v1/B2/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 68.6634418964386
+}

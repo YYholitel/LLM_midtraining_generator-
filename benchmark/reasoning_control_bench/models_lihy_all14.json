@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Qwen3-1.7B-Base (B0)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base"
+  },
+  {
+    "name": "Short-30K (1-path internal)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/saved_models_dec25/lihy_ext200_Short_20",
+    "fallback_tokenizer": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base"
+  },
+  {
+    "name": "RFT-30K (2-path internal)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/saved_models_dec25/lihy_ext200_RFT_20",
+    "fallback_tokenizer": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base"
+  },
+  {
+    "name": "B2 @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/runs/single3090-v1/B2/midtrain/training_checkpoints/step-00000048-tokens-000050000000"
+  },
+  {
+    "name": "Ours-Raw @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage1-final-arm-a-ours50-rerun/midtrain/training_checkpoints/step-00000048-tokens-000050000000"
+  },
+  {
+    "name": "Ours-EnvFixed @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2-ours-envfixed-50m/midtrain/training_checkpoints/step-00000048-tokens-000050000000"
+  },
+  {
+    "name": "B2 + DAPO @ 150",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2d-1204-dapo-3090/runs/B2/ckpt_final"
+  },
+  {
+    "name": "EnvFixed + DAPO @ 150",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/sprint-1215/dapo_ours_150/training/ckpt_final"
+  },
+  {
+    "name": "Qwen3-1.7B (Official Post-Trained)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen3-1.7B"
+  },
+  {
+    "name": "Qwen3-4B-Base",
+    "group": "Cross-Scale General Bases (Qwen3)",
+    "path": "/data/lihy/tmp/menv-v2-repair-v2.LiuXmWwQ/Qwen3-4B-Base"
+  },
+  {
+    "name": "Qwen3-8B-Base",
+    "group": "Cross-Scale General Bases (Qwen3)",
+    "path": "/data/lihy/tmp/qwen3-8b-base-serve-20261129/model"
+  },
+  {
+    "name": "Qwen2-Math-1.5B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/dev/shm/lihy_mathbases/Qwen2-Math-1.5B"
+  },
+  {
+    "name": "Qwen2.5-Math-1.5B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen2.5-Math-1.5B"
+  },
+  {
+    "name": "Qwen2.5-Math-7B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/dev/shm/lihy_mathbases/Qwen2.5-Math-7B"
+  }
+]

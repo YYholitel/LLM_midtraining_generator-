@@ -1,0 +1,8 @@
+{
+  "name": "Qwen3-1.7B-Base (B0)",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 67.38900399208069
+}

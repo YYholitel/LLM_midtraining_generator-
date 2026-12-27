@@ -2,6 +2,13 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 11:04:21+08:00] 发布 Reasoning Control & Calibration Benchmark 独立套件及 14 模型精确 FP32 跨家族总榜
+
+新增 A100 可移植评测套件 benchmark/reasoning_control_bench/（812 冻结探针、SHA-256 清单、BENCHMARK_CARD.md、run_eval.py、run_a100_template.sh），完成 14 模型（Qwen3-1.7B 全生命周期/4B/8B + Qwen2/2.5-Math-1.5B/7B）精确 FP32 实测并校验 B0 原表一致，揭示 8B 错草稿 96/96 与独立校准 0/100 的严格正交性及 EnvFixed+DAPO 抗错草稿 54/96 显著反超 B2+DAPO (27/96)。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/*` (suite scripts, frozen 812-probe JSONLs, BENCHMARK_CARD.md, 14-model FP32 results & leaderboards)
+
 ## [2026-12-27 11:03:56+08:00] 发布 L2 数学双探针 12 检查点原版与扩容版结果，源 d1ddefae1c02d3f939212ff14ee713776d4a5000
 
 源提交 YYholitel/Meta-scaling-verifier-@d1ddefae1c02d3f939212ff14ee713776d4a5000。包含 288 条命题、300 对步骤、17,568 条前向评分、分题型统计与可复算对照表。

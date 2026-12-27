@@ -1,0 +1,8 @@
+{
+  "name": "Ours-Raw @ 50M",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/stage1-final-arm-a-ours50-rerun/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 101.7667064666748
+}

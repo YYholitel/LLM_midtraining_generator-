@@ -1,0 +1,8 @@
+{
+  "name": "EnvFixed + DAPO @ 150",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/sprint-1215/dapo_ours_150/training/ckpt_final",
+  "dtype": "fp32",
+  "device": "cpu",
+  "elapsed_s": 199.52420926094055
+}

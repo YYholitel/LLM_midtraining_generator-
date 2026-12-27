@@ -1,0 +1,8 @@
+{
+  "name": "Short-30K (1-path internal)",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/saved_models_dec25/lihy_ext200_Short_20",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 54.30498957633972
+}

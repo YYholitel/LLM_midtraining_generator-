@@ -1,0 +1,8 @@
+{
+  "name": "Qwen3-1.7B (Official Post-Trained)",
+  "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+  "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen3-1.7B",
+  "dtype": "fp32",
+  "device": "cuda",
+  "elapsed_s": 128.4695680141449
+}

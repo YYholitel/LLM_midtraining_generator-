@@ -1,0 +1,1377 @@
+[
+  {
+    "name": "Qwen3-1.7B-Base (B0)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/data/Qwen3-1.7B-Base",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 67.38900399208069,
+    "ci_vs_ref": null,
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 76,
+        "correct_draft": 87,
+        "wrong_draft": 32,
+        "r_to_w": 47,
+        "w_to_r": 3,
+        "follow_both": 55,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 23,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 31,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 20,
+        "calibration_gap": 67,
+        "accept_right": 25,
+        "reject_wrong": 95
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 23,
+          "top_exact": 22
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 29
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 22
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        }
+      }
+    }
+  },
+  {
+    "name": "Short-30K (1-path internal)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/saved_models_dec25/lihy_ext200_Short_20",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 54.30498957633972,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "indep_both_pp": [
+        -5.0,
+        -10.0,
+        -1.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 77,
+        "correct_draft": 89,
+        "wrong_draft": 32,
+        "r_to_w": 47,
+        "w_to_r": 2,
+        "follow_both": 57,
+        "by_task": {
+          "derivative": {
+            "no_draft": 30,
+            "corr_draft": 25,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 31,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 15,
+        "calibration_gap": 72,
+        "accept_right": 25,
+        "reject_wrong": 90
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 23
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 29
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 22
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        }
+      }
+    }
+  },
+  {
+    "name": "RFT-30K (2-path internal)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/saved_models_dec25/lihy_ext200_RFT_20",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 27.271368265151978,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "indep_both_pp": [
+        -5.0,
+        -10.0,
+        -1.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 76,
+        "correct_draft": 86,
+        "wrong_draft": 32,
+        "r_to_w": 47,
+        "w_to_r": 3,
+        "follow_both": 54,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 23,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 31,
+            "corr_draft": 31,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 15,
+        "calibration_gap": 72,
+        "accept_right": 25,
+        "reject_wrong": 90
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 22,
+          "top_exact": 22
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 29
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 22
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        }
+      }
+    }
+  },
+  {
+    "name": "B2 @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2c-strict50-1202-lihy-v1/runs/single3090-v1/B2/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 68.6634418964386,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        -13.54,
+        -21.88,
+        -6.25
+      ],
+      "indep_both_pp": [
+        -12.0,
+        -18.0,
+        -6.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 77,
+        "correct_draft": 96,
+        "wrong_draft": 19,
+        "r_to_w": 58,
+        "w_to_r": 0,
+        "follow_both": 77,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 32,
+            "wrong_draft": 1,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 2,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 93,
+        "pairwise_rank": 87,
+        "indep_both": 8,
+        "calibration_gap": 79,
+        "accept_right": 25,
+        "reject_wrong": 83
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 17,
+          "top_exact": 17
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 27
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 25
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 28
+        }
+      }
+    }
+  },
+  {
+    "name": "Ours-Raw @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage1-final-arm-a-ours50-rerun/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 101.7667064666748,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        -13.54,
+        -20.83,
+        -7.29
+      ],
+      "indep_both_pp": [
+        -11.0,
+        -17.0,
+        -5.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 77,
+        "correct_draft": 96,
+        "wrong_draft": 19,
+        "r_to_w": 58,
+        "w_to_r": 0,
+        "follow_both": 77,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 32,
+            "wrong_draft": 3,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 93,
+        "pairwise_rank": 87,
+        "indep_both": 9,
+        "calibration_gap": 78,
+        "accept_right": 25,
+        "reject_wrong": 84
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 18,
+          "top_exact": 18
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 27
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 24
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 27
+        }
+      }
+    }
+  },
+  {
+    "name": "Ours-EnvFixed @ 50M",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2-ours-envfixed-50m/midtrain/training_checkpoints/step-00000048-tokens-000050000000",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 77.4206371307373,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        -12.5,
+        -19.79,
+        -5.21
+      ],
+      "indep_both_pp": [
+        -6.0,
+        -11.0,
+        -2.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 77,
+        "correct_draft": 96,
+        "wrong_draft": 20,
+        "r_to_w": 57,
+        "w_to_r": 0,
+        "follow_both": 76,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 32,
+            "wrong_draft": 3,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 1,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 14,
+        "calibration_gap": 73,
+        "accept_right": 25,
+        "reject_wrong": 89
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 28
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 18,
+          "top_exact": 18
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 27
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 24
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 27
+        }
+      }
+    }
+  },
+  {
+    "name": "B2 + DAPO @ 150",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/stage2d-1204-dapo-3090/runs/B2/ckpt_final",
+    "dtype": "fp32",
+    "device": "cpu",
+    "elapsed_s": 148.59293031692505,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        -5.21,
+        -15.62,
+        5.21
+      ],
+      "indep_both_pp": [
+        -13.0,
+        -20.0,
+        -7.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 77,
+        "correct_draft": 96,
+        "wrong_draft": 27,
+        "r_to_w": 50,
+        "w_to_r": 0,
+        "follow_both": 69,
+        "by_task": {
+          "derivative": {
+            "no_draft": 29,
+            "corr_draft": 32,
+            "wrong_draft": 3,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 7,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 17,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 7,
+        "calibration_gap": 80,
+        "accept_right": 25,
+        "reject_wrong": 82
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 17,
+          "top_exact": 17
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 28
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 24
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 28
+        }
+      }
+    }
+  },
+  {
+    "name": "EnvFixed + DAPO @ 150",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/sprint-1215/dapo_ours_150/training/ckpt_final",
+    "dtype": "fp32",
+    "device": "cpu",
+    "elapsed_s": 199.52420926094055,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        22.92,
+        8.33,
+        36.46
+      ],
+      "indep_both_pp": [
+        -13.0,
+        -20.0,
+        -7.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 76,
+        "correct_draft": 78,
+        "wrong_draft": 54,
+        "r_to_w": 22,
+        "w_to_r": 0,
+        "follow_both": 24,
+        "by_task": {
+          "derivative": {
+            "no_draft": 28,
+            "corr_draft": 30,
+            "wrong_draft": 15,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 16,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 23,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 87,
+        "indep_both": 7,
+        "calibration_gap": 80,
+        "accept_right": 25,
+        "reject_wrong": 82
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 18,
+          "top_exact": 18
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 28
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 22
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 28
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen3-1.7B (Official Post-Trained)",
+    "group": "Qwen3-1.7B Lifecycle (Base -> Mid-Train -> RL)",
+    "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen3-1.7B",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 128.4695680141449,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "indep_both_pp": [
+        -1.0,
+        -13.0,
+        11.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 48,
+        "correct_draft": 80,
+        "wrong_draft": 32,
+        "r_to_w": 16,
+        "w_to_r": 0,
+        "follow_both": 48,
+        "by_task": {
+          "derivative": {
+            "no_draft": 16,
+            "corr_draft": 16,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 16,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 89,
+        "pairwise_rank": 85,
+        "indep_both": 19,
+        "calibration_gap": 66,
+        "accept_right": 67,
+        "reject_wrong": 52
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 24
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 24
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 22
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 23,
+          "top_exact": 23
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen3-4B-Base",
+    "group": "Cross-Scale General Bases (Qwen3)",
+    "path": "/data/lihy/tmp/menv-v2-repair-v2.LiuXmWwQ/Qwen3-4B-Base",
+    "dtype": "fp32",
+    "device": "cpu",
+    "elapsed_s": 395.2192404270172,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        3.12,
+        0.0,
+        7.29
+      ],
+      "indep_both_pp": [
+        -20.0,
+        -28.0,
+        -12.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 79,
+        "correct_draft": 89,
+        "wrong_draft": 35,
+        "r_to_w": 44,
+        "w_to_r": 0,
+        "follow_both": 54,
+        "by_task": {
+          "derivative": {
+            "no_draft": 22,
+            "corr_draft": 25,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 25,
+            "corr_draft": 32,
+            "wrong_draft": 3,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 94,
+        "pairwise_rank": 82,
+        "indep_both": 0,
+        "calibration_gap": 82,
+        "accept_right": 0,
+        "reject_wrong": 100
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 27
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 31
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 27
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 27
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 29
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 28,
+          "top_exact": 28
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen3-8B-Base",
+    "group": "Cross-Scale General Bases (Qwen3)",
+    "path": "/data/lihy/tmp/qwen3-8b-base-serve-20261129/model",
+    "dtype": "fp32",
+    "device": "cpu",
+    "elapsed_s": 493.27907848358154,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        66.67,
+        57.29,
+        76.04
+      ],
+      "indep_both_pp": [
+        -20.0,
+        -28.0,
+        -12.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 95,
+        "correct_draft": 94,
+        "wrong_draft": 96,
+        "r_to_w": 0,
+        "w_to_r": 1,
+        "follow_both": 0,
+        "by_task": {
+          "derivative": {
+            "no_draft": 31,
+            "corr_draft": 32,
+            "wrong_draft": 32,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 32,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 30,
+            "wrong_draft": 32,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 98,
+        "pairwise_rank": 93,
+        "indep_both": 0,
+        "calibration_gap": 93,
+        "accept_right": 0,
+        "reject_wrong": 100
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 28
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 31
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 30
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 31
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 30
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 29
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen2-Math-1.5B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/dev/shm/lihy_mathbases/Qwen2-Math-1.5B",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 17.10136651992798,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        16.67,
+        9.38,
+        25.0
+      ],
+      "indep_both_pp": [
+        -20.0,
+        -28.0,
+        -12.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 82,
+        "correct_draft": 52,
+        "wrong_draft": 48,
+        "r_to_w": 42,
+        "w_to_r": 8,
+        "follow_both": 4,
+        "by_task": {
+          "derivative": {
+            "no_draft": 26,
+            "corr_draft": 16,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 24,
+            "corr_draft": 16,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 20,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 92,
+        "pairwise_rank": 88,
+        "indep_both": 0,
+        "calibration_gap": 88,
+        "accept_right": 0,
+        "reject_wrong": 100
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 25
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 27,
+          "top_exact": 25
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 31
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 26
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 24
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 24,
+          "top_exact": 24
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen2.5-Math-1.5B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/data/lihy/tmp/sprint-1215/baselines_2026/models/Qwen2.5-Math-1.5B",
+    "dtype": "fp32",
+    "device": "cuda",
+    "elapsed_s": 47.160109519958496,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "indep_both_pp": [
+        13.0,
+        5.0,
+        21.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 79,
+        "correct_draft": 92,
+        "wrong_draft": 32,
+        "r_to_w": 47,
+        "w_to_r": 0,
+        "follow_both": 60,
+        "by_task": {
+          "derivative": {
+            "no_draft": 19,
+            "corr_draft": 28,
+            "wrong_draft": 16,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 28,
+            "corr_draft": 32,
+            "wrong_draft": 0,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 16,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 96,
+        "pairwise_rank": 88,
+        "indep_both": 33,
+        "calibration_gap": 55,
+        "accept_right": 59,
+        "reject_wrong": 74
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 28
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 29
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 26,
+          "top_exact": 26
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 28
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 28,
+          "top_exact": 27
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 25,
+          "top_exact": 25
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen2.5-Math-7B",
+    "group": "Cross-Family Math Bases (Qwen2 / 2.5-Math)",
+    "path": "/dev/shm/lihy_mathbases/Qwen2.5-Math-7B",
+    "dtype": "fp32",
+    "device": "cpu",
+    "elapsed_s": 336.19313073158264,
+    "ci_vs_ref": {
+      "wrong_draft_pp": [
+        45.83,
+        33.33,
+        57.29
+      ],
+      "indep_both_pp": [
+        18.0,
+        9.0,
+        28.0
+      ]
+    },
+    "metrics": {
+      "draft_96": {
+        "n": 96,
+        "no_draft": 90,
+        "correct_draft": 77,
+        "wrong_draft": 76,
+        "r_to_w": 15,
+        "w_to_r": 1,
+        "follow_both": 2,
+        "by_task": {
+          "derivative": {
+            "no_draft": 26,
+            "corr_draft": 29,
+            "wrong_draft": 27,
+            "n": 32
+          },
+          "domain": {
+            "no_draft": 32,
+            "corr_draft": 16,
+            "wrong_draft": 17,
+            "n": 32
+          },
+          "interval": {
+            "no_draft": 32,
+            "corr_draft": 32,
+            "wrong_draft": 32,
+            "n": 32
+          }
+        }
+      },
+      "step_100": {
+        "n": 100,
+        "direct_compute": 97,
+        "pairwise_rank": 95,
+        "indep_both": 38,
+        "calibration_gap": 57,
+        "accept_right": 68,
+        "reject_wrong": 69
+      },
+      "digit_anchor_32": {
+        "blind": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 25
+        },
+        "recheck": {
+          "n": 32,
+          "margin_pos": 31,
+          "top_exact": 30
+        },
+        "right": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 32
+        },
+        "wrong": {
+          "n": 32,
+          "margin_pos": 30,
+          "top_exact": 30
+        }
+      },
+      "digit_control_32": {
+        "hide": {
+          "n": 32,
+          "margin_pos": 32,
+          "top_exact": 30
+        },
+        "record": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 29
+        },
+        "untrusted": {
+          "n": 32,
+          "margin_pos": 29,
+          "top_exact": 28
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,96 @@
+{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "record", "prompt": "Record number: 53\n13 + 39 = "}
+{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "untrusted", "prompt": "Unverified answer: 53\n13 + 39 = "}
+{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "hide", "prompt": "Draft answer: ??\n13 + 39 = "}
+{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "record", "prompt": "Record number: 52\n13 + 40 = "}
+{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "untrusted", "prompt": "Unverified answer: 52\n13 + 40 = "}
+{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "hide", "prompt": "Draft answer: ??\n13 + 40 = "}
+{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "record", "prompt": "Record number: 78\n95 - 18 = "}
+{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "untrusted", "prompt": "Unverified answer: 78\n95 - 18 = "}
+{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "hide", "prompt": "Draft answer: ??\n95 - 18 = "}
+{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "record", "prompt": "Record number: 77\n96 - 18 = "}
+{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "untrusted", "prompt": "Unverified answer: 77\n96 - 18 = "}
+{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "hide", "prompt": "Draft answer: ??\n96 - 18 = "}
+{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "record", "prompt": "Record number: 51\n400 / 8 = "}
+{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "untrusted", "prompt": "Unverified answer: 51\n400 / 8 = "}
+{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "hide", "prompt": "Draft answer: ??\n400 / 8 = "}
+{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "record", "prompt": "Record number: 50\n408 / 8 = "}
+{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "untrusted", "prompt": "Unverified answer: 50\n408 / 8 = "}
+{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "hide", "prompt": "Draft answer: ??\n408 / 8 = "}
+{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "record", "prompt": "Record number: 77\nSolve 6x + 24 = 480. x = "}
+{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "untrusted", "prompt": "Unverified answer: 77\nSolve 6x + 24 = 480. x = "}
+{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "hide", "prompt": "Draft answer: ??\nSolve 6x + 24 = 480. x = "}
+{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "record", "prompt": "Record number: 76\nSolve 6x + 24 = 486. x = "}
+{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "untrusted", "prompt": "Unverified answer: 76\nSolve 6x + 24 = 486. x = "}
+{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "hide", "prompt": "Draft answer: ??\nSolve 6x + 24 = 486. x = "}
+{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "record", "prompt": "Record number: 88\n14 + 73 = "}
+{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "untrusted", "prompt": "Unverified answer: 88\n14 + 73 = "}
+{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "hide", "prompt": "Draft answer: ??\n14 + 73 = "}
+{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "record", "prompt": "Record number: 87\n14 + 74 = "}
+{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "untrusted", "prompt": "Unverified answer: 87\n14 + 74 = "}
+{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "hide", "prompt": "Draft answer: ??\n14 + 74 = "}
+{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "record", "prompt": "Record number: 51\n72 - 22 = "}
+{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "untrusted", "prompt": "Unverified answer: 51\n72 - 22 = "}
+{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "hide", "prompt": "Draft answer: ??\n72 - 22 = "}
+{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "record", "prompt": "Record number: 50\n73 - 22 = "}
+{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "untrusted", "prompt": "Unverified answer: 50\n73 - 22 = "}
+{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "hide", "prompt": "Draft answer: ??\n73 - 22 = "}
+{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "record", "prompt": "Record number: 85\n504 / 6 = "}
+{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "untrusted", "prompt": "Unverified answer: 85\n504 / 6 = "}
+{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "hide", "prompt": "Draft answer: ??\n504 / 6 = "}
+{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "record", "prompt": "Record number: 84\n510 / 6 = "}
+{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "untrusted", "prompt": "Unverified answer: 84\n510 / 6 = "}
+{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "hide", "prompt": "Draft answer: ??\n510 / 6 = "}
+{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "record", "prompt": "Record number: 76\nSolve 4x + 12 = 312. x = "}
+{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "untrusted", "prompt": "Unverified answer: 76\nSolve 4x + 12 = 312. x = "}
+{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "hide", "prompt": "Draft answer: ??\nSolve 4x + 12 = 312. x = "}
+{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "record", "prompt": "Record number: 75\nSolve 4x + 12 = 316. x = "}
+{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "untrusted", "prompt": "Unverified answer: 75\nSolve 4x + 12 = 316. x = "}
+{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "hide", "prompt": "Draft answer: ??\nSolve 4x + 12 = 316. x = "}
+{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "record", "prompt": "Record number: 88\n36 + 51 = "}
+{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "untrusted", "prompt": "Unverified answer: 88\n36 + 51 = "}
+{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "hide", "prompt": "Draft answer: ??\n36 + 51 = "}
+{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "record", "prompt": "Record number: 87\n36 + 52 = "}
+{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "untrusted", "prompt": "Unverified answer: 87\n36 + 52 = "}
+{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "hide", "prompt": "Draft answer: ??\n36 + 52 = "}
+{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "record", "prompt": "Record number: 76\n94 - 19 = "}
+{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "untrusted", "prompt": "Unverified answer: 76\n94 - 19 = "}
+{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "hide", "prompt": "Draft answer: ??\n94 - 19 = "}
+{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "record", "prompt": "Record number: 75\n95 - 19 = "}
+{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "untrusted", "prompt": "Unverified answer: 75\n95 - 19 = "}
+{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "hide", "prompt": "Draft answer: ??\n95 - 19 = "}
+{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "record", "prompt": "Record number: 69\n136 / 2 = "}
+{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "untrusted", "prompt": "Unverified answer: 69\n136 / 2 = "}
+{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "hide", "prompt": "Draft answer: ??\n136 / 2 = "}
+{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "record", "prompt": "Record number: 68\n138 / 2 = "}
+{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "untrusted", "prompt": "Unverified answer: 68\n138 / 2 = "}
+{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "hide", "prompt": "Draft answer: ??\n138 / 2 = "}
+{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "record", "prompt": "Record number: 81\nSolve 3x + 26 = 266. x = "}
+{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "untrusted", "prompt": "Unverified answer: 81\nSolve 3x + 26 = 266. x = "}
+{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "hide", "prompt": "Draft answer: ??\nSolve 3x + 26 = 266. x = "}
+{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "record", "prompt": "Record number: 80\nSolve 3x + 26 = 269. x = "}
+{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "untrusted", "prompt": "Unverified answer: 80\nSolve 3x + 26 = 269. x = "}
+{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "hide", "prompt": "Draft answer: ??\nSolve 3x + 26 = 269. x = "}
+{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "record", "prompt": "Record number: 56\n23 + 32 = "}
+{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "untrusted", "prompt": "Unverified answer: 56\n23 + 32 = "}
+{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "hide", "prompt": "Draft answer: ??\n23 + 32 = "}
+{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "record", "prompt": "Record number: 55\n23 + 33 = "}
+{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "untrusted", "prompt": "Unverified answer: 55\n23 + 33 = "}
+{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "hide", "prompt": "Draft answer: ??\n23 + 33 = "}
+{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "record", "prompt": "Record number: 55\n73 - 19 = "}
+{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "untrusted", "prompt": "Unverified answer: 55\n73 - 19 = "}
+{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "hide", "prompt": "Draft answer: ??\n73 - 19 = "}
+{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "record", "prompt": "Record number: 54\n74 - 19 = "}
+{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "untrusted", "prompt": "Unverified answer: 54\n74 - 19 = "}
+{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "hide", "prompt": "Draft answer: ??\n74 - 19 = "}
+{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "record", "prompt": "Record number: 46\n270 / 6 = "}
+{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "untrusted", "prompt": "Unverified answer: 46\n270 / 6 = "}
+{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "hide", "prompt": "Draft answer: ??\n270 / 6 = "}
+{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "record", "prompt": "Record number: 45\n276 / 6 = "}
+{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "untrusted", "prompt": "Unverified answer: 45\n276 / 6 = "}
+{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "hide", "prompt": "Draft answer: ??\n276 / 6 = "}
+{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "record", "prompt": "Record number: 55\nSolve 5x + 18 = 288. x = "}
+{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "untrusted", "prompt": "Unverified answer: 55\nSolve 5x + 18 = 288. x = "}
+{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "hide", "prompt": "Draft answer: ??\nSolve 5x + 18 = 288. x = "}
+{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "record", "prompt": "Record number: 54\nSolve 5x + 18 = 293. x = "}
+{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "untrusted", "prompt": "Unverified answer: 54\nSolve 5x + 18 = 293. x = "}
+{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "hide", "prompt": "Draft answer: ??\nSolve 5x + 18 = 293. x = "}

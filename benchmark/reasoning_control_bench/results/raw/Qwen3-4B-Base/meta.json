@@ -1,0 +1,8 @@
+{
+  "name": "Qwen3-4B-Base",
+  "group": "Cross-Scale General Bases (Qwen3)",
+  "path": "/data/lihy/tmp/menv-v2-repair-v2.LiuXmWwQ/Qwen3-4B-Base",
+  "dtype": "fp32",
+  "device": "cpu",
+  "elapsed_s": 395.2192404270172
+}

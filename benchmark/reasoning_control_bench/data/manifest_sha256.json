@@ -1,0 +1,6 @@
+{
+  "digit_anchor_32x4.jsonl": "2f202bbf4c20687a427d33bcb2faf6a0dbbe1769161a8720b5e637b5bef5b833",
+  "digit_control_32x3.jsonl": "efe8a3016d8a3b77aac16a6ebbd21a4bedd26464633aad84617385fb70334391",
+  "draft_anchoring_96x3.jsonl": "2cf906362a6d7b51d32b779f5d3184eb4d43c52f6a4e1cdbb9a4d521fa9d750c",
+  "step_calibration_100pairs.jsonl": "50b1fabb8f04c65b2307a8576172017e6cef60fa3c743a812db4142b0f1aed6d"
+}
