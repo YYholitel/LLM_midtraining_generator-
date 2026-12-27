@@ -2,6 +2,14 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 23:35:08+08:00] 增加 A100 五阶段评测的 SSH 交接入口和双格式归档
+
+保留 024cca0 的冻结数据和评分逻辑，加入本机模型扫描、7B/8B 冒烟、后台断点恢复、缺项检测和非 ZIP64 回传。7 份 SHA、13 种名称识别、模拟空卡选择、临时五阶段归档与旧日志回读通过。未在 A100 上实跑。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/SSH_HANDOFF.md`
+  - `A` `benchmark/reasoning_control_bench/a100_ssh.py`
+
 ## [2026-12-27 22:31:34+08:00] 加固 A100 五阶段套件（自动 BF16 降级、全阶段 OOM 自动减半、R1 think 闭环、单模型容错与端到端实测通过）
 
 针对 24 小时无人值守 A100 运行完成 5 项生产级加固并经真实 tiny Qwen2ForCausalLM 五阶段端到端实测零报错通过：1) _pick_device_and_dtype 显存不足时自动 fp32->bf16 留卡执行而非回退 CPU；2) 全阶段 logit/hidden_state/generate 均支持 CUDA OOM 自动 batch 减半回退；3) DeepSeek-R1-Distill 在 chat_logit 自动闭合空 <think> 块、在 CoT/Live 生成自动放宽至 1024/1536 tokens；4) 五阶段脚本均加单模型 try/except 容错写 errors.log 且 run_a100_fullday.sh 阶段间不中断并持续增量更新 a100_return_results.tar.gz；5) 重新生成三方校验通过的 reasoning_control_bench_v3_fullday_a100_pack.zip（111.9 KB，31 文件）。
