@@ -1,0 +1,5 @@
+model,prompts,sign_changes,pairs,rank_changes,max_abs_error
+B0,488,0,100,0,1.9073486328125e-05
+B2-50M,488,0,100,0,2.6702880859375e-05
+Ours-Raw-50M-rerun,488,0,100,0,1.9073486328125e-05
+EnvFixed,488,0,100,0,2.6702880859375e-05

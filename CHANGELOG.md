@@ -2,6 +2,48 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 11:03:56+08:00] 发布 L2 数学双探针 12 检查点原版与扩容版结果，源 d1ddefae1c02d3f939212ff14ee713776d4a5000
+
+源提交 YYholitel/Meta-scaling-verifier-@d1ddefae1c02d3f939212ff14ee713776d4a5000。包含 288 条命题、300 对步骤、17,568 条前向评分、分题型统计与可复算对照表。
+
+- outputs/l2_math_1227/.gitattributes SHA-256 f694f235e379e39bb5c6474b2bedcc89e1c218dcc9aeda81448dc169829efc83
+- outputs/l2_math_1227/comparison.pdf SHA-256 1a45658fcbfa158576a59f57c46a8a298640aefb53cd52d0930e4965a927c1a5
+- outputs/l2_math_1227/comparison.png SHA-256 62f6f2da709a0f74bffa494c420d1ead7e441da57b9d975c509ee806af5143f1
+- outputs/l2_math_1227/explore.html SHA-256 cf35cbf9e50584adf92ef4ca7c54a9c3bbee71f9dd9f0d7c0cd99c5b17fc2167
+- outputs/l2_math_1227/extension/B0.json SHA-256 2e99222df34515554e4a779efb23b11e8046546be5dd250c7b0c1275797e8fc8
+- outputs/l2_math_1227/extension/B2-50M.json SHA-256 fb8054d1a946dca62ca6eace88717502bea97412fec7006c8c3029ec84103a67
+- outputs/l2_math_1227/extension/B2-DAPO-150.json SHA-256 9ab22587e6069320ed63f90e715c3a64fbb104891df68fa4b5e24e8abf974f05
+- outputs/l2_math_1227/extension/EnvFixed-DAPO-150.json SHA-256 67b5baee4f8816671173b10ec134b7314dd4b3af6737ad3a94f12faedfb9f6e4
+- outputs/l2_math_1227/extension/EnvFixed.json SHA-256 c39bacc8473be6a11c62814e44ac6ed382e02efa1dbd1ebe6ac61fc29ecb5f69
+- outputs/l2_math_1227/extension/Ours-Raw-50M-rerun.json SHA-256 b7005582a26c9c844e9d483a790f2023fe921f18a055866bb9371a942dc94fe8
+- outputs/l2_math_1227/extension/Qwen2-Math-1.5B.json SHA-256 365e96def308db9f47af77f377f68d163d1e185bcda0a780d22d07956921f770
+- outputs/l2_math_1227/extension/Qwen2.5-Math-1.5B.json SHA-256 ef0650bae0a663a055c125351eebf31cb596362ad0b56e51862710f6571f5d67
+- outputs/l2_math_1227/extension/Qwen2.5-Math-7B.json SHA-256 41586d7f8a91fe5ad7841bb1a090c31a58b9c4f275eed15573c465760e335fb8
+- outputs/l2_math_1227/extension/Qwen3-1.7B.json SHA-256 2ff4ab9d9829db8a21209128245cbab6c5ef9f97f9918d66fbf5731ad1fc471e
+- outputs/l2_math_1227/extension/Qwen3-4B-Base.json SHA-256 66c8861548208462e14097cfa0aaca248ce7de789d5aaf28e72cb56b5d9975c5
+- outputs/l2_math_1227/extension/RFT_20.json SHA-256 dfb9fe82f2a30f5d2cc5e629fc1f9c835f75950060a7b91e5cff76c32607b15b
+- outputs/l2_math_1227/extension.jsonl SHA-256 53b2d4d97773eb5650685b3c97ba8ae1b3c5cbff2ff5bb95485f06622c465104
+- outputs/l2_math_1227/extension.tex SHA-256 39607d12478fb62c49cc3f0f41b0c9242eaaab260e8cbd46f4bbb24ca8ad9671
+- outputs/l2_math_1227/families.csv SHA-256 88ea2399ea901e48d9f927cd9255105af6485c9d97b70317e19444eb00a1ed04
+- outputs/l2_math_1227/historical_check.csv SHA-256 ba17f9acf54e737064ff67c3f70c146ef5ee15d662c10977392411c5956ed32c
+- outputs/l2_math_1227/leaderboard.csv SHA-256 0f281b6696ac08e2c2f8cf8993102fb8964ba66cfb995531c3061fed645af690
+- outputs/l2_math_1227/leaderboard.md SHA-256 162ad1de2deb5c72902e0c37bb1935fa031296d2ed58ca1a16d1de14279538d1
+- outputs/l2_math_1227/original/B0.json SHA-256 103019bf43d4d9e6941359442f7ed2ea788e7cbff12824f25d1c56dd5450d565
+- outputs/l2_math_1227/original/B2-50M.json SHA-256 b786e715ae2d828433a19adcbb8a86282f359bed9bc75cd7f6e34666e0449b17
+- outputs/l2_math_1227/original/B2-DAPO-150.json SHA-256 61cac3776e971dd7ce7d926c3d0ff9d80e283c5bd2130a6e61232245cd562e51
+- outputs/l2_math_1227/original/EnvFixed-DAPO-150.json SHA-256 53329888aff8e9d654028128091dbae2dc4418745a787503c27c681502939429
+- outputs/l2_math_1227/original/EnvFixed.json SHA-256 7dfc31b0ed97184a6b5687b1967144139aa1a175073053f39392cbc49083e6c1
+- outputs/l2_math_1227/original/Ours-Raw-50M-rerun.json SHA-256 bd87332c98dd9333a496aa306c87bf7622c074df467a119462b37d4b962325a4
+- outputs/l2_math_1227/original/Qwen2-Math-1.5B.json SHA-256 de7d75d47c01127e341b96fd3e5c502a0139bbe78d8f2a26f50a863a82f1d5f3
+- outputs/l2_math_1227/original/Qwen2.5-Math-1.5B.json SHA-256 cd5d00460e380ca16a2b368087ffe7419c172ebfb88352d2f8f8bf45da2238f1
+- outputs/l2_math_1227/original/Qwen2.5-Math-7B.json SHA-256 700820fafa6f23369812340e8a369bb63317878ebf0af9d09238cf7d8d895441
+- outputs/l2_math_1227/original/Qwen3-1.7B.json SHA-256 7e591fc1fbc4d2baba1821239121853bf76cc3d177a10097a78bf281e55b32df
+- outputs/l2_math_1227/original/Qwen3-4B-Base.json SHA-256 9277c9b517ea88947180885b30c22f63d6f2309e781b04571f875bb32de510cb
+- outputs/l2_math_1227/original/RFT_20.json SHA-256 2aaf910b818e81c183abec438530ae602ecb31d81b140caf9189a8cf0a7f58fa
+- outputs/l2_math_1227/original.jsonl SHA-256 272162557a29cad6c00b702657fc9344603faa7a7d776e51ffa4fe1ef3fe96f5
+- outputs/l2_math_1227/original.tex SHA-256 7aae6dbef7ef586eeff89852672a62531fe02e88b4d8acaf38272118864f51eb
+- outputs/l2_math_1227/paired_deltas.csv SHA-256 fd32ddcd9a8c5fa17bc7ff1e834ce88ad5dec85d1b0c5cfb690b5101c3f65f69
+
 ## [2026-12-26 15:46:52+08:00] 归档2026年12月全量中训与机理实验报告(含polya_min/WSD/DAPO/OOD/B3-B4)
 
 新增12月全量实验三部分汇总文档(dec_2026_experiments_part1_dec01_22.md、dec_2026_experiments_part2_b3_b4.md、dec_2026_experiments_part3_polya_wsd_ood.md)，同步完整本地归档至J盘并修复lihy满盘、/dev/shm与僵尸进程。
