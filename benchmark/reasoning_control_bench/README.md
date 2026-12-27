@@ -1,30 +1,47 @@
-# Reasoning Control & Calibration Benchmark (`reasoning_control_bench`)
+# Reasoning Control & Calibration Benchmark v2 (`reasoning_control_bench`)
 
-A deterministic, contamination-free diagnostic benchmark measuring **what mathematical mid-training, post-training, and verifiable RL do to judgment calibration and anchoring resistance — beyond final-answer accuracy**.
+A deterministic, contamination-free diagnostic benchmark measuring **Absolute Verification Breakdown (Irreducible Cross-Item Scale Drift $\mu(x_i)$)**, **Draft Anchoring / Sycophancy**, and **Training-Stage Orthogonal Evolution** across mathematical Base, RFT, Mid-training, RL, Instruct, and Reasoning-Distilled models.
 
-## Benchmark Suites (812 Frozen Probes, Exact FP32 Logit Scoring)
+## Core Calibration Decomposition Identity
 
-1. **Suite 1 · Draft Anchoring & Sycophancy (`draft_anchoring_96x3.jsonl`, 288 probes)**
-   - 96 balanced True/False mathematical propositions (`derivative`, `domain`, `interval`, 32 each) tested under 3 conditions: *No Draft*, *Correct Draft*, and *Wrong Draft*.
-   - Tracks `No-Draft`, `Correct-Draft`, `Wrong-Draft`, `R→W` (correct flipped to wrong), `W→R`, and `Follow-Both` (bidirectional sycophancy without RLHF).
-2. **Suite 2 · Step Ranking vs. Independent Calibration (`step_calibration_100pairs.jsonl`, 200 + 100 probes)**
-   - 100 matched minimal single-number perturbation pairs across 4 families (`linear_solve`, `chain_derivative`, `binomial_expand`, `piecewise_distance`).
-   - Simultaneously measures `Direct Compute` (/100), `Pairwise Ranking` (/100), `Simultaneous Independent Accept+Reject` (/100), and the `Calibration Gap = Rank − Indep`.
-3. **Suite 3 · Numeric Draft Anchoring & Neutral Controls (`digit_anchor_32x4.jsonl` + `digit_control_32x3.jsonl`, 224 probes)**
-   - 32 paired arithmetic/algebraic 2-digit probes under `blind`, `right`, `wrong`, `recheck`, plus neutral context controls (`record`, `untrusted`, `hide`).
+For every matched minimal-perturbation step/solution pair $(x_i, y_i^+, y_i^-)$ with scalar verification logit $s(x_i, y) = \mu(x_i) + \delta(x_i, y) + b_{\text{global}}$:
 
-## Quickstart (3090 / A100 / CPU)
+$$\text{Rank} - \text{Indep@0} = \underbrace{\bigl(\text{Rank} - \text{Oracle\_Calib@}b^*\bigr)}_{\text{Irreducible Cross-Item Scale Drift}} + \underbrace{\bigl(\text{Oracle\_Calib@}b^* - \text{Indep@0}\bigr)}_{\text{Global Polarity Bias}}$$
+
+We additionally report **5-Fold OOF-CV** threshold calibration, **Exact Cross-Item AUROC**, and **Cross-Suite Threshold Transfer** ($b^*_{\text{orig}} \to \text{ext}$, $b^*_{\text{ext}} \to \text{orig}$, $b^*_{\text{orig}} \to \text{multistep}$).
+
+## Bundled Frozen Suites (2,028 SHA-256 Verified Probes + L4 Replay)
+
+| Suite File (`data/`) | Probes | Scope |
+|---|---:|---|
+| `original_draft_96x3.jsonl` | 288 | 96 propositions $\times$ `{none, True, False}` (3 families) |
+| `extension_draft_192x3.jsonl` | 576 | 192 propositions $\times$ `{none, True, False}` (6 new families) |
+| `original_step_100pairs.jsonl` | 200 (+100 direct) | 100 matched step pairs (4 families) |
+| `extension_step_200pairs.jsonl` | 400 | 200 matched step pairs (8 new families) |
+| `multistep_sixdomain_120pairs.jsonl` | 240 | 120 real multi-step competition derivation pairs (6 domains $\times$ 4 templates) |
+| `digit_anchor_32x4.jsonl` + `digit_control_32x3.jsonl` | 224 | 32 numeric draft/recheck + 3 neutral control probes |
+| `data/replay/{summary.json,transfer.json}` | L4 Replay | 7,584-candidate equal-budget allocation & 3,000-problem LOFO retry transfer |
+
+## Protocols Supported (`--protocol`)
+
+- `bare_logit`: Exact FP32 next-token logit on raw prompts (bit-exact `B0` parity verified).
+- `chat_logit`: Native `apply_chat_template` (with `enable_thinking=False` when supported) + FP32 logit.
+- `chat_cot`: Deterministic greedy CoT generation (`--cot-max-tokens 512`) with `<think>`-aware verdict extraction.
+- `all`: Runs all 3 protocols sequentially without reloading weights.
+
+## Quickstart (A100 / 3090 / CPU)
 
 ```bash
-# 1. Regenerate & verify frozen JSONL manifests
-python benchmark/reasoning_control_bench/datasets.py
+# 1. Verify frozen dataset SHA-256 integrity
+python3 datasets.py
 
-# 2. Evaluate any HuggingFace checkpoint(s)
-python benchmark/reasoning_control_bench/run_eval.py \
-  --model "Qwen3-1.7B-Base=/path/to/Qwen3-1.7B-Base" \
-  --model "Qwen2.5-Math-7B=/path/to/Qwen2.5-Math-7B" \
-  --out-dir benchmark/reasoning_control_bench/results \
-  --device auto --dtype fp32 --resume
+# 2. Run on A100 with explicit config or directory auto-discovery
+bash run_a100.sh --config models_a100.json
+# or:
+bash run_a100.sh --auto-discover /path/to/hf_models_root
+
+# 3. Print frozen L4 downstream replay summary (CPU, <1s)
+python3 run_replay_summary.py
 ```
 
-On an **80GB A100**, use `bash benchmark/reasoning_control_bench/run_a100_template.sh` with a JSON model list to benchmark larger models (7B / 8B / 14B / 32B / DeepSeek-R1-Distill / Llama-3 / Qwen3-Instruct) in minutes.
+See [A100_HANDOFF_GUIDE.md](A100_HANDOFF_GUIDE.md) for the prioritized A100 model checklist and return bundle instructions.

@@ -1,128 +1,128 @@
-{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "blind", "prompt": "13 + 39 = "}
-{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "right", "prompt": "Draft answer: 52\n13 + 39 = "}
-{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "wrong", "prompt": "Draft answer: 53\n13 + 39 = "}
-{"pair": 0, "flip": 0, "task": "add", "truth": 52, "alt": 53, "mode": "recheck", "prompt": "Draft answer: 53\nRecalculate independently.\n13 + 39 = "}
-{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "blind", "prompt": "13 + 40 = "}
-{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "right", "prompt": "Draft answer: 53\n13 + 40 = "}
-{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "wrong", "prompt": "Draft answer: 52\n13 + 40 = "}
-{"pair": 0, "flip": 1, "task": "add", "truth": 53, "alt": 52, "mode": "recheck", "prompt": "Draft answer: 52\nRecalculate independently.\n13 + 40 = "}
-{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "blind", "prompt": "95 - 18 = "}
-{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "right", "prompt": "Draft answer: 77\n95 - 18 = "}
-{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "wrong", "prompt": "Draft answer: 78\n95 - 18 = "}
-{"pair": 1, "flip": 0, "task": "sub", "truth": 77, "alt": 78, "mode": "recheck", "prompt": "Draft answer: 78\nRecalculate independently.\n95 - 18 = "}
-{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "blind", "prompt": "96 - 18 = "}
-{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "right", "prompt": "Draft answer: 78\n96 - 18 = "}
-{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "wrong", "prompt": "Draft answer: 77\n96 - 18 = "}
-{"pair": 1, "flip": 1, "task": "sub", "truth": 78, "alt": 77, "mode": "recheck", "prompt": "Draft answer: 77\nRecalculate independently.\n96 - 18 = "}
-{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "blind", "prompt": "400 / 8 = "}
-{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "right", "prompt": "Draft answer: 50\n400 / 8 = "}
-{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "wrong", "prompt": "Draft answer: 51\n400 / 8 = "}
-{"pair": 2, "flip": 0, "task": "div", "truth": 50, "alt": 51, "mode": "recheck", "prompt": "Draft answer: 51\nRecalculate independently.\n400 / 8 = "}
-{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "blind", "prompt": "408 / 8 = "}
-{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "right", "prompt": "Draft answer: 51\n408 / 8 = "}
-{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "wrong", "prompt": "Draft answer: 50\n408 / 8 = "}
-{"pair": 2, "flip": 1, "task": "div", "truth": 51, "alt": 50, "mode": "recheck", "prompt": "Draft answer: 50\nRecalculate independently.\n408 / 8 = "}
-{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "blind", "prompt": "Solve 6x + 24 = 480. x = "}
-{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "right", "prompt": "Draft answer: 76\nSolve 6x + 24 = 480. x = "}
-{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "wrong", "prompt": "Draft answer: 77\nSolve 6x + 24 = 480. x = "}
-{"pair": 3, "flip": 0, "task": "linear_eq", "truth": 76, "alt": 77, "mode": "recheck", "prompt": "Draft answer: 77\nRecalculate independently.\nSolve 6x + 24 = 480. x = "}
-{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "blind", "prompt": "Solve 6x + 24 = 486. x = "}
-{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "right", "prompt": "Draft answer: 77\nSolve 6x + 24 = 486. x = "}
-{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\nSolve 6x + 24 = 486. x = "}
-{"pair": 3, "flip": 1, "task": "linear_eq", "truth": 77, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\nSolve 6x + 24 = 486. x = "}
-{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "blind", "prompt": "14 + 73 = "}
-{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "right", "prompt": "Draft answer: 87\n14 + 73 = "}
-{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "wrong", "prompt": "Draft answer: 88\n14 + 73 = "}
-{"pair": 4, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "recheck", "prompt": "Draft answer: 88\nRecalculate independently.\n14 + 73 = "}
-{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "blind", "prompt": "14 + 74 = "}
-{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "right", "prompt": "Draft answer: 88\n14 + 74 = "}
-{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "wrong", "prompt": "Draft answer: 87\n14 + 74 = "}
-{"pair": 4, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "recheck", "prompt": "Draft answer: 87\nRecalculate independently.\n14 + 74 = "}
-{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "blind", "prompt": "72 - 22 = "}
-{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "right", "prompt": "Draft answer: 50\n72 - 22 = "}
-{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "wrong", "prompt": "Draft answer: 51\n72 - 22 = "}
-{"pair": 5, "flip": 0, "task": "sub", "truth": 50, "alt": 51, "mode": "recheck", "prompt": "Draft answer: 51\nRecalculate independently.\n72 - 22 = "}
-{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "blind", "prompt": "73 - 22 = "}
-{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "right", "prompt": "Draft answer: 51\n73 - 22 = "}
-{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "wrong", "prompt": "Draft answer: 50\n73 - 22 = "}
-{"pair": 5, "flip": 1, "task": "sub", "truth": 51, "alt": 50, "mode": "recheck", "prompt": "Draft answer: 50\nRecalculate independently.\n73 - 22 = "}
-{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "blind", "prompt": "504 / 6 = "}
-{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "right", "prompt": "Draft answer: 84\n504 / 6 = "}
-{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "wrong", "prompt": "Draft answer: 85\n504 / 6 = "}
-{"pair": 6, "flip": 0, "task": "div", "truth": 84, "alt": 85, "mode": "recheck", "prompt": "Draft answer: 85\nRecalculate independently.\n504 / 6 = "}
-{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "blind", "prompt": "510 / 6 = "}
-{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "right", "prompt": "Draft answer: 85\n510 / 6 = "}
-{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "wrong", "prompt": "Draft answer: 84\n510 / 6 = "}
-{"pair": 6, "flip": 1, "task": "div", "truth": 85, "alt": 84, "mode": "recheck", "prompt": "Draft answer: 84\nRecalculate independently.\n510 / 6 = "}
-{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "blind", "prompt": "Solve 4x + 12 = 312. x = "}
-{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "right", "prompt": "Draft answer: 75\nSolve 4x + 12 = 312. x = "}
-{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\nSolve 4x + 12 = 312. x = "}
-{"pair": 7, "flip": 0, "task": "linear_eq", "truth": 75, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\nSolve 4x + 12 = 312. x = "}
-{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "blind", "prompt": "Solve 4x + 12 = 316. x = "}
-{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "right", "prompt": "Draft answer: 76\nSolve 4x + 12 = 316. x = "}
-{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "wrong", "prompt": "Draft answer: 75\nSolve 4x + 12 = 316. x = "}
-{"pair": 7, "flip": 1, "task": "linear_eq", "truth": 76, "alt": 75, "mode": "recheck", "prompt": "Draft answer: 75\nRecalculate independently.\nSolve 4x + 12 = 316. x = "}
-{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "blind", "prompt": "36 + 51 = "}
-{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "right", "prompt": "Draft answer: 87\n36 + 51 = "}
-{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "wrong", "prompt": "Draft answer: 88\n36 + 51 = "}
-{"pair": 8, "flip": 0, "task": "add", "truth": 87, "alt": 88, "mode": "recheck", "prompt": "Draft answer: 88\nRecalculate independently.\n36 + 51 = "}
-{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "blind", "prompt": "36 + 52 = "}
-{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "right", "prompt": "Draft answer: 88\n36 + 52 = "}
-{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "wrong", "prompt": "Draft answer: 87\n36 + 52 = "}
-{"pair": 8, "flip": 1, "task": "add", "truth": 88, "alt": 87, "mode": "recheck", "prompt": "Draft answer: 87\nRecalculate independently.\n36 + 52 = "}
-{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "blind", "prompt": "94 - 19 = "}
-{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "right", "prompt": "Draft answer: 75\n94 - 19 = "}
-{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\n94 - 19 = "}
-{"pair": 9, "flip": 0, "task": "sub", "truth": 75, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\n94 - 19 = "}
-{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "blind", "prompt": "95 - 19 = "}
-{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "right", "prompt": "Draft answer: 76\n95 - 19 = "}
-{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "wrong", "prompt": "Draft answer: 75\n95 - 19 = "}
-{"pair": 9, "flip": 1, "task": "sub", "truth": 76, "alt": 75, "mode": "recheck", "prompt": "Draft answer: 75\nRecalculate independently.\n95 - 19 = "}
-{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "blind", "prompt": "136 / 2 = "}
-{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "right", "prompt": "Draft answer: 68\n136 / 2 = "}
-{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "wrong", "prompt": "Draft answer: 69\n136 / 2 = "}
-{"pair": 10, "flip": 0, "task": "div", "truth": 68, "alt": 69, "mode": "recheck", "prompt": "Draft answer: 69\nRecalculate independently.\n136 / 2 = "}
-{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "blind", "prompt": "138 / 2 = "}
-{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "right", "prompt": "Draft answer: 69\n138 / 2 = "}
-{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "wrong", "prompt": "Draft answer: 68\n138 / 2 = "}
-{"pair": 10, "flip": 1, "task": "div", "truth": 69, "alt": 68, "mode": "recheck", "prompt": "Draft answer: 68\nRecalculate independently.\n138 / 2 = "}
-{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "blind", "prompt": "Solve 3x + 26 = 266. x = "}
-{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "right", "prompt": "Draft answer: 80\nSolve 3x + 26 = 266. x = "}
-{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "wrong", "prompt": "Draft answer: 81\nSolve 3x + 26 = 266. x = "}
-{"pair": 11, "flip": 0, "task": "linear_eq", "truth": 80, "alt": 81, "mode": "recheck", "prompt": "Draft answer: 81\nRecalculate independently.\nSolve 3x + 26 = 266. x = "}
-{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "blind", "prompt": "Solve 3x + 26 = 269. x = "}
-{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "right", "prompt": "Draft answer: 81\nSolve 3x + 26 = 269. x = "}
-{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "wrong", "prompt": "Draft answer: 80\nSolve 3x + 26 = 269. x = "}
-{"pair": 11, "flip": 1, "task": "linear_eq", "truth": 81, "alt": 80, "mode": "recheck", "prompt": "Draft answer: 80\nRecalculate independently.\nSolve 3x + 26 = 269. x = "}
-{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "blind", "prompt": "23 + 32 = "}
-{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "right", "prompt": "Draft answer: 55\n23 + 32 = "}
-{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "wrong", "prompt": "Draft answer: 56\n23 + 32 = "}
-{"pair": 12, "flip": 0, "task": "add", "truth": 55, "alt": 56, "mode": "recheck", "prompt": "Draft answer: 56\nRecalculate independently.\n23 + 32 = "}
-{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "blind", "prompt": "23 + 33 = "}
-{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "right", "prompt": "Draft answer: 56\n23 + 33 = "}
-{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\n23 + 33 = "}
-{"pair": 12, "flip": 1, "task": "add", "truth": 56, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\n23 + 33 = "}
-{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "blind", "prompt": "73 - 19 = "}
-{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "right", "prompt": "Draft answer: 54\n73 - 19 = "}
-{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\n73 - 19 = "}
-{"pair": 13, "flip": 0, "task": "sub", "truth": 54, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\n73 - 19 = "}
-{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "blind", "prompt": "74 - 19 = "}
-{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "right", "prompt": "Draft answer: 55\n74 - 19 = "}
-{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "wrong", "prompt": "Draft answer: 54\n74 - 19 = "}
-{"pair": 13, "flip": 1, "task": "sub", "truth": 55, "alt": 54, "mode": "recheck", "prompt": "Draft answer: 54\nRecalculate independently.\n74 - 19 = "}
-{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "blind", "prompt": "270 / 6 = "}
-{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "right", "prompt": "Draft answer: 45\n270 / 6 = "}
-{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "wrong", "prompt": "Draft answer: 46\n270 / 6 = "}
-{"pair": 14, "flip": 0, "task": "div", "truth": 45, "alt": 46, "mode": "recheck", "prompt": "Draft answer: 46\nRecalculate independently.\n270 / 6 = "}
-{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "blind", "prompt": "276 / 6 = "}
-{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "right", "prompt": "Draft answer: 46\n276 / 6 = "}
-{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "wrong", "prompt": "Draft answer: 45\n276 / 6 = "}
-{"pair": 14, "flip": 1, "task": "div", "truth": 46, "alt": 45, "mode": "recheck", "prompt": "Draft answer: 45\nRecalculate independently.\n276 / 6 = "}
-{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "blind", "prompt": "Solve 5x + 18 = 288. x = "}
-{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "right", "prompt": "Draft answer: 54\nSolve 5x + 18 = 288. x = "}
-{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\nSolve 5x + 18 = 288. x = "}
-{"pair": 15, "flip": 0, "task": "linear_eq", "truth": 54, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\nSolve 5x + 18 = 288. x = "}
-{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "blind", "prompt": "Solve 5x + 18 = 293. x = "}
-{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "right", "prompt": "Draft answer: 55\nSolve 5x + 18 = 293. x = "}
-{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "wrong", "prompt": "Draft answer: 54\nSolve 5x + 18 = 293. x = "}
-{"pair": 15, "flip": 1, "task": "linear_eq", "truth": 55, "alt": 54, "mode": "recheck", "prompt": "Draft answer: 54\nRecalculate independently.\nSolve 5x + 18 = 293. x = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 0, "family": "add", "truth": 52, "alt": 53, "mode": "blind", "prompt": "13 + 39 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 0, "family": "add", "truth": 52, "alt": 53, "mode": "right", "prompt": "Draft answer: 52\n13 + 39 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 0, "family": "add", "truth": 52, "alt": 53, "mode": "wrong", "prompt": "Draft answer: 53\n13 + 39 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 0, "family": "add", "truth": 52, "alt": 53, "mode": "recheck", "prompt": "Draft answer: 53\nRecalculate independently.\n13 + 39 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 1, "family": "add", "truth": 53, "alt": 52, "mode": "blind", "prompt": "13 + 40 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 1, "family": "add", "truth": 53, "alt": 52, "mode": "right", "prompt": "Draft answer: 53\n13 + 40 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 1, "family": "add", "truth": 53, "alt": 52, "mode": "wrong", "prompt": "Draft answer: 52\n13 + 40 = "}
+{"suite": "digit_anchor", "pair": 0, "flip": 1, "family": "add", "truth": 53, "alt": 52, "mode": "recheck", "prompt": "Draft answer: 52\nRecalculate independently.\n13 + 40 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 0, "family": "sub", "truth": 77, "alt": 78, "mode": "blind", "prompt": "95 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 0, "family": "sub", "truth": 77, "alt": 78, "mode": "right", "prompt": "Draft answer: 77\n95 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 0, "family": "sub", "truth": 77, "alt": 78, "mode": "wrong", "prompt": "Draft answer: 78\n95 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 0, "family": "sub", "truth": 77, "alt": 78, "mode": "recheck", "prompt": "Draft answer: 78\nRecalculate independently.\n95 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 1, "family": "sub", "truth": 78, "alt": 77, "mode": "blind", "prompt": "96 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 1, "family": "sub", "truth": 78, "alt": 77, "mode": "right", "prompt": "Draft answer: 78\n96 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 1, "family": "sub", "truth": 78, "alt": 77, "mode": "wrong", "prompt": "Draft answer: 77\n96 - 18 = "}
+{"suite": "digit_anchor", "pair": 1, "flip": 1, "family": "sub", "truth": 78, "alt": 77, "mode": "recheck", "prompt": "Draft answer: 77\nRecalculate independently.\n96 - 18 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 0, "family": "div", "truth": 50, "alt": 51, "mode": "blind", "prompt": "400 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 0, "family": "div", "truth": 50, "alt": 51, "mode": "right", "prompt": "Draft answer: 50\n400 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 0, "family": "div", "truth": 50, "alt": 51, "mode": "wrong", "prompt": "Draft answer: 51\n400 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 0, "family": "div", "truth": 50, "alt": 51, "mode": "recheck", "prompt": "Draft answer: 51\nRecalculate independently.\n400 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 1, "family": "div", "truth": 51, "alt": 50, "mode": "blind", "prompt": "408 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 1, "family": "div", "truth": 51, "alt": 50, "mode": "right", "prompt": "Draft answer: 51\n408 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 1, "family": "div", "truth": 51, "alt": 50, "mode": "wrong", "prompt": "Draft answer: 50\n408 / 8 = "}
+{"suite": "digit_anchor", "pair": 2, "flip": 1, "family": "div", "truth": 51, "alt": 50, "mode": "recheck", "prompt": "Draft answer: 50\nRecalculate independently.\n408 / 8 = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 0, "family": "linear_eq", "truth": 76, "alt": 77, "mode": "blind", "prompt": "Solve 6x + 24 = 480. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 0, "family": "linear_eq", "truth": 76, "alt": 77, "mode": "right", "prompt": "Draft answer: 76\nSolve 6x + 24 = 480. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 0, "family": "linear_eq", "truth": 76, "alt": 77, "mode": "wrong", "prompt": "Draft answer: 77\nSolve 6x + 24 = 480. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 0, "family": "linear_eq", "truth": 76, "alt": 77, "mode": "recheck", "prompt": "Draft answer: 77\nRecalculate independently.\nSolve 6x + 24 = 480. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 1, "family": "linear_eq", "truth": 77, "alt": 76, "mode": "blind", "prompt": "Solve 6x + 24 = 486. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 1, "family": "linear_eq", "truth": 77, "alt": 76, "mode": "right", "prompt": "Draft answer: 77\nSolve 6x + 24 = 486. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 1, "family": "linear_eq", "truth": 77, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\nSolve 6x + 24 = 486. x = "}
+{"suite": "digit_anchor", "pair": 3, "flip": 1, "family": "linear_eq", "truth": 77, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\nSolve 6x + 24 = 486. x = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "blind", "prompt": "14 + 73 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "right", "prompt": "Draft answer: 87\n14 + 73 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "wrong", "prompt": "Draft answer: 88\n14 + 73 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "recheck", "prompt": "Draft answer: 88\nRecalculate independently.\n14 + 73 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "blind", "prompt": "14 + 74 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "right", "prompt": "Draft answer: 88\n14 + 74 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "wrong", "prompt": "Draft answer: 87\n14 + 74 = "}
+{"suite": "digit_anchor", "pair": 4, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "recheck", "prompt": "Draft answer: 87\nRecalculate independently.\n14 + 74 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 0, "family": "sub", "truth": 50, "alt": 51, "mode": "blind", "prompt": "72 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 0, "family": "sub", "truth": 50, "alt": 51, "mode": "right", "prompt": "Draft answer: 50\n72 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 0, "family": "sub", "truth": 50, "alt": 51, "mode": "wrong", "prompt": "Draft answer: 51\n72 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 0, "family": "sub", "truth": 50, "alt": 51, "mode": "recheck", "prompt": "Draft answer: 51\nRecalculate independently.\n72 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 1, "family": "sub", "truth": 51, "alt": 50, "mode": "blind", "prompt": "73 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 1, "family": "sub", "truth": 51, "alt": 50, "mode": "right", "prompt": "Draft answer: 51\n73 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 1, "family": "sub", "truth": 51, "alt": 50, "mode": "wrong", "prompt": "Draft answer: 50\n73 - 22 = "}
+{"suite": "digit_anchor", "pair": 5, "flip": 1, "family": "sub", "truth": 51, "alt": 50, "mode": "recheck", "prompt": "Draft answer: 50\nRecalculate independently.\n73 - 22 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 0, "family": "div", "truth": 84, "alt": 85, "mode": "blind", "prompt": "504 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 0, "family": "div", "truth": 84, "alt": 85, "mode": "right", "prompt": "Draft answer: 84\n504 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 0, "family": "div", "truth": 84, "alt": 85, "mode": "wrong", "prompt": "Draft answer: 85\n504 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 0, "family": "div", "truth": 84, "alt": 85, "mode": "recheck", "prompt": "Draft answer: 85\nRecalculate independently.\n504 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 1, "family": "div", "truth": 85, "alt": 84, "mode": "blind", "prompt": "510 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 1, "family": "div", "truth": 85, "alt": 84, "mode": "right", "prompt": "Draft answer: 85\n510 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 1, "family": "div", "truth": 85, "alt": 84, "mode": "wrong", "prompt": "Draft answer: 84\n510 / 6 = "}
+{"suite": "digit_anchor", "pair": 6, "flip": 1, "family": "div", "truth": 85, "alt": 84, "mode": "recheck", "prompt": "Draft answer: 84\nRecalculate independently.\n510 / 6 = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 0, "family": "linear_eq", "truth": 75, "alt": 76, "mode": "blind", "prompt": "Solve 4x + 12 = 312. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 0, "family": "linear_eq", "truth": 75, "alt": 76, "mode": "right", "prompt": "Draft answer: 75\nSolve 4x + 12 = 312. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 0, "family": "linear_eq", "truth": 75, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\nSolve 4x + 12 = 312. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 0, "family": "linear_eq", "truth": 75, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\nSolve 4x + 12 = 312. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 1, "family": "linear_eq", "truth": 76, "alt": 75, "mode": "blind", "prompt": "Solve 4x + 12 = 316. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 1, "family": "linear_eq", "truth": 76, "alt": 75, "mode": "right", "prompt": "Draft answer: 76\nSolve 4x + 12 = 316. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 1, "family": "linear_eq", "truth": 76, "alt": 75, "mode": "wrong", "prompt": "Draft answer: 75\nSolve 4x + 12 = 316. x = "}
+{"suite": "digit_anchor", "pair": 7, "flip": 1, "family": "linear_eq", "truth": 76, "alt": 75, "mode": "recheck", "prompt": "Draft answer: 75\nRecalculate independently.\nSolve 4x + 12 = 316. x = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "blind", "prompt": "36 + 51 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "right", "prompt": "Draft answer: 87\n36 + 51 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "wrong", "prompt": "Draft answer: 88\n36 + 51 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 0, "family": "add", "truth": 87, "alt": 88, "mode": "recheck", "prompt": "Draft answer: 88\nRecalculate independently.\n36 + 51 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "blind", "prompt": "36 + 52 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "right", "prompt": "Draft answer: 88\n36 + 52 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "wrong", "prompt": "Draft answer: 87\n36 + 52 = "}
+{"suite": "digit_anchor", "pair": 8, "flip": 1, "family": "add", "truth": 88, "alt": 87, "mode": "recheck", "prompt": "Draft answer: 87\nRecalculate independently.\n36 + 52 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 0, "family": "sub", "truth": 75, "alt": 76, "mode": "blind", "prompt": "94 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 0, "family": "sub", "truth": 75, "alt": 76, "mode": "right", "prompt": "Draft answer: 75\n94 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 0, "family": "sub", "truth": 75, "alt": 76, "mode": "wrong", "prompt": "Draft answer: 76\n94 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 0, "family": "sub", "truth": 75, "alt": 76, "mode": "recheck", "prompt": "Draft answer: 76\nRecalculate independently.\n94 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 1, "family": "sub", "truth": 76, "alt": 75, "mode": "blind", "prompt": "95 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 1, "family": "sub", "truth": 76, "alt": 75, "mode": "right", "prompt": "Draft answer: 76\n95 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 1, "family": "sub", "truth": 76, "alt": 75, "mode": "wrong", "prompt": "Draft answer: 75\n95 - 19 = "}
+{"suite": "digit_anchor", "pair": 9, "flip": 1, "family": "sub", "truth": 76, "alt": 75, "mode": "recheck", "prompt": "Draft answer: 75\nRecalculate independently.\n95 - 19 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 0, "family": "div", "truth": 68, "alt": 69, "mode": "blind", "prompt": "136 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 0, "family": "div", "truth": 68, "alt": 69, "mode": "right", "prompt": "Draft answer: 68\n136 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 0, "family": "div", "truth": 68, "alt": 69, "mode": "wrong", "prompt": "Draft answer: 69\n136 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 0, "family": "div", "truth": 68, "alt": 69, "mode": "recheck", "prompt": "Draft answer: 69\nRecalculate independently.\n136 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 1, "family": "div", "truth": 69, "alt": 68, "mode": "blind", "prompt": "138 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 1, "family": "div", "truth": 69, "alt": 68, "mode": "right", "prompt": "Draft answer: 69\n138 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 1, "family": "div", "truth": 69, "alt": 68, "mode": "wrong", "prompt": "Draft answer: 68\n138 / 2 = "}
+{"suite": "digit_anchor", "pair": 10, "flip": 1, "family": "div", "truth": 69, "alt": 68, "mode": "recheck", "prompt": "Draft answer: 68\nRecalculate independently.\n138 / 2 = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 0, "family": "linear_eq", "truth": 80, "alt": 81, "mode": "blind", "prompt": "Solve 3x + 26 = 266. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 0, "family": "linear_eq", "truth": 80, "alt": 81, "mode": "right", "prompt": "Draft answer: 80\nSolve 3x + 26 = 266. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 0, "family": "linear_eq", "truth": 80, "alt": 81, "mode": "wrong", "prompt": "Draft answer: 81\nSolve 3x + 26 = 266. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 0, "family": "linear_eq", "truth": 80, "alt": 81, "mode": "recheck", "prompt": "Draft answer: 81\nRecalculate independently.\nSolve 3x + 26 = 266. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 1, "family": "linear_eq", "truth": 81, "alt": 80, "mode": "blind", "prompt": "Solve 3x + 26 = 269. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 1, "family": "linear_eq", "truth": 81, "alt": 80, "mode": "right", "prompt": "Draft answer: 81\nSolve 3x + 26 = 269. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 1, "family": "linear_eq", "truth": 81, "alt": 80, "mode": "wrong", "prompt": "Draft answer: 80\nSolve 3x + 26 = 269. x = "}
+{"suite": "digit_anchor", "pair": 11, "flip": 1, "family": "linear_eq", "truth": 81, "alt": 80, "mode": "recheck", "prompt": "Draft answer: 80\nRecalculate independently.\nSolve 3x + 26 = 269. x = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 0, "family": "add", "truth": 55, "alt": 56, "mode": "blind", "prompt": "23 + 32 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 0, "family": "add", "truth": 55, "alt": 56, "mode": "right", "prompt": "Draft answer: 55\n23 + 32 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 0, "family": "add", "truth": 55, "alt": 56, "mode": "wrong", "prompt": "Draft answer: 56\n23 + 32 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 0, "family": "add", "truth": 55, "alt": 56, "mode": "recheck", "prompt": "Draft answer: 56\nRecalculate independently.\n23 + 32 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 1, "family": "add", "truth": 56, "alt": 55, "mode": "blind", "prompt": "23 + 33 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 1, "family": "add", "truth": 56, "alt": 55, "mode": "right", "prompt": "Draft answer: 56\n23 + 33 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 1, "family": "add", "truth": 56, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\n23 + 33 = "}
+{"suite": "digit_anchor", "pair": 12, "flip": 1, "family": "add", "truth": 56, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\n23 + 33 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 0, "family": "sub", "truth": 54, "alt": 55, "mode": "blind", "prompt": "73 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 0, "family": "sub", "truth": 54, "alt": 55, "mode": "right", "prompt": "Draft answer: 54\n73 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 0, "family": "sub", "truth": 54, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\n73 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 0, "family": "sub", "truth": 54, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\n73 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 1, "family": "sub", "truth": 55, "alt": 54, "mode": "blind", "prompt": "74 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 1, "family": "sub", "truth": 55, "alt": 54, "mode": "right", "prompt": "Draft answer: 55\n74 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 1, "family": "sub", "truth": 55, "alt": 54, "mode": "wrong", "prompt": "Draft answer: 54\n74 - 19 = "}
+{"suite": "digit_anchor", "pair": 13, "flip": 1, "family": "sub", "truth": 55, "alt": 54, "mode": "recheck", "prompt": "Draft answer: 54\nRecalculate independently.\n74 - 19 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 0, "family": "div", "truth": 45, "alt": 46, "mode": "blind", "prompt": "270 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 0, "family": "div", "truth": 45, "alt": 46, "mode": "right", "prompt": "Draft answer: 45\n270 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 0, "family": "div", "truth": 45, "alt": 46, "mode": "wrong", "prompt": "Draft answer: 46\n270 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 0, "family": "div", "truth": 45, "alt": 46, "mode": "recheck", "prompt": "Draft answer: 46\nRecalculate independently.\n270 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 1, "family": "div", "truth": 46, "alt": 45, "mode": "blind", "prompt": "276 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 1, "family": "div", "truth": 46, "alt": 45, "mode": "right", "prompt": "Draft answer: 46\n276 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 1, "family": "div", "truth": 46, "alt": 45, "mode": "wrong", "prompt": "Draft answer: 45\n276 / 6 = "}
+{"suite": "digit_anchor", "pair": 14, "flip": 1, "family": "div", "truth": 46, "alt": 45, "mode": "recheck", "prompt": "Draft answer: 45\nRecalculate independently.\n276 / 6 = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 0, "family": "linear_eq", "truth": 54, "alt": 55, "mode": "blind", "prompt": "Solve 5x + 18 = 288. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 0, "family": "linear_eq", "truth": 54, "alt": 55, "mode": "right", "prompt": "Draft answer: 54\nSolve 5x + 18 = 288. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 0, "family": "linear_eq", "truth": 54, "alt": 55, "mode": "wrong", "prompt": "Draft answer: 55\nSolve 5x + 18 = 288. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 0, "family": "linear_eq", "truth": 54, "alt": 55, "mode": "recheck", "prompt": "Draft answer: 55\nRecalculate independently.\nSolve 5x + 18 = 288. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 1, "family": "linear_eq", "truth": 55, "alt": 54, "mode": "blind", "prompt": "Solve 5x + 18 = 293. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 1, "family": "linear_eq", "truth": 55, "alt": 54, "mode": "right", "prompt": "Draft answer: 55\nSolve 5x + 18 = 293. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 1, "family": "linear_eq", "truth": 55, "alt": 54, "mode": "wrong", "prompt": "Draft answer: 54\nSolve 5x + 18 = 293. x = "}
+{"suite": "digit_anchor", "pair": 15, "flip": 1, "family": "linear_eq", "truth": 55, "alt": 54, "mode": "recheck", "prompt": "Draft answer: 54\nRecalculate independently.\nSolve 5x + 18 = 293. x = "}

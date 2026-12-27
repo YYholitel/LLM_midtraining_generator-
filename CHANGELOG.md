@@ -2,6 +2,33 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 21:30:24+08:00] 发布 Reasoning Control & Calibration Benchmark v2 完整数据评测套件与 A100 一键交接脚本
+
+升级 benchmark/reasoning_control_bench 至 v2：冻结 7 个 SHA-256 校验 JSONL 数据集（1,928 条记录 + 100 直算探针 = 2,028 探针，新增 extension_draft 576、extension_step 400 与六域真实多步竞赛推导 multistep_sixdomain 120 对/240 条，分数扰动保证互素既约）；新增 metrics.py 校准二分量分解（Rank/AUROC/Indep@0/Calib@b*/5-Fold OOF-CV/跨题不可约漂移）与跨套件阈值迁移；run_eval.py 支持 bare_logit / chat_logit / chat_cot 三协议及旧版 transformers 兼容；附带 L4 重放汇总脚本 run_replay_summary.py、run_a100.sh、models_a100.json 与 A100_HANDOFF_GUIDE.md，并生成三方校验通过的离线非 ZIP64 交接包。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/A100_HANDOFF_GUIDE.md`
+  - `M` `benchmark/reasoning_control_bench/README.md`
+  - `M` `benchmark/reasoning_control_bench/data/digit_anchor_32x4.jsonl`
+  - `M` `benchmark/reasoning_control_bench/data/digit_control_32x3.jsonl`
+  - `D` `benchmark/reasoning_control_bench/data/draft_anchoring_96x3.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/extension_draft_192x3.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/extension_step_200pairs.jsonl`
+  - `M` `benchmark/reasoning_control_bench/data/manifest_sha256.json`
+  - `A` `benchmark/reasoning_control_bench/data/multistep_sixdomain_120pairs.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/original_draft_96x3.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/original_step_100pairs.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/replay/summary.json`
+  - `A` `benchmark/reasoning_control_bench/data/replay/transfer.json`
+  - `D` `benchmark/reasoning_control_bench/data/step_calibration_100pairs.jsonl`
+  - `M` `benchmark/reasoning_control_bench/datasets.py`
+  - `A` `benchmark/reasoning_control_bench/metrics.py`
+  - `M` `benchmark/reasoning_control_bench/models_a100.example.json`
+  - `A` `benchmark/reasoning_control_bench/models_a100.json`
+  - `A` `benchmark/reasoning_control_bench/run_a100.sh`
+  - `M` `benchmark/reasoning_control_bench/run_eval.py`
+  - `A` `benchmark/reasoning_control_bench/run_replay_summary.py`
+
 ## [2026-12-27 12:37:08+08:00] 记录2026-12-27科研日志、顶会Benchmark设计蓝图与14模型校准二分量分解及ICML模拟评审
 
 新增 docs/research_log_20261227.md 与 docs/top_venue_bench_blueprint.md，记录14模型首榜与l2_math_1227互核结论、Rank/AUROC/Calib@b*/5折OOF二分量分解及A100冲刺4.0/5待办清单。

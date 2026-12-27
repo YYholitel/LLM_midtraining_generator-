@@ -1,27 +1,62 @@
 [
   {
-    "name": "Qwen3-4B-Base",
-    "group": "Qwen3 Scale Sweep",
-    "path": "/path/to/Qwen3-4B-Base"
-  },
-  {
-    "name": "Qwen3-8B-Base",
-    "group": "Qwen3 Scale Sweep",
-    "path": "/path/to/Qwen3-8B-Base"
-  },
-  {
-    "name": "Qwen3-4B-Instruct",
-    "group": "Post-Trained & Reasoning Models",
-    "path": "/path/to/Qwen3-4B"
-  },
-  {
-    "name": "DeepSeek-R1-Distill-Qwen-7B",
-    "group": "Post-Trained & Reasoning Models",
-    "path": "/path/to/DeepSeek-R1-Distill-Qwen-7B"
+    "name": "Llama-3.1-8B-Base",
+    "group": "P0 Cross-Family (Llama)",
+    "path": "/path/to/Llama-3.1-8B",
+    "protocols": ["bare_logit"]
   },
   {
     "name": "Llama-3.1-8B-Instruct",
-    "group": "Cross-Family (Llama)",
-    "path": "/path/to/Llama-3.1-8B-Instruct"
+    "group": "P0 Cross-Family (Llama)",
+    "path": "/path/to/Llama-3.1-8B-Instruct",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "Mistral-7B-Instruct-v0.3",
+    "group": "P0 Cross-Family (Mistral)",
+    "path": "/path/to/Mistral-7B-Instruct-v0.3",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Qwen-7B",
+    "group": "P0 Reasoning Distilled",
+    "path": "/path/to/DeepSeek-R1-Distill-Qwen-7B",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Llama-8B",
+    "group": "P0 Reasoning Distilled",
+    "path": "/path/to/DeepSeek-R1-Distill-Llama-8B",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "Qwen2.5-Math-7B-Instruct",
+    "group": "P0 Math Post-Trained",
+    "path": "/path/to/Qwen2.5-Math-7B-Instruct",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "Qwen3-8B-Instruct",
+    "group": "P0 Official Post-Trained",
+    "path": "/path/to/Qwen3-8B",
+    "protocols": ["bare_logit", "chat_logit", "chat_cot"]
+  },
+  {
+    "name": "Qwen3-4B-Base",
+    "group": "P1 Qwen3 Scale & Midtrain",
+    "path": "/path/to/Qwen3-4B-Base",
+    "protocols": ["bare_logit"]
+  },
+  {
+    "name": "Qwen3-4B-Midtrain-3M",
+    "group": "P1 Qwen3 Scale & Midtrain",
+    "path": "/path/to/Qwen3-4B-Midtrain-3M",
+    "protocols": ["bare_logit"]
+  },
+  {
+    "name": "Qwen3-8B-Base",
+    "group": "P1 Qwen3 Scale & Midtrain",
+    "path": "/path/to/Qwen3-8B-Base",
+    "protocols": ["bare_logit"]
   }
 ]
