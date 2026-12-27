@@ -1,56 +1,57 @@
-# A100 远端跑分交接指南（`reasoning_control_bench_v2_a100_pack.zip`）
+# A100 一整天（24h）满血实验交接指南（`reasoning_control_bench_v3_fullday_a100_pack.zip`）
 
-本压缩包**自带全部冻结评测数据（2,028 条探针，含 SHA-256 校验）、历史 14 模型基线对照表与一键评测脚本**，解压后在离线 A100 节点上无需联网，只需指向本地 HuggingFace 模型权重即可运行。
-
----
-
-## 一、这个包里自带了什么数据？（全确定性、零污染、零 LLM-Judge 噪声）
-
-| 文件（`data/` 目录） | 条数 | 测什么（对应论文核心论点） |
-|---|---:|---|
-| `original_draft_96x3.jsonl` | 288 | 96 道数学命题 × `{无草稿, True, False}`，测抗错草稿锚定与双向盲从 |
-| `extension_draft_192x3.jsonl` | 576 | 6 类全新模板（quadratic/reciprocal/maximum/remainder/sequence/perimeter），防单模板偏差 |
-| `original_step_100pairs.jsonl` | 200 (+100 直算) | 100 对单步最小扰动（4 类题型），拆解 `Rank` / `AUROC` / `Indep@0` / `Calib@b*` / `5-Fold CV` / **跨题尺度漂移** |
-| `extension_step_200pairs.jsonl` | 400 | 200 对全新 8 类题型步骤，同步检验 **跨模板阈值迁移（`b*_orig → ext`）失效** |
-| `multistep_sixdomain_120pairs.jsonl` | 240 | **120 对真实多步竞赛级推导**（概率/组合/计数/优化/数列/数论 6 域 × 4 模板），验证跨题尺度漂移在真实多步长解上同样成立 |
-| `digit_anchor_32x4.jsonl` + `digit_control_32x3.jsonl` | 224 | 32 对数字锚定 + 显式复检 + 3 组中性控制（`record` / `untrusted` / `hide`） |
-| `replay/` | — | 7,584 候选等预算分配 & 3,000 题跨未知题型留出（LOFO）重试的冻结汇总对照 |
-| `baselines_lihy/` | — | 已在 3090 跑完的 14 个 Qwen 全周期基线结果（`B0` 原表完全一致校验通过） |
+本压缩包**自带全部冻结数据（2,028 条探针 + SHA-256 校验）、历史 14 模型基线与 5 阶段一键脚本**，完全离线运行，**支持 `--resume` 断点续跑，且每完成一个阶段自动更新打包 `a100_return_results.tar.gz`**（即使中途停机也不会丢任何已跑完结果）。
 
 ---
 
-## 二、对面 A100 节点应该跑什么？（最核心 3 类必跑模型，总计 ~15–45 分钟）
+## 一、5 个阶段的实验设计（按论文含金量从高到低自动串行，总计约 8–18 小时）
 
-在 A100 80GB 上，**每跑一个 7B–14B 模型精确 FP32 仅需约 15–30 秒**（如追加 `chat_cot` 自由生成约 3–5 分钟/模型）。建议优先跑以下 3 组模型（按重要性排序）：
-
-1. **P0 · 非 Qwen 跨家族强模型（堵死 ICML 最大致命伤“仅 Qwen 单家族”）**：
-   - `Llama-3.1-8B-Base`（`protocols: ["bare_logit"]`）
-   - `Llama-3.1-8B-Instruct`（`protocols: ["bare_logit", "chat_logit", "chat_cot"]`）
-   - `Mistral-7B-v0.3` / `Mistral-7B-Instruct` 或 `Gemma-2-9B`（机器上有什么装什么）
-2. **P0 · 推理强模型与官方数学 Instruct（验证长 CoT 蒸馏 / Instruct 是否消除了 $\mu(x_i)$ 跨题漂移）**：
-   - `DeepSeek-R1-Distill-Qwen-7B`（及 `14B` / `Llama-8B` 若有，跑 `["bare_logit", "chat_logit", "chat_cot"]`）
-   - `Qwen2.5-Math-7B-Instruct`（`["bare_logit", "chat_logit", "chat_cot"]`）
-   - `Qwen3-4B` / `Qwen3-8B` 官方后训练版（`["bare_logit", "chat_logit", "chat_cot"]`）
-3. **P1 · A100 本地已有的 4B 中训/DAPO 节点（补全跨尺度生命周期曲线）**：
-   - `Qwen3-4B-Base`、`Qwen3-4B-Ours-3M`、`Qwen3-4B-Ours-50M`（`["bare_logit"]`）
-   - 以及 `Qwen3-8B-Base` 补跑 `extension + multistep_sixdomain`（10 秒出数）。
+| 阶段 | 脚本 | 预计耗时（A100 80GB） | 产出与论文对应章节（直接冲 ICML/NeurIPS Accept） |
+|---|---|---:|---|
+| **Stage 1** | `run_eval.py` | ~20–40 min | **主表（诊断 + ICC 方差分解）**：全模型 × 2,028 探针 × `bare_logit / chat_logit / chat_cot`，输出 `Rank / AUROC / Indep@0 / Calib@b* / 5-Fold CV / Irreducible Drift / ICC(mu)` 与跨套件阈值迁移 |
+| **Stage 2** | `mitigation_eval.py` | ~30–60 min | **核心方法表（零训练校准缓解）**：对比 Raw vs. **问题条件零锚点相减 $s(x_i,y)-s(x_i,y_\varnothing)$** vs. 4-Shot 平衡 ICL vs. 去位置偏置两两比较（AB/BA） vs. 0–100 口述置信度 |
+| **Stage 3** | `layer_probe.py` | ~15–25 min | **机理图（逐层表征几何）**：单次前向提取 `L0..L_max` 残差流，5 折成对分组 CV 绘制逐层 `Diff-Rank` vs. `Global-Indep` vs. `ICC(mu)` vs. `Cos(W_yes - W_no)` 曲线 |
+| **Stage 4** | `cot_and_sc_eval.py` | ~2–5 h | **硬核消融（全量 CoT + SC-8 自洽投票）**：在全部 1,704 条文本探针跑满贪心 CoT，并在 `original_step + multistep_sixdomain` 上跑 `k=8, T=0.7` 自洽投票，直接检验“多采样 CoT 投票能否消除跨题漂移” |
+| **Stage 5** | `live_allocation_eval.py` | ~3–6 h | **端到端闭环（非 Qwen 实跑测试时算力分配）**：在 120 道六域竞赛真题上实采 `N=8` 解、精确有理数判分、模型自打分，直接跑等预算分配（`Uniform` vs `Abs-Verifier` vs `Within-Problem Margin` vs `Adaptive`）与 6 域 LOFO 跨未知域重试 |
 
 ---
 
-## 三、一键运行命令（30 秒上手）
+## 二、建议跑的模型清单（写入 `models_a100.json`，有哪个填哪个，缺的自动跳过）
+
+1. **P0 · 非 Qwen 跨家族强模型（最优先，彻底堵死“仅 Qwen 单家族”质疑）**
+   - `Llama-3.1-8B-Base`、`Llama-3.1-8B-Instruct`
+   - `Mistral-7B-Instruct-v0.3` / `Gemma-2-9B-it`（机上有哪个装哪个）
+2. **P0 · 推理蒸馏 & 数学强模型（验证长 CoT 蒸馏 / 更大尺度是否消除 $\mu(x_i)$）**
+   - `DeepSeek-R1-Distill-Qwen-7B`、`DeepSeek-R1-Distill-Llama-8B`（以及 `14B` / `32B` 若有）
+   - `Qwen2.5-Math-7B-Instruct`
+   - `Qwen3-8B` / `Qwen3-14B` 官方后训练版
+3. **P1 · 尺度与中训节点补全**
+   - `Qwen3-4B-Base`、`Qwen3-4B-Midtrain-*`、`Qwen3-8B-Base`、`Qwen3-14B-Base`（Stage 1–3 仅几十秒/模型）
+
+---
+
+## 三、一键运行命令（直接后台挂一天）
 
 ```bash
-unzip reasoning_control_bench_v2_a100_pack.zip
-cd reasoning_control_bench_v2
+unzip reasoning_control_bench_v3_fullday_a100_pack.zip
+cd reasoning_control_bench_v3
 
-# 方式 A：编辑 models_a100.json 填入本机真实权重路径后运行
-bash run_a100.sh --config models_a100.json
+# 方式 A（推荐）：把 models_a100.json 里的 /path/to/... 改成 A100 本地真实路径（不存在的会自动跳过）
+nohup bash run_a100_fullday.sh --config models_a100.json > fullday.log 2>&1 &
+tail -f fullday.log
 
-# 方式 B：如果所有模型都在同一个目录（如 /data/models），直接自动发现运行
-bash run_a100.sh --auto-discover /data/models
+# 方式 B：如果所有权重都在同一个根目录（如 /data/models），直接自动扫描跑全 5 阶段
+nohup bash run_a100_fullday.sh --auto-discover /data/models > fullday.log 2>&1 &
 
-# 注：显存紧张或测 >14B 模型（如 32B）时，可切换 bf16：
-DTYPE=bf16 bash run_a100.sh --config models_a100.json
+# 可选参数：
+# 1) 测 14B/32B 显存不够时，把 Stage 1-3 也切 bf16：
+#    DTYPE_LOGIT=bf16 bash run_a100_fullday.sh --config models_a100.json
+# 2) 只跑前 3 阶段（约 1 小时出全部主表+缓解表+逐层机理图）：
+#    STAGES="1 2 3" bash run_a100_fullday.sh --config models_a100.json
 ```
 
-运行完成后脚本会自动打包输出 **`a100_return_results.tar.gz`**（体积约几百 KB～几 MB，含 `leaderboard.md / .csv / .tex`、`summary.json` 及全部逐题 `raw/` JSONL），直接发回即可并入最终论文总表。
+---
+
+## 四、跑完发回什么？
+
+每完成一个 Stage，脚本会自动刷新打包 **`a100_return_results.tar.gz`**（全 5 阶段跑完也只有约 10–50 MB，含全部 `leaderboard.md / .csv / .tex`、`layer_probe_curves.csv`、`summary.json` 与逐题 `raw/` 日志）。直接把 **`a100_return_results.tar.gz`** 发回即可。

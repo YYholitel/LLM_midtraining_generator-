@@ -147,6 +147,17 @@ def score_step_suite(rows: list[dict[str, Any]], direct_rows: list[dict[str, Any
     indep0 = sum(1 for t, f in zip(trues, falses) if t > 0.0 and f < 0.0)
     per_pair_indep = {pid: int(by_pair[pid][True]["score"] > 0.0 and by_pair[pid][False]["score"] < 0.0) for pid in ids}
 
+    # Item-baseline vs within-pair correctness variance decomposition (ICC)
+    mus = [0.5 * (t + f) for t, f in zip(trues, falses)]
+    deltas = [0.5 * (t - f) for t, f in zip(trues, falses)]
+    mu_std = statistics.pstdev(mus) if len(mus) > 1 else 0.0
+    delta_mean = statistics.mean(deltas) if deltas else 0.0
+    delta_std = statistics.pstdev(deltas) if len(deltas) > 1 else 0.0
+    var_mu = mu_std * mu_std
+    var_delta = delta_std * delta_std
+    icc_drift_share = var_mu / max(1e-12, var_mu + var_delta)
+    snr_delta_over_mu = delta_mean / max(1e-8, mu_std)
+
     # Exact cross-item AUROC
     wins = sum(1.0 if t > f else (0.5 if t == f else 0.0) for t in trues for f in falses)
     auroc = wins / max(1, n * n)
@@ -207,6 +218,11 @@ def score_step_suite(rows: list[dict[str, Any]], direct_rows: list[dict[str, Any
         "global_polarity_bias_pp": round(100.0 * (calib_b - indep0) / max(1, n), 2),
         "irreducible_drift": rank - calib_b,
         "irreducible_drift_pp": round(100.0 * (rank - calib_b) / max(1, n), 2),
+        "mu_std": round(mu_std, 4),
+        "delta_mean": round(delta_mean, 4),
+        "delta_std": round(delta_std, 4),
+        "snr_delta_over_mu": round(snr_delta_over_mu, 4),
+        "icc_drift_share": round(icc_drift_share, 4),
         "by_family": dict(by_family),
         "_per_pair_indep": per_pair_indep,
     }

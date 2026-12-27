@@ -2,6 +2,22 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-27 22:22:04+08:00] 发布 Reasoning Control & Calibration Benchmark v3（24小时 A100 五阶段满血套件）
+
+在 v2 基础上扩展 24h A100 五阶段一键套件：1) metrics.py 与 run_eval.py 新增跨题方差分解 ICC(mu)=Var(mu)/(Var(mu)+Var(delta)) 与 SNR（实测 B0 的 ICC=0.894）；2) 新增 Stage 2 mitigation_eval.py（问题条件零锚点相减 s(x,y)-s(x,y_null) 零训练缓解 + 4-Shot ICL + 去位置偏置两两 AB/BA + 0-100 口述置信度）；3) 新增 Stage 3 layer_probe.py（无 sklearn 依赖纯 PyTorch 逐层 5 折成对分组 CV 几何探针与 unembedding 余弦对齐）；4) 新增 Stage 4 cot_and_sc_eval.py（全量 1,704 条贪心 CoT + SC-8 自洽投票校准分解）；5) 新增 Stage 5 live_allocation_eval.py（120 道六域真题实采 N=8 精确有理数判分 + 512 排列等预算分配 + 6 域 LOFO 重试）；6) 新增 run_a100_fullday.sh 每阶段增量打包交接，并生成三方校验通过的 reasoning_control_bench_v3_fullday_a100_pack.zip。
+
+- **Changed files:**
+  - `M` `benchmark/reasoning_control_bench/A100_HANDOFF_GUIDE.md`
+  - `A` `benchmark/reasoning_control_bench/cot_and_sc_eval.py`
+  - `A` `benchmark/reasoning_control_bench/layer_probe.py`
+  - `A` `benchmark/reasoning_control_bench/live_allocation_eval.py`
+  - `M` `benchmark/reasoning_control_bench/metrics.py`
+  - `A` `benchmark/reasoning_control_bench/mitigation_eval.py`
+  - `M` `benchmark/reasoning_control_bench/models_a100.example.json`
+  - `M` `benchmark/reasoning_control_bench/models_a100.json`
+  - `A` `benchmark/reasoning_control_bench/run_a100_fullday.sh`
+  - `M` `benchmark/reasoning_control_bench/run_eval.py`
+
 ## [2026-12-27 21:30:24+08:00] 发布 Reasoning Control & Calibration Benchmark v2 完整数据评测套件与 A100 一键交接脚本
 
 升级 benchmark/reasoning_control_bench 至 v2：冻结 7 个 SHA-256 校验 JSONL 数据集（1,928 条记录 + 100 直算探针 = 2,028 探针，新增 extension_draft 576、extension_step 400 与六域真实多步竞赛推导 multistep_sixdomain 120 对/240 条，分数扰动保证互素既约）；新增 metrics.py 校准二分量分解（Rank/AUROC/Indep@0/Calib@b*/5-Fold OOF-CV/跨题不可约漂移）与跨套件阈值迁移；run_eval.py 支持 bare_logit / chat_logit / chat_cot 三协议及旧版 transformers 兼容；附带 L4 重放汇总脚本 run_replay_summary.py、run_a100.sh、models_a100.json 与 A100_HANDOFF_GUIDE.md，并生成三方校验通过的离线非 ZIP64 交接包。
