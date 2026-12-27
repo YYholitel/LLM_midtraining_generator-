@@ -1,5 +1,7 @@
 # A100（1–2 天）完整 6 阶段实验交接指南（`reasoning_control_bench_v4_2day_a100_pack.zip`）
 
+**SSH 接棒请先用 [SSH_HANDOFF.md](SSH_HANDOFF.md) 的五行命令。** 下文第二、三节仅用于手工运行 Bash 脚本。两种入口选其一即可。SSH 模式会自动扫描、冒烟、后台运行并核验回传包。
+
 本压缩包**自带全部冻结评测数据（2,028 条探针）+ 我们清洗/去污/人工核查好的核心训练语料 `Backflow-v3-Clean`（12,897 条数学轨迹）+ 历史 14 模型基线 + 6 阶段一键脚本**。全程完全离线，**支持 `--resume` 断点续跑**，每完成一个阶段自动更新打包 **`a100_return_results.tar.gz` 和 `a100_return_results.zip`**（自动排除数 GB 模型权重，回传包保持轻量）。
 
 ---

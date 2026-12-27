@@ -1,8 +1,9 @@
-"""Linux SSH handoff for the frozen five-stage A100 benchmark. No network model loads.
+"""Linux SSH handoff for A100 v4. Stage 6 trains Base models unless --eval-only.
 
 From this directory in a trusted environment, run
     python3 -B a100_ssh.py scan
     python3 -B a100_ssh.py start
+    python3 -B a100_ssh.py start --eval-only
     python3 -B a100_ssh.py status
 Use --root repeatedly for trusted model directories. A scan preserves an existing
 configuration. For a different model list use a fresh --work on every command.
@@ -12,8 +13,10 @@ Use start again after interruption. Use pack for a stopped, partial run.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -24,6 +27,7 @@ import traceback
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+S6 = "stage6_backflow_sft"
 STAGES = [
     ("stage1_core", "leaderboard.md leaderboard.csv leaderboard.tex summary.json"),
     (
@@ -77,12 +81,41 @@ def check_data():
     hashes = datasets.verify_data_integrity(folder)
     if (
         len(hashes) != 7
-        or sha(folder / "manifest_sha256.json")
+        or hashlib.sha256(
+            (folder / "manifest_sha256.json").read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest()
         != "c68dd914bec1dd8c0fd97c5527923c0776a1f7b17c55bd8a77855c4f602308ef"
     ):
         raise ValueError("Expected the frozen 024cca0 manifest")
     print("[SHA256]", json.dumps(hashes), flush=True)
     return hashes
+
+
+def check_corpus():
+    from stage6_backflow_sft import load_verified_corpus
+
+    folder = HERE / "data" / "backflow_v3_corpus"
+    info = read(folder / "corpus_manifest.json")
+    if (
+        info["file"] != "backflow_v3_clean_12897.jsonl.gz"
+        or info["gz_sha256"]
+        != "d4825056120ffdcbb482e40288e2b66217e8070867031e47eda0562b75cab95e"
+        or info["uncompressed_sha256"]
+        != "c3f70fde3a289b4874d7217779b9736dcb6d0b53bf040673c61009064eea73d5"
+    ):
+        raise ValueError("Unexpected v4 corpus manifest")
+    rows = load_verified_corpus(folder)
+    with gzip.open(folder / info["file"], "rb") as stream:
+        if digest(stream) != info["uncompressed_sha256"]:
+            raise ValueError("Unexpected uncompressed corpus")
+    if (
+        len(rows) != 12897
+        or info["n_rows"] != len(rows)
+        or not all(r["prompt"].strip() and r["solution"].strip() for r in rows)
+    ):
+        raise ValueError("Invalid Backflow-v3-Clean training rows")
+    print("[SHA256] Backflow-v3-Clean 12897/12897", info["gz_sha256"], flush=True)
+    return info["gz_sha256"]
 
 
 def model_files(folder):
@@ -348,9 +381,9 @@ def check_rows(path, n):
         raise ValueError(f"{path}: expected {n}, got {count}")
 
 
-def inspect_stage(out, i, specs):
+def inspect_stage(out, i, specs, prefix=""):
     label, required = STAGES[i - 1]
-    folder = out / label
+    folder = out / (prefix + label)
     missing = []
     expected = 0
     for spec in specs:
@@ -395,10 +428,75 @@ def inspect_stage(out, i, specs):
     return dict(expected=expected, issues=missing)
 
 
+def training_bases(specs):
+    # Ignore Chat and midtraining checkpoints even if their names contain Base.
+    candidates = [
+        s
+        for s in specs
+        if s["protocols"] == BASE
+        and not re.search(
+            r"midtrain|instruct|chat|distill|reason|think|[-_]it\b", s["name"], re.I
+        )
+        and re.search(
+            r"([-_]base|llama-3\.1-8b|mistral-7b(?:-v0\.\d+)?)$", s["name"], re.I
+        )
+    ]
+    qwen = [s for s in candidates if "qwen" in s["name"].lower()]
+    other = [s for s in candidates if s not in qwen]
+    return (qwen[:1] + other[:1] + qwen[1:] + other[1:])[:2]
+
+
+def inspect_training(folder, bases):
+    issues = []
+    pairs = []
+    trained = []
+    for spec in bases:
+        name = spec["name"]
+        run = folder / "runs" / slug(name)
+        for label, path in [
+            (name + " (Before)", spec["path"]),
+            (name + " + BackflowV3 (After)", str(run / "checkpoint")),
+        ]:
+            pairs.append(dict(name=label, path=path, protocols=BASE))
+        try:
+            meta = read(run / "train_meta.json")
+            last = json.loads((run / "train_log.jsonl").read_bytes().splitlines()[-1])
+            if (
+                meta["base_name"] != name
+                or meta["mode"] not in ("full", "lora")
+                or not 0 < meta["opt_steps"] == last["step"] == last["total_steps"]
+                or not math.isfinite(meta["loss_end"])
+                or meta["supervised_tokens"] <= 0
+                or Path(meta["checkpoint_dir"]) != run / "checkpoint"
+                or not all(f.stat().st_size for f in model_files(run / "checkpoint"))
+            ):
+                raise ValueError("incomplete training or checkpoint")
+            trained.append(meta)
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            issues.append(f"{name}: {exc}")
+    try:
+        if not bases or read(folder / "stage6_train_summary.json") != trained:
+            issues.append("training summary mismatch")
+        if not (folder / "stage6_before_after.md").stat().st_size:
+            issues.append("empty before/after report")
+        actual = read(folder / "post_eval_models.json")
+        if [{k: s[k] for k in ("name", "path", "protocols")} for s in actual] != pairs:
+            issues.append("before/after pairs mismatch")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        issues.append(str(exc))
+    for i in range(1, 4):
+        for issue in inspect_stage(folder, i, pairs, "post_")["issues"]:
+            issues.append(f"post_stage{i}: {issue}")
+    return dict(expected=len(bases), issues=issues)
+
+
 def snapshot(work):
     out = work / "results"
     specs = read(work / "models_a100.json")
     status = {s: inspect_stage(out, i, specs) for i, (s, _) in enumerate(STAGES, 1)}
+    bases = read(work / "preflight.json").get("stage6_bases")
+    if bases:
+        status[S6] = inspect_training(out / S6, bases)
     state = "PARTIAL" if any(r["issues"] for r in status.values()) else "COMPLETE"
     save(work / "coverage.json", dict(state=state, stages=status))
     inputs = {
@@ -410,8 +508,10 @@ def snapshot(work):
             "preflight.json",
         )
     }
-    for stage, _ in STAGES:
+    for stage in status:
         for f in (out / stage).rglob("*"):
+            if "checkpoint" in f.relative_to(out).parts:
+                continue
             if f.is_file() and f.suffix in {
                 ".json",
                 ".jsonl",
@@ -450,12 +550,18 @@ def launch(work, specs):
         TRANSFORMERS_OFFLINE="1",
     )
 
+    bases = read(work / "preflight.json").get("stage6_bases", [])
+
     def run(stage, path):
         print(f"BEGIN {stage} {path.name}", flush=True)
+        cmd = ["bash", "run_a100_fullday.sh", "--config", str(path)]
+        if stage == 6:
+            for sp in bases:
+                cmd.extend(["--train-base", sp["name"] + "=" + sp["path"]])
         subprocess.run(
-            ["bash", "run_a100_fullday.sh", "--config", str(path)],
+            cmd,
             cwd=engine,
-            env=dict(env, STAGES=str(stage)),
+            env=dict(env, STAGES=str(stage), RCBENCH_SSH_PACK="1"),
             check=True,
         )
 
@@ -467,7 +573,7 @@ def launch(work, specs):
         if issues:
             raise RuntimeError(f"Smoke did not pass on CUDA: {issues}")
         print("SMOKE PASS", chosen["name"], flush=True)
-        for stage in range(1, 6):
+        for stage in range(1, 7 if bases else 6):
             run(stage, config)
             state = snapshot(work)
         return 0 if state == "COMPLETE" else 2
@@ -528,13 +634,23 @@ def preflight():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["scan", "start", "pack", "status", "worker"])
     parser.add_argument(
-        "--work", type=Path, default=Path.home() / "rcbench_a100_024cca0"
+        "action", choices=["verify", "scan", "start", "pack", "status", "worker"]
     )
+    parser.add_argument(
+        "--eval-only", action="store_true", help="Run stages 1-5 without training"
+    )
+    parser.add_argument("--work", type=Path)
     parser.add_argument("--root", action="append", type=Path)
     args = parser.parse_args()
-    work = args.work.expanduser().resolve()
+    if args.action == "verify":
+        check_data()
+        check_corpus()
+        return
+    default = Path.home() / (
+        "rcbench_a100_v4_eval" if args.eval_only else "rcbench_a100_v4"
+    )
+    work = (args.work or default).expanduser().resolve()
     work.mkdir(parents=True, exist_ok=True)
     config = work / "models_a100.json"
     print("OUTPUT", work, flush=True)
@@ -576,10 +692,22 @@ def main():
         if not specs or len({slug(s["name"]).lower() for s in specs}) != len(specs):
             raise SystemExit("Empty or conflicting config")
         print(json.dumps(specs, ensure_ascii=False, indent=2), flush=True)
+        info["stage6_bases"] = [] if args.eval_only else training_bases(specs)
+        if not args.eval_only:
+            info["corpus_sha256"] = check_corpus()
+            print(
+                "Stage 6 bases:", [s["name"] for s in info["stage6_bases"]], flush=True
+            )
+            if not info["stage6_bases"]:
+                raise SystemExit(
+                    "No eligible Base checkpoint. Check model names or use --eval-only."
+                )
         if args.action == "scan":
             return
         if not any("chat_cot" in sp["protocols"] for sp in specs):
-            print("[NOTICE] No eligible Chat models for stages 4-5", flush=True)
+            raise SystemExit(
+                "Stages 4-5 require a Chat model with chat_cot. Check models_a100.json."
+            )
         smoke_model(specs)
         info["config"] = sha(config)
         info["weights"] = {
@@ -592,7 +720,7 @@ def main():
         record = work / "preflight.json"
         if record.exists():
             old = read(record)
-            if any(old[k] != info[k] for k in info if k != "cuda_visible_devices"):
+            if any(old.get(k) != info[k] for k in info if k != "cuda_visible_devices"):
                 raise SystemExit("Inputs changed. Use a fresh --work directory.")
         save(record, info)
         with (work / "fullday.log").open("ab") as log:

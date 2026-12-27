@@ -2,6 +2,18 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-28 00:13:30+08:00] 对齐 A100 v4 SSH 六阶段执行与回传验收
+
+新增 Backflow 语料双哈希校验、Base 训练名单、训练前后三项复测核验和五阶段只评测选项。排除 checkpoint，更新交接命令和 LF 规则。CPU 回归通过 7 份冻结数据、12897 条语料、10 个 Python 编译、3 个 Bash 语法及模拟六阶段调度、缺项和双格式归档检查。未执行 A100 实训。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/.gitattributes`
+  - `M` `benchmark/reasoning_control_bench/A100_HANDOFF_GUIDE.md`
+  - `M` `benchmark/reasoning_control_bench/README.md`
+  - `M` `benchmark/reasoning_control_bench/SSH_HANDOFF.md`
+  - `M` `benchmark/reasoning_control_bench/a100_ssh.py`
+  - `M` `benchmark/reasoning_control_bench/run_a100_fullday.sh`
+
 ## [2026-12-28 00:02:48+08:00] 发布 Reasoning Control & Calibration Benchmark v4（纳入 Backflow-v3-Clean 12,897 条核心语料与 Stage 6 单卡训练对照）
 
 将清洗去污人工抽检完成的 Backflow-v3-Clean 核心语料（5,254 内部推理回流 + 7,643 外部数学回流 = 12,897 条 / 11.79M tokens / 16 域）压缩封装为 SHA-256 校验的 data/backflow_v3_corpus/backflow_v3_clean_12897.jsonl.gz（9.04 MB）；新增纯 PyTorch 零额外依赖的 stage6_backflow_sft.py（<=4.5B 全参 BF16，>4.5B 纯 PyTorch rank-32 LoRA 自动合并回标准 HF 权重，训完自动跑 Stage 1-3 输出 Before/After 对比）；run_a100_fullday.sh 升级为 6 阶段且回传打包自动排除模型权重并同步生成 .tar.gz 与非 ZIP64 .zip；本地真实 Qwen2ForCausalLM 全参与 LoRA 端到端实测通过，生成三方校验通过的 reasoning_control_bench_v4_2day_a100_pack.zip（9.16 MB，34 文件）。

@@ -1,4 +1,6 @@
-# Reasoning Control & Calibration Benchmark v2 (`reasoning_control_bench`)
+# Reasoning Control & Calibration Benchmark v4 (`reasoning_control_bench`)
+
+**A100 offline handoff** — Start with [SSH_HANDOFF.md](SSH_HANDOFF.md) for the six-stage runner, including Stage 6 training and before/after evaluation. The core benchmark and historical baselines are described below.
 
 A deterministic, contamination-free diagnostic benchmark measuring **Absolute Verification Breakdown (Irreducible Cross-Item Scale Drift $\mu(x_i)$)**, **Draft Anchoring / Sycophancy**, and **Training-Stage Orthogonal Evolution** across mathematical Base, RFT, Mid-training, RL, Instruct, and Reasoning-Distilled models.
 

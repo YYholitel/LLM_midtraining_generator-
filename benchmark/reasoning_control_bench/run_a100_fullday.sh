@@ -37,9 +37,13 @@ RET_ZIP="${SCRIPT_DIR}/a100_return_results.zip"
 
 pack_snapshot() {
   local label="$1"
+  # The SSH supervisor validates and packages the same outputs plus its run log.
+  if [[ "${RCBENCH_SSH_PACK:-0}" == 1 ]]; then
+    return 0
+  fi
   # Exclude multi-GB trained model weights from return bundle (checkpoints stay safely on A100 disk!)
-  tar --exclude='stage6_backflow_sft/runs/*/checkpoint' -czf "${RET_TAR}" -C "${OUT_DIR}" .
-  python3 - "${OUT_DIR}" "${RET_ZIP}" <<'PY' || true
+  tar --exclude='checkpoint' -czf "${RET_TAR}" -C "${OUT_DIR}" .
+  python3 - "${OUT_DIR}" "${RET_ZIP}" <<'PY'
 import sys, zipfile
 from pathlib import Path
 out_dir, zip_path = Path(sys.argv[1]), Path(sys.argv[2])
@@ -48,9 +52,12 @@ with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, allowZip64
         if not p.is_file():
             continue
         rel = p.relative_to(out_dir).as_posix()
-        if "/checkpoint/" in rel or rel.startswith("stage6_backflow_sft/runs/") and "/checkpoint/" in rel:
+        if "checkpoint" in Path(rel).parts:
             continue
         zf.write(p, f"a100_return_results/{rel}")
+with zipfile.ZipFile(zip_path) as zf:
+    if zf.testzip() is not None:
+        raise RuntimeError("Bad CRC in result archive")
 PY
   echo "=== [CHECKPOINT PACKED after ${label}] ${RET_TAR} ($(du -h "${RET_TAR}" | cut -f1)) & ${RET_ZIP} ==="
 }
@@ -155,5 +162,7 @@ if has_stage 6; then
 fi
 
 echo "=============================================================================="
-echo "ALL REQUESTED STAGES COMPLETE! Final return bundles:"
-ls -lh "${RET_TAR}" "${RET_ZIP}"
+if [[ "${RCBENCH_SSH_PACK:-0}" != 1 ]]; then
+  echo "Stage attempts finished. Check summaries and errors.log before reporting."
+  ls -lh "${RET_TAR}" "${RET_ZIP}"
+fi

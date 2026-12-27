@@ -1,0 +1,4 @@
+*.sh text eol=lf
+data/manifest_sha256.json text eol=lf
+data/*.jsonl text eol=lf
+data/backflow_v3_corpus/*.gz -text
