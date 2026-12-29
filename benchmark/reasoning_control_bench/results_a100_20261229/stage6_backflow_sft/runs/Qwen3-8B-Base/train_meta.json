@@ -1,0 +1,15 @@
+{
+  "base_name": "Qwen3-8B-Base",
+  "trained_name": "Qwen3-8B-Base__BackflowV3",
+  "mode": "lora",
+  "dtype": "bf16",
+  "total_params": 8190735360,
+  "trainable_params": 87293952,
+  "n_examples": 12897,
+  "supervised_tokens": 8126813,
+  "opt_steps": 403,
+  "loss_start": 0.4549,
+  "loss_end": 0.2561,
+  "elapsed_s": 2949.7,
+  "checkpoint_dir": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/output/1228/rcbench_work/results/stage6_backflow_sft/runs/Qwen3-8B-Base/checkpoint"
+}

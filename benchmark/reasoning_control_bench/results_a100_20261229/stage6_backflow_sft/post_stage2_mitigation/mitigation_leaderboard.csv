@@ -1,0 +1,13 @@
+model,suite,n,raw_rank,raw_indep0,raw_calib_b,raw_oof5,raw_drift_pp,raw_icc,nullsub_indep0,nullsub_calib_b,nullsub_oof5,nullsub_drift_pp,nullsub_icc,icl4_rank,icl4_indep0,icl4_calib_b,icl4_icc,pairwise_debiased_pct,pairwise_both_orders_pct,verb_rank,verb_indep0,verb_calib_b
+Qwen3-8B-Base (Before),original_step,100,93,0,45,42,48.0,0.7788,33,56,55,37.0,0.7097,92,32,35,0.8772,94.0,55.0,,,
+Qwen3-8B-Base (Before),extension_step,200,144,22,57,50,43.5,0.7013,49,64,57,40.0,0.6674,148,45,71,0.6787,69.5,36.0,,,
+Qwen3-8B-Base (Before),multistep_sixdomain,120,81,4,12,5,57.5,0.9579,10,12,7,57.5,0.9617,91,6,14,0.9365,64.17,30.83,,,
+Qwen3-8B-Base + BackflowV3 (After),original_step,100,95,22,40,30,55.0,0.8876,22,41,41,54.0,0.9179,95,29,47,0.9082,93.0,86.0,,,
+Qwen3-8B-Base + BackflowV3 (After),extension_step,200,146,31,62,60,42.0,0.6981,33,56,53,45.0,0.7295,149,73,82,0.5305,69.0,52.0,,,
+Qwen3-8B-Base + BackflowV3 (After),multistep_sixdomain,120,90,7,13,8,64.17,0.8956,5,16,9,61.67,0.8726,91,7,12,0.9342,66.67,8.33,,,
+Qwen3-4B-Base (Before),original_step,100,83,0,60,59,23.0,0.4224,50,59,57,24.0,0.4778,91,37,53,0.7061,83.0,42.0,,,
+Qwen3-4B-Base (Before),extension_step,200,147,13,87,82,30.0,0.6843,41,84,79,31.5,0.7166,146,78,82,0.5165,69.0,49.5,,,
+Qwen3-4B-Base (Before),multistep_sixdomain,120,68,3,10,8,48.33,0.936,0,10,5,48.33,0.9472,91,10,18,0.8393,63.33,15.0,,,
+Qwen3-4B-Base + BackflowV3 (After),original_step,100,91,7,48,43,43.0,0.778,59,61,59,30.0,0.7317,93,44,50,0.7779,87.0,58.0,,,
+Qwen3-4B-Base + BackflowV3 (After),extension_step,200,147,78,81,76,33.0,0.6942,37,81,70,33.0,0.6132,148,66,90,0.4654,71.5,51.5,,,
+Qwen3-4B-Base + BackflowV3 (After),multistep_sixdomain,120,79,7,13,8,55.0,0.8802,1,16,11,52.5,0.8597,93,3,18,0.8426,69.17,25.0,,,

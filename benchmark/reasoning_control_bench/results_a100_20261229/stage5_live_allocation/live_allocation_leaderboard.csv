@@ -1,0 +1,8 @@
+model,pass1_pct,acc_initial4,acc_uniform,acc_random,acc_abs_verifier,acc_margin,acc_adaptive,acc_full8,adapt_minus_unif_pp,margin_minus_absv_pp,indom_absv_net,lofo_absv_net,lofo_nobox_net
+Qwen3-8B-Instruct,21.67,28.76,30.49,30.42,30.76,31.16,30.74,32.09,0.24,0.41,3,3,4
+Qwen3-14B-Instruct,25.0,31.86,33.75,33.66,34.19,34.7,34.11,35.42,0.37,0.5,4,4,5
+Qwen2.5-Math-7B-Instruct,28.33,38.44,41.76,41.22,42.07,43.19,42.27,43.76,0.5,1.12,4,3,4
+DeepSeek-R1-Distill-Qwen-7B,3.33,11.09,12.92,12.61,11.12,12.82,12.93,14.17,0.01,1.71,4,3,8
+DeepSeek-R1-Distill-Llama-8B,5.83,11.76,14.35,14.03,13.26,14.49,14.36,16.25,0.01,1.23,-3,-1,4
+DeepSeek-R1-Distill-Qwen-14B,5.83,11.42,13.03,12.78,11.44,13.0,13.05,14.17,0.02,1.57,3,2,6
+Mistral-7B-Instruct-v0.3,0.83,1.81,1.7,1.58,1.53,1.67,1.7,1.43,0.0,0.13,-1,-1,0

@@ -2,6 +2,49 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-29 08:37:16+08:00] 归档 A100 六阶段完整实测结果（10 模型全通、零报错、含逐层机理与 Backflow-v3-Clean 实训前后对照）
+
+归档 2026-12-29 A100 完整回传的 6 阶段汇总结果（coverage=COMPLETE，全阶段 issues=[]）：Stage 1 跨家族 10 模型 24 组精确 FP32 跑分（含 Qwen3-1.7B/4B/8B/14B、Qwen2.5-Math-7B-Instruct、DeepSeek-R1-Distill-Qwen-7B/14B、DeepSeek-R1-Distill-Llama-8B、Mistral-7B-Instruct-v0.3，且 Qwen3-1.7B 与 3090 比特级一致）；Stage 2 五种零训练缓解对比；Stage 3 全 10 模型逐层隐藏态几何探针（揭示内部线性可分 73%-91% 而 cos(u, W_yes-W_no) 仅 0.006-0.172）；Stage 4 全量 1,704 CoT + SC-8（短步 97%-100% 但在真实多步竞赛题崩至 0%-20%）；Stage 5 120 题六域实采分配（7/7 模型 Margin 完胜 Abs-Verifier 且 LOFO NoBox 7/7 胜出）；Stage 6 Backflow-v3-Clean 实训 Qwen3-4B-Base（全参）与 Qwen3-8B-Base（LoRA 合并）前后对比。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/coverage.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/fullday.log`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/models_a100.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/preflight.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage1_core/leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage1_core/leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage1_core/leaderboard.tex`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage1_core/summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage2_mitigation/mitigation_leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage2_mitigation/mitigation_leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage2_mitigation/mitigation_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage3_layer_probe/layer_probe_curves.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage3_layer_probe/layer_probe_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage3_layer_probe/layer_probe_summary.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage4_cot_sc/cot_sc_leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage4_cot_sc/cot_sc_leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage4_cot_sc/cot_sc_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage5_live_allocation/live_allocation_leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage5_live_allocation/live_allocation_leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage5_live_allocation/live_allocation_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_eval_models.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage1_core/leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage1_core/leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage1_core/leaderboard.tex`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage1_core/summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage2_mitigation/mitigation_leaderboard.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage2_mitigation/mitigation_leaderboard.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage2_mitigation/mitigation_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage3_layer_probe/layer_probe_curves.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage3_layer_probe/layer_probe_summary.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/post_stage3_layer_probe/layer_probe_summary.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/runs/Qwen3-4B-Base/train_log.jsonl`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/runs/Qwen3-4B-Base/train_meta.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/runs/Qwen3-8B-Base/train_log.jsonl`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/runs/Qwen3-8B-Base/train_meta.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/stage6_before_after.md`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage6_backflow_sft/stage6_train_summary.json`
+
 ## [2026-12-28 00:13:30+08:00] 对齐 A100 v4 SSH 六阶段执行与回传验收
 
 新增 Backflow 语料双哈希校验、Base 训练名单、训练前后三项复测核验和五阶段只评测选项。排除 checkpoint，更新交接命令和 LF 规则。CPU 回归通过 7 份冻结数据、12897 条语料、10 个 Python 编译、3 个 Bash 语法及模拟六阶段调度、缺项和双格式归档检查。未执行 A100 实训。

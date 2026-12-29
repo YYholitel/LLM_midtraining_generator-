@@ -1,0 +1,8 @@
+model,cot_orig_W96,cot_ext_W192,cot_orig_indep100,cot_ext_indep200,cot_ms_indep120,sc_orig_rank,sc_orig_indep,sc_orig_calib_b,sc_orig_drift_pp,sc_orig_icc,sc_ms_rank,sc_ms_indep,sc_ms_calib_b,sc_ms_drift_pp,sc_ms_icc
+Qwen3-8B-Instruct,96,122,100,197,22,100,100,100,0.0,0.5,47,20,25,18.33,0.8241
+Qwen3-14B-Instruct,96,192,98,197,24,99,97,98,1.0,0.5084,53,17,32,17.5,0.7511
+Qwen2.5-Math-7B-Instruct,95,180,100,188,15,100,100,100,0.0,0.5051,56,34,45,9.17,0.518
+DeepSeek-R1-Distill-Qwen-7B,92,188,97,196,12,100,99,100,0.0,0.5,66,31,56,8.33,0.5536
+DeepSeek-R1-Distill-Llama-8B,95,136,43,58,0,89,60,86,3.0,0.4997,38,4,37,0.83,0.598
+DeepSeek-R1-Distill-Qwen-14B,95,162,100,190,10,100,100,100,0.0,0.5068,74,38,61,10.83,0.5525
+Mistral-7B-Instruct-v0.3,59,68,1,31,7,24,2,17,7.0,0.9794,36,8,18,15.0,0.8615

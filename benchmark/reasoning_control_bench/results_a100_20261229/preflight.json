@@ -1,0 +1,256 @@
+{
+  "cuda_visible_devices": "GPU-69e65b66-ac29-15ea-4e46-57c2e51da4cc",
+  "logit_dtype": "fp32",
+  "gen_dtype": "bf16",
+  "torch": "2.11.0+cu129",
+  "transformers": "5.9.0",
+  "data": {
+    "digit_anchor_32x4.jsonl": "a29f3a9d7c8e1275b28a6f91277ce41196aec22aedea63cf919386b0e5b3e682",
+    "digit_control_32x3.jsonl": "fd5f6c6865df53eb292fb9f1bafd6303e36284f825abd2e82599c12220f57ed4",
+    "extension_draft_192x3.jsonl": "1839218866a564c974cd30084b0b57fb89b96d67a65da181bdbc203aa428d34a",
+    "extension_step_200pairs.jsonl": "7e331067b361dd5c5b13d4a4f83cbf29055137cef25491b1dca984312b878cfd",
+    "multistep_sixdomain_120pairs.jsonl": "6dacce9c3349951d70e7b4440505d8d474d1e7848c7fcd41fb725719041a0c47",
+    "original_draft_96x3.jsonl": "330fe10d1d06317d0dd006a2238fe79ceac0d6786835313f5f8f67bd198b5036",
+    "original_step_100pairs.jsonl": "f4b993ea09c74499d6429e6b9ca753bc3b426abc74cc34abe71972b7824c7d40"
+  },
+  "source": {
+    "cot_and_sc_eval.py": "7d493712f389d1ea6f33093dc2bffcdf917de42c70eb138a3d41ef4a746a7674",
+    "a100_ssh.py": "ac2d3ab646b4f0c22217c7640f115945aba1b63fed77b191f01a27c465c85a0b",
+    "stage6_backflow_sft.py": "646b237f5b0acfcef9aeaf11d02e76bfa35bdff9d6e1b3dd100fdef2f5e52c23",
+    "run_replay_summary.py": "4be59c5cd446bae9658b282e096b03424753f2ed066b08fda798145757177c73",
+    "mitigation_eval.py": "61e4ac50dd4abf4b5d1ee7217ad879bce3fafae67bc8a0b6b5cd24556f501e08",
+    "live_allocation_eval.py": "a703675629934183556b1ceb11e7d6762f6bfa58499a349c3702fbe2008c7fd7",
+    "run_eval.py": "f4b18d8bf843c8265453fc091767c356b16e115f309e44faafd9f831337e294f",
+    "metrics.py": "be9c84d02d2f1a7cd90120152121352d68e451de709bc9f49d6817924b7af2e5",
+    "layer_probe.py": "976ab77a658277e8717aa6da8aaa338a9f00a1b44f07e79096ef9ccc6636ff23",
+    "datasets.py": "a6cfa1be9cc09e653a9479e33b454de8770a1e72008aecea93d373968150d49f",
+    "run_a100_fullday.sh": "57e2adf6e8762f7bbfc17de3c82fa6faa764af5e9bd39524778923c91b7a084b"
+  },
+  "stage6_bases": [
+    {
+      "name": "Qwen3-8B-Base",
+      "group": "P1 Scale",
+      "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/assets/rcbench_models/Qwen3-8B-Base",
+      "protocols": [
+        "bare_logit"
+      ]
+    },
+    {
+      "name": "Qwen3-4B-Base",
+      "group": "P1 Scale",
+      "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/assets/models/Qwen3-4B-Base",
+      "protocols": [
+        "bare_logit"
+      ]
+    }
+  ],
+  "corpus_sha256": "d4825056120ffdcbb482e40288e2b66217e8070867031e47eda0562b75cab95e",
+  "config": "85d9b8f0199b17f8154410200ef4e71990319c75088423b428f3ab4eac4865b2",
+  "weights": {
+    "Qwen3-8B-Base": [
+      [
+        "model-00001-of-00005.safetensors",
+        3996250744,
+        1798392283188019298
+      ],
+      [
+        "model-00002-of-00005.safetensors",
+        3993160032,
+        1798392090804886702
+      ],
+      [
+        "model-00003-of-00005.safetensors",
+        3959604768,
+        1798392200450112186
+      ],
+      [
+        "model-00004-of-00005.safetensors",
+        3187841392,
+        1798392340594567550
+      ],
+      [
+        "model-00005-of-00005.safetensors",
+        1244659840,
+        1798391382994813021
+      ]
+    ],
+    "Qwen3-4B-Base": [
+      [
+        "model-00001-of-00003.safetensors",
+        3957900840,
+        1797464213871271470
+      ],
+      [
+        "model-00002-of-00003.safetensors",
+        3987450520,
+        1797464208160877845
+      ],
+      [
+        "model-00003-of-00003.safetensors",
+        99630640,
+        1797464148331406305
+      ]
+    ],
+    "Qwen3-8B-Instruct": [
+      [
+        "model-00001-of-00005.safetensors",
+        3996250744,
+        1798392605027884141
+      ],
+      [
+        "model-00002-of-00005.safetensors",
+        3993160032,
+        1798392239669120046
+      ],
+      [
+        "model-00003-of-00005.safetensors",
+        3959604768,
+        1798392291543807971
+      ],
+      [
+        "model-00004-of-00005.safetensors",
+        3187841392,
+        1798392190994351415
+      ],
+      [
+        "model-00005-of-00005.safetensors",
+        1244659840,
+        1798391374335031595
+      ]
+    ],
+    "Qwen3-14B-Instruct": [
+      [
+        "model-00001-of-00008.safetensors",
+        3841788544,
+        1798393793985839690
+      ],
+      [
+        "model-00002-of-00008.safetensors",
+        3963750816,
+        1798393055660508211
+      ],
+      [
+        "model-00003-of-00008.safetensors",
+        3963750880,
+        1798393560927771492
+      ],
+      [
+        "model-00004-of-00008.safetensors",
+        3963750880,
+        1798393407607634442
+      ],
+      [
+        "model-00005-of-00008.safetensors",
+        3963750880,
+        1798393557939846758
+      ],
+      [
+        "model-00006-of-00008.safetensors",
+        3963750880,
+        1798393503101228260
+      ],
+      [
+        "model-00007-of-00008.safetensors",
+        3963750880,
+        1798393029837159669
+      ],
+      [
+        "model-00008-of-00008.safetensors",
+        1912371880,
+        1798393230652094951
+      ]
+    ],
+    "Qwen2.5-Math-7B-Instruct": [
+      [
+        "model-00001-of-00004.safetensors",
+        3945441440,
+        1798392933459591486
+      ],
+      [
+        "model-00002-of-00004.safetensors",
+        3864726352,
+        1798392807730765001
+      ],
+      [
+        "model-00003-of-00004.safetensors",
+        3864726424,
+        1798392167538944866
+      ],
+      [
+        "model-00004-of-00004.safetensors",
+        3556377672,
+        1798392079905162577
+      ]
+    ],
+    "DeepSeek-R1-Distill-Qwen-7B": [
+      [
+        "model-00001-of-000002.safetensors",
+        8606596466,
+        1798393638409800332
+      ],
+      [
+        "model-00002-of-000002.safetensors",
+        6624675384,
+        1798392920859909457
+      ]
+    ],
+    "DeepSeek-R1-Distill-Llama-8B": [
+      [
+        "model-00001-of-000002.safetensors",
+        8667826246,
+        1798394037327648797
+      ],
+      [
+        "model-00002-of-000002.safetensors",
+        7392730108,
+        1798393566799623581
+      ]
+    ],
+    "DeepSeek-R1-Distill-Qwen-14B": [
+      [
+        "model-00001-of-000004.safetensors",
+        8714116464,
+        1798393825393040379
+      ],
+      [
+        "model-00002-of-000004.safetensors",
+        8667059663,
+        1798393415347439396
+      ],
+      [
+        "model-00003-of-000004.safetensors",
+        8667059711,
+        1798394229114772860
+      ],
+      [
+        "model-00004-of-000004.safetensors",
+        3491898034,
+        1798393553367961926
+      ]
+    ],
+    "Mistral-7B-Instruct-v0.3": [
+      [
+        "model-00001-of-00003.safetensors",
+        4949453792,
+        1798392960218916217
+      ],
+      [
+        "model-00002-of-00003.safetensors",
+        4999819336,
+        1798392965662778848
+      ],
+      [
+        "model-00003-of-00003.safetensors",
+        4546807800,
+        1798393183413286081
+      ]
+    ],
+    "Qwen3-1.7B-Base": [
+      [
+        "model.safetensors",
+        3441185608,
+        1797464139379064099
+      ]
+    ]
+  }
+}

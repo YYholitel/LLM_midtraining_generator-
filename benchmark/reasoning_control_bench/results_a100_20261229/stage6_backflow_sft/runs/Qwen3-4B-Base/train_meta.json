@@ -1,0 +1,15 @@
+{
+  "base_name": "Qwen3-4B-Base",
+  "trained_name": "Qwen3-4B-Base__BackflowV3",
+  "mode": "full",
+  "dtype": "bf16",
+  "total_params": 4022468096,
+  "trainable_params": 4022468096,
+  "n_examples": 12897,
+  "supervised_tokens": 8126813,
+  "opt_steps": 403,
+  "loss_start": 0.4727,
+  "loss_end": 0.2732,
+  "elapsed_s": 2267.0,
+  "checkpoint_dir": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/output/1228/rcbench_work/results/stage6_backflow_sft/runs/Qwen3-4B-Base/checkpoint"
+}

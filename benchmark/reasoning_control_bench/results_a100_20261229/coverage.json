@@ -1,0 +1,29 @@
+{
+  "state": "COMPLETE",
+  "stages": {
+    "stage1_core": {
+      "expected": 24,
+      "issues": []
+    },
+    "stage2_mitigation": {
+      "expected": 10,
+      "issues": []
+    },
+    "stage3_layer_probe": {
+      "expected": 10,
+      "issues": []
+    },
+    "stage4_cot_sc": {
+      "expected": 7,
+      "issues": []
+    },
+    "stage5_live_allocation": {
+      "expected": 7,
+      "issues": []
+    },
+    "stage6_backflow_sft": {
+      "expected": 2,
+      "issues": []
+    }
+  }
+}

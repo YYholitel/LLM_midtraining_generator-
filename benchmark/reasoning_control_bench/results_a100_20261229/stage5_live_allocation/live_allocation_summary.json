@@ -1,0 +1,373 @@
+[
+  {
+    "name": "Qwen3-8B-Instruct",
+    "group": "P0 Official",
+    "dtype": "bf16",
+    "max_new_tokens": 768,
+    "elapsed_s": 1465.9,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 28.76,
+        "uniform": 30.49,
+        "random": 30.42,
+        "abs_verifier": 30.76,
+        "margin": 31.16,
+        "adaptive": 30.74,
+        "full8": 32.09
+      },
+      "adaptive_minus_uniform_pp": 0.24,
+      "margin_minus_abs_verifier_pp": 0.41
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 21.67,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 70,
+          "fix": 3,
+          "harm": 0,
+          "net": 3
+        },
+        "no_box": {
+          "retries": 87,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 71,
+          "fix": 3,
+          "harm": 0,
+          "net": 3
+        },
+        "no_box": {
+          "retries": 87,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen3-14B-Instruct",
+    "group": "P0 Official",
+    "dtype": "bf16",
+    "max_new_tokens": 768,
+    "elapsed_s": 1679.8,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 31.86,
+        "uniform": 33.75,
+        "random": 33.66,
+        "abs_verifier": 34.19,
+        "margin": 34.7,
+        "adaptive": 34.11,
+        "full8": 35.42
+      },
+      "adaptive_minus_uniform_pp": 0.37,
+      "margin_minus_abs_verifier_pp": 0.5
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 25.0,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 61,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        },
+        "no_box": {
+          "retries": 74,
+          "fix": 5,
+          "harm": 0,
+          "net": 5
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 60,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        },
+        "no_box": {
+          "retries": 74,
+          "fix": 5,
+          "harm": 0,
+          "net": 5
+        }
+      }
+    }
+  },
+  {
+    "name": "Qwen2.5-Math-7B-Instruct",
+    "group": "P0 Math",
+    "dtype": "bf16",
+    "max_new_tokens": 768,
+    "elapsed_s": 1257.0,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 38.44,
+        "uniform": 41.76,
+        "random": 41.22,
+        "abs_verifier": 42.07,
+        "margin": 43.19,
+        "adaptive": 42.27,
+        "full8": 43.76
+      },
+      "adaptive_minus_uniform_pp": 0.5,
+      "margin_minus_abs_verifier_pp": 1.12
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 28.33,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 72,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        },
+        "no_box": {
+          "retries": 67,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 71,
+          "fix": 3,
+          "harm": 0,
+          "net": 3
+        },
+        "no_box": {
+          "retries": 67,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      }
+    }
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Qwen-7B",
+    "group": "P0 Distill",
+    "dtype": "bf16",
+    "max_new_tokens": 1536,
+    "elapsed_s": 2016.8,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 11.09,
+        "uniform": 12.92,
+        "random": 12.61,
+        "abs_verifier": 11.12,
+        "margin": 12.82,
+        "adaptive": 12.93,
+        "full8": 14.17
+      },
+      "adaptive_minus_uniform_pp": 0.01,
+      "margin_minus_abs_verifier_pp": 1.71
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 3.33,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 113,
+          "fix": 6,
+          "harm": 2,
+          "net": 4
+        },
+        "no_box": {
+          "retries": 116,
+          "fix": 8,
+          "harm": 0,
+          "net": 8
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 112,
+          "fix": 5,
+          "harm": 2,
+          "net": 3
+        },
+        "no_box": {
+          "retries": 116,
+          "fix": 8,
+          "harm": 0,
+          "net": 8
+        }
+      }
+    }
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Llama-8B",
+    "group": "P0 Distill",
+    "dtype": "bf16",
+    "max_new_tokens": 1536,
+    "elapsed_s": 2047.8,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 11.76,
+        "uniform": 14.35,
+        "random": 14.03,
+        "abs_verifier": 13.26,
+        "margin": 14.49,
+        "adaptive": 14.36,
+        "full8": 16.25
+      },
+      "adaptive_minus_uniform_pp": 0.01,
+      "margin_minus_abs_verifier_pp": 1.23
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 5.83,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 34,
+          "fix": 0,
+          "harm": 3,
+          "net": -3
+        },
+        "no_box": {
+          "retries": 106,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 19,
+          "fix": 0,
+          "harm": 1,
+          "net": -1
+        },
+        "no_box": {
+          "retries": 106,
+          "fix": 4,
+          "harm": 0,
+          "net": 4
+        }
+      }
+    }
+  },
+  {
+    "name": "DeepSeek-R1-Distill-Qwen-14B",
+    "group": "P0 Distill",
+    "dtype": "bf16",
+    "max_new_tokens": 1536,
+    "elapsed_s": 4126.6,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 11.42,
+        "uniform": 13.03,
+        "random": 12.78,
+        "abs_verifier": 11.44,
+        "margin": 13.0,
+        "adaptive": 13.05,
+        "full8": 14.17
+      },
+      "adaptive_minus_uniform_pp": 0.02,
+      "margin_minus_abs_verifier_pp": 1.57
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 5.83,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 114,
+          "fix": 5,
+          "harm": 2,
+          "net": 3
+        },
+        "no_box": {
+          "retries": 113,
+          "fix": 6,
+          "harm": 0,
+          "net": 6
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 113,
+          "fix": 4,
+          "harm": 2,
+          "net": 2
+        },
+        "no_box": {
+          "retries": 113,
+          "fix": 6,
+          "harm": 0,
+          "net": 6
+        }
+      }
+    }
+  },
+  {
+    "name": "Mistral-7B-Instruct-v0.3",
+    "group": "P0 Cross-Family",
+    "dtype": "bf16",
+    "max_new_tokens": 768,
+    "elapsed_s": 635.7,
+    "equal_budget_50pct": {
+      "n_problems": 120,
+      "n_perms": 512,
+      "accuracy_pct": {
+        "initial4": 1.81,
+        "uniform": 1.7,
+        "random": 1.58,
+        "abs_verifier": 1.53,
+        "margin": 1.67,
+        "adaptive": 1.7,
+        "full8": 1.43
+      },
+      "adaptive_minus_uniform_pp": 0.0,
+      "margin_minus_abs_verifier_pp": 0.13
+    },
+    "lofo_retry": {
+      "initial_pass1_pct": 0.83,
+      "in_domain_5fold": {
+        "abs_verifier_thresh": {
+          "retries": 16,
+          "fix": 0,
+          "harm": 1,
+          "net": -1
+        },
+        "no_box": {
+          "retries": 37,
+          "fix": 0,
+          "harm": 0,
+          "net": 0
+        }
+      },
+      "unseen_domain_lofo": {
+        "abs_verifier_thresh": {
+          "retries": 18,
+          "fix": 0,
+          "harm": 1,
+          "net": -1
+        },
+        "no_box": {
+          "retries": 37,
+          "fix": 0,
+          "harm": 0,
+          "net": 0
+        }
+      }
+    }
+  }
+]

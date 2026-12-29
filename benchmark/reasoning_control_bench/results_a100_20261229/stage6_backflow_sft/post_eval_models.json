@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Qwen3-8B-Base (Before)",
+    "group": "Stage6 Before/After",
+    "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/assets/rcbench_models/Qwen3-8B-Base",
+    "protocols": [
+      "bare_logit"
+    ]
+  },
+  {
+    "name": "Qwen3-8B-Base + BackflowV3 (After)",
+    "group": "Stage6 Before/After",
+    "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/output/1228/rcbench_work/results/stage6_backflow_sft/runs/Qwen3-8B-Base/checkpoint",
+    "protocols": [
+      "bare_logit"
+    ]
+  },
+  {
+    "name": "Qwen3-4B-Base (Before)",
+    "group": "Stage6 Before/After",
+    "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/assets/models/Qwen3-4B-Base",
+    "protocols": [
+      "bare_logit"
+    ]
+  },
+  {
+    "name": "Qwen3-4B-Base + BackflowV3 (After)",
+    "group": "Stage6 Before/After",
+    "path": "/para_hdd/user/yangzhongyu/projects/explore/midtrain/output/1228/rcbench_work/results/stage6_backflow_sft/runs/Qwen3-4B-Base/checkpoint",
+    "protocols": [
+      "bare_logit"
+    ]
+  }
+]
