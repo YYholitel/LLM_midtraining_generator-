@@ -1,0 +1,49 @@
+\documentclass[10pt,twocolumn]{article}
+
+% Standard Overleaf/TeXLive-ready two-column ICML-compatible layout
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+
+\newcommand{\bench}{\textsc{VeriDrift}}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+
+\title{\Large\bf \bench{}: Why Math LLMs Rank Better Than They Verify ---\\
+Diagnosing Cross-Item Scale Drift and Readout Misalignment Across Training Stages}
+
+\author{
+  Anonymous Authors \\
+  \texttt{Submission Manuscript (Complete Empirical Draft)}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Test-time scaling and self-correction in mathematical reasoning rely on large language models (LLMs) acting as reliable, reference-free verifiers. We introduce \textbf{\bench{}}, a deterministic, contamination-free diagnostic benchmark of 2,028 probes spanning multi-template draft anchoring, matched minimal-perturbation step verification (100 original + 200 extension pairs), 120 real six-domain multi-step competition derivation pairs with strictly reduced fractional perturbations, and downstream test-time compute allocation. Evaluating 22 checkpoints across three model families (\textsc{Qwen2.5/3}, \textsc{Llama-3.1}-based \textsc{DeepSeek-R1-Distill}, and \textsc{Mistral}) from 1.7B to 14B under bare logit, chat logit, greedy chain-of-thought (CoT), and 8-sample self-consistency (SC-8) reveals a universal collapse: models that rank matched correct vs.\ incorrect solutions at 65--95\% pairwise accuracy collapse to 0--38\% simultaneous independent verification. Formally decomposing this gap into global polarity bias and \emph{irreducible cross-item scale drift} $\mu(x_i)$ shows that item-level nuisance variance accounts for 70--99\% of score variance ($\mathrm{ICC}(\mu)$), causing oracle global thresholds $b^*$ to flip sign across templates (\eg, $-1.06 \to +1.60$ on \textsc{Qwen3-14B}, $-3.68 \to +3.53$ on \textsc{Mistral-7B}) and collapse to 0--11.7\% under cross-suite transfer. Crucially, while CoT and SC-8 saturate short single-step probes (97--100\%), they collapse on real multi-step derivations (0--20\% CoT; 0--1/120 verbalized 0--100 confidence). Mechanistic layer-wise probing uncovers the root cause: the residual stream already encodes a linearly calibrated correctness subspace achieving 73--91\% (short) and 28--56\% (multi-step) 5-fold cross-validated independent accuracy, yet the vocabulary readout vector $(W_{\text{yes}} - W_{\text{no}})$ is nearly orthogonal to it ($\cos \in [0.006, 0.172]$). Finally, controlled training across a 14-checkpoint 1.7B lifecycle and fresh 4B/8B fine-tuning on 12,897 decontaminated trajectories (\textsc{Backflow-v3-Clean}) shows that mathematical training boosts multi-step ranking by $+9$ to $+11$ points without fixing readout orthogonality, while downstream within-problem relative allocation outperforms absolute scalar verification on 7/7 models and avoids severe leave-one-family-out retry collapse ($+48 \to -59$).
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_formulation}
+\input{sections/03_benchmark}
+\input{sections/04_main_results}
+\input{sections/05_mechanism_mitigation}
+\input{sections/06_downstream_and_training}
+\input{sections/07_related_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

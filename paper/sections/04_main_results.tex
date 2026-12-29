@@ -1,0 +1,24 @@
+\section{Main Empirical Findings: Universality and the Generative Verifier Illusion}
+\label{sec:results}
+
+We evaluate 10 open-weight models (1.7B--14B) across three distinct architectures (\textsc{Qwen2.5/3}, \textsc{Llama-3.1}-based \textsc{DeepSeek-R1-Distill}, and \textsc{Mistral}) on A100 GPUs in exact FP32, alongside 14 controlled checkpoints on RTX 3090 (verified bit-exact on \textsc{Qwen3-1.7B-Base}: 32/96 Wrong-Draft, 87/20/32 Rank/Indep@0/Calib@$b^*$, $\mathrm{ICC}(\mu)=0.894$).
+
+\input{tables/tab_stage1_main}
+
+\paragraph{Finding 1: Irreducible Cross-Item Drift Is Universal Across Families, Scales, and Chat Templates.}
+Table~\ref{tab:stage1_main} shows that every evaluated architecture suffers severe absolute verification breakdown under both \texttt{bare\_logit} and \texttt{chat\_logit}. On \textsc{MultiStep-120}, \textsc{Qwen3-14B-Instruct} achieves 91/120 (75.8\%) pairwise ranking but \textbf{0/120} (0.0\%) default-threshold independent verification and only 28/120 under an oracle threshold $b^*$ (52.5 pp irreducible drift, $\mathrm{ICC}(\mu)=0.84$). \textsc{DeepSeek-R1-Distill-Qwen-14B} (\texttt{chat\_logit}) reaches 88/120 ranking yet 10/120 \textsc{Indep@0} and 11/120 \textsc{Calib@}$b^*$ (\textbf{64.2 pp} irreducible drift, $\mathrm{ICC}=0.96$). Both \textsc{Mistral-7B-Instruct-v0.3} and \textsc{DeepSeek-R1-Distill-Llama-8B} exhibit $\mathrm{ICC}(\mu)=0.98\text{--}0.99$ on multi-step derivations, meaning 98--99\% of scalar score variance is cross-item nuisance rather than correctness signal.
+
+\paragraph{Finding 2: Oracle Thresholds Flip Sign Across Suites and Collapse Under Transfer.}
+Even when a global threshold $b^*$ is fit with oracle access to one suite, it fails to transfer across templates (Figure~\ref{fig:teaser}b). Remarkably, $b^*$ \emph{flips sign} between \textsc{Original-100} and \textsc{Extension-200} across all three model families: \textsc{Qwen3-14B-Instruct} (\texttt{bare}: $-1.06 \to +1.60$), \textsc{DeepSeek-R1-Distill-Qwen-14B} (\texttt{chat}: $-0.69 \to +0.40$), \textsc{Mistral-7B-Instruct} (\texttt{chat}: $-3.68 \to +3.53$), and \textsc{Qwen2.5-Math-7B} ($-0.71 \to +1.89$). Transferring $b^*_{\text{orig}}$ to \textsc{MultiStep-120} collapses to \textbf{0.0--11.7\%} across all 10 models (0.0\% on 6 of 10 models).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_cot_illusion_vs_multistep.pdf}
+  \caption{\textbf{The Generative Verifier Illusion (Stage 4).} \textbf{(a)} On short single-step checks (\textsc{Orig-100}), greedy CoT and 8-sample self-consistency (SC-8) saturate at 97--100\%, masking underlying calibration failure. \textbf{(b)} On real competition derivations (\textsc{MultiStep-120}), verbalized 0--100 confidence collapses to 0--1\%, greedy CoT collapses to 0--20\%, and SC-8 retains 8--18 pp of irreducible drift---far below single-pass logit ranking (55--76\%) and internal hidden-layer probing (20--56\%).}
+  \label{fig:cot_illusion}
+\end{figure*}
+
+\input{tables/tab_stage4_cot_sc}
+
+\paragraph{Finding 3: CoT and SC-8 Mask Short-Step Drift but Collapse on Real Multi-Step Derivations.}
+Recent generative verifier work proposes scaling test-time reasoning chains for verification \citep{khalifa2025thinkprm}. Table~\ref{tab:stage4_cot_sc} and Figure~\ref{fig:cot_illusion} expose a stark regime split across all 1,704 full-suite CoT probes and SC-8 runs. On short single-step algebra (\textsc{Orig-100} and \textsc{Ext-200}), five models achieve 97--100\% CoT and SC-8 accuracy (0.0 pp drift) because they simply re-solve the 1-line equation from scratch. On \textsc{MultiStep-120}, where derivations cannot be trivially recomputed in two sentences, \textbf{greedy CoT collapses from 97--100\% to 0--20\%} (\textsc{Qwen3-14B}: 24/120; \textsc{Qwen2.5-Math-7B}: 15/120; \textsc{R1-Distill-Qwen-14B}: 10/120; \textsc{R1-Distill-Llama-8B}: 0/120), while SC-8 majority voting still exhibits 8.3--18.3 pp of irreducible drift. Verbalized 0--100 confidence performs worst of all, collapsing to \textbf{0--1/120} across all 7 instruct/reasoning models.

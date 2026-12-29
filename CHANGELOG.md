@@ -2,6 +2,39 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-29 09:28:37+08:00] 完成 VeriDrift 完整可编译 LaTeX 论文工程、5 张真数据矢量图、8 表总览与前沿 API 评测脚本
+
+新增完整 Overleaf 可编译双栏论文工程 paper/（main.tex + refs.bib + 7 节正文 + 5 张 booktabs 论文表 + 5 张 matplotlib 高清矢量 PDF/PNG 图，全部直接读取 3090 与 A100 六阶段真实数据生成，静态引用/标签/环境校验全通）；新增全部实测结果 8 表总览 ALL_RESULTS_MASTER_TABLES.md；新增零依赖 OpenAI 兼容前沿 API 评测脚本 eval_frontier_api.py（经本地 Mock HTTP 与 --resume 实测通过）；生成可直接上传 Overleaf 编译的 veridrift_paper_overleaf.zip（156.7 KB，19 文件）。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/ALL_RESULTS_MASTER_TABLES.md`
+  - `A` `benchmark/reasoning_control_bench/eval_frontier_api.py`
+  - `A` `paper/figures/fig1_rank_vs_indep_teaser.pdf`
+  - `A` `paper/figures/fig1_rank_vs_indep_teaser.png`
+  - `A` `paper/figures/fig2_layer_geometry.pdf`
+  - `A` `paper/figures/fig2_layer_geometry.png`
+  - `A` `paper/figures/fig3_cot_illusion_vs_multistep.pdf`
+  - `A` `paper/figures/fig3_cot_illusion_vs_multistep.png`
+  - `A` `paper/figures/fig4_lifecycle_and_backflow.pdf`
+  - `A` `paper/figures/fig4_lifecycle_and_backflow.png`
+  - `A` `paper/figures/fig5_downstream_allocation_lofo.pdf`
+  - `A` `paper/figures/fig5_downstream_allocation_lofo.png`
+  - `A` `paper/main.tex`
+  - `A` `paper/refs.bib`
+  - `A` `paper/scripts/make_figures.py`
+  - `A` `paper/sections/01_intro.tex`
+  - `A` `paper/sections/02_formulation.tex`
+  - `A` `paper/sections/03_benchmark.tex`
+  - `A` `paper/sections/04_main_results.tex`
+  - `A` `paper/sections/05_mechanism_mitigation.tex`
+  - `A` `paper/sections/06_downstream_and_training.tex`
+  - `A` `paper/sections/07_related_conclusion.tex`
+  - `A` `paper/tables/tab_comparison.tex`
+  - `A` `paper/tables/tab_stage1_main.tex`
+  - `A` `paper/tables/tab_stage3_layer.tex`
+  - `A` `paper/tables/tab_stage4_cot_sc.tex`
+  - `A` `paper/tables/tab_stage5_6_downstream.tex`
+
 ## [2026-12-29 08:37:16+08:00] 归档 A100 六阶段完整实测结果（10 模型全通、零报错、含逐层机理与 Backflow-v3-Clean 实训前后对照）
 
 归档 2026-12-29 A100 完整回传的 6 阶段汇总结果（coverage=COMPLETE，全阶段 issues=[]）：Stage 1 跨家族 10 模型 24 组精确 FP32 跑分（含 Qwen3-1.7B/4B/8B/14B、Qwen2.5-Math-7B-Instruct、DeepSeek-R1-Distill-Qwen-7B/14B、DeepSeek-R1-Distill-Llama-8B、Mistral-7B-Instruct-v0.3，且 Qwen3-1.7B 与 3090 比特级一致）；Stage 2 五种零训练缓解对比；Stage 3 全 10 模型逐层隐藏态几何探针（揭示内部线性可分 73%-91% 而 cos(u, W_yes-W_no) 仅 0.006-0.172）；Stage 4 全量 1,704 CoT + SC-8（短步 97%-100% 但在真实多步竞赛题崩至 0%-20%）；Stage 5 120 题六域实采分配（7/7 模型 Margin 完胜 Abs-Verifier 且 LOFO NoBox 7/7 胜出）；Stage 6 Backflow-v3-Clean 实训 Qwen3-4B-Base（全参）与 Qwen3-8B-Base（LoRA 合并）前后对比。

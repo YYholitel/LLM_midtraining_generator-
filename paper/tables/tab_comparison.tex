@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Horizontal comparison between \bench{} and existing math/verification benchmarks. Unlike prior suites that focus solely on final-answer solving, pairwise judging, reference-based grading, or post-RLHF sycophancy, \bench{} unites matched minimal perturbations, cross-item drift decomposition, white-box probing, controlled training lifecycles, and live downstream compute allocation.}
+\label{tab:comparison}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Benchmark} & \textbf{Ref-Free?} & \textbf{Matched Pairs} & \textbf{Drift $\mu(x_i)$} & \textbf{Zero-RLHF} & \textbf{Controlled} & \textbf{White-Box} & \textbf{Downstream} \\
+ & \textbf{Verify} & \textbf{Rank vs.\ Indep} & \textbf{\& $b^*$ Transfer} & \textbf{Anchoring} & \textbf{Lifecycle} & \textbf{Mechanism} & \textbf{Allocation} \\
+\midrule
+MATH-500 \citep{hendrycks2021measuring} & -- & -- & -- & -- & -- & -- & -- \\
+ProcessBench \citep{zheng2025processbench} & \checkmark & -- & -- & -- & -- & -- & -- \\
+JudgeBench \citep{tan2025judgebench} & \checkmark & Pairwise only & -- & -- & -- & -- & -- \\
+VerifyBench \citep{verifybench2025} & -- (Ref) & -- & -- & -- & -- & -- & -- \\
+GSM-Symbolic \citep{mirzadeh2025gsmsymbolic} & -- & -- & -- & -- & -- & -- & -- \\
+BrokenMath \citep{brokenmath2025} & -- & -- & -- & Post-RLHF & -- & -- & -- \\
+\midrule
+\textbf{\bench{} (Ours)} & \textbf{\checkmark} & \textbf{\checkmark (420 pairs)} & \textbf{\checkmark ($\mathrm{ICC}, b^*$)} & \textbf{\checkmark (288$\times$3)} & \textbf{\checkmark (22 ckpts)} & \textbf{\checkmark (Layer $\cos$)} & \textbf{\checkmark (Live + LOFO)} \\
+\bottomrule
+\end{tabular}
+\end{table*}

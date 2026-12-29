@@ -1,0 +1,38 @@
+\section{Problem Formulation and Calibration Decomposition}
+\label{sec:formulation}
+
+Consider a reference-free mathematical verifier scoring candidate derivations $y$ for problem $x_i$ with a scalar log-odds score $s(x_i, y) \in \mathbb{R}$ (\eg, $\log P(\text{yes}\mid x_i,y) - \log P(\text{no}\mid x_i,y)$). To isolate verification calibration from problem difficulty, we construct matched minimal-perturbation pairs $\{(x_i, y_i^+, y_i^-)\}_{i=1}^{N}$, where $y_i^+$ is a verified correct step or multi-step derivation and $y_i^-$ differs by a minimal exact perturbation to a single numeric result.
+
+\paragraph{Additive Decomposition of Scalar Scores.}
+Write $t_i = s(x_i, y_i^+)$ and $f_i = s(x_i, y_i^-)$. Any paired scores admit the exact decomposition
+\begin{equation}
+  t_i = \mu_i + \delta_i, \qquad f_i = \mu_i - \delta_i,
+  \label{eq:score_decomp}
+\end{equation}
+where $\mu_i = \frac{1}{2}(t_i + f_i)$ is the \emph{item-specific baseline} (capturing prompt wording, problem difficulty, and solution surface form) and $\delta_i = \frac{1}{2}(t_i - f_i)$ is the \emph{within-item correctness signal}.
+
+\paragraph{Two-Component Calibration Gap.}
+We define three pair-level accuracies on $\{(t_i, f_i)\}_{i=1}^{N}$:
+\begin{align}
+  \mathrm{Rank} &= \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > f_i] = \frac{1}{N}\sum_{i=1}^N \mathbb{I}[\delta_i > 0], \\
+  \mathrm{Indep@}0 &= \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > 0 \wedge f_i < 0], \\
+  \mathrm{Calib@}b^* &= \max_{b \in \mathbb{R}} \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > b \wedge f_i < b].
+\end{align}
+By construction $\mathrm{Indep@}0 \le \mathrm{Calib@}b^* \le \mathrm{Rank}$, yielding the exact additive identity:
+\begin{equation}
+  \underbrace{\mathrm{Rank} - \mathrm{Indep@}0}_{\text{Total Calibration Gap}}
+  =
+  \underbrace{\bigl(\mathrm{Rank} - \mathrm{Calib@}b^*\bigr)}_{\text{Irreducible Cross-Item Drift}}
+  +
+  \underbrace{\bigl(\mathrm{Calib@}b^* - \mathrm{Indep@}0\bigr)}_{\text{Global Polarity Bias}}.
+  \label{eq:gap_identity}
+\end{equation}
+Global polarity bias (\eg, a model always favoring ``no'' or ``yes'') is removable via a single scalar shift $b^*$. In contrast, \emph{irreducible cross-item drift} persists even under an oracle threshold $b^*$ whenever cross-item variation in $\mu_i$ overwhelms the within-item correctness half-margin $\delta_i$: simultaneous acceptance and rejection requires $|\mu_i - b| < \delta_i$.
+
+\paragraph{Intraclass Drift Share ($\mathrm{ICC}(\mu)$) and Threshold Transfer.}
+To quantify nuisance dominance directly in score space, we report the \emph{item-drift variance share}
+\begin{equation}
+  \mathrm{ICC}(\mu) = \frac{\mathrm{Var}(\mu_i)}{\mathrm{Var}(\mu_i) + \mathrm{Var}(\delta_i)} \in [0, 1],
+  \label{eq:icc}
+\end{equation}
+alongside 5-fold out-of-fold cross-validated threshold accuracy (\textsc{OOF-5F}) and \emph{cross-suite threshold transfer}, which applies the oracle threshold $b^*_{\text{src}}$ fit on one suite directly to an unseen target suite. When $\mathrm{ICC}(\mu) \to 1$, no global scalar threshold can generalize across items or domains.
