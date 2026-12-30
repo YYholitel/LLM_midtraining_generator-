@@ -1,31 +1,25 @@
-\section{Mechanistic Origin and Zero-Training Mitigations}
+\section{Readout and prompt interventions}
 \label{sec:mech}
-
-Why can models rank matched derivations at 70--95\% while collapsing at the scalar output logit, CoT, and verbalized confidence? We trace the failure inside the residual stream (Stage 3) and evaluate four zero-training inference interventions (Stage 2).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_layer_geometry.pdf}
-  \caption{\textbf{White-box layer-wise geometry (Stage 3).} Across normalized depth $\ell/L$ for four representative architectures: \textbf{(a)} On \textsc{Orig-100}, 5-fold pair-grouped linear probes on hidden states reach 73--91\% global independent accuracy, dwarfing final output logit \textsc{Indep@0} ($\star$, 0--48\%). \textbf{(b)} On \textsc{MultiStep-120}, internal probes reach 20--56\% while logits collapse to 0--10\% ($\star$). \textbf{(c)} Across all layers, cosine alignment between the internal correctness direction $u_\ell$ and the vocabulary readout vector $(W_{\text{yes}} - W_{\text{no}})$ stays near zero ($<0.13$), while $\mathrm{ICC}(\mu)$ remains 0.82--0.99.}
+  \caption{\textbf{Layer-wise probes for selected models.} (a,b) Five-fold joint accuracy by depth. Stars mark the default logit rule. (c) Cosine with the vocabulary contrast and the midpoint variance ratio on difference-direction scores. The latter is distinct from the output-score ratio in Table~\ref{tab:stage1_main}.}
   \label{fig:layer_geo}
 \end{figure*}
 
-\subsection{White-Box Root Cause: Unembedding Readout Orthogonality}
-For every layer $\ell \in \{1,\dots,L\}$ of all 10 models, we extract last-token residual activations $h_\ell(x_i, y_i^+)$ and $h_\ell(x_i, y_i^-)$ and run 5-fold \emph{pair-grouped} cross-validation (never splitting a matched pair across train and validation) using: (i) a global dual-ridge linear classifier measuring \textsc{Global-Indep CV\%}, and (ii) the unit within-pair difference direction $u_\ell = \mathbb{E}[h_\ell^+ - h_\ell^-] / \|\mathbb{E}[h_\ell^+ - h_\ell^-]\|_2$, measuring \textsc{Diff-Rank CV\%} and its cosine alignment $\cos(u_\ell, W_{\text{yes}} - W_{\text{no}})$ with the output unembedding head.
+\subsection{What a trained probe can recover}
+Stage 3 uses last-token activations $h_\ell$ with five folds grouped by pair. A dual-ridge classifier predicts correctness. A second probe uses the normalized mean paired difference $u_\ell\propto\mathbb{E}[h_\ell^+-h_\ell^-]$. We compare this direction with the vocabulary contrast $W_{\rm yes}-W_{\rm no}$.
 
 \input{tables/tab_stage3_layer}
 
-Table~\ref{tab:stage3_layer} and Figure~\ref{fig:layer_geo} reveal a decisive mechanistic gap:
-\begin{itemize}
-  \item \textbf{Internal representations are already globally calibrated.} On \textsc{Orig-100}, hidden-layer linear probes achieve \textbf{73--91\%} \textsc{Global-Indep CV}---even on models whose final output logit gets \textbf{0\%} (\textsc{Qwen3-8B-Base}: $0\% \to 89\%$; \textsc{Qwen3-4B-Base}: $0\% \to 87\%$; \textsc{R1-Distill-Qwen-7B}: $0\% \to 84\%$; \textsc{R1-Distill-Llama-8B}: $0\% \to 80\%$). On \textsc{MultiStep-120}, internal probes reach \textbf{28--56\%} (\textsc{Qwen3-14B}: 55.8\% vs.\ 0.0\% output logit and 20.0\% greedy CoT).
-  \item \textbf{The vocabulary readout is nearly orthogonal to correctness.} Across all 10 models and both suites, $\cos(u_L, W_{\text{yes}} - W_{\text{no}})$ lies in $[+0.006, +0.172]$ (\eg, $+0.006$ on \textsc{R1-Distill-Qwen-7B} multi-step; $+0.040$ on \textsc{R1-Distill-Llama-8B}; $+0.062$ on \textsc{Mistral-7B}). Projecting the residual stream onto an almost-orthogonal token direction collapses the correctness component $\delta_i$ relative to problem- and format-dependent variance $\mu_i$, driving output $\mathrm{ICC}(\mu)$ to 0.82--0.99.
-\end{itemize}
+The best layer by cross-validated joint accuracy reaches 73--91\% on Original-100 and 20.0--55.8\% on MultiStep-120 (Table~\ref{tab:stage3_layer}). The probe receives labeled training pairs. Selecting the layer on the same folds also makes this an exploratory estimate. For Qwen3-14B-Instruct the best layer reaches 55.8\% on MultiStep-120, compared with 20.0\% for the five-fold scalar threshold.
 
-\subsection{Zero-Training Inference Interventions and Their Boundaries}
-Stage 2 evaluates four zero-training fixes across all 10 models and all three step suites:
-\begin{enumerate}
-  \item \textbf{Problem-Conditioned Null-Anchor Subtraction} ($\tilde{s}(x_i,y) = s(x_i,y) - s(x_i, y_\varnothing)$): Subtracts a single extra forward pass on a content-free placeholder step $y_\varnothing$ for the same problem $x_i$ to cancel problem-level drift $\mu(x_i)$. On single-step suites, this yields dramatic zero-shot gains on \textsc{Indep@0} (\textsc{Qwen3-4B-Base}: $0 \to 50$; \textsc{Qwen3-8B-Base}: $0 \to 33$, \textsc{Calib@}$b^*$: $45 \to 56$; \textsc{Qwen2.5-Math-7B-Instruct}: $27 \to 40$, \textsc{Calib@}$b^*$: $56 \to 67$, cross-suite transfer $14.5\% \to 26.5\%$; \textsc{R1-Distill-Llama-8B} \textsc{Ext}: $0 \to 32$). However, on \textsc{MultiStep-120}, $\mathrm{ICC}(\mu)$ stays at 0.81--0.99---proving that multi-step drift is coupled not only to the problem $x_i$, but also to the length and surface form of the derivation $y$.
-  \item \textbf{4-Shot Balanced ICL}: Consistently improves single-step \textsc{Indep@0} (\eg, \textsc{Qwen3-4B-Base} \textsc{Ext}: $13 \to 78$; \textsc{R1-Distill-Qwen-7B} \textsc{Ext}: $0 \to 64$) and boosts multi-step ranking on base models (\textsc{Qwen3-4B-Base}: $69 \to 90$; \textsc{Qwen3-8B-Base}: $81 \to 91$), yet leaves multi-step \textsc{Indep@0} at 0--10/120.
-  \item \textbf{Order-Debiased Pairwise A/B}: Presenting both candidates simultaneously in AB and BA orders recovers 56--94\% debiased accuracy, but exposes severe raw position bias: \textsc{R1-Distill-Qwen-7B} scores \textbf{0/100, 0/200, and 0/120} on order-consistent (\emph{Both Orders}) accuracy, confirming that single-order pairwise judging is unreliable without debiasing.
-  \item \textbf{Verbalized 0--100 Confidence}: Fails catastrophically on multi-step verification (0--1/120 \textsc{Indep@0} across all 7 models).
-\end{enumerate}
+Final-layer cosines in the table range from 0.006 to 0.172. A small cosine describes two directions in a high-dimensional space. It does not establish that the vocabulary head causes a threshold failure. Testing this explanation would require a matched intervention on the readout, a reference distribution of directions and evaluation on new templates.
+
+\subsection{Changing the score or the prompt}
+Stage 2 tests a problem-conditioned baseline $a_i$ obtained by scoring a placeholder step. Subtracting the same $a_i$ from both scores moves $\mu_i$ to $\mu_i-a_i$ and preserves $\delta_i$. Equivalently this implements a problem-specific threshold on the original scores. It provides a direct test of whether the constraint of one shared cutoff matters.
+
+On Original-100, Qwen3-8B-Base improves from 45 to 56 joint successes with an oracle threshold and from 42 to 55 under five-fold evaluation. This exceeds the original in-sample ceiling with a different rule. Qwen3-4B-Base instead goes from 59 to 57 under five-fold evaluation, despite a rise from 0 to 50 at zero. On MultiStep-120, Qwen3-14B-Instruct goes from 0 to 15 at zero and from 24 to 26 out of fold. These results distinguish moving a decision boundary from improving held-out performance. They do not identify the origin of the midpoint variation.
+
+Four balanced examples change the inputs and can also change the margins. Qwen3-4B-Base improves from 69 to 90 ranked pairs on MultiStep-120 and from 3 to 10 joint successes at zero. Showing both candidates in both orders tests position sensitivity under another input format. R1-Distill-Qwen-7B has zero pairs correct in both orders on each of the three suites. Verbalized confidence at the default cutoff yields at most one joint success in 120 multi-step pairs across the seven tested chat models.

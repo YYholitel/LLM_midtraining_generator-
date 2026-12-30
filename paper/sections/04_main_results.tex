@@ -1,24 +1,46 @@
-\section{Main Empirical Findings: Universality and the Generative Verifier Illusion}
+\section{Do scores transfer across problems?}
 \label{sec:results}
 
-We evaluate 10 open-weight models (1.7B--14B) across three distinct architectures (\textsc{Qwen2.5/3}, \textsc{Llama-3.1}-based \textsc{DeepSeek-R1-Distill}, and \textsc{Mistral}) on A100 GPUs in exact FP32, alongside 14 controlled checkpoints on RTX 3090 (verified bit-exact on \textsc{Qwen3-1.7B-Base}: 32/96 Wrong-Draft, 87/20/32 Rank/Indep@0/Calib@$b^*$, $\mathrm{ICC}(\mu)=0.894$).
+Stage 1 covers ten A100 models in FP32 with bare prompts and seven of them with chat prompts. We give each of these 17 configurations equal weight. Models and items recur across comparisons. These are descriptive averages over the tested configurations, not independent replications. We report the separate RTX 3090 runs in Section~\ref{sec:downstream}.
 
 \input{tables/tab_stage1_main}
 
-\paragraph{Finding 1: Irreducible Cross-Item Drift Is Universal Across Families, Scales, and Chat Templates.}
-Table~\ref{tab:stage1_main} shows that every evaluated architecture suffers severe absolute verification breakdown under both \texttt{bare\_logit} and \texttt{chat\_logit}. On \textsc{MultiStep-120}, \textsc{Qwen3-14B-Instruct} achieves 91/120 (75.8\%) pairwise ranking but \textbf{0/120} (0.0\%) default-threshold independent verification and only 28/120 under an oracle threshold $b^*$ (52.5 pp irreducible drift, $\mathrm{ICC}(\mu)=0.84$). \textsc{DeepSeek-R1-Distill-Qwen-14B} (\texttt{chat\_logit}) reaches 88/120 ranking yet 10/120 \textsc{Indep@0} and 11/120 \textsc{Calib@}$b^*$ (\textbf{64.2 pp} irreducible drift, $\mathrm{ICC}=0.96$). Both \textsc{Mistral-7B-Instruct-v0.3} and \textsc{DeepSeek-R1-Distill-Llama-8B} exhibit $\mathrm{ICC}(\mu)=0.98\text{--}0.99$ on multi-step derivations, meaning 98--99\% of scalar score variance is cross-item nuisance rather than correctness signal.
+\begin{table*}[t]
+\centering
+\small
+\caption{\textbf{Controls for matching and decision rules.} The first four columns report percentages. The remaining columns give percentage-point differences computed before rounding. $G=R-J(0)$. The last column counts configurations with higher matched than unmatched ordering. No matched logit pairs tied. $\Delta R=R_{\rm same}-R_{\rm cross}$.}
+\label{tab:controls}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Suite & $R_{\rm same}$ & $R_{\rm cross}$ & $A(0)$ & $J(0)$ & $\Delta R$ & $G$ & $G_{\rm swap}$ & $G-G_{\rm swap}$ & $\Delta R>0$\\
+\midrule
+Original-100 & 84.00 & 69.63 & 58.12 & 17.65 & 14.37 & 66.35 & 40.47 & 25.88 & 17/17\\
+Extension-200 & 69.56 & 64.46 & 57.91 & 17.91 & 5.09 & 51.65 & 40.00 & 11.65 & 15/17\\
+MultiStep-120 & 64.75 & 53.49 & 51.54 & 4.31 & 11.26 & 60.44 & 47.23 & 13.21 & 17/17\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-\paragraph{Finding 2: Oracle Thresholds Flip Sign Across Suites and Collapse Under Transfer.}
-Even when a global threshold $b^*$ is fit with oracle access to one suite, it fails to transfer across templates (Figure~\ref{fig:teaser}b). Remarkably, $b^*$ \emph{flips sign} between \textsc{Original-100} and \textsc{Extension-200} across all three model families: \textsc{Qwen3-14B-Instruct} (\texttt{bare}: $-1.06 \to +1.60$), \textsc{DeepSeek-R1-Distill-Qwen-14B} (\texttt{chat}: $-0.69 \to +0.40$), \textsc{Mistral-7B-Instruct} (\texttt{chat}: $-3.68 \to +3.53$), and \textsc{Qwen2.5-Math-7B} ($-0.71 \to +1.89$). Transferring $b^*_{\text{orig}}$ to \textsc{MultiStep-120} collapses to \textbf{0.0--11.7\%} across all 10 models (0.0\% on 6 of 10 models).
+\paragraph{How much of the gap survives the controls?}
+On MultiStep-120, the mean gap is 60.44 points. Randomly assigning labels within the observed pairs gives an expected gap of 47.23 points, leaving 13.21 points above that reference (Table~\ref{tab:controls}). This reference preserves model-specific score placement. It cannot separate properties of the metric from properties of the model. Using the same ordering rule throughout, the mean matched advantage is 11.26 points, ranging from 3.91 to 19.52 across configurations. Two chat configurations reverse the ordering on Extension-200. The size and direction of the effect depend on the suite.
+
+\paragraph{Tighter controls on the negative pool.}
+On MultiStep-120, restricting different-problem negatives to the same domain gives 54.65\% ordering accuracy (19 negatives per positive). Restricting them further to the same template gives 58.26\% (four negatives). The matched score is 64.75\%. Thus some of the contrast depends on which problems are compared, even within this suite. Omitting one domain at a time and recomputing both unrestricted ordering rates gives mean differences of 8.12--12.22 points. This range is a sensitivity check, not a confidence interval.
+
+\paragraph{A worked example.}
+On MultiStep-120, Qwen3-14B-Instruct with bare prompts ranks 91/120 correctly. At zero it accepts 0/120 correct derivations and rejects 120/120 incorrect ones. Thus balanced candidate accuracy is 50\% and joint success is zero. The in-sample oracle covers 28/120 pairs, leaving $91-28=63$ ranked pairs outside its coverage. Five-fold evaluation gives 24/120. Under the same ordering rule, performance goes from 75.83\% within problems to 61.84\% across problems. The model retains some cross-problem discrimination despite the poor default decision rule.
+
+\paragraph{Threshold transfer.}
+The selected threshold changes sign between Original-100 and Extension-200 in 3/17 configurations, including Qwen3-14B-Instruct (bare, $-1.06$ to $+1.60$). Applying the Original-100 cutoff to MultiStep-120 yields 0--14 successes out of 120, compared with 3--24 for five-fold fitting on the target suite. For Qwen3-14B-Instruct the counts are 14 and 24. For Mistral-7B-Instruct in chat mode they are 0 and 13. These comparisons hold the joint criterion fixed.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_cot_illusion_vs_multistep.pdf}
-  \caption{\textbf{The Generative Verifier Illusion (Stage 4).} \textbf{(a)} On short single-step checks (\textsc{Orig-100}), greedy CoT and 8-sample self-consistency (SC-8) saturate at 97--100\%, masking underlying calibration failure. \textbf{(b)} On real competition derivations (\textsc{MultiStep-120}), verbalized 0--100 confidence collapses to 0--1\%, greedy CoT collapses to 0--20\%, and SC-8 retains 8--18 pp of irreducible drift---far below single-pass logit ranking (55--76\%) and internal hidden-layer probing (20--56\%).}
+  \caption{\textbf{Joint decision accuracy under different protocols.} (a) Greedy CoT and SC-8 on short steps. (b) On MultiStep-120 each bar requires both verdicts to be correct. The supervised probe uses the best layer selected on this suite.}
   \label{fig:cot_illusion}
 \end{figure*}
 
 \input{tables/tab_stage4_cot_sc}
 
-\paragraph{Finding 3: CoT and SC-8 Mask Short-Step Drift but Collapse on Real Multi-Step Derivations.}
-Recent generative verifier work proposes scaling test-time reasoning chains for verification \citep{khalifa2025thinkprm}. Table~\ref{tab:stage4_cot_sc} and Figure~\ref{fig:cot_illusion} expose a stark regime split across all 1,704 full-suite CoT probes and SC-8 runs. On short single-step algebra (\textsc{Orig-100} and \textsc{Ext-200}), five models achieve 97--100\% CoT and SC-8 accuracy (0.0 pp drift) because they simply re-solve the 1-line equation from scratch. On \textsc{MultiStep-120}, where derivations cannot be trivially recomputed in two sentences, \textbf{greedy CoT collapses from 97--100\% to 0--20\%} (\textsc{Qwen3-14B}: 24/120; \textsc{Qwen2.5-Math-7B}: 15/120; \textsc{R1-Distill-Qwen-14B}: 10/120; \textsc{R1-Distill-Llama-8B}: 0/120), while SC-8 majority voting still exhibits 8.3--18.3 pp of irreducible drift. Verbalized 0--100 confidence performs worst of all, collapsing to \textbf{0--1/120} across all 7 instruct/reasoning models.
+\paragraph{Generated verdicts.}
+Across seven models, five achieve at least 97/100 joint successes with both greedy CoT and SC-8 on Original-100. The other two achieve 43 and 1 with greedy CoT. On MultiStep-120 greedy CoT ranges from 0 to 24/120 and SC-8 from 4 to 38/120. The SC-8 score is discrete and can tie. The continuous-score chance calculation does not carry over. Changes in task composition, output parsing and generation budgets could contribute to the difference between suites.

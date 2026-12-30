@@ -1,38 +1,64 @@
-\section{Problem Formulation and Calibration Decomposition}
+\section{What a shared threshold requires}
 \label{sec:formulation}
 
-Consider a reference-free mathematical verifier scoring candidate derivations $y$ for problem $x_i$ with a scalar log-odds score $s(x_i, y) \in \mathbb{R}$ (\eg, $\log P(\text{yes}\mid x_i,y) - \log P(\text{no}\mid x_i,y)$). To isolate verification calibration from problem difficulty, we construct matched minimal-perturbation pairs $\{(x_i, y_i^+, y_i^-)\}_{i=1}^{N}$, where $y_i^+$ is a verified correct step or multi-step derivation and $y_i^-$ differs by a minimal exact perturbation to a single numeric result.
+For problem $i$, score a correct candidate and its perturbed counterpart separately, obtaining $t_i$ and $f_i$. Larger scores favor acceptance. The scorer sees neither the other candidate nor the reference. Pairing enters at evaluation.
 
-\paragraph{Additive Decomposition of Scalar Scores.}
-Write $t_i = s(x_i, y_i^+)$ and $f_i = s(x_i, y_i^-)$. Any paired scores admit the exact decomposition
-\begin{equation}
-  t_i = \mu_i + \delta_i, \qquad f_i = \mu_i - \delta_i,
-  \label{eq:score_decomp}
-\end{equation}
-where $\mu_i = \frac{1}{2}(t_i + f_i)$ is the \emph{item-specific baseline} (capturing prompt wording, problem difficulty, and solution surface form) and $\delta_i = \frac{1}{2}(t_i - f_i)$ is the \emph{within-item correctness signal}.
-
-\paragraph{Two-Component Calibration Gap.}
-We define three pair-level accuracies on $\{(t_i, f_i)\}_{i=1}^{N}$:
+\paragraph{Three decisions.}
+Write $\langle\cdot\rangle$ for the mean over $n$ pairs. Define
 \begin{align}
-  \mathrm{Rank} &= \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > f_i] = \frac{1}{N}\sum_{i=1}^N \mathbb{I}[\delta_i > 0], \\
-  \mathrm{Indep@}0 &= \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > 0 \wedge f_i < 0], \\
-  \mathrm{Calib@}b^* &= \max_{b \in \mathbb{R}} \frac{1}{N}\sum_{i=1}^N \mathbb{I}[t_i > b \wedge f_i < b].
+ R &= \langle\mathbf{1}\{t_i>f_i\}\rangle,\\
+ J(b)&=\langle\mathbf{1}\{f_i<b<t_i\}\rangle,\\
+ A(b)&=\tfrac12\langle\mathbf{1}\{t_i>b\}
+                 +\mathbf{1}\{f_i<b\}\rangle .
 \end{align}
-By construction $\mathrm{Indep@}0 \le \mathrm{Calib@}b^* \le \mathrm{Rank}$, yielding the exact additive identity:
-\begin{equation}
-  \underbrace{\mathrm{Rank} - \mathrm{Indep@}0}_{\text{Total Calibration Gap}}
-  =
-  \underbrace{\bigl(\mathrm{Rank} - \mathrm{Calib@}b^*\bigr)}_{\text{Irreducible Cross-Item Drift}}
-  +
-  \underbrace{\bigl(\mathrm{Calib@}b^* - \mathrm{Indep@}0\bigr)}_{\text{Global Polarity Bias}}.
-  \label{eq:gap_identity}
-\end{equation}
-Global polarity bias (\eg, a model always favoring ``no'' or ``yes'') is removable via a single scalar shift $b^*$. In contrast, \emph{irreducible cross-item drift} persists even under an oracle threshold $b^*$ whenever cross-item variation in $\mu_i$ overwhelms the within-item correctness half-margin $\delta_i$: simultaneous acceptance and rejection requires $|\mu_i - b| < \delta_i$.
+$R$ (Rank) measures ordering. $J(0)$ (Indep@0) requires both decisions to be correct on a pair. Independence here refers to separate presentation, not statistical independence. $A(0)$ measures balanced accuracy per candidate. Ties fail the corresponding strict comparison. Since $J(b)\le R$ for every $b$, a raw gap alone cannot establish a loss of ability.
 
-\paragraph{Intraclass Drift Share ($\mathrm{ICC}(\mu)$) and Threshold Transfer.}
-To quantify nuisance dominance directly in score space, we report the \emph{item-drift variance share}
+\paragraph{What would chance produce?}
+Under i.i.d.\ continuous scores symmetric about zero, $R$ and $A(0)$ have expectation $1/2$ and $J(0)$ has expectation $1/4$. The 25-point gap is specific to this null. A scorer assigning all candidates negative scores has $J(0)=0$ and $A(0)=1/2$ regardless of its ordering accuracy.
+
+Our first control preserves the unordered scores of each pair and swaps its labels with probability $1/2$. Let $T$ be the fraction tied in score and $S$ the fraction strictly straddling zero in either order. Each untied pair ranks correctly in one orientation, and only straddling pairs can pass jointly. The exact expected gap under this randomization is
 \begin{equation}
-  \mathrm{ICC}(\mu) = \frac{\mathrm{Var}(\mu_i)}{\mathrm{Var}(\mu_i) + \mathrm{Var}(\delta_i)} \in [0, 1],
-  \label{eq:icc}
+ G_{\rm swap}=(1-T-S)/2.
+ \label{eq:swap}
 \end{equation}
-alongside 5-fold out-of-fold cross-validated threshold accuracy (\textsc{OOF-5F}) and \emph{cross-suite threshold transfer}, which applies the oracle threshold $b^*_{\text{src}}$ fit on one suite directly to an unseen target suite. When $\mathrm{ICC}(\mu) \to 1$, no global scalar threshold can generalize across items or domains.
+$R-J(0)-G_{\rm swap}$ measures excess ordering wins among pairs that cannot pass jointly at zero, divided by $n$. Both terms depend on observed scores. Neither identifies a causal share attributable to model ability. This null does not apply to a threshold fitted after inspecting labels.
+
+\paragraph{Holding the decision rule fixed.}
+With $w(a,b)=\mathbf{1}\{a>b\}+\frac12\mathbf{1}\{a=b\}$, compare
+\begin{align}
+ R_{\rm same}&=\langle w(t_i,f_i)\rangle,\\
+ R_{\rm cross}&=\frac{\sum_{i\ne j}w(t_i,f_j)}{n(n-1)} .
+ \label{eq:cross}
+\end{align}
+The two tasks use the same marginal scores and have the same 50\% exchangeable null. The second excludes matched pairs, unlike pooled AUROC. Their difference measures sensitivity to matching, which can reflect template, difficulty or other shared features. Comparisons reuse scores and are dependent.
+
+\paragraph{A diagnostic based on interval overlap.}
+The midpoint $\mu_i=(t_i+f_i)/2$ and signed half-margin $\delta_i=(t_i-f_i)/2$ are coordinates of a pair. Their inverse
+\begin{equation}
+ t_i=\mu_i+\delta_i,\qquad f_i=\mu_i-\delta_i
+ \label{eq:score_decomp}
+\end{equation}
+is an identity. A common additive shift changes only the midpoint. Changing a displayed number can affect both coordinates. Neither coordinate isolates a causal mechanism.
+
+A ranked pair admits exactly the open interval $(f_i,t_i)$ of successful thresholds, equivalently $|\mu_i-b|<\delta_i$. Other pairs admit none. Hence $C^*=\max_b J(b)$ (Calib@$b^*$) is the largest fraction of all pairs covered by one point. For a nonempty set of ranked pairs, $C^*=R$ if and only if
+\[
+ \max_{i:t_i>f_i} f_i < \min_{i:t_i>f_i} t_i .
+\]
+This gives two quantities with distinct operational meanings,
+\begin{equation}
+ R-J(0)=\underbrace{R-C^*}_{D_{\rm global}}
+          +\underbrace{C^*-J(0)}_{G_{\rm fit}} .
+ \label{eq:gap_identity}
+\end{equation}
+$D_{\rm global}$ is the residual under one global threshold on fixed scores. $G_{\rm fit}$ is the in-sample gain from fitting that threshold. Both are nonnegative. Neither bounds conditional thresholds, alternative readouts or further training.
+
+\paragraph{Dispersion and transfer.}
+For continuity with the archived ICC field, we report the descriptive ratio
+\begin{equation}
+ V_\mu=\frac{\mathrm{Var}(\mu)}
+ {\mathrm{Var}(\mu)+\mathrm{Var}(\delta)}.
+ \label{eq:icc}
+\end{equation}
+It is undefined when both variances vanish. It omits the mean margin. Pooling both scores with equal weight gives variance $\mathrm{Var}(\mu)+\mathbb{E}[\delta^2]$. If $\mu\sim U(-1,1)$ and $\delta=10$, then $V_\mu=1$ and $J(0)=1$. Replacing $10$ with $\epsilon\in(0,1)$ keeps $V_\mu=1$ but gives population $C^*=\epsilon$. The ratio alone implies no bound on transfer.
+
+We measure generalization by fitting on four folds of pairs and evaluating the fifth (OOF), or by applying a source-suite threshold to another suite. The oracle searches midpoints of adjacent distinct scores, selecting the first maximizer in increasing order. Multiple optima can exist, so the sign of one maximizer is secondary to held-out performance.

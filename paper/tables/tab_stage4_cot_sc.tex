@@ -2,12 +2,12 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
-\caption{\textbf{Stage 4 Full-Suite Greedy CoT (1,704 probes) and Self-Consistency SC-8 ($k=8, T=0.7$).} Generative verification saturates short single-step checks (97--100\%) but collapses on real multi-step derivations (\textsc{MultiStep-120}: 0--20\% CoT; 0--1/120 verbalized 0--100 confidence), while SC-8 retains 8.3--18.3 pp irreducible drift.}
+\caption{\textbf{Stage 4 greedy CoT and self-consistency.} SC-8 uses eight samples at $T=0.7$. The final score is the yes-vote fraction minus one half. Ties fail strict comparisons. $D_{\rm global}$ reports the single-threshold residual on these scores.}
 \label{tab:stage4_cot_sc}
-\begin{tabular}{lrrrrr|rr|rrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrr|rr|rr}
 \toprule
 \textbf{Model} & \textbf{Orig W} & \textbf{Ext W} & \textbf{CoT Orig} & \textbf{CoT Ext} & \textbf{CoT MS} & \textbf{SC-8 Orig} & \textbf{SC-8 MS} & \textbf{SC-8 MS} & \textbf{Verb 0-100} \\
- & \textbf{(/96)} & \textbf{(/192)} & \textbf{(/100)} & \textbf{(/200)} & \textbf{(/120)} & \textbf{I@0.5 (/100)} & \textbf{Rk/I@0.5/C@$b^*$} & \textbf{Drift (pp)} & \textbf{MS I@0 (/120)} \\
+ & \textbf{(/96)} & \textbf{(/192)} & \textbf{(/100)} & \textbf{(/200)} & \textbf{(/120)} & \textbf{I@0.5 (/100)} & \textbf{Rk/I@0.5/C@$b^*$} & \textbf{$D_{\rm global}$ (pp)} & \textbf{MS I@0 (/120)} \\
 \midrule
 Qwen3-8B-Instruct & 96 & 122 & 100 & 197 & \textbf{22} (18.3\%) & 100 & 47 / 20 / 25 & 18.3 & 1 \\
 Qwen3-14B-Instruct & 96 & 192 & 98 & 197 & \textbf{24} (20.0\%) & 97 & 53 / 17 / 32 & 17.5 & 0 \\
@@ -17,5 +17,5 @@ R1-Distill-Llama-8B & 95 & 136 & 43 & 58 & \textbf{0} (0.0\%) & 60 & 38 / 4 / 37
 R1-Distill-Qwen-14B & 95 & 162 & 100 & 190 & \textbf{10} (8.3\%) & 100 & 74 / 38 / 61 & 10.8 & 0 \\
 Mistral-7B-Inst-v0.3 & 59 & 68 & 1 & 31 & \textbf{7} (5.8\%) & 2 & 36 / 8 / 18 & 15.0 & 1 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}

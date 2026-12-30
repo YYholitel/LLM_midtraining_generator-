@@ -2,6 +2,37 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-30 13:42:13+08:00] 修订 VeriDrift 的排序对照与阈值结论，纠正 ICC 推论
+
+复核 63 组共 8820 对历史记录。加入配对标签交换、同机会水平跨题排序、同域同模板对照及逐域剔除分析，改写题目、摘要、正文和图表，限定单一全局阈值残差的适用范围。冻结评测与计分逻辑无改动。625 组枚举、24 项均值、9 页 PDF 及 Overleaf ZIP 通过检查。
+
+- **Changed files:**
+  - `M` `benchmark/reasoning_control_bench/README.md`
+  - `M` `paper/figures/fig1_rank_vs_indep_teaser.pdf`
+  - `M` `paper/figures/fig1_rank_vs_indep_teaser.png`
+  - `M` `paper/figures/fig2_layer_geometry.pdf`
+  - `M` `paper/figures/fig2_layer_geometry.png`
+  - `M` `paper/figures/fig3_cot_illusion_vs_multistep.pdf`
+  - `M` `paper/figures/fig3_cot_illusion_vs_multistep.png`
+  - `M` `paper/figures/fig4_lifecycle_and_backflow.pdf`
+  - `M` `paper/figures/fig4_lifecycle_and_backflow.png`
+  - `M` `paper/main.tex`
+  - `A` `paper/scripts/audit_pairs.py`
+  - `M` `paper/scripts/make_figures.py`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/02_formulation.tex`
+  - `M` `paper/sections/03_benchmark.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `M` `paper/sections/06_downstream_and_training.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+  - `A` `paper/tables/pair_controls.csv`
+  - `M` `paper/tables/tab_comparison.tex`
+  - `M` `paper/tables/tab_stage1_main.tex`
+  - `M` `paper/tables/tab_stage3_layer.tex`
+  - `M` `paper/tables/tab_stage4_cot_sc.tex`
+  - `M` `paper/tables/tab_stage5_6_downstream.tex`
+
 ## [2026-12-29 09:28:37+08:00] 完成 VeriDrift 完整可编译 LaTeX 论文工程、5 张真数据矢量图、8 表总览与前沿 API 评测脚本
 
 新增完整 Overleaf 可编译双栏论文工程 paper/（main.tex + refs.bib + 7 节正文 + 5 张 booktabs 论文表 + 5 张 matplotlib 高清矢量 PDF/PNG 图，全部直接读取 3090 与 A100 六阶段真实数据生成，静态引用/标签/环境校验全通）；新增全部实测结果 8 表总览 ALL_RESULTS_MASTER_TABLES.md；新增零依赖 OpenAI 兼容前沿 API 评测脚本 eval_frontier_api.py（经本地 Mock HTTP 与 --resume 实测通过）；生成可直接上传 Overleaf 编译的 veridrift_paper_overleaf.zip（156.7 KB，19 文件）。

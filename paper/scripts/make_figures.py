@@ -65,92 +65,42 @@ def _save(fig: plt.Figure, stem: str) -> None:
 
 
 def make_fig1() -> None:
-    """Fig 1: MultiStep-120 Rank vs Calib@b* vs Indep@0 vs Hidden Probe + Cross-Suite b* Sign Flip."""
-    s1 = _read_csv(A100 / "stage1_core" / "leaderboard.csv")
-    s3 = _read_csv(A100 / "stage3_layer_probe" / "layer_probe_curves.csv")
-
-    # Peak global_indep_cv_pct per model on multistep_sixdomain
-    peak_probe: dict[str, float] = {}
-    for r in s3:
-        if r["suite"] == "multistep_sixdomain":
-            m = r["model"]
-            peak_probe[m] = max(peak_probe.get(m, 0.0), float(r["global_indep_cv_pct"]))
-
-    wanted = [
-        ("Qwen3-14B-Instruct", "Qwen3-14B\nInst"),
-        ("DeepSeek-R1-Distill-Qwen-14B", "R1-Distill\nQwen-14B"),
-        ("Qwen3-8B-Base", "Qwen3-8B\nBase"),
-        ("Qwen3-8B-Instruct", "Qwen3-8B\nInst"),
-        ("Qwen2.5-Math-7B-Instruct", "Qwen2.5-M\n7B-Inst"),
-        ("DeepSeek-R1-Distill-Qwen-7B", "R1-Distill\nQwen-7B"),
-        ("Mistral-7B-Instruct-v0.3", "Mistral-7B\nInst-v0.3"),
-        ("DeepSeek-R1-Distill-Llama-8B", "R1-Distill\nLlama-8B"),
-    ]
-    bare_map = {r["name"]: r for r in s1 if r["protocol"] == "bare_logit"}
-
-    labels = [lbl for _, lbl in wanted]
-    rank_pct = [100.0 * float(bare_map[m]["ms_rank120"]) / 120.0 for m, _ in wanted]
-    calib_pct = [100.0 * float(bare_map[m]["ms_calib_b"]) / 120.0 for m, _ in wanted]
-    indep_pct = [100.0 * float(bare_map[m]["ms_indep0"]) / 120.0 for m, _ in wanted]
-    probe_pct = [peak_probe[m] for m, _ in wanted]
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.1), gridspec_kw={"width_ratios": [1.55, 1.0]})
-
-    x = np.arange(len(labels))
-    w = 0.20
-    ax1.bar(x - 1.5 * w, rank_pct, w, label="Pairwise Rank (Within-Item)", color=C_BLUE)
-    ax1.bar(x - 0.5 * w, probe_pct, w, label="Hidden-Layer Probe (5-Fold CV)", color=C_GREEN)
-    ax1.bar(x + 0.5 * w, calib_pct, w, label="Oracle Global Threshold (Calib@b*)", color=C_YELLOW)
-    ax1.bar(x + 1.5 * w, indep_pct, w, label="Logit Default Threshold (Indep@0)", color=C_ORANGE)
-
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontsize=8.0)
-    ax1.set_ylabel("Pair-Level Verification Accuracy (%)")
-    ax1.set_ylim(0, 92)
-    ax1.set_title("(a) MultiStep-120: Ranking & Internal Signal vs. Output Calibration")
-    ax1.legend(loc="upper right", ncol=2, fontsize=7.6)
-
-    # Panel B: Cross-Suite Optimal Threshold b* Sign-Flip & Collapse
-    flip_specs = [
-        ("Qwen3-14B-Inst (bare)", -1.0591, +1.6031, 11.7),
-        ("R1-Distill-14B (chat)", -0.6942, +0.4035, 5.0),
-        ("Mistral-7B (chat)", -3.6753, +3.5264, 0.0),
-        ("Qwen2.5-Math-7B (base)", -0.7082, +1.8850, 0.0),
-        ("Qwen3-1.7B-Off (base)", -1.8140, +0.6040, 0.0),
-        ("Qwen3-8B-Base (bare)", -2.1023, -0.7837, 0.8),
-        ("R1-Distill-Llama-8B", +3.8699, +2.7015, 0.8),
-    ]
-    y = np.arange(len(flip_specs))
-    orig_b = [t[1] for t in flip_specs]
-    ext_b = [t[2] for t in flip_specs]
-
-    ax2.axvline(0.0, color=C_DARK, linewidth=1.1, linestyle="-", alpha=0.8)
-    for i, (_, ob, eb, _) in enumerate(flip_specs):
-        flipped = (ob * eb) < 0
-        col = C_ORANGE if flipped else C_GRAY
-        ax2.plot([ob, eb], [i, i], color=col, linewidth=2.2, alpha=0.85, zorder=2)
-    ax2.scatter(orig_b, y, color=C_BLUE, s=55, zorder=3, label="Original-100 optimal $b^*$")
-    ax2.scatter(ext_b, y, color=C_ORANGE, s=55, marker="D", zorder=3, label="Extension-200 optimal $b^*$")
-
-    ax2.set_yticks(y)
-    ax2.set_yticklabels([t[0] for t in flip_specs], fontsize=8.2)
-    ax2.set_ylim(len(flip_specs) - 0.3, -1.75)
-    ax2.set_xlabel("Oracle Global Threshold $b^*$ (Logit Scale)")
-    ax2.set_xlim(-4.8, 5.0)
-    ax2.set_title("(b) Cross-Suite Optimal $b^*$ Drift & Sign Flips")
-    ax2.legend(loc="upper center", ncol=1, fontsize=7.5)
-    ax2.text(
-        0.03,
-        0.04,
-        "Sign flips in 5/7 models;\nOrig->MultiStep xfer: 0-11.7%",
-        transform=ax2.transAxes,
-        ha="left",
-        va="bottom",
-        fontsize=7.5,
-        bbox=dict(boxstyle="round,pad=0.3", fc="#FFF8E7", ec=C_YELLOW, alpha=0.95),
-    )
-
-    fig.tight_layout()
+    """Compare matching and decision rules separately using all 17 logit configurations."""
+    records = _read_csv(REPO / "paper" / "tables" / "pair_controls.csv")
+    ms = [r for r in records if r["suite"] == "multistep_sixdomain" and r["stage"] == "stage1_core"]
+    ms.sort(key=lambda r: float(r["matched"]), reverse=True)
+    src = {(r["name"], r["protocol"]): float(r["xfer_origB_on_ms_pct"])
+           for r in _read_csv(A100 / "stage1_core" / "leaderboard.csv") if r["protocol"].endswith("_logit")}
+    assert len(ms) == len(src) == 17
+    names = [r["model"].replace("DeepSeek-R1-Distill-", "R1-").replace("-Instruct", "-Inst")
+             + "  /  " + r["protocol"].split("_")[0] for r in ms]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.2, 5.3), sharey=True, layout="constrained")
+    y = np.arange(len(ms))
+    for ax in (a, b):
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(length=0, pad=5, labelsize=9)
+        for i in range(0, len(ms), 2):
+            ax.axhspan(i - .48, i + .48, color="#f3f6f9", zorder=0)
+    a.set_ylim(len(ms)-.4, -2.4)
+    a.set_yticks(y, labels=names)
+    a.set_title("(a) Same vs. different problems", loc="left")
+    a.axvline(50, color=C_GRAY, lw=1.0, ls="--")
+    for r, i in zip(ms, y):
+        a.plot([float(r["unmatched"])*100, float(r["matched"])*100], [i,i], lw=1.4, color="#99adc1")
+    for key, label, color in [("matched", "Matched", C_BLUE), ("unmatched", "Unmatched", C_ORANGE)]:
+        a.scatter([float(r[key])*100 for r in ms], y, s=29, color=color, label=label, zorder=3)
+    a.set_xlim(47, 79)
+    a.set_xlabel("Ordering accuracy (%)")
+    b.set_title("(b) One threshold for both verdicts", loc="left")
+    for key, label, color, marker in [("oracle","Oracle",C_GREEN,"o"),("oof","OOF",C_BLUE,"s"),
+                                      ("transfer","Transfer",C_ORANGE,"D"),("joint","Zero",C_DARK,"x")]:
+        xs = [src[(r["model"],r["protocol"])] if key == "transfer" else 100*int(r[key])/120 for r in ms]
+        b.scatter(xs, y, marker=marker, s=36 if key=="oracle" else 22, label=label,
+                  facecolors="none" if key=="oracle" else color, color=color, lw=1.15, zorder=3)
+    b.set_xlim(-1, 25)
+    b.set_xlabel("Joint success (%)")
+    for ax, n in [(a,2),(b,4)]:
+        ax.legend(loc="upper left", ncol=n, frameon=False, fontsize=8.5, columnspacing=.8, handletextpad=.25)
     _save(fig, "fig1_rank_vs_indep_teaser")
 
 
@@ -215,13 +165,11 @@ def make_fig2() -> None:
         axes[2].plot(depth, cos_u, color=col, linewidth=2.0)
         axes[2].plot(depth, icc, color=col, linewidth=1.3, linestyle="--", alpha=0.8)
     axes[2].axhline(0.0, color=C_DARK, linewidth=0.8, alpha=0.5)
-    axes[2].set_title(r"(c) Readout Cos (solid) vs. ICC($\mu$) (dash)")
+    axes[2].set_title(r"(c) Readout Cos (solid) vs. $V_\mu$ (dash)")
     axes[2].set_xlabel(r"Normalized Layer Depth ($\ell / L$)")
-    axes[2].set_ylabel("Cosine Alignment / Variance Share")
+    axes[2].set_ylabel("Cosine / variance ratio")
     axes[2].set_xlim(0.0, 1.02)
     axes[2].set_ylim(-0.15, 1.08)
-    axes[2].text(0.50, 0.84, r"ICC($\mu$) = 0.82–0.99", ha="center", fontsize=8.0, color=C_DARK)
-    axes[2].text(0.50, 0.22, r"Cos($u, W_{\mathrm{yes}}-W_{\mathrm{no}}$) < 0.13", ha="center", fontsize=8.0, color=C_ORANGE, fontweight="bold")
 
     handles, leg_labels = axes[0].get_legend_handles_labels()
     star_h = plt.Line2D([], [], color=C_DARK, marker="*", linestyle="None", markersize=9, label="Output Logit Indep@0 (★)")
@@ -231,7 +179,7 @@ def make_fig2() -> None:
 
 
 def make_fig3() -> None:
-    """Fig 3: The Generative Verifier Illusion — CoT/SC-8 Succeed on Short Steps but Collapse on MultiStep-120."""
+    """Fig 3: The Joint decision accuracy by protocol."""
     s1 = _read_csv(A100 / "stage1_core" / "leaderboard.csv")
     s2 = _read_csv(A100 / "stage2_mitigation" / "mitigation_leaderboard.csv")
     s3 = _read_csv(A100 / "stage3_layer_probe" / "layer_probe_curves.csv")
@@ -257,7 +205,7 @@ def make_fig3() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.8))
     x = np.arange(len(models))
-    labels = [l for _, l in models]
+    labels = [label for _, label in models]
 
     # Panel A: Short-step (Original-100) CoT & SC-8 vs Logit Indep@0
     w = 0.25
@@ -271,27 +219,25 @@ def make_fig3() -> None:
     ax1.set_xticklabels(labels, fontsize=8.0)
     ax1.set_ylim(0, 112)
     ax1.set_ylabel("Simultaneous Accept+Reject (%)")
-    ax1.set_title("(a) Short Single-Step (Orig-100): CoT & SC-8 Saturate")
+    ax1.set_title("(a) Original-100 joint success")
     ax1.legend(loc="upper right", fontsize=7.8)
 
-    # Panel B: MultiStep-120 Collapse of CoT, SC-8, Verbalized Conf vs Logit Rank & Hidden Probe
+    # Panel B: MultiStep-120 joint accuracy
     w2 = 0.16
     cot_m = [100.0 * float(s4_map[m]["cot_ms_indep120"]) / 120.0 for m, _ in models]
     sc_m = [100.0 * float(s4_map[m]["sc_ms_indep"]) / 120.0 for m, _ in models]
     verb_m = [100.0 * float(s2_ms[m]["verb_indep0"] or 0.0) / 120.0 for m, _ in models]
     probe_m = [peak_probe_ms[m] for m, _ in models]
-    rank_m = [100.0 * float(bare_map[m]["ms_rank120"]) / 120.0 for m, _ in models]
 
-    ax2.bar(x - 2 * w2, verb_m, w2, label="Verbalized 0-100", color=C_GRAY)
-    ax2.bar(x - 1 * w2, cot_m, w2, label="Greedy CoT", color=C_ORANGE)
-    ax2.bar(x + 0 * w2, sc_m, w2, label="SC-8 Vote", color=C_YELLOW)
-    ax2.bar(x + 1 * w2, probe_m, w2, label="Hidden Probe (5F-CV)", color=C_GREEN)
-    ax2.bar(x + 2 * w2, rank_m, w2, label="Single-Pass Logit Rank", color=C_BLUE)
+    ax2.bar(x - 1.5 * w2, verb_m, w2, label="Verbalized 0-100", color=C_GRAY)
+    ax2.bar(x - 0.5 * w2, cot_m, w2, label="Greedy CoT", color=C_ORANGE)
+    ax2.bar(x + 0.5 * w2, sc_m, w2, label="SC-8 Vote", color=C_YELLOW)
+    ax2.bar(x + 1.5 * w2, probe_m, w2, label="Peak probe (CV)", color=C_GREEN)
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=8.0)
     ax2.set_ylim(0, 90)
     ax2.set_ylabel("Accuracy (%)")
-    ax2.set_title("(b) Real MultiStep-120: Generative Verifiers Collapse")
+    ax2.set_title("(b) MultiStep-120 joint success")
     ax2.legend(loc="upper right", ncol=2, fontsize=7.4)
 
     fig.tight_layout()
@@ -299,7 +245,7 @@ def make_fig3() -> None:
 
 
 def make_fig4() -> None:
-    """Fig 4: Controlled 1.7B Training Lifecycle Orthogonal Evolution + Stage 6 Backflow-v3-Clean Before/After."""
+    """Fig 4: Controlled 1.7B Training Lifecycle Selected checkpoints + Stage 6 Backflow-v3-Clean Before/After."""
     lihy_rows = _read_csv(LIHY / "leaderboard.csv")
     lmap = {r["name"]: r for r in lihy_rows}
 
@@ -324,10 +270,10 @@ def make_fig4() -> None:
     ax1.plot(xs, wdraft, marker="^", linewidth=2.4, color=C_GREEN, label="Wrong-Draft Resistance (%)")
     ax1.plot(xs, indep, marker="D", linewidth=2.4, color=C_ORANGE, label="Independent Calib Indep@0 (%)")
     ax1.set_xticks(xs)
-    ax1.set_xticklabels([l for _, l in stages], fontsize=8.3)
+    ax1.set_xticklabels([label for _, label in stages], fontsize=8.3)
     ax1.set_ylim(0, 112)
     ax1.set_ylabel("Accuracy (%)")
-    ax1.set_title("(a) Controlled 1.7B Lifecycle: Orthogonal Evolution")
+    ax1.set_title("(a) Controlled 1.7B Lifecycle: Selected checkpoints")
     ax1.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), fontsize=7.5)
 
     # Panel B: Stage 6 Backflow-v3-Clean Before vs After on Qwen3-4B & Qwen3-8B
@@ -336,7 +282,7 @@ def make_fig4() -> None:
         "Orig\nRank%",
         "Ext\nIndep@0%",
         "Pair AB\nBoth%",
-        "MS-120\nDrift pp",
+        "MS-120\nResidual (pp)",
     ]
     # Real values from stage6_before_after.md
     q4_b = [68 / 1.2, 83.0, 13 / 2.0, 42.0, 48.33]
@@ -353,8 +299,8 @@ def make_fig4() -> None:
     ax2.set_xticks(xm)
     ax2.set_xticklabels(metrics_lbl, fontsize=8.2)
     ax2.set_ylim(0, 118)
-    ax2.set_ylabel("Score / Drift (% or pp)")
-    ax2.set_title("(b) Stage 6 Backflow-v3-Clean: Rank Up, Drift Persists")
+    ax2.set_ylabel("Score (%) or residual (pp)")
+    ax2.set_title("(b) Stage 6 before and after Backflow training")
     ax2.legend(loc="upper center", ncol=2, fontsize=7.5)
 
     fig.tight_layout()

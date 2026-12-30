@@ -2,13 +2,11 @@
 
 **A100 offline handoff** — Start with [SSH_HANDOFF.md](SSH_HANDOFF.md) for the six-stage runner, including Stage 6 training and before/after evaluation. The core benchmark and historical baselines are described below.
 
-A deterministic, contamination-free diagnostic benchmark measuring **Absolute Verification Breakdown (Irreducible Cross-Item Scale Drift $\mu(x_i)$)**, **Draft Anchoring / Sycophancy**, and **Training-Stage Orthogonal Evolution** across mathematical Base, RFT, Mid-training, RL, Instruct, and Reasoning-Distilled models.
+The paired benchmark measures within-problem ordering and joint success on two separately presented candidates. Under i.i.d. continuous scores symmetric around zero the respective chance levels are 50% and 25%. A raw gap cannot identify an ability deficit.
 
-## Core Calibration Decomposition Identity
+## Interpreting the archived fields
 
-For every matched minimal-perturbation step/solution pair $(x_i, y_i^+, y_i^-)$ with scalar verification logit $s(x_i, y) = \mu(x_i) + \delta(x_i, y) + b_{\text{global}}$:
-
-$$\text{Rank} - \text{Indep@0} = \underbrace{\bigl(\text{Rank} - \text{Oracle\_Calib@}b^*\bigr)}_{\text{Irreducible Cross-Item Scale Drift}} + \underbrace{\bigl(\text{Oracle\_Calib@}b^* - \text{Indep@0}\bigr)}_{\text{Global Polarity Bias}}$$
+The historical field **irreducible_drift** means only the residual Rank minus the best in-sample joint accuracy under one global scalar threshold on fixed scores. Conditional rules and learned readouts can change that residual. **global_polarity_bias** measures the in-sample gain over zero. **icc_drift_share** compares the variances of the pair midpoint and signed half-margin. It does not bound threshold transfer or identify a cause. See the [revised formulation](../../paper/sections/02_formulation.tex) and [paired controls](../../paper/tables/pair_controls.csv). Original scores and archived keys are preserved.
 
 We additionally report **5-Fold OOF-CV** threshold calibration, **Exact Cross-Item AUROC**, and **Cross-Suite Threshold Transfer** ($b^*_{\text{orig}} \to \text{ext}$, $b^*_{\text{ext}} \to \text{orig}$, $b^*_{\text{orig}} \to \text{multistep}$).
 

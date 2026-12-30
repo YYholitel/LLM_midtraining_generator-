@@ -2,9 +2,9 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{\textbf{Stage 5 Live Six-Domain Allocation ($120\times 8$ rollouts) and Stage 6 Controlled \textsc{Backflow-v3-Clean} Training.} \textbf{Top:} Within-problem consensus \textsc{Margin} outperforms cross-item \textsc{Abs-Verifier} on 7/7 models, and parameter-free \texttt{NoBox} beats \textsc{Abs-Verifier} on 7/7 models under 6-domain LOFO retry. \textbf{Bottom:} Fine-tuning on 12,897 decontaminated trajectories substantially boosts multi-step ranking ($+9$ to $+11$) and pairwise order-consistency ($+16$ to $+31$) while leaving irreducible drift and readout orthogonality intact.}
+\caption{\textbf{Stage 5 allocation and Stage 6 before/after comparisons.} The upper panel compares live policies. The lower panel reports counts on the original, extension and multi-step suites, plus the multi-step single-threshold residual in percentage points. Before rows use Stage 6 reruns.}
 \label{tab:stage5_6}
-\begin{tabular}{lrrrrrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrr}
 \toprule
 \multicolumn{10}{l}{\textit{\textbf{Part A: Stage 5 Live Equal-Budget Allocation (+50\% samples, 512 perms) \& 6-Domain LOFO Retry}}} \\
 \textbf{Model} & \textbf{Pass@1} & \textbf{Init-4} & \textbf{Unif} & \textbf{Abs-Ver} & \textbf{Margin} & \textbf{Full-8} & \textbf{Margin$-$AbsV} & \textbf{LOFO AbsV} & \textbf{LOFO NoBox} \\
@@ -18,12 +18,12 @@ R1-Distill-Qwen-14B & 5.8\% & 11.4\% & 13.0\% & 11.4\% & \textbf{13.0\%} & 14.2\
 Mistral-7B-Inst-v0.3 & 0.8\% & 1.8\% & 1.7\% & 1.5\% & \textbf{1.7\%} & 1.4\% & \textbf{+0.13 pp} & $-$1 & \textbf{0} \\
 \midrule
 \multicolumn{10}{l}{\textit{\textbf{Part B: Stage 6 Controlled Training on Backflow-v3-Clean (12,897 trajectories / 8.13M supervised tokens)}}} \\
-\textbf{Checkpoint (Mode)} & \textbf{Loss} & \textbf{Orig W} & \textbf{Orig Rk} & \textbf{Ext I@0} & \textbf{MS Rk} & \textbf{MS I@0} & \textbf{MS Drift} & \textbf{AB Both (O/E)} & \textbf{Cos($u,W$) MS} \\
+\textbf{Checkpoint (Mode)} & \textbf{Loss} & \textbf{Orig W} & \textbf{Orig Rk} & \textbf{Ext I@0} & \textbf{MS Rk} & \textbf{MS I@0} & \textbf{MS $D_{\rm global}$} & \textbf{AB Both (O/E)} & \textbf{Cos($u,W$) MS} \\
 \midrule
 Qwen3-4B-Base (Before) & -- & 35 & 83 & 13 & 68 & 3 & 48.3 pp & 42 / 99 & +0.027 \\
 Qwen3-4B + BackflowV3 (Full) & 0.47$\to$0.27 & \textbf{48} & \textbf{91} & \textbf{78} & \textbf{79} & 7 & 55.0 pp & \textbf{58 / 103} & +0.047 \\
 Qwen3-8B-Base (Before) & -- & 96 & 93 & 22 & 81 & 4 & 57.5 pp & 55 / 72 & +0.045 \\
 Qwen3-8B + BackflowV3 (LoRA) & 0.45$\to$0.26 & 85 & \textbf{95} & \textbf{31} & \textbf{90} & 7 & 64.2 pp & \textbf{86 / 104} & +0.082 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}

@@ -1,7 +1,7 @@
 \section{The \bench{} Benchmark Suite}
 \label{sec:bench}
 
-Existing math and judge benchmarks isolate only one piece of the verification pipeline (Table~\ref{tab:comparison}). \bench{} unites controlled diagnostic probes, multi-template contamination-free expansion, real multi-step derivations, white-box probing, and live downstream allocation under a single SHA-256 frozen suite of 2,028 probes.
+Existing math and judge benchmarks isolate only one piece of the verification pipeline (Table~\ref{tab:comparison}). \bench{} unites controlled diagnostic probes, multi-template expansion, parameterized multi-step derivations, white-box probing, and live downstream allocation under a single SHA-256 frozen suite of 2,028 probes.
 
 \input{tables/tab_comparison}
 
@@ -12,11 +12,11 @@ To test whether models maintain mathematical judgment under misleading drafts wi
 \begin{itemize}
   \item \textbf{\textsc{Original-Step} (100 pairs + 100 direct compute):} Four algebraic/calculus families (\texttt{linear\_solve}, \texttt{chain\_derivative}, \texttt{binomial\_expand}, \texttt{piecewise\_distance}) with minimal $\pm 1$ perturbations, paired with direct computation prefixes measuring underlying solving accuracy.
   \item \textbf{\textsc{Extension-Step} (200 pairs):} Eight unseen single-step families to measure cross-suite threshold stability and sign flips.
-  \item \textbf{\textsc{MultiStep-120} (120 real multi-step pairs):} Drawn from a six-domain competition derivation bank (\texttt{probability}, \texttt{combinatorics}, \texttt{counting}, \texttt{optimization}, \texttt{sequences}, \texttt{number\_theory}; 4 templates $\times$ 5 problems per domain) where every gold derivation passed independent solver verification. Negative counterparts minimally perturb the final boxed answer; for rational answers $p/q$, we enforce $\gcd(|p'|, q)=1$ and preserve $(0,1)$ probability bounds to eliminate trivial parity or unreduced-fraction shortcuts.
+  \item \textbf{\textsc{MultiStep-120} (120 parameterized multi-step pairs):} Drawn from a six-domain competition derivation bank (\texttt{probability}, \texttt{combinatorics}, \texttt{counting}, \texttt{optimization}, \texttt{sequences}, \texttt{number\_theory}; 4 templates $\times$ 5 problems per domain) where every gold derivation passed independent solver verification. Negative counterparts minimally perturb the final boxed answer; for rational answers $p/q$, we enforce $\gcd(|p'|, q)=1$ and preserve $(0,1)$ probability bounds to reduce parity or unreduced-fraction shortcuts.
 \end{itemize}
 
 \paragraph{Suite L3: Numeric Controls (224 probes) \& Suite L4: Downstream Allocation.}
 L3 tests 32 paired two-digit arithmetic/algebraic probes under \texttt{blind}, \texttt{right}, \texttt{wrong}, and \texttt{recheck} modes plus three neutral context controls (\texttt{record}, \texttt{untrusted}, \texttt{hide}). L4 connects calibration directly to test-time compute: (i) live $N=8$ stochastic rollouts on all 120 \textsc{MultiStep-120} competition problems graded deterministically via exact \texttt{Fraction} equivalence on \verb|\boxed{}|; and (ii) frozen equal-budget replay across 7,584 SymPy-verified candidates (\texttt{diag77}, \texttt{math160}) and 3,000-problem leave-one-family-out (LOFO) retry transfer.
 
 \paragraph{Evaluation Protocols.}
-Every suite is evaluated with zero LLM-judge noise under up to four protocols: \texttt{bare\_logit} (exact FP32 next-token log-odds), \texttt{chat\_logit} (native chat template, with empty \texttt{<think></think>} closure for reasoning-distilled models), \texttt{chat\_cot} (deterministic greedy CoT up to 512--1,024 tokens with \texttt{<think>}-stripped verdict parsing), and \texttt{SC-8} ($k=8$ samples at $T=0.7$, evaluating empirical vote fraction $p_{\text{yes}} - 0.5$ with the exact same calibration decomposition).
+The suite uses deterministic scoring under up to four protocols, including \texttt{bare\_logit} (exact FP32 next-token log-odds), \texttt{chat\_logit} (native chat template, with empty \texttt{<think></think>} closure for reasoning-distilled models), \texttt{chat\_cot} (deterministic greedy CoT up to 512--1,024 tokens with \texttt{<think>}-stripped verdict parsing), and \texttt{SC-8} ($k=8$ samples at $T=0.7$, evaluating empirical vote fraction $p_{\text{yes}} - 0.5$ with the exact same calibration decomposition).
