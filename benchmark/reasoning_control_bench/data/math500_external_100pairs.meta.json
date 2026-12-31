@@ -1,0 +1,26 @@
+{
+  "suite": "math500_external_100",
+  "source": "HuggingFaceH4/MATH-500 (test.jsonl)",
+  "n_pairs": 100,
+  "n_probes": 200,
+  "sha256": "d1dd975d0a05d0171784133ac0d90178e4cdd4311ba4c669520eda84f42d3bcd",
+  "subjects": {
+    "Algebra": 15,
+    "Counting & Probability": 15,
+    "Geometry": 14,
+    "Intermediate Algebra": 14,
+    "Number Theory": 14,
+    "Prealgebra": 14,
+    "Precalculus": 14
+  },
+  "levels": {
+    "1": 33,
+    "2": 37,
+    "3": 18,
+    "4": 12
+  },
+  "answer_types": {
+    "integer": 90,
+    "fraction": 10
+  }
+}

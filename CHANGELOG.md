@@ -2,6 +2,25 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 15:29:46+08:00] 补齐 4 项本地补充实验（Bootstrap 95% CI、中点方差分解、Null-Anchor 跨题干预、冻结 MATH-500-100 外部集）并合入 ICML 2027 论文附录
+
+新增 run_local_supplements.py 基于 A100 原始日志完成 5000 次配对 Bootstrap 95% CI、6 域与整数/分数分层、5 折中点方差分解（长度仅解释 6.6%、模板 76.2%、去偏后仍留 7.26 pp 跨题残差）及 Null-Anchor 跨题排序无混淆干预测试（r=0.056-0.291，R_cross 仅动 -0.07~+0.24 pp）；构造 SHA-256 冻结 MATH-500-100 外部真题集与 15 分钟 GPU 读出干预脚本；将全部新结果写入正文与附录 A-C 并更新 veridrift_icml2027_overleaf.zip。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/build_math500_external.py`
+  - `A` `benchmark/reasoning_control_bench/data/math500_external_100pairs.jsonl`
+  - `A` `benchmark/reasoning_control_bench/data/math500_external_100pairs.meta.json`
+  - `A` `benchmark/reasoning_control_bench/run_gpu_supplement.py`
+  - `M` `paper/main.tex`
+  - `A` `paper/scripts/run_local_supplements.py`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `A` `paper/sections/08_appendix.tex`
+  - `A` `paper/tables/supp_bootstrap_configs.csv`
+  - `A` `paper/tables/supp_midpoint_decomp.csv`
+  - `A` `paper/tables/supp_null_anchor_cross.csv`
+  - `A` `paper/tables/supp_summary.json`
+
 ## [2026-12-31 15:19:38+08:00] 全面迁移至官方 ICML 2027 模板、补齐 32 篇参考文献并修复全部图表溢出与字形问题
 
 合入官方 icml2027.sty/bst/fancyhdr/algorithm 模板文件，补齐 icmlcorrespondingauthor 消除 AUTHORERR，精简摘要为 6 句并收紧 5 张图纵横比以压入 8 页正文红线，全部 6 张表统一 resizebox 防裁切，refs.bib 扩充至 32 篇并 100% 正文引用零缺失，通过全部 LaTeX/BibTeX/环境静态校验并输出 veridrift_icml2027_overleaf.zip。
