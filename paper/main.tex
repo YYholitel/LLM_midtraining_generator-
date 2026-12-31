@@ -1,9 +1,16 @@
 \documentclass[10pt,twocolumn]{article}
 
 % Standard Overleaf/TeXLive-ready two-column ICML-compatible layout
+% Compilation note: Always compile with pdfLaTeX (not XeLaTeX/CJK) for clean English hyphenation.
+% When porting to official icml2026.sty, include \icmlcorrespondingauthor{Anonymous}{anon@example.com}
+% and verify main text fits within 8.0 pages (Impact Statement + References start on Page 9).
 \usepackage[margin=0.75in,columnsep=0.25in]{geometry}
 \usepackage{iftex}
-\ifPDFTeX\usepackage{times}\fi
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{times}
+\fi
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}

@@ -10,7 +10,7 @@ Stage 1 covers ten A100 models in FP32 with bare prompts and seven of them with 
 \small
 \caption{\textbf{Controls for matching and decision rules.} The first four columns report percentages. The remaining columns give percentage-point differences computed before rounding. $G=R-J(0)$. The last column counts configurations with higher matched than unmatched ordering. No matched logit pairs tied. $\Delta R=R_{\rm same}-R_{\rm cross}$.}
 \label{tab:controls}
-\begin{tabular}{lrrrrrrrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrr}
 \toprule
 Suite & $R_{\rm same}$ & $R_{\rm cross}$ & $A(0)$ & $J(0)$ & $\Delta R$ & $G$ & $G_{\rm swap}$ & $G-G_{\rm swap}$ & $\Delta R>0$\\
 \midrule
@@ -18,7 +18,7 @@ Original-100 & 84.00 & 69.63 & 58.12 & 17.65 & 14.37 & 66.35 & 40.47 & 25.88 & 1
 Extension-200 & 69.56 & 64.46 & 57.91 & 17.91 & 5.09 & 51.65 & 40.00 & 11.65 & 15/17\\
 MultiStep-120 & 64.75 & 53.49 & 51.54 & 4.31 & 11.26 & 60.44 & 47.23 & 13.21 & 17/17\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \paragraph{How much of the gap survives the controls?}

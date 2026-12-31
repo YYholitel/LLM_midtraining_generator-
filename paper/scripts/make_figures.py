@@ -24,6 +24,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
+        "mathtext.fontset": "dejavusans",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
         "font.size": 9.5,
         "axes.titlesize": 10.5,
         "axes.titleweight": "bold",
@@ -132,8 +135,8 @@ def make_fig2() -> None:
         axes[0].plot(depth, g_indep, label=lbl, color=col, linewidth=2.0)
         logit_i0 = float(bare_map[m]["orig_indep0"])
         axes[0].scatter([1.03], [logit_i0], color=col, marker="*", s=95, zorder=5, edgecolors="black", linewidths=0.5)
-    axes[0].set_title("(a) Original-100: Hidden Probe vs. Logit (★)")
-    axes[0].set_xlabel(r"Normalized Layer Depth ($\ell / L$)")
+    axes[0].set_title("(a) Original-100: Hidden Probe vs. Logit")
+    axes[0].set_xlabel(r"Normalized Layer Depth ($l / L$)")
     axes[0].set_ylabel("Global-Indep 5-Fold CV (%)")
     axes[0].set_xlim(0.0, 1.10)
     axes[0].set_ylim(-6, 102)
@@ -150,7 +153,7 @@ def make_fig2() -> None:
         logit_i0 = 100.0 * float(bare_map[m]["ms_indep0"]) / 120.0
         axes[1].scatter([1.03], [logit_i0], color=col, marker="*", s=95, zorder=5, edgecolors="black", linewidths=0.5)
     axes[1].set_title("(b) MultiStep-120: Probe (solid) & Rank (dot)")
-    axes[1].set_xlabel(r"Normalized Layer Depth ($\ell / L$)")
+    axes[1].set_xlabel(r"Normalized Layer Depth ($l / L$)")
     axes[1].set_ylabel("Accuracy (%)")
     axes[1].set_xlim(0.0, 1.10)
     axes[1].set_ylim(-6, 92)
@@ -166,14 +169,14 @@ def make_fig2() -> None:
         axes[2].plot(depth, icc, color=col, linewidth=1.3, linestyle="--", alpha=0.8)
     axes[2].axhline(0.0, color=C_DARK, linewidth=0.8, alpha=0.5)
     axes[2].set_title(r"(c) Readout Cos (solid) vs. $V_\mu$ (dash)")
-    axes[2].set_xlabel(r"Normalized Layer Depth ($\ell / L$)")
+    axes[2].set_xlabel(r"Normalized Layer Depth ($l / L$)")
     axes[2].set_ylabel("Cosine / variance ratio")
     axes[2].set_xlim(0.0, 1.02)
     axes[2].set_ylim(-0.15, 1.08)
 
     handles, leg_labels = axes[0].get_legend_handles_labels()
-    star_h = plt.Line2D([], [], color=C_DARK, marker="*", linestyle="None", markersize=9, label="Output Logit Indep@0 (★)")
-    fig.legend(handles + [star_h], leg_labels + ["Output Logit Indep@0 (★)"], loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.06), fontsize=8.2)
+    star_h = plt.Line2D([], [], color=C_DARK, marker="*", linestyle="None", markersize=9, label="Output Logit Indep@0")
+    fig.legend(handles + [star_h], leg_labels + ["Output Logit Indep@0"], loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.06), fontsize=8.2)
     fig.tight_layout()
     _save(fig, "fig2_layer_geometry")
 
@@ -358,7 +361,7 @@ def make_fig5() -> None:
     ax2.set_xticks(xp)
     ax2.set_xticklabels(plbls, fontsize=8.2)
     ax2.set_ylim(-75, 68)
-    ax2.set_ylabel("Net Solved Problems (Fix $-$ Harm)")
+    ax2.set_ylabel("Net Solved Problems (Fix - Harm)")
     ax2.set_title("(b) 3,000-Problem Retry: Global Threshold Collapses on LOFO")
     ax2.legend(loc="upper right", fontsize=7.8)
 

@@ -2,6 +2,25 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 15:04:47+08:00] 精修 VeriDrift 引言与结论定位、补齐 ICML Impact Statement、修复图表 TrueType 字体嵌入与表格防溢出
+
+重写 01_intro.tex 对齐 bfb8d50 新版 Fig 1 并突出 -11.26 pp 跨题掉分与 CoT 崩塌，修正 03_benchmark.tex 去掉 competition 过度宣称，给 tab:controls 增加 resizebox 防溢出，在 07_related_conclusion.tex 补齐 ICML 必选 Impact Statement，在 make_figures.py 启用 pdf.fonttype=42/ps.fonttype=42 并去除乱码字形后重出 5 张矢量图，同步更新 Overleaf 打包。
+
+- **Changed files:**
+  - `M` `paper/figures/fig1_rank_vs_indep_teaser.pdf`
+  - `M` `paper/figures/fig2_layer_geometry.pdf`
+  - `M` `paper/figures/fig2_layer_geometry.png`
+  - `M` `paper/figures/fig3_cot_illusion_vs_multistep.pdf`
+  - `M` `paper/figures/fig4_lifecycle_and_backflow.pdf`
+  - `M` `paper/figures/fig5_downstream_allocation_lofo.pdf`
+  - `M` `paper/figures/fig5_downstream_allocation_lofo.png`
+  - `M` `paper/main.tex`
+  - `M` `paper/scripts/make_figures.py`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/03_benchmark.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+
 ## [2026-12-30 13:42:13+08:00] 修订 VeriDrift 的排序对照与阈值结论，纠正 ICC 推论
 
 复核 63 组共 8820 对历史记录。加入配对标签交换、同机会水平跨题排序、同域同模板对照及逐域剔除分析，改写题目、摘要、正文和图表，限定单一全局阈值残差的适用范围。冻结评测与计分逻辑无改动。625 组枚举、24 项均值、9 页 PDF 及 Overleaf ZIP 通过检查。
