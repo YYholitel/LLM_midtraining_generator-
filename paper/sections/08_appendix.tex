@@ -6,14 +6,14 @@ Table~\ref{tab:app_supp} summarizes the 5,000-resample problem-level paired boot
 \begin{table}[h]
 \centering
 \small
-\caption{\textbf{Stratified controls and 5-fold midpoint variance decomposition on \textsc{MultiStep-120} (17 A100 logit configurations).} Top: Per-domain and per-answer-type matched ($R_{\mathrm{same}}$) vs.\ cross-problem ($R_{\mathrm{cross}}$) ordering rates with 5,000-resample paired bootstrap 95\% CIs. Bottom: 5-fold out-of-fold $R^2$ of midpoint $\mu_i$ explained by surface/structural predictors and resulting cross-problem ordering recovery after subtracting the out-of-fold predicted midpoint $\hat{\mu}_i$.}
+\caption{\textbf{Stratified controls and 5-fold midpoint variance decomposition on \textsc{MultiStep-120} (17 A100 logit configurations).} Top: Per-domain and per-answer-type matched ($R_{\mathrm{same}}$) vs.\ cross-problem ($R_{\mathrm{cross}}$) ordering rates with 5,000-resample paired bootstrap 95\% CIs. Bottom: 5-fold out-of-fold $R^2$ of midpoint $\mu_i$ explained by surface/structural predictors and resulting cross-problem ordering recovery after subtracting the out-of-fold predicted midpoint $\hat{\mu}_i$. Part B computes residuals and shares from the displayed rates.}
 \label{tab:app_supp}
 \resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}
 \toprule
 \multicolumn{7}{l}{\textit{\textbf{Part A: Per-Domain and Answer-Type Controls (Paired Bootstrap, $B=5{,}000$)}}} \\
 \textbf{Stratum} & \textbf{Pairs} & \textbf{$R_{\mathrm{same}}$ (\%)} & \textbf{$R_{\mathrm{cross}}$ (\%)} & \textbf{$\Delta R$ (pp)} & \textbf{95\% Bootstrap CI (pp)} & \textbf{Configs $>0$} \\
 \midrule
-\textbf{All \textsc{MultiStep-120}} & 120 & 64.76 & 53.49 & \textbf{+11.26} & $[+7.36, +14.89]$ & 17/17 \\
+\textbf{All \textsc{MultiStep-120}} & 120 & 64.75 & 53.49 & \textbf{+11.26} & $[+7.36, +14.89]$ & 17/17 \\
 \midrule
 Combinatorics & 20 & 80.59 & 56.46 & +24.13 & $[+17.66, +27.62]$ & 17/17 \\
 Counting & 20 & 60.29 & 53.61 & +6.69 & $[-0.53, +13.17]$ & 13/17 \\
@@ -28,11 +28,11 @@ Answer type: Integer & 96 & 66.12 & 54.05 & +12.07 & --- & 17/17 \\
 \multicolumn{7}{l}{\textit{\textbf{Part B: 5-Fold Stratified Midpoint ($\mu_i$) Variance Decomposition \& Debiased Cross-Problem Ordering}}} \\
 \textbf{Debiasing Model for $\hat{\mu}_i$} & \textbf{Features} & \textbf{OOF $R^2(\mu_i)$} & \textbf{$R_{\mathrm{cross}}$ (\%)} & \textbf{Gain vs.\ Raw} & \textbf{Residual Gap to $R_{\mathrm{same}}$} & \textbf{Share Recovered} \\
 \midrule
-None (Raw Scores) & 0 & 0.0\% & 53.49 & +0.00 pp & 11.27 pp & 0.0\% \\
-Prompt Character Length ($L_i$) & 1 & 6.6\% & 53.64 & +0.15 pp & 11.12 pp & 1.3\% \\
-Mathematical Domain (6 indicators) & 6 & 25.3\% & 54.06 & +0.57 pp & 10.70 pp & 5.1\% \\
-Template Identity (24 indicators) & 24 & 76.2\% & 57.45 & +3.96 pp & 7.31 pp & 35.1\% \\
-Template + Prompt Length & 25 & 76.4\% & 57.50 & +4.01 pp & 7.26 pp & 35.6\% \\
+None (Raw Scores) & 0 & 0.0\% & 53.49 & +0.00 pp & 11.26 pp & 0.0\% \\
+Prompt Character Length ($L_i$) & 1 & 6.6\% & 53.64 & +0.15 pp & 11.11 pp & 1.3\% \\
+Mathematical Domain (6 indicators) & 6 & 25.3\% & 54.06 & +0.57 pp & 10.69 pp & 5.1\% \\
+Template Identity (24 indicators) & 24 & 76.2\% & 57.45 & +3.96 pp & 7.30 pp & 35.2\% \\
+Template + Prompt Length & 25 & 76.4\% & 57.50 & +4.01 pp & 7.25 pp & 35.6\% \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -70,7 +70,7 @@ Qwen3-8B-Instruct & chat & 64.17 & 53.59 & +10.58 & $[+2.74, +17.95]$ & 0.087 & 
 \section{Interventional Cross-Problem Ordering Under Null-Anchor Subtraction and 4-Shot ICL}
 \label{app:null_cross}
 
-Subtracting a content-free placeholder score $a_i = s(x_i, y_\varnothing)$ for problem $x_i$ from both $t_i$ and $f_i$ preserves within-pair ordering $R_{\mathrm{same}}$ identically while intervening directly on the cross-problem midpoint $\mu_i \mapsto \mu_i - a_i$. Table~\ref{tab:app_null_cross} reports exact $R_{\mathrm{cross}}$ before and after subtraction, the Pearson correlation $r(\mu_i, a_i)$, and 4-shot ICL $R_{\mathrm{cross}}$ across all 10 A100 models and all three step suites. Because $r(\mu_i, a_i)$ remains modest ($0.056$--$0.291$) and mean $R_{\mathrm{cross}}$ changes by only $-0.07$ to $+0.24$ pp, cross-problem midpoint variation is driven mainly by the problem--derivation interaction $(x_i, y)$ rather than the problem stem alone.
+Subtracting a content-free placeholder score $a_i = s(x_i, y_\varnothing)$ for problem $x_i$ from both $t_i$ and $f_i$ preserves within-pair ordering $R_{\mathrm{same}}$ identically while intervening directly on the cross-problem midpoint $\mu_i \mapsto \mu_i - a_i$. Table~\ref{tab:app_null_cross} reports exact $R_{\mathrm{cross}}$ before and after subtraction, the Pearson correlation $r(\mu_i, a_i)$, and 4-shot ICL $R_{\mathrm{cross}}$ across all 10 A100 models and all three step suites. Because $r(\mu_i, a_i)$ remains modest ($0.056$--$0.291$) and mean $R_{\mathrm{cross}}$ changes by only $-0.07$ to $+0.24$ pp, the placeholder adjustment recovers little of the observed gap. This test does not isolate the source of midpoint variation.
 
 \begin{table}[h]
 \centering

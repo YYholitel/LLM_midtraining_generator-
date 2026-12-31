@@ -2,6 +2,21 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 16:44:43+08:00] 收紧 VeriDrift 跨题验证论证并补齐 2026–2027 相关工作
+
+区分同题排序、跨题排序和留出阈值，明确线性探针的模板边界。新增 6 篇研究，纠正 VerifyBench 同名误引与 BrokenMath 版本。复核 17 个配置及 4B/8B 前后记录，统一附录显示精度。38 条引用闭合，Overleaf 包独立编译通过，正文 8 页。
+
+- **Changed files:**
+  - `M` `paper/main.tex`
+  - `M` `paper/refs.bib`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/03_benchmark.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `M` `paper/sections/06_downstream_and_training.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+  - `M` `paper/sections/08_appendix.tex`
+
 ## [2026-12-31 16:24:17+08:00] 同步更新 REBUTTAL_NOTES.md 补充 DLA 精确逐层分解与前向 Hook 因果消融项
 
 - **Changed files:**

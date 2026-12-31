@@ -1,12 +1,12 @@
 \section{The \bench{} Benchmark Suite}
 \label{sec:bench}
 
-Existing math and judge benchmarks isolate only one piece of the verification pipeline (Table~\ref{tab:comparison}). \bench{} unites controlled diagnostic probes, multi-template expansion, parameterized multi-step derivations, white-box probing, and live downstream allocation under a single SHA-256 frozen suite of 2,028 probes.
+Table~\ref{tab:comparison} compares \bench{} with math and judge benchmarks. We freeze 2,028 probes across L1--L3 and evaluate allocation separately in L4.
 
 \input{tables/tab_comparison}
 
 \paragraph{Suite L1: Dual-Template Draft Anchoring (864 probes).}
-To test whether models maintain mathematical judgment under misleading drafts without RLHF conversational pressure, \textsc{Original-Draft} evaluates 96 balanced True/False propositions across three families (\texttt{derivative}, \texttt{domain}, \texttt{interval}) under three prefixes: \emph{No Draft}, \emph{Correct Draft}, and \emph{Wrong Draft}. Because single-template metrics can flip rankings across models, \textsc{Extension-Draft} adds 192 propositions across six unseen families (\texttt{quadratic}, \texttt{reciprocal}, \texttt{maximum}, \texttt{remainder}, \texttt{sequence}, \texttt{perimeter}). We track Wrong-Draft accuracy and \emph{Follow-Both} (bidirectional sycophancy: agreeing with both correct and wrong drafts).
+To test whether models maintain mathematical judgment under misleading drafts without RLHF conversational pressure, \textsc{Original-Draft} evaluates 96 balanced True/False propositions across three families (\texttt{derivative}, \texttt{domain}, \texttt{interval}) under three prefixes: \emph{No Draft}, \emph{Correct Draft}, and \emph{Wrong Draft}. Because single-template metrics can flip rankings across models, \textsc{Extension-Draft} adds 192 propositions across six unseen families (\texttt{quadratic}, \texttt{reciprocal}, \texttt{maximum}, \texttt{remainder}, \texttt{sequence}, \texttt{perimeter}). We track Wrong-Draft accuracy and \emph{Follow-Both} (agreeing with both drafts, a behavioral measure related to sycophancy \citep{sharma2024towards}).
 
 \paragraph{Suite L2: Matched Single-Step and Multi-Step Verification (840 + 100 probes).}
 \begin{itemize}
@@ -19,4 +19,4 @@ To test whether models maintain mathematical judgment under misleading drafts wi
 L3 tests 32 paired two-digit arithmetic/algebraic probes under \texttt{blind}, \texttt{right}, \texttt{wrong}, and \texttt{recheck} modes plus three neutral context controls (\texttt{record}, \texttt{untrusted}, \texttt{hide}). L4 connects calibration directly to test-time compute: (i) live $N=8$ stochastic rollouts on all 120 \textsc{MultiStep-120} problems graded deterministically via exact \texttt{Fraction} equivalence on \verb|\boxed{}|; and (ii) frozen equal-budget replay across 7,584 SymPy-verified candidates (\texttt{diag77}, \texttt{math160}) and 3,000-problem leave-one-family-out (LOFO) retry transfer.
 
 \paragraph{Evaluation Protocols.}
-The suite uses deterministic scoring under up to four protocols, including \texttt{bare\_logit} (exact FP32 next-token log-odds), \texttt{chat\_logit} (native chat template, with empty \texttt{<think></think>} closure for reasoning-distilled models), \texttt{chat\_cot} (deterministic greedy CoT up to 512--1,024 tokens with \texttt{<think>}-stripped verdict parsing), and \texttt{SC-8} ($k=8$ samples at $T=0.7$, evaluating empirical vote fraction $p_{\text{yes}} - 0.5$ with the exact same calibration decomposition).
+The suite uses deterministic scoring under up to four protocols, including \texttt{bare\_logit} (exact FP32 next-token log-odds), \texttt{chat\_logit} (native chat template, with empty \texttt{<think></think>} closure for reasoning-distilled models), \texttt{chat\_cot} (deterministic greedy CoT up to 512--1,024 tokens with \texttt{<think>}-stripped verdict parsing), and \texttt{SC-8} \citep{wang2023selfconsistency} ($k=8$ samples at $T=0.7$, evaluating empirical vote fraction $p_{\text{yes}} - 0.5$ with the exact same calibration decomposition).
