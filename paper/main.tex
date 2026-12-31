@@ -1,25 +1,24 @@
-\documentclass[10pt,twocolumn]{article}
+%%%%%%%% ICML 2027 SUBMISSION FILE %%%%%%%%%%%%%%%%%
+% Compile with pdfLaTeX (standard ICML 2027 toolchain).
 
-% Standard Overleaf/TeXLive-ready two-column ICML-compatible layout
-% Compilation note: Always compile with pdfLaTeX (not XeLaTeX/CJK) for clean English hyphenation.
-% When porting to official icml2026.sty, include \icmlcorrespondingauthor{Anonymous}{anon@example.com}
-% and verify main text fits within 8.0 pages (Impact Statement + References start on Page 9).
-\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{times}
-\fi
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{xcolor}
-\usepackage{url}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{hyperref}
+
+% Initial blind submission for ICML 2027 review:
+\usepackage{icml2027}
+% For camera-ready version, replace the line above with:
+% \usepackage[accepted]{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
 
 \graphicspath{{figures/}}
 
@@ -27,16 +26,29 @@
 \newcommand{\ie}{\textit{i.e.}}
 \newcommand{\eg}{\textit{e.g.}}
 
-\title{\Large\bf \bench{}: Do Mathematical Verifier Scores Transfer Across Problems?}
-\author{Anonymous Authors}
-\date{}
+\icmltitlerunning{VeriDrift: Do Mathematical Verifier Scores Transfer Across Problems?}
 
 \begin{document}
-\raggedbottom
-\maketitle
+
+\twocolumn[
+  \icmltitle{\bench{}: Do Mathematical Verifier Scores Transfer Across Problems?}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution, Anonymous City, Anonymous Region, Anonymous Country}
+  \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+
+  \icmlkeywords{Machine Learning, ICML, Large Language Models, Verification, Calibration, Mathematical Reasoning}
+
+  \vskip 0.25in
+]
+
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
-Can a score that orders two solutions to one problem also guide decisions across problems? \bench{} tests this question on 420 matched pairs of mathematical steps and derivations. Comparing ranking accuracy directly with the fraction of pairs judged entirely correctly confounds different success criteria. We compare two ordering tasks with the same chance baseline. On 120 multi-step problems, ten models under 17 model--prompt configurations average 64.75\% accuracy when the correct and incorrect derivations concern the same problem and 53.49\% when they concern different problems. At zero, mean per-candidate accuracy is 51.54\% and both verdicts are correct on 4.31\% of pairs. We measure how much one threshold can recover and test transfer across suites. A problem-specific reference improves held-out joint accuracy on some short-step tasks. After fine-tuning two Qwen3 bases, multi-step ranking improves by 11 and 9 pairs out of 120, while five-fold threshold success changes by 0 and 3 pairs. These results motivate separate evaluation of ordering, threshold transfer and single-candidate decisions.
+Test-time scaling and budgeted self-correction in mathematical reasoning require verifier scores that remain comparable across different problems, yet standard evaluations conflate within-problem ranking with single-item acceptance under unequal chance baselines ($1/2$ vs.\ $1/4$). We introduce \bench{}, an evaluation methodology and deterministic 2,028-probe diagnostic suite that holds the pairwise ordering rule fixed while varying whether the negative candidate belongs to the same problem or a different one---both at an exact 50\% chance baseline. Across 10 open-weight models (1.7B--14B, 17 model--prompt configurations) on 120 controlled six-domain multi-step pairs, single-pass logit accuracy drops from 64.75\% on matched pairs to 53.49\% across different problems ($-11.26$ pp), while zero-threshold joint acceptance falls to 4.31\% and held-out threshold transfer degrades further. Although greedy chain-of-thought (CoT) and 8-sample self-consistency (SC-8) reach 97--100\% on short single-step checks, greedy CoT collapses to 0--20\% on multi-step derivations (0--1/120 for verbalized confidence), and layer-wise probing shows that residual correctness directions remain nearly orthogonal to the yes/no vocabulary readout ($\cos \in [0.006, 0.172]$). Tracking a 14-checkpoint 1.7B lifecycle plus fresh 4B/8B fine-tuning on 12,897 decontaminated trajectories shows that fine-tuning improves multi-step ranking by $+9$ to $+11$ pairs while five-fold held-out threshold success moves by only $0$ to $+3$ pairs. Consequently, in live budgeted compute allocation, within-problem relative routing outperforms absolute scalar verification on 7/7 models and avoids severe leave-one-family-out retry collapse ($+48 \to -59$).
 \end{abstract}
 
 \input{sections/01_intro}
@@ -47,7 +59,7 @@ Can a score that orders two solutions to one problem also guide decisions across
 \input{sections/06_downstream_and_training}
 \input{sections/07_related_conclusion}
 
-\bibliographystyle{plainnat}
 \bibliography{refs}
+\bibliographystyle{icml2027}
 
 \end{document}

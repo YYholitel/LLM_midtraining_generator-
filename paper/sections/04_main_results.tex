@@ -1,7 +1,7 @@
 \section{Do scores transfer across problems?}
 \label{sec:results}
 
-Stage 1 covers ten A100 models in FP32 with bare prompts and seven of them with chat prompts. We give each of these 17 configurations equal weight. Models and items recur across comparisons. These are descriptive averages over the tested configurations, not independent replications. We report the separate RTX 3090 runs in Section~\ref{sec:downstream}.
+Stage 1 covers ten open-weight A100 models across three model families---\textsc{Qwen2.5/3} \citep{yang2024qwen25math,qwen3tech2025}, \textsc{Llama-3.1}-based \textsc{DeepSeek-R1-Distill} \citep{dubey2024llama3,guo2025deepseekr1}, and \textsc{Mistral} \citep{jiang2023mistral}---in FP32 with bare prompts and seven of them with chat prompts. We give each of these 17 configurations equal weight. Models and items recur across comparisons. These are descriptive averages over the tested configurations, not independent replications. We report the separate RTX 3090 runs in Section~\ref{sec:downstream}.
 
 \input{tables/tab_stage1_main}
 

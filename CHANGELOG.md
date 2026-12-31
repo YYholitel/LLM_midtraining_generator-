@@ -2,6 +2,33 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 15:19:38+08:00] 全面迁移至官方 ICML 2027 模板、补齐 32 篇参考文献并修复全部图表溢出与字形问题
+
+合入官方 icml2027.sty/bst/fancyhdr/algorithm 模板文件，补齐 icmlcorrespondingauthor 消除 AUTHORERR，精简摘要为 6 句并收紧 5 张图纵横比以压入 8 页正文红线，全部 6 张表统一 resizebox 防裁切，refs.bib 扩充至 32 篇并 100% 正文引用零缺失，通过全部 LaTeX/BibTeX/环境静态校验并输出 veridrift_icml2027_overleaf.zip。
+
+- **Changed files:**
+  - `A` `paper/algorithm.sty`
+  - `A` `paper/algorithmic.sty`
+  - `A` `paper/fancyhdr.sty`
+  - `M` `paper/figures/fig1_rank_vs_indep_teaser.pdf`
+  - `M` `paper/figures/fig1_rank_vs_indep_teaser.png`
+  - `M` `paper/figures/fig2_layer_geometry.pdf`
+  - `M` `paper/figures/fig2_layer_geometry.png`
+  - `M` `paper/figures/fig3_cot_illusion_vs_multistep.pdf`
+  - `M` `paper/figures/fig3_cot_illusion_vs_multistep.png`
+  - `M` `paper/figures/fig4_lifecycle_and_backflow.pdf`
+  - `M` `paper/figures/fig4_lifecycle_and_backflow.png`
+  - `M` `paper/figures/fig5_downstream_allocation_lofo.pdf`
+  - `M` `paper/figures/fig5_downstream_allocation_lofo.png`
+  - `A` `paper/icml2027.bst`
+  - `A` `paper/icml2027.sty`
+  - `M` `paper/main.tex`
+  - `M` `paper/refs.bib`
+  - `M` `paper/scripts/make_figures.py`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+
 ## [2026-12-31 15:04:47+08:00] 精修 VeriDrift 引言与结论定位、补齐 ICML Impact Statement、修复图表 TrueType 字体嵌入与表格防溢出
 
 重写 01_intro.tex 对齐 bfb8d50 新版 Fig 1 并突出 -11.26 pp 跨题掉分与 CoT 崩塌，修正 03_benchmark.tex 去掉 competition 过度宣称，给 tab:controls 增加 resizebox 防溢出，在 07_related_conclusion.tex 补齐 ICML 必选 Impact Statement，在 make_figures.py 启用 pdf.fonttype=42/ps.fonttype=42 并去除乱码字形后重出 5 张矢量图，同步更新 Overleaf 打包。

@@ -77,7 +77,7 @@ def make_fig1() -> None:
     assert len(ms) == len(src) == 17
     names = [r["model"].replace("DeepSeek-R1-Distill-", "R1-").replace("-Instruct", "-Inst")
              + "  /  " + r["protocol"].split("_")[0] for r in ms]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11.2, 5.3), sharey=True, layout="constrained")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.2, 4.35), sharey=True, layout="constrained")
     y = np.arange(len(ms))
     for ax in (a, b):
         ax.grid(axis="y", visible=False)
@@ -124,7 +124,7 @@ def make_fig2() -> None:
     for r in s3:
         by_ms[(r["model"], r["suite"])].append(r)
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.6))
+    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.25))
 
     # Panel A: Original-100 Global-Indep CV across layers vs Final Output Logit Indep@0
     for m, lbl, col in models_show:
@@ -206,7 +206,7 @@ def make_fig3() -> None:
     ]
     s4_map = {r["model"]: r for r in s4}
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.3))
     x = np.arange(len(models))
     labels = [label for _, label in models]
 
@@ -261,7 +261,7 @@ def make_fig4() -> None:
         ("EnvFixed + DAPO @ 150", "EnvFix+\nDAPO"),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.8), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.3), gridspec_kw={"width_ratios": [1.15, 1.0]})
     xs = np.arange(len(stages))
     direct = [float(lmap[k]["direct_100"]) for k, _ in stages]
     rank = [float(lmap[k]["pairwise_100"]) for k, _ in stages]
@@ -315,7 +315,7 @@ def make_fig5() -> None:
     s5 = _read_csv(A100 / "stage5_live_allocation" / "live_allocation_leaderboard.csv")
     tr = json.loads((REPLAY / "transfer.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.8), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.3), gridspec_kw={"width_ratios": [1.15, 1.0]})
 
     # Panel A: Stage 5 Live 120 Six-Domain Margin - Abs-Verifier (7/7 strictly positive)
     short_names = {
