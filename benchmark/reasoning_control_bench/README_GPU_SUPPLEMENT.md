@@ -7,6 +7,9 @@
    - `MATH-500-100` **7 折 LOSO**（Leave-One-Subject-Out）；
    - 同台对比三种探针：`Mass-Mean (u)`、`Dual-Ridge`、以及针对中点漂移的 **Woodbury 中点白化 LDA** $w_{\text{mid}} = (\Sigma_{\text{mid}} + \lambda I)^{-1}u$。
 3. **跨套件零样本因果读出替换**：只在 `Original-100` 上拟合 1 维读出方向，**零样本替换** $W_{\text{yes}} - W_{\text{no}}$，测 `Extension-200`、`MultiStep-120`、`MATH-500-100` 的 `R_cross` 和 `J@0`。
+4. **精确 Direct Logit Attribution（DLA）逐层组件分解 + 因果消融（零反向传播！）**：
+   - 将每个模型的精确 log-odds 拆解为嵌入层 + 每一层 Attention 与 MLP 对**同题排序信号 $\delta_i$** 及**跨题中点方差份额 $\mathrm{Cov}(\mu_k, \mu)/\mathrm{Var}(\mu)$** 的精确线性贡献（带重建误差校验）；
+   - 自动对注入跨题漂移最大的 Top-3 组件做 **折外线性消融** + **真实前向 Hook 因果消融**，直接验证消融漂移组件后 $R_{\text{cross}}$ 是否回升。
 
 ## 一键运行方法（解压后只需一行命令）
 

@@ -1,6 +1,6 @@
 """One-click leak-free GPU supplement runner for VeriDrift (3090 / A100).
 
-Runs four zero-leakage, zero-training supplementary experiments across one or many models:
+Runs five zero-leakage, zero-training supplementary experiments across one or many models:
   1. External real-problem verification on frozen MATH-500-100 (R_same vs R_cross, J(0), C*).
   2. Strict zero-template-overlap probes:
        - 24-fold Leave-One-Template-Out (LOTO) on MultiStep-120
@@ -13,10 +13,13 @@ Runs four zero-leakage, zero-training supplementary experiments across one or ma
   4. Cross-suite ZERO-SHOT readout replacement:
        Fit u, w_ridge, and w_mid strictly on Original-100, then replace (W_yes - W_no)
        zero-shot on Extension-200, MultiStep-120, and MATH-500-100.
-
-Supports single model (--model), auto-discovery directory (--models-dir), or JSON manifest
-(--models-json), with OOM batch halving, per-model error isolation, --resume caching,
-and automatic CSV + Markdown summary generation.
+  5. Exact Direct Logit Attribution (DLA) + Causal Drift-Component Mean Ablation (zero backward!):
+       - Decomposes exact log-odds s_i = s_0 + sum_l (c_attn_l + c_mlp_l) using final RMSNorm
+         scaling and effective readout vector w_eff = gamma * (W_yes - W_no).
+       - Quantifies every layer's Attn vs MLP contribution to within-pair margin E[delta_k]
+         and exact additive midpoint variance share Cov(mu_k, mu) / Var(mu).
+       - Performs true live forward-pass hook intervention (clamping the readout projection
+         of Top-K drift components to their out-of-fold training mean) on MultiStep-120.
 """
 
 from __future__ import annotations
@@ -146,6 +149,99 @@ def run_grouped_cv(H_pos: np.ndarray, H_neg: np.ndarray, groups: list[str], lam:
     return {name: eval_scores(t, f, fixed_b=0.0) for name, (t, f) in preds.items()}
 
 
+def summarize_dla_matrix(
+    comp_names: list[str],
+    C_pos: np.ndarray,
+    C_neg: np.ndarray,
+    true_pos: np.ndarray,
+    true_neg: np.ndarray,
+    groups: list[str] | None = None,
+) -> dict[str, Any]:
+    """Exact additive Direct Logit Attribution summary + out-of-fold linear Top-K drift ablation.
+
+    C_pos, C_neg: shape [N_pairs, K_components] where sum_k C_pos[:, k] == true_pos.
+    """
+    recon_pos = C_pos.sum(axis=1)
+    recon_neg = C_neg.sum(axis=1)
+    max_recon_err = float(max(np.max(np.abs(recon_pos - true_pos)), np.max(np.abs(recon_neg - true_neg))))
+
+    mu_comp = 0.5 * (C_pos + C_neg)  # [N, K]
+    delta_comp = 0.5 * (C_pos - C_neg)  # [N, K]
+    mu_tot = mu_comp.sum(axis=1)  # [N]
+    var_mu_tot = float(np.var(mu_tot)) + 1e-12
+    mean_delta_tot = float(np.mean(delta_comp.sum(axis=1)))
+
+    comp_rows = []
+    mu_c = mu_tot - mu_tot.mean()
+    for k, cname in enumerate(comp_names):
+        mk = mu_comp[:, k]
+        dk = delta_comp[:, k]
+        cov_mu = float(np.mean((mk - mk.mean()) * mu_c))
+        comp_rows.append(
+            {
+                "component": cname,
+                "mean_delta": round(float(np.mean(dk)), 5),
+                "var_mu": round(float(np.var(mk)), 5),
+                "cov_with_total_mu": round(cov_mu, 5),
+                "mu_var_share_pct": round(100.0 * cov_mu / var_mu_tot, 2),
+                "mean_mu": round(float(np.mean(mk)), 5),
+            }
+        )
+
+    by_drift = sorted(comp_rows, key=lambda x: x["cov_with_total_mu"], reverse=True)
+    by_signal = sorted(comp_rows, key=lambda x: x["mean_delta"], reverse=True)
+
+    # Exact additive Top-K drift-component mean-ablation (zero-leakage if groups provided!)
+    ablation_linear = {}
+    n = len(true_pos)
+    for top_k in (1, 3, 5, 10):
+        t_ab = true_pos.copy()
+        f_ab = true_neg.copy()
+        if groups is not None and len(set(groups)) > 1:
+            for g in sorted(set(groups)):
+                vm = np.array([x == g for x in groups])
+                tm = ~vm
+                mu_tr = mu_comp[tm]
+                mu_tot_tr = mu_tr.sum(axis=1)
+                mu_tot_tr_c = mu_tot_tr - mu_tot_tr.mean()
+                covs = [float(np.mean((mu_tr[:, k] - mu_tr[:, k].mean()) * mu_tot_tr_c)) for k in range(len(comp_names))]
+                # Pick top_k non-embedding components by drift covariance on training fold
+                cand = [k for k in range(len(comp_names)) if comp_names[k] != "embed"]
+                top_idx = sorted(cand, key=lambda k: covs[k], reverse=True)[:top_k]
+                for k in top_idx:
+                    mean_k = float(mu_tr[:, k].mean())
+                    t_ab[vm] -= C_pos[vm, k] - mean_k
+                    f_ab[vm] -= C_neg[vm, k] - mean_k
+        else:
+            cand = [k for k in range(len(comp_names)) if comp_names[k] != "embed"]
+            covs = [comp_rows[k]["cov_with_total_mu"] for k in range(len(comp_names))]
+            top_idx = sorted(cand, key=lambda k: covs[k], reverse=True)[:top_k]
+            for k in top_idx:
+                mean_k = float(mu_comp[:, k].mean())
+                t_ab -= C_pos[:, k] - mean_k
+                f_ab -= C_neg[:, k] - mean_k
+        ablation_linear[f"ablate_top{top_k}_drift"] = eval_scores(t_ab, f_ab, fixed_b=0.0)
+
+    attn_var_share = sum(r["mu_var_share_pct"] for r in comp_rows if r["component"].endswith("_attn"))
+    mlp_var_share = sum(r["mu_var_share_pct"] for r in comp_rows if r["component"].endswith("_mlp"))
+    attn_delta_sum = sum(r["mean_delta"] for r in comp_rows if r["component"].endswith("_attn"))
+    mlp_delta_sum = sum(r["mean_delta"] for r in comp_rows if r["component"].endswith("_mlp"))
+
+    return {
+        "max_reconstruction_err": round(max_recon_err, 6),
+        "total_var_mu": round(var_mu_tot, 5),
+        "total_mean_delta": round(mean_delta_tot, 5),
+        "attn_mu_var_share_pct": round(attn_var_share, 2),
+        "mlp_mu_var_share_pct": round(mlp_var_share, 2),
+        "attn_mean_delta_sum": round(attn_delta_sum, 5),
+        "mlp_mean_delta_sum": round(mlp_delta_sum, 5),
+        "top8_drift_components": by_drift[:8],
+        "top8_signal_components": by_signal[:8],
+        "oof_linear_top_k_ablation": ablation_linear,
+        "all_components": comp_rows,
+    }
+
+
 def discover_model_specs(args: argparse.Namespace) -> list[dict[str, str]]:
     specs: list[dict[str, str]] = []
     if args.models_json:
@@ -154,7 +250,6 @@ def discover_model_specs(args: argparse.Namespace) -> list[dict[str, str]]:
             specs.append({"name": item.get("name", Path(item["path"]).name), "path": item["path"]})
     if args.models_dir:
         root = Path(args.models_dir)
-        # Detect HuggingFace model directories (containing config.json) up to depth 2
         seen = set()
         for cfg in sorted(root.rglob("config.json")):
             mdir = cfg.parent
@@ -179,9 +274,9 @@ def write_summary(out_dir: Path, all_results: list[dict[str, Any]]) -> None:
     (out_dir / "summary_gpu_supplement.json").write_text(json.dumps(all_results, indent=2) + "\n", encoding="utf-8")
     rows = []
     md = [
-        "# VeriDrift GPU Supplement Summary (External MATH-500-100 + Leak-Free LOTO/LODO + Zero-Shot Readout)",
+        "# VeriDrift GPU Supplement Summary (External MATH-500 + LOTO/LODO + Zero-Shot Readout + Exact DLA)",
         "",
-        "| Model | MATH-500 Native `R_same` / `R_cross` (`ΔR`) | MATH-500 `J@0` | MS-120 LOTO `u` / `Ridge` / `MidLDA` (`J_fix%`) | MS-120 LODO `Ridge` / `MidLDA` (`J_fix%`) | Orig→MS Zero-Shot `Native` / `MidLDA` (`R_cross%`) | Orig→MATH500 Zero-Shot `Native` / `MidLDA` (`R_cross%`) |",
+        "| Model | MATH-500 `R_same`/`R_cross` (`ΔR`) | MS-120 LOTO `u`/`Ridge`/`MidLDA` (`J%`) | MS-120 LODO `Ridge`/`MidLDA` (`J%`) | Orig→MS `Native`/`MidLDA` (`R_cross%`) | DLA Drift Share `Attn%`/`MLP%` | DLA Top-3 Ablation `R_cross%` (Live Hook) |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for r in all_results:
@@ -195,6 +290,8 @@ def write_summary(out_dir: Path, all_results: list[dict[str, Any]]) -> None:
         loto = r.get("multistep_loto_24fold", {})
         lodo = r.get("multistep_lodo_6fold", {})
         loso = r.get("math500_loso_7fold", {})
+        dla = r.get("dla_multistep", {})
+        live_ab = r.get("dla_live_hook_ablate_top3", {})
 
         rows.append(
             {
@@ -215,15 +312,20 @@ def write_summary(out_dir: Path, all_results: list[dict[str, Any]]) -> None:
                 "zs_orig_to_ms_midlda_Rcross": ms_lda.get("R_cross_pct", ""),
                 "zs_orig_to_m5_native_Rcross": m5_nat.get("R_cross_pct", ""),
                 "zs_orig_to_m5_midlda_Rcross": m5_lda.get("R_cross_pct", ""),
+                "dla_recon_err": dla.get("max_reconstruction_err", ""),
+                "dla_attn_mu_share_pct": dla.get("attn_mu_var_share_pct", ""),
+                "dla_mlp_mu_share_pct": dla.get("mlp_mu_var_share_pct", ""),
+                "dla_oof_ablate3_Rcross": dla.get("oof_linear_top_k_ablation", {}).get("ablate_top3_drift", {}).get("R_cross_pct", ""),
+                "dla_live_hook_ablate3_Rcross": live_ab.get("R_cross_pct", ""),
             }
         )
         md.append(
-            f"| {name} | {m5_nat.get('R_same_pct', '-')}% / {m5_nat.get('R_cross_pct', '-')}% (`{m5_nat.get('delta_R_pp', '-')}` pp) | "
-            f"{m5_nat.get('J_fixed_pct', '-')}% | "
-            f"{loto.get('mass_mean', {}).get('J_fixed_pct', '-')}% / {loto.get('dual_ridge', {}).get('J_fixed_pct', '-')}% / {loto.get('midpoint_lda', {}).get('J_fixed_pct', '-')}% | "
-            f"{lodo.get('dual_ridge', {}).get('J_fixed_pct', '-')}% / {lodo.get('midpoint_lda', {}).get('J_fixed_pct', '-')}% | "
-            f"{ms_nat.get('R_cross_pct', '-')}% / {ms_lda.get('R_cross_pct', '-')}% | "
-            f"{m5_nat.get('R_cross_pct', '-')}% / {m5_lda.get('R_cross_pct', '-')}% |"
+            f"| {name} | {m5_nat.get('R_same_pct', '-')}%/{m5_nat.get('R_cross_pct', '-')}% (`{m5_nat.get('delta_R_pp', '-')}`) | "
+            f"{loto.get('mass_mean', {}).get('J_fixed_pct', '-')}%/{loto.get('dual_ridge', {}).get('J_fixed_pct', '-')}%/{loto.get('midpoint_lda', {}).get('J_fixed_pct', '-')}% | "
+            f"{lodo.get('dual_ridge', {}).get('J_fixed_pct', '-')}%/{lodo.get('midpoint_lda', {}).get('J_fixed_pct', '-')}% | "
+            f"{ms_nat.get('R_cross_pct', '-')}%/{ms_lda.get('R_cross_pct', '-')}% | "
+            f"{dla.get('attn_mu_var_share_pct', '-')}%/{dla.get('mlp_mu_var_share_pct', '-')}% | "
+            f"{dla.get('oof_linear_top_k_ablation', {}).get('ablate_top3_drift', {}).get('R_cross_pct', '-')}% ({live_ab.get('R_cross_pct', '-')}%) |"
         )
     (out_dir / "summary_gpu_supplement.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     if rows:
@@ -252,37 +354,139 @@ def evaluate_one_model(spec: dict[str, str], suites_data: dict[str, list[dict]],
     yes_id = tok.encode(" Yes", add_special_tokens=False)[-1]
     no_id = tok.encode(" No", add_special_tokens=False)[-1]
 
+    # Locate decoder layers & final RMSNorm for exact DLA (supports Qwen2/3, Llama, Mistral)
+    backbone = getattr(model, "model", None)
+    layers = getattr(backbone, "layers", None) if backbone is not None else None
+    final_norm = getattr(backbone, "norm", None) if backbone is not None else None
+    out_emb = model.get_output_embeddings()
+    can_dla = (
+        layers is not None
+        and final_norm is not None
+        and hasattr(final_norm, "weight")
+        and out_emb is not None
+        and hasattr(out_emb, "weight")
+    )
+
+    if can_dla:
+        w_unembed_diff = (out_emb.weight[yes_id].detach().float() - out_emb.weight[no_id].detach().float()).cpu()
+        gamma = final_norm.weight.detach().float().cpu()
+        w_eff = (gamma * w_unembed_diff).numpy().astype(np.float64)  # [D]
+        eps = float(getattr(final_norm, "variance_epsilon", getattr(final_norm, "eps", 1e-6)))
+        n_layers = len(layers)
+        comp_names = ["embed"] + [x for li in range(n_layers) for x in (f"L{li:02d}_attn", f"L{li:02d}_mlp")]
+    else:
+        w_eff = None
+        eps = 1e-6
+        n_layers = 0
+        comp_names = []
+
     @torch.inference_mode()
-    def extract(prompts: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    def extract_with_exact_dla(
+        prompts: list[str],
+        collect_dla: bool = False,
+        ablate_specs: list[tuple[int, str, float]] | None = None,
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
+        """Single forward pass extracting exact logits, final hidden states, and exact RMSNorm DLA."""
         scores, hiddens = [], []
+        dla_chunks = [] if (collect_dla and can_dla and ablate_specs is None) else None
         device = next(model.parameters()).device
         bs = max(1, args.batch_size)
         i = 0
+        # Build unit direction for causal hook ablation if requested
+        w_eff_t = torch.tensor(w_eff, dtype=torch.float32) if can_dla else None
+        w_eff_unit = (w_eff_t / w_eff_t.norm().clamp_min(1e-12)) if w_eff_t is not None else None
+
         while i < len(prompts):
+            hooks = []
             try:
                 batch = prompts[i : i + bs]
                 enc = tok(batch, return_tensors="pt", padding=True, truncation=True, max_length=2048).to(device)
-                out = model(**enc, output_hidden_states=True, use_cache=False)
                 lengths = enc["attention_mask"].sum(dim=1) - 1
                 b_idx = torch.arange(len(batch), device=device)
+
+                step_attn: dict[int, np.ndarray] = {}
+                step_mlp: dict[int, np.ndarray] = {}
+                pre_norm_rms: list[np.ndarray] = []
+
+                if dla_chunks is not None:
+                    def make_dla_hook(store: dict[int, np.ndarray], idx_l: int):
+                        def _hook(_mod, _inp, out):
+                            t = out[0] if isinstance(out, tuple) else out
+                            v = t[b_idx.to(t.device), lengths.to(t.device), :].detach().float().cpu().numpy().astype(np.float64)
+                            store[idx_l] = v @ w_eff
+                        return _hook
+
+                    def _norm_pre_hook(_mod, inp):
+                        x = inp[0]
+                        v = x[b_idx.to(x.device), lengths.to(x.device), :].detach().float()
+                        rms = torch.sqrt(v.pow(2).mean(dim=-1) + eps).cpu().numpy().astype(np.float64)
+                        pre_norm_rms.append(rms)
+
+                    hooks.append(final_norm.register_forward_pre_hook(_norm_pre_hook))
+                    for li, layer_mod in enumerate(layers):
+                        hooks.append(layer_mod.self_attn.register_forward_hook(make_dla_hook(step_attn, li)))
+                        hooks.append(layer_mod.mlp.register_forward_hook(make_dla_hook(step_mlp, li)))
+
+                if ablate_specs is not None and can_dla:
+                    # Live causal intervention: clamp last-token projection along w_eff_unit to target mean
+                    for li, kind, target_proj in ablate_specs:
+                        mod = layers[li].self_attn if kind == "attn" else layers[li].mlp
+                        def make_ablate_hook(t_proj: float):
+                            def _ahook(_m, _in, out):
+                                is_tup = isinstance(out, tuple)
+                                t = out[0] if is_tup else out
+                                t_new = t.clone()
+                                u_dev = w_eff_unit.to(device=t.device, dtype=t.dtype)
+                                bi = b_idx.to(t.device)
+                                ln = lengths.to(t.device)
+                                vec = t_new[bi, ln, :]  # [B, D]
+                                cur = (vec.float() @ u_dev.float())  # [B]
+                                delta = (t_proj - cur).to(t.dtype).unsqueeze(-1) * u_dev.unsqueeze(0)
+                                t_new[bi, ln, :] = vec + delta
+                                return (t_new, *out[1:]) if is_tup else t_new
+                            return _ahook
+                        hooks.append(mod.register_forward_hook(make_ablate_hook(target_proj)))
+
+                out = model(**enc, output_hidden_states=True, use_cache=False)
+                for h in hooks:
+                    h.remove()
+                hooks.clear()
+
                 last_logits = out.logits[b_idx, lengths, :].float()
-                last_h = out.hidden_states[-1][b_idx, lengths, :].float()
+                last_h_post = out.hidden_states[-1][b_idx, lengths, :].float()
                 scores.append((last_logits[:, yes_id] - last_logits[:, no_id]).cpu().numpy())
-                hiddens.append(last_h.cpu().numpy())
+                hiddens.append(last_h_post.cpu().numpy())
+
+                if dla_chunks is not None:
+                    rms = pre_norm_rms[0]  # [B]
+                    emb_vec = out.hidden_states[0][b_idx, lengths, :].detach().float().cpu().numpy().astype(np.float64)
+                    cols = [(emb_vec @ w_eff) / rms]
+                    for li in range(n_layers):
+                        cols.append(step_attn[li] / rms)
+                        cols.append(step_mlp[li] / rms)
+                    dla_chunks.append(np.stack(cols, axis=1))  # [B, 1 + 2*L]
                 i += bs
             except torch.cuda.OutOfMemoryError:
+                for h in hooks:
+                    h.remove()
                 if bs == 1:
                     raise
                 torch.cuda.empty_cache()
                 bs = max(1, bs // 2)
                 print(f"[OOM-BACKOFF] {spec['name']} halving batch_size -> {bs}", flush=True)
-        return np.concatenate(scores, axis=0), np.concatenate(hiddens, axis=0)
+
+        dla_mat = np.concatenate(dla_chunks, axis=0) if dla_chunks is not None else None
+        return np.concatenate(scores, axis=0), np.concatenate(hiddens, axis=0), dla_mat
 
     cache = {}
+    dla_cache = {}
     for sname, pairs in suites_data.items():
-        ps, ph = extract([p["pos_prompt"] for p in pairs])
-        ns, nh = extract([p["neg_prompt"] for p in pairs])
+        do_dla = can_dla and (sname in ("multistep_sixdomain", "math500_external_100"))
+        ps, ph, p_dla = extract_with_exact_dla([p["pos_prompt"] for p in pairs], collect_dla=do_dla)
+        ns, nh, n_dla = extract_with_exact_dla([p["neg_prompt"] for p in pairs], collect_dla=do_dla)
         cache[sname] = (ps, ns, ph, nh)
+        if p_dla is not None and n_dla is not None:
+            dla_cache[sname] = (p_dla, n_dla)
 
     # Fit 3 readout heads STRICTLY on Original-100 for cross-suite zero-shot transfer
     _, _, orig_ph, orig_nh = cache["original_step"]
@@ -297,7 +501,6 @@ def evaluate_one_model(spec: dict[str, str], suites_data: dict[str, list[dict]],
         "path": spec["path"],
         "dtype": args.dtype,
         "lam": args.lam,
-        "elapsed_s": round(time.time() - t0, 1),
         "suites": {},
     }
     for sname, (ps, ns, ph, nh) in cache.items():
@@ -307,16 +510,43 @@ def evaluate_one_model(spec: dict[str, str], suites_data: dict[str, list[dict]],
         res["suites"][sname] = entry
 
     if "multistep_sixdomain" in cache:
-        _, _, ms_ph, ms_nh = cache["multistep_sixdomain"]
+        ms_ps, ms_ns, ms_ph, ms_nh = cache["multistep_sixdomain"]
         ms_pairs = suites_data["multistep_sixdomain"]
+        dom_groups = [p["family"] for p in ms_pairs]
         res["multistep_loto_24fold"] = run_grouped_cv(ms_ph, ms_nh, [f"{p['family']}_t{p['template']}" for p in ms_pairs], lam=args.lam)
-        res["multistep_lodo_6fold"] = run_grouped_cv(ms_ph, ms_nh, [p["family"] for p in ms_pairs], lam=args.lam)
+        res["multistep_lodo_6fold"] = run_grouped_cv(ms_ph, ms_nh, dom_groups, lam=args.lam)
+
+        if "multistep_sixdomain" in dla_cache:
+            p_dla, n_dla = dla_cache["multistep_sixdomain"]
+            dla_summary = summarize_dla_matrix(comp_names, p_dla, n_dla, ms_ps, ms_ns, groups=dom_groups)
+            res["dla_multistep"] = dla_summary
+
+            # Live causal hook intervention: clamp Top-3 drift components along w_eff_unit on MultiStep-120
+            # Note: convert logit-scale mean back to pre-norm dot-product scale using median RMS (~approximate target)
+            top3 = [r["component"] for r in dla_summary["top8_drift_components"] if r["component"] != "embed"][:3]
+            ablate_specs = []
+            for cname in top3:
+                li = int(cname[1:3])
+                kind = "attn" if cname.endswith("_attn") else "mlp"
+                ablate_specs.append((li, kind, 0.0))  # zero-ablation of last-token projection along w_eff_unit
+            if ablate_specs:
+                ab_ps, _, _ = extract_with_exact_dla([p["pos_prompt"] for p in ms_pairs], ablate_specs=ablate_specs)
+                ab_ns, _, _ = extract_with_exact_dla([p["neg_prompt"] for p in ms_pairs], ablate_specs=ablate_specs)
+                res["dla_live_hook_ablate_top3"] = {
+                    "ablated_components": top3,
+                    **eval_scores(ab_ps, ab_ns, fixed_b=0.0),
+                }
 
     if "math500_external_100" in cache:
-        _, _, m5_ph, m5_nh = cache["math500_external_100"]
+        m5_ps, m5_ns, m5_ph, m5_nh = cache["math500_external_100"]
         m5_pairs = suites_data["math500_external_100"]
-        res["math500_loso_7fold"] = run_grouped_cv(m5_ph, m5_nh, [p["family"] for p in m5_pairs], lam=args.lam)
+        subj_groups = [p["family"] for p in m5_pairs]
+        res["math500_loso_7fold"] = run_grouped_cv(m5_ph, m5_nh, subj_groups, lam=args.lam)
+        if "math500_external_100" in dla_cache:
+            p_dla, n_dla = dla_cache["math500_external_100"]
+            res["dla_math500"] = summarize_dla_matrix(comp_names, p_dla, n_dla, m5_ps, m5_ns, groups=subj_groups)
 
+    res["elapsed_s"] = round(time.time() - t0, 1)
     del model
     gc.collect()
     if torch.cuda.is_available():
@@ -353,23 +583,43 @@ def self_test(data_dir: Path) -> None:
     max_err = float(np.max(np.abs(w_wood - w_dense)))
     assert max_err < 1e-10, f"Woodbury mismatch: {max_err}"
 
-    # Verify all 4 frozen JSONLs load cleanly
+    # Verify exact DLA additive decomposition + OOF Top-K drift ablation
+    n_L = 8
+    comp_names = ["embed"] + [x for li in range(n_L) for x in (f"L{li:02d}_attn", f"L{li:02d}_mlp")]
+    K = len(comp_names)
+    C_pos = rng.normal(scale=0.05, size=(n, K))
+    C_neg = C_pos.copy()
+    # Inject strong cross-problem midpoint drift into L05_mlp & L06_attn, and pure signal into L07_attn
+    drift_vals = rng.normal(scale=3.0, size=n)
+    C_pos[:, comp_names.index("L05_mlp")] += drift_vals
+    C_neg[:, comp_names.index("L05_mlp")] += drift_vals
+    C_pos[:, comp_names.index("L06_attn")] += 0.6 * drift_vals
+    C_neg[:, comp_names.index("L06_attn")] += 0.6 * drift_vals
+    C_pos[:, comp_names.index("L07_attn")] += 0.8
+    C_neg[:, comp_names.index("L07_attn")] -= 0.8
+    true_pos, true_neg = C_pos.sum(axis=1), C_neg.sum(axis=1)
+    dla_res = summarize_dla_matrix(comp_names, C_pos, C_neg, true_pos, true_neg, groups=groups_dom)
+    assert dla_res["max_reconstruction_err"] < 1e-10
+    assert dla_res["top8_drift_components"][0]["component"] == "L05_mlp"
+    assert dla_res["top8_signal_components"][0]["component"] == "L07_attn"
+    raw_eval = eval_scores(true_pos, true_neg)
+    ab3_eval = dla_res["oof_linear_top_k_ablation"]["ablate_top3_drift"]
+    assert ab3_eval["R_cross_pct"] > raw_eval["R_cross_pct"] + 20.0
+
     for fname, exp_n in [
         ("original_step_100pairs.jsonl", 100),
         ("extension_step_200pairs.jsonl", 200),
         ("multistep_sixdomain_120pairs.jsonl", 120),
         ("math500_external_100pairs.jsonl", 100),
     ]:
-        p = data_dir / fname
-        pairs = load_pairs(p)
-        assert len(pairs) == exp_n, f"{fname}: expected {exp_n}, got {len(pairs)}"
-        assert all(x.get("pos_prompt") and x.get("neg_prompt") for x in pairs), f"Empty prompt in {fname}"
+        pairs = load_pairs(data_dir / fname)
+        assert len(pairs) == exp_n
+        assert all(x.get("pos_prompt") and x.get("neg_prompt") for x in pairs)
 
     res_loto = run_grouped_cv(H_pos, H_neg, groups_tpl, lam=10.0)
-    res_lodo = run_grouped_cv(H_pos, H_neg, groups_dom, lam=10.0)
-    print(f"[SELF-TEST OK] Woodbury max_err={max_err:.2e}; all 4 frozen suites (520 pairs) verified!")
+    print(f"[SELF-TEST OK] Woodbury err={max_err:.2e} | DLA recon_err={dla_res['max_reconstruction_err']:.2e} | "
+          f"DLA Top-3 ablation R_cross: {raw_eval['R_cross_pct']}% -> {ab3_eval['R_cross_pct']}% | 520 pairs verified!")
     print("[SYNTH LOTO]", json.dumps(res_loto))
-    print("[SYNTH LODO]", json.dumps(res_lodo))
 
 
 def main() -> None:

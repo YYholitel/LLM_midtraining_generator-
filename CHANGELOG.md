@@ -2,6 +2,12 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 16:23:42+08:00] 为一键式 GPU 补充实验包新增精确 Direct Logit Attribution (DLA) 逐层分解与前向 Hook 因果消融并通过 Qwen2 端到端实测
+
+- **Changed files:**
+  - `M` `benchmark/reasoning_control_bench/README_GPU_SUPPLEMENT.md`
+  - `M` `benchmark/reasoning_control_bench/run_gpu_supplement.py`
+
 ## [2026-12-31 15:54:31+08:00] 采用标题 A（验证推理训练能否产出可靠验证器）并补全附录 D（14-Checkpoint 全表与 Backflow-v3-Clean 实测审计）及一键式 GPU 补充实验包
 
 将 ICML 2027 论文标题、摘要、引言与结论统一为 Does Training on Verified Reasoning Produce Reliable Verifiers?，在 6.1 节与附录 D 实事求是展开 14 个 RTX 3090 生命周期权重全表及 Backflow-v3-Clean 12897 条（5254 内部验证 + 7643 外部、16 域、去污染余弦上限 0.548）完整审计；同步升级 run_gpu_supplement.py 并打包端到端自测通过的 veridrift_gpu_supplement_oneclick.zip 与 veridrift_icml2027_overleaf.zip。
