@@ -23,7 +23,8 @@ Updated: 2026-12-31
   1. **24-fold LOTO** (Leave-One-Template-Out) & **6-fold LODO** (Leave-One-Domain-Out) on `MultiStep-120` (zero template overlap);
   2. **7-fold LOSO** (Leave-One-Subject-Out) on frozen `MATH-500-100`;
   3. Compares **Mass-Mean ($u$)** vs. **Dual-Ridge ($w$)** vs. **Midpoint-Whitened LDA** $w_{\text{mid}} = (\Sigma_{\text{mid}} + \lambda I)^{-1} u$ (exact Woodbury solver, unit-tested `max_err = 1.54e-12`);
-  4. **Cross-suite zero-shot readout replacement**: fit strictly on `Original-100`, replace $W_{\text{yes}} - W_{\text{no}}$ zero-shot on `Extension-200`, `MultiStep-120`, and `MATH-500-100`.
+  4. **Cross-suite zero-shot readout replacement**: fit strictly on `Original-100`, replace $W_{\text{yes}} - W_{\text{no}}$ zero-shot on `Extension-200`, `MultiStep-120`, and `MATH-500-100`;
+  5. **Exact Direct Logit Attribution (DLA) + Live Forward-Hook Causal Ablation (zero backward!)**: decomposes exact log-odds $s_i = s_0 + \sum_\ell (c^{\text{attn}}_{\ell,i} + c^{\text{mlp}}_{\ell,i})$ into every layer's Attention/MLP margin contribution $\mathbb{E}[\delta_k]$ and additive midpoint variance share $\mathrm{Cov}(\mu_k, \mu)/\mathrm{Var}(\mu)$, followed by both out-of-fold linear ablation and live forward-pass hook clamping of Top-3 drift components.
 - **Command**:
   ```bash
   python benchmark/reasoning_control_bench/run_gpu_supplement.py \

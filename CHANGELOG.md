@@ -2,6 +2,11 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 16:24:17+08:00] 同步更新 REBUTTAL_NOTES.md 补充 DLA 精确逐层分解与前向 Hook 因果消融项
+
+- **Changed files:**
+  - `M` `paper/REBUTTAL_NOTES.md`
+
 ## [2026-12-31 16:23:42+08:00] 为一键式 GPU 补充实验包新增精确 Direct Logit Attribution (DLA) 逐层分解与前向 Hook 因果消融并通过 Qwen2 端到端实测
 
 - **Changed files:**
