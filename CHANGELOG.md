@@ -2,6 +2,20 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 15:54:31+08:00] 采用标题 A（验证推理训练能否产出可靠验证器）并补全附录 D（14-Checkpoint 全表与 Backflow-v3-Clean 实测审计）及一键式 GPU 补充实验包
+
+将 ICML 2027 论文标题、摘要、引言与结论统一为 Does Training on Verified Reasoning Produce Reliable Verifiers?，在 6.1 节与附录 D 实事求是展开 14 个 RTX 3090 生命周期权重全表及 Backflow-v3-Clean 12897 条（5254 内部验证 + 7643 外部、16 域、去污染余弦上限 0.548）完整审计；同步升级 run_gpu_supplement.py 并打包端到端自测通过的 veridrift_gpu_supplement_oneclick.zip 与 veridrift_icml2027_overleaf.zip。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/README_GPU_SUPPLEMENT.md`
+  - `M` `benchmark/reasoning_control_bench/run_gpu_supplement.py`
+  - `A` `benchmark/reasoning_control_bench/run_gpu_supplement_oneclick.sh`
+  - `M` `paper/main.tex`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/06_downstream_and_training.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+  - `M` `paper/sections/08_appendix.tex`
+
 ## [2026-12-31 15:41:48+08:00] 新增 ICML 2027 Rebuttal 备忘录（记录无模板重叠 LOTO/LODO 探针、MATH-500 外部对照与前沿 API 补强命令）
 
 - **Changed files:**

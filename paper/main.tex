@@ -26,12 +26,12 @@
 \newcommand{\ie}{\textit{i.e.}}
 \newcommand{\eg}{\textit{e.g.}}
 
-\icmltitlerunning{VeriDrift: Do Mathematical Verifier Scores Transfer Across Problems?}
+\icmltitlerunning{VeriDrift: Does Training on Verified Reasoning Produce Reliable Verifiers?}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{\bench{}: Do Mathematical Verifier Scores Transfer Across Problems?}
+  \icmltitle{\bench{}: Does Training on Verified Reasoning Produce Reliable Verifiers?}
 
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
@@ -48,7 +48,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Test-time scaling and budgeted self-correction in mathematical reasoning require verifier scores that remain comparable across different problems, yet standard evaluations conflate within-problem ranking with single-item acceptance under unequal chance baselines ($1/2$ vs.\ $1/4$). We introduce \bench{}, an evaluation methodology and deterministic 2,028-probe diagnostic suite that holds the pairwise ordering rule fixed while varying whether the negative candidate belongs to the same problem or a different one---both at an exact 50\% chance baseline. Across 10 open-weight models (1.7B--14B, 17 model--prompt configurations) on 120 controlled six-domain multi-step pairs, single-pass logit accuracy drops from 64.75\% on matched pairs to 53.49\% across different problems ($-11.26$ pp), while zero-threshold joint acceptance falls to 4.31\% and held-out threshold transfer degrades further. Although greedy chain-of-thought (CoT) and 8-sample self-consistency (SC-8) reach 97--100\% on short single-step checks, greedy CoT collapses to 0--20\% on multi-step derivations (0--1/120 for verbalized confidence), and layer-wise probing shows that residual correctness directions remain nearly orthogonal to the yes/no vocabulary readout ($\cos \in [0.006, 0.172]$). Tracking a 14-checkpoint 1.7B lifecycle plus fresh 4B/8B fine-tuning on 12,897 decontaminated trajectories shows that fine-tuning improves multi-step ranking by $+9$ to $+11$ pairs while five-fold held-out threshold success moves by only $0$ to $+3$ pairs. Consequently, in live budgeted compute allocation, within-problem relative routing outperforms absolute scalar verification on 7/7 models and avoids severe leave-one-family-out retry collapse ($+48 \to -59$).
+Modern math pipelines use external deterministic verifiers to curate reasoning corpora for mid-training, supervised fine-tuning, and reinforcement learning, yet test-time scaling requires the trained LLM itself to act as a reference-free verifier whose scores transfer across problems. We ask whether training on verified reasoning produces reliable cross-problem verifiers, and introduce \bench{}, an evaluation methodology and deterministic 2,028-probe suite that holds the pairwise ordering rule fixed while varying whether the negative candidate belongs to the same problem or a different one---both at an exact 50\% chance baseline. Across 10 open-weight models (1.7B--14B, 17 model--prompt configurations) on 120 controlled six-domain multi-step pairs, single-pass logit accuracy drops from 64.75\% on matched pairs to 53.49\% across different problems ($-11.26$ pp, 95\% bootstrap CI $[+7.36, +14.89]$ pp), while zero-threshold joint acceptance falls to 4.31\% and held-out threshold transfer degrades further. Although greedy chain-of-thought (CoT) and 8-sample self-consistency (SC-8) reach 97--100\% on short single-step checks, greedy CoT collapses to 0--20\% on multi-step derivations (0--1/120 for verbalized confidence), and layer-wise probing shows that residual correctness directions remain nearly orthogonal to the yes/no readout ($\cos \in [0.006, 0.172]$). Across a 14-checkpoint controlled 1.7B lifecycle (Base $\to$ RFT $\to$ 50M Mid-training $\to$ DAPO) and fresh 4B/8B fine-tuning on 12,897 decontaminated trajectories (5,254 internal deterministic-verified backflow + 7,643 external math), verified-reasoning training boosts multi-step ranking by $+9$ to $+11$ pairs while five-fold held-out threshold success changes by only $0$ to $+3$ pairs. Consequently, in live budgeted compute allocation, within-problem relative routing outperforms absolute scalar verification on 7/7 models and avoids severe leave-one-family-out retry collapse ($+48 \to -59$).
 \end{abstract}
 
 \input{sections/01_intro}

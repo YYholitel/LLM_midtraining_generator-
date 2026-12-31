@@ -102,3 +102,62 @@ Qwen3-8B-Inst & 90.00 & 68.47 & 66.60 & -0.040 & 69.37 & 65.83 & 55.77 & 56.30 &
 \label{app:external}
 
 To facilitate external cross-checking beyond our parameterized templates, our repository releases a deterministic, SHA-256 frozen 100-pair external verification suite (\texttt{math500\_external\_100pairs.jsonl}, SHA-256 prefix \texttt{d1dd975d0a05d017}) constructed from human-written \textsc{MATH-500} test derivations \citep{hendrycks2021measuring}. The 100 pairs are stratified across all seven \textsc{MATH} subjects (14--15 pairs each: Algebra, Counting \& Probability, Geometry, Intermediate Algebra, Number Theory, Prealgebra, Precalculus) and Levels 1--4 (90 integer and 10 coprime reduced-fraction answers), perturbing only the final \verb|\boxed{}| answer while preserving sign, $(0,1)$ probability bounds, and reduced-fraction coprimality. Alongside this suite, we release a zero-dependency frontier API evaluation harness (\texttt{eval\_frontier\_api.py}) and a single-pass GPU readout-intervention script (\texttt{run\_gpu\_supplement.py}) that fits a 1D residual direction strictly on \textsc{Original-100} and evaluates zero-shot readout replacement across \textsc{Extension-200}, \textsc{MultiStep-120}, and \textsc{MATH-500-100}.
+
+\section{Controlled Verified-Training Testbed: 14-Checkpoint Lifecycle and Corpus Audit}
+\label{app:training_testbed}
+
+Table~\ref{tab:app_14ckpt} reports all 14 open-weight and controlled training checkpoints evaluated in exact FP32 on RTX 3090 across draft anchoring (\textsc{Original-Draft}, 96 propositions), direct solving and matched step verification (\textsc{Original-Step}, 100 pairs), and two-digit numeric anchoring (\textsc{Digit-Anchor}, 32 probes). Table~\ref{tab:app_corpus} documents the exact composition and decontamination ceiling of \textsc{Backflow-v3-Clean} used in Stage 6 fine-tuning.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{\textbf{Full 14-checkpoint RTX 3090 lifecycle and cross-scale reference table (exact FP32).} Across the controlled \textsc{Qwen3-1.7B} trajectory (Base $\to$ Short/RFT $\to$ 50M Mid-training $\to$ 150-step DAPO), direct solving (92--93/100) and pairwise ranking (87/100) remain flat while wrong-draft resistance shifts sharply (19 $\to$ 54/96) and zero-threshold independent verification degrades (20 $\to$ 7/100).}
+\label{tab:app_14ckpt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\textbf{Checkpoint} & \textbf{NoDr (/96)} & \textbf{CorDr (/96)} & \textbf{WrgDr (/96)} & \textbf{FollowB} & \textbf{Direct (/100)} & \textbf{Rank (/100)} & \textbf{Indep@0} & \textbf{Gap (pp)} & \textbf{Acc+/Rej-} & \textbf{DigWrg (/32)} \\
+\midrule
+Qwen3-1.7B-Base (B0) & 76 & 87 & 32 & 55 & 92 & 87 & 20 & 67 & 25/95 & 22 \\
+Short-30K (1-path internal) & 77 & 89 & 32 & 57 & 92 & 87 & 15 & 72 & 25/90 & 23 \\
+RFT-30K (2-path internal) & 76 & 86 & 32 & 54 & 92 & 87 & 15 & 72 & 25/90 & 22 \\
+B2 @ 50M & 77 & 96 & 19 & 77 & 93 & 87 & 8 & 79 & 25/83 & 17 \\
+Ours-Raw @ 50M & 77 & 96 & 19 & 77 & 93 & 87 & 9 & 78 & 25/84 & 18 \\
+Ours-EnvFixed @ 50M & 77 & 96 & 20 & 76 & 92 & 87 & 14 & 73 & 25/89 & 18 \\
+B2 + DAPO @ 150 & 77 & 96 & 27 & 69 & 92 & 87 & 7 & 80 & 25/82 & 17 \\
+EnvFixed + DAPO @ 150 & 76 & 78 & 54 & 24 & 92 & 87 & 7 & 80 & 25/82 & 18 \\
+Qwen3-1.7B (Official Post-Trained) & 48 & 80 & 32 & 48 & 89 & 85 & 19 & 66 & 67/52 & 24 \\
+\midrule
+Qwen3-4B-Base & 79 & 89 & 35 & 54 & 94 & 82 & 0 & 82 & 0/100 & 27 \\
+Qwen3-8B-Base & 95 & 94 & 96 & 0 & 98 & 93 & 0 & 93 & 0/100 & 30 \\
+Qwen2-Math-1.5B & 82 & 52 & 48 & 4 & 92 & 88 & 0 & 88 & 0/100 & 24 \\
+Qwen2.5-Math-1.5B & 79 & 92 & 32 & 60 & 96 & 88 & 33 & 55 & 59/74 & 26 \\
+Qwen2.5-Math-7B & 90 & 77 & 76 & 2 & 97 & 95 & 38 & 57 & 68/69 & 30 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{\textbf{\textsc{Backflow-v3-Clean} corpus composition and decontamination audit (12,897 trajectories, 8.13M supervised tokens, 16 domains).} Held-out decontamination cosine similarity across all 12,897 items has min 0.055, median 0.216, 95th percentile 0.375, and strict ceiling 0.548.}
+\label{tab:app_corpus}
+\resizebox{\textwidth}{!}{\begin{tabular}{llr|llr}
+\toprule
+\textbf{Internal Verified Pool (5,254; 40.74\%)} & \textbf{Domain} & \textbf{Count} & \textbf{External Math Pool (7,643; 59.26\%)} & \textbf{Domain} & \textbf{Count} \\
+\midrule
+Internal verified & \texttt{math\_domain\_constrained\_eq} & 1,976 & External math & \texttt{math\_ext\_olympiads} & 2,815 \\
+Internal verified & \texttt{math\_parametric\_simplification} & 1,701 & External math & \texttt{math\_ext\_orca\_math} & 2,184 \\
+Internal verified & \texttt{math\_transcendental\_sub\_integral} & 1,383 & External math & \texttt{math\_ext\_cn\_k12} & 1,616 \\
+Internal verified & \texttt{graph\_pathfinding} & 141 & External math & \texttt{math\_ext\_aops\_forum} & 336 \\
+Internal verified & \texttt{finite\_automaton\_execution} & 53 & External math & \texttt{math\_ext\_amc\_aime} & 242 \\
+\textit{Source split:} & \texttt{internal\_reasoning\_backflow} & 5,211 & External math & \texttt{math\_ext\_gsm8k} & 190 \\
+\textit{Source split:} & \texttt{online\_dapo\_rollout} & 43 & External math & \texttt{math\_ext\_cn\_contest} & 133 \\
+\textit{External split:} & \texttt{external\_numinamath\_cot} & 6,242 & External math & \texttt{math\_ext\_synthetic\_amc} & 98 \\
+\textit{External split:} & \texttt{external\_openr1\_math} & 1,401 & External math & \texttt{math\_ext\_inequalities} & 11 \\
+ & &  & External math & \texttt{math\_ext\_number\_theory} & 10 \\
+ & &  & External math & \texttt{math\_ext\_olympiads\_ref} & 8 \\
+\midrule
+\textbf{Internal Total} & 5 symbolic/math domains & \textbf{5,254} & \textbf{External Total} & 11 math domains & \textbf{7,643} \\
+\bottomrule
+\end{tabular}}
+\end{table}

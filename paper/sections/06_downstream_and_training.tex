@@ -1,8 +1,8 @@
 \section{Training changes and downstream allocation}
 \label{sec:downstream}
 
-\subsection{Changes across checkpoints}
-We compare related 1.7B checkpoints and two new before/after runs (Figure~\ref{fig:lifecycle}).
+\subsection{Does training on verified reasoning produce reliable verifiers?}
+To connect \emph{external deterministic verification} (used to curate training corpora) with \emph{neural verification} (evaluated by \bench{}), we track a controlled 14-checkpoint 1.7B training lifecycle plus two fresh before/after fine-tuning runs on decontaminated verified trajectories (Figure~\ref{fig:lifecycle}; full checkpoint and corpus audits in Appendix~\ref{app:training_testbed}).
 
 \begin{figure*}[t]
   \centering
@@ -11,13 +11,13 @@ We compare related 1.7B checkpoints and two new before/after runs (Figure~\ref{f
   \label{fig:lifecycle}
 \end{figure*}
 
-\paragraph{Selected Qwen3-1.7B checkpoints.}
-On the original 96 wrong-draft items, the base scores 32, B2 at 50M scores 19 and EnvFixed after 150 DAPO updates scores 54. On the 192 extension items, B2 scores 81 versus 49 for the base. Even the ordering of two checkpoints thus depends on the suite. The base and EnvFixed after DAPO achieve 20 and 7 joint successes on Original-100. These checkpoints span different training histories.
+\paragraph{Controlled 1.7B Lifecycle (Base $\to$ RFT $\to$ 50M Mid-Train $\to$ DAPO).}
+Starting from the exact same pre-trained \textsc{Qwen3-1.7B-Base} weights (zero RLHF), we evaluate 14 checkpoints spanning rejection fine-tuning (\textsc{Short-30K}, \textsc{RFT-30K}), 50M-token continued mid-training (\textsc{B2}, \textsc{Ours-Raw}, \textsc{Ours-EnvFixed}), and 150 steps of verifiable RL (\textsc{DAPO}; Table~\ref{tab:app_14ckpt}). While 50M mid-training (\textsc{B2}) raises downstream \textsc{MATH-500} solving from 47.0\% to 65.4\% ($+18.4$ pp, and 67.0\% after DAPO), neural verification evolves orthogonally: on the 96 original wrong-draft items, \textsc{B0} scores 32, \textsc{B2@50M} drops to 19, and \textsc{EnvFixed+DAPO} rises to 54 (yet \textsc{B2@50M} reverses sign on the 192 extension items, scoring 81 vs.\ 49 for \textsc{B0}). Across all mid-training and DAPO runs, direct solving ($\approx 92\%$) and pairwise ranking ($\approx 87\%$) remain stable on \textsc{Original-100}, whereas zero-threshold joint verification degrades from 20/100 (\textsc{B0}) to 7--14/100.
 
-\paragraph{Stage 6 Controlled Training on \textsc{Backflow-v3-Clean} (4B Full BF16 \& 8B Merged LoRA).}
-We train Qwen3-4B-Base with full-parameter BF16 updates and Qwen3-8B-Base with rank-32 LoRA on 12,897 trajectories (8.13M supervised tokens, 403 steps each). Each comparison uses the paired Stage 6 rerun, since the 4B starting point ranks 68 pairs correctly here versus 69 in Stage 1.
+\paragraph{Stage 6 Controlled Fine-Tuning on \textsc{Backflow-v3-Clean} (4B Full BF16 \& 8B Merged LoRA).}
+We curate \textsc{Backflow-v3-Clean}: 12,897 decontaminated trajectories (8.13M supervised tokens across 16 domains; max held-out cosine similarity $0.548$, median $0.216$; Table~\ref{tab:app_corpus}) combining 5,254 (40.74\%) deterministic-verified internal reasoning trajectories (5,211 internal backflow + 43 online DAPO rollouts) and 7,643 (59.26\%) external math trajectories (6,242 \textsc{NuminaMath-CoT} + 1,401 \textsc{OpenR1-Math}). We train \textsc{Qwen3-4B-Base} (full-parameter BF16, 403 steps, loss $0.473 \to 0.273$) and \textsc{Qwen3-8B-Base} (rank-32 merged LoRA, 403 steps, loss $0.455 \to 0.256$), comparing each against its paired Stage 6 pre-training rerun. Because both pools are trained jointly without a single-source ablation, these runs measure the net effect of verified-reasoning SFT rather than isolating individual data sources.
 
-On MultiStep-120 the 4B model goes from 68 to 79 ranked pairs and the 8B model from 81 to 90. These changes are 9.17 and 7.50 percentage points. Cross-problem ordering moves from 51.31\% to 53.72\% and from 53.72\% to 54.85\%, respectively. The fitted oracle improves from 10 to 13 and from 12 to 13 joint successes. Five-fold joint success stays at 8/120 for 4B and increases from 5 to 8/120 for 8B. Thus $D_{\rm global}$ increases even though fitted joint accuracy improves in both runs. On Extension-200, the 4B default improves from 13 to 78 joint successes while five-fold accuracy falls from 82 to 76. A change at zero alone is insufficient evidence for improved transfer. The two runs use different update methods and do not isolate a parameter-scale effect.
+On MultiStep-120 the 4B model goes from 68 to 79 ranked pairs and the 8B model from 81 to 90 ($+9.17$ and $+7.50$ pp), while order-consistent pairwise A/B accuracy jumps $42 \to 58$ on 4B and $55 \to 86$ on 8B. Yet cross-problem ordering moves only from 51.31\% to 53.72\% (4B) and 53.72\% to 54.85\% (8B); five-fold held-out joint success stays at 8/120 for 4B and moves from 5 to 8/120 for 8B, so $D_{\rm global}$ increases (48.3 $\to$ 55.0 pp on 4B; 57.5 $\to$ 64.2 pp on 8B). On Extension-200, 4B zero-threshold success jumps $13 \to 78$ while five-fold accuracy falls $82 \to 76$, showing that default-threshold gains alone do not establish improved cross-problem transfer. Because the two runs use different update methods, they do not isolate parameter scale.
 
 \subsection{Downstream allocation under a fixed budget}
 We also compare retry policies that use different information. The policies differ in more than their use of a common threshold, so this comparison cannot identify a causal effect of the midpoint.
