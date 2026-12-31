@@ -2,6 +2,23 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 17:08:12+08:00] 合入 A100 10 模型补充实测（MATH-500-100 外部跨题掉分 -12.40 pp、零模板重叠 LOTO/LODO/LOSO、零样本读出替换）、Stage 6 McNemar 检验及 Table 2 OOF-5F 列
+
+归档 10 模型 GPU 补充实验至 results_a100_20261229/stage7_gpu_supplement/，将全部实测数据写入摘要、正文 4/5/6/7 节及附录 C Table A4；补齐 Stage 6 精确 McNemar 显著性检验（4B p=0.0127, 8B p=0.0490）与 Table 2 OOF-5F 列及 17 配置说明，通过全套 LaTeX/BibTeX/12 张表防溢出校验并更新 veridrift_icml2027_overleaf.zip。
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage7_gpu_supplement/summary_gpu_supplement.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage7_gpu_supplement/summary_gpu_supplement.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage7_gpu_supplement/summary_gpu_supplement.md`
+  - `M` `paper/main.tex`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `M` `paper/sections/06_downstream_and_training.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+  - `M` `paper/sections/08_appendix.tex`
+  - `M` `paper/tables/tab_stage1_main.tex`
+
 ## [2026-12-31 16:44:43+08:00] 收紧 VeriDrift 跨题验证论证并补齐 2026–2027 相关工作
 
 区分同题排序、跨题排序和留出阈值，明确线性探针的模板边界。新增 6 篇研究，纠正 VerifyBench 同名误引与 BrokenMath 版本。复核 17 个配置及 4B/8B 前后记录，统一附录显示精度。38 条引用闭合，Overleaf 包独立编译通过，正文 8 页。

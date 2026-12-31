@@ -29,6 +29,9 @@ A paired bootstrap over problems (5,000 resamples) gives a 95\% interval of $[7.
 
 How much can a template-specific adjustment recover? Five-fold regressions predict the score midpoint with out-of-fold $R^2$ of 6.6\% for prompt length, 25.3\% for domain and 76.2\% for template identity. Subtracting the predicted template midpoint raises cross-problem ordering from 53.49\% to 57.45\%. Adding length gives 57.50\%, still below the matched 64.75\% (Table~\ref{tab:app_supp}).
 
+\paragraph{External cross-check on real \textsc{MATH-500} derivations.}
+To test whether cross-problem degradation is an artifact of parameterized templates, we evaluate all 10 open-weight models on \textsc{MATH-500-100} (100 human-written test derivations stratified across all 7 \textsc{MATH} subjects and Levels 1--4; Appendix~\ref{app:external}, Table~\ref{tab:app_ext_gpu}). Matched ordering averages \textbf{87.20\%}, whereas cross-problem ordering drops to \textbf{74.80\%}---\textbf{$-12.40$ pp} across \textbf{10/10} models (sign-test $p=0.001$; ranging from $-3.34$ pp on Qwen3-1.7B-Base to $-17.24$ pp on Qwen3-8B-Instruct, $-20.85$ pp on R1-Distill-Llama-8B, and $-24.92$ pp on R1-Distill-Qwen-7B). Zero-threshold joint acceptance averages only 22.40\%, collapsing to 1--2\% across all three \textsc{R1-Distill} checkpoints and 8\% on \textsc{Qwen3-14B-Instruct} and \textsc{Mistral-7B}.
+
 \paragraph{A worked example.}
 On MultiStep-120, Qwen3-14B-Instruct with bare prompts ranks 91/120 correctly. At zero it accepts 0/120 correct derivations and rejects 120/120 incorrect ones. Thus balanced candidate accuracy is 50\% and joint success is zero. The in-sample oracle covers 28/120 pairs, leaving $91-28=63$ ranked pairs outside its coverage. Five-fold evaluation gives 24/120. Under the same ordering rule, performance goes from 75.83\% within problems to 61.84\% across problems. The model retains some cross-problem discrimination despite the poor default decision rule.
 

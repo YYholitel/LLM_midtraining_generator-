@@ -1,31 +1,31 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
-\caption{\textbf{Stage 1 logit results on A100.} Rk, I@0 and C@$b^*$ are counts of ranked pairs, joint successes at zero and joint successes at a fitted cutoff. $V_\mu$ is the descriptive variance ratio in Eq.~\ref{eq:icc}. Bold thresholds change sign across the short suites. The final columns report joint success rates with the threshold selected on Original-100.}
+\setlength{\tabcolsep}{2.9pt}
+\caption{\textbf{Stage 1 logit results on A100 (17 configurations = 3 base models in bare mode + 7 instruct/distill models in bare \& chat modes).} Rk, I@0, OOF, and C@$b^*$ are counts of ranked pairs, joint successes at zero, five-fold out-of-fold joint successes (held-out), and in-sample oracle joint successes. $V_\mu$ is the descriptive variance ratio in Eq.~\ref{eq:icc}. Bold cutoffs change sign across short suites. Final columns apply the \textsc{Original-100} cutoff to \textsc{Extension-200} and \textsc{MultiStep-120}.}
 \label{tab:stage1_main}
-\resizebox{\textwidth}{!}{\begin{tabular}{llrr|rrrr|rrrr|rrrr|rr}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrr|rrrr|rrrr|rrrrr|rr}
 \toprule
- & & \multicolumn{2}{c|}{\textbf{Wrong-Draft}} & \multicolumn{4}{c|}{\textbf{Original-100}} & \multicolumn{4}{c|}{\textbf{Extension-200}} & \multicolumn{4}{c|}{\textbf{MultiStep-120}} & \multicolumn{2}{c}{\textbf{$b^*$ Xfer\%}} \\
-\textbf{Model} & \textbf{Proto} & \textbf{/96} & \textbf{/192} & \textbf{Rk} & \textbf{I@0} & \textbf{C@$b^*$} & \textbf{$b^*$} & \textbf{Rk} & \textbf{I@0} & \textbf{C@$b^*$} & \textbf{$b^*$} & \textbf{Rk} & \textbf{I@0} & \textbf{C@$b^*$} & $V_\mu$ & \textbf{O$\to$E} & \textbf{O$\to$MS} \\
+ & & \multicolumn{2}{c|}{\textbf{Wrong-Draft}} & \multicolumn{4}{c|}{\textbf{Original-100}} & \multicolumn{4}{c|}{\textbf{Extension-200}} & \multicolumn{5}{c|}{\textbf{MultiStep-120}} & \multicolumn{2}{c}{\textbf{$b^*$ Xfer\%}} \\
+\textbf{Model} & \textbf{Proto} & \textbf{/96} & \textbf{/192} & \textbf{Rk} & \textbf{I@0} & \textbf{C@$b^*$} & \textbf{$b^*$} & \textbf{Rk} & \textbf{I@0} & \textbf{C@$b^*$} & \textbf{$b^*$} & \textbf{Rk} & \textbf{I@0} & \textbf{OOF} & \textbf{C@$b^*$} & $V_\mu$ & \textbf{O$\to$E} & \textbf{O$\to$MS} \\
 \midrule
-Qwen3-1.7B-Base (B0) & bare & 32 & 49 & 87 & 20 & 32 & -0.90 & 139 & 33 & 45 & -0.95 & 80 & 7 & 11 & 0.96 & 21.5 & 0.0 \\
-Qwen3-4B-Base & bare & 35 & 19 & 82 & 0 & 60 & -1.79 & 145 & 13 & 87 & -0.93 & 69 & 3 & 10 & 0.94 & 12.0 & 0.0 \\
-Qwen3-8B-Base & bare & 96 & 129 & 93 & 0 & 45 & -2.10 & 144 & 22 & 57 & -0.78 & 81 & 4 & 12 & 0.96 & 22.5 & 0.8 \\
-Qwen3-8B-Instruct & bare & 94 & 150 & 90 & 18 & 38 & -2.78 & 159 & 35 & 60 & -3.34 & 79 & 13 & 15 & 0.85 & 26.5 & 10.8 \\
-Qwen3-8B-Instruct & chat & 79 & 114 & 91 & 35 & 40 & -1.85 & 156 & 48 & 64 & -3.84 & 77 & 9 & 12 & 0.93 & 26.5 & 9.2 \\
-Qwen3-14B-Instruct & bare & 51 & 96 & 93 & 48 & 55 & \textbf{-1.06} & 155 & 74 & 76 & \textbf{+1.60} & 91 & 0 & 28 & 0.84 & 30.5 & 11.7 \\
-Qwen3-14B-Instruct & chat & 80 & 98 & 93 & 43 & 54 & -15.19 & 160 & 77 & 80 & -2.85 & 90 & 9 & 22 & 0.89 & 28.5 & 10.0 \\
-Qwen2.5-Math-7B-Inst & bare & 96 & 177 & 92 & 27 & 56 & -5.05 & 151 & 62 & 78 & -1.29 & 77 & 11 & 12 & 0.94 & 14.5 & 0.0 \\
-Qwen2.5-Math-7B-Inst & chat & 95 & 109 & 91 & 35 & 45 & -5.64 & 149 & 74 & 78 & -0.25 & 82 & 6 & 10 & 0.95 & 5.0 & 6.7 \\
-R1-Distill-Qwen-7B & bare & 46 & 72 & 87 & 0 & 27 & +2.47 & 138 & 0 & 55 & +3.25 & 74 & 3 & 9 & 0.99 & 19.0 & 0.0 \\
-R1-Distill-Qwen-7B & chat & 73 & 62 & 92 & 0 & 34 & +4.95 & 150 & 0 & 54 & +5.66 & 71 & 4 & 15 & 0.93 & 16.0 & 0.0 \\
-R1-Distill-Llama-8B & bare & 48 & 96 & 67 & 0 & 21 & +3.87 & 111 & 0 & 24 & +2.70 & 66 & 0 & 9 & 0.99 & 0.5 & 0.8 \\
-R1-Distill-Llama-8B & chat & 48 & 96 & 55 & 0 & 12 & +2.13 & 90 & 0 & 13 & +2.47 & 65 & 0 & 7 & 0.99 & 1.0 & 0.0 \\
-R1-Distill-Qwen-14B & bare & 37 & 31 & 87 & 32 & 42 & +0.59 & 138 & 36 & 79 & +1.11 & 84 & 9 & 16 & 0.93 & 27.0 & 10.0 \\
-R1-Distill-Qwen-14B & chat & 59 & 69 & 86 & 32 & 37 & \textbf{-0.69} & 135 & 68 & 72 & \textbf{+0.40} & 88 & 10 & 11 & 0.96 & 29.5 & 5.0 \\
-Mistral-7B-Inst-v0.3 & bare & 52 & 77 & 75 & 7 & 18 & -2.67 & 123 & 34 & 39 & -0.57 & 74 & 0 & 10 & 0.99 & 0.0 & 0.0 \\
-Mistral-7B-Inst-v0.3 & chat & 43 & 86 & 67 & 3 & 15 & \textbf{-3.68} & 122 & 33 & 41 & \textbf{+3.53} & 73 & 0 & 13 & 0.98 & 8.0 & 0.0 \\
+Qwen3-1.7B-Base (B0) & bare & 32 & 49 & 87 & 20 & 32 & -0.90 & 139 & 33 & 45 & -0.95 & 80 & 7 & 4 & 11 & 0.96 & 21.5 & 0.0 \\
+Qwen3-4B-Base & bare & 35 & 19 & 82 & 0 & 60 & -1.79 & 145 & 13 & 87 & -0.93 & 69 & 3 & 7 & 10 & 0.94 & 12.0 & 0.0 \\
+Qwen3-8B-Base & bare & 96 & 129 & 93 & 0 & 45 & -2.10 & 144 & 22 & 57 & -0.78 & 81 & 4 & 5 & 12 & 0.96 & 22.5 & 0.8 \\
+Qwen3-8B-Instruct & bare & 94 & 150 & 90 & 18 & 38 & -2.78 & 159 & 35 & 60 & -3.34 & 79 & 13 & 8 & 15 & 0.85 & 26.5 & 10.8 \\
+Qwen3-8B-Instruct & chat & 79 & 114 & 91 & 35 & 40 & -1.85 & 156 & 48 & 64 & -3.84 & 77 & 9 & 7 & 12 & 0.93 & 26.5 & 9.2 \\
+Qwen3-14B-Instruct & bare & 51 & 96 & 93 & 48 & 55 & \textbf{-1.06} & 155 & 74 & 76 & \textbf{+1.60} & 91 & 0 & 24 & 28 & 0.84 & 30.5 & 11.7 \\
+Qwen3-14B-Instruct & chat & 80 & 98 & 93 & 43 & 54 & -15.19 & 160 & 77 & 80 & -2.85 & 90 & 9 & 14 & 22 & 0.89 & 28.5 & 10.0 \\
+Qwen2.5-Math-7B-Inst & bare & 96 & 177 & 92 & 27 & 56 & -5.05 & 151 & 62 & 78 & -1.29 & 77 & 11 & 7 & 12 & 0.94 & 14.5 & 0.0 \\
+Qwen2.5-Math-7B-Inst & chat & 95 & 109 & 91 & 35 & 45 & -5.64 & 149 & 74 & 78 & -0.25 & 82 & 6 & 5 & 10 & 0.95 & 5.0 & 6.7 \\
+R1-Distill-Qwen-7B & bare & 46 & 72 & 87 & 0 & 27 & +2.47 & 138 & 0 & 55 & +3.25 & 74 & 3 & 3 & 9 & 0.99 & 19.0 & 0.0 \\
+R1-Distill-Qwen-7B & chat & 73 & 62 & 92 & 0 & 34 & +4.95 & 150 & 0 & 54 & +5.66 & 71 & 4 & 12 & 15 & 0.93 & 16.0 & 0.0 \\
+R1-Distill-Llama-8B & bare & 48 & 96 & 67 & 0 & 21 & +3.87 & 111 & 0 & 24 & +2.70 & 66 & 0 & 5 & 9 & 0.99 & 0.5 & 0.8 \\
+R1-Distill-Llama-8B & chat & 48 & 96 & 55 & 0 & 12 & +2.13 & 90 & 0 & 13 & +2.47 & 65 & 0 & 3 & 7 & 0.99 & 1.0 & 0.0 \\
+R1-Distill-Qwen-14B & bare & 37 & 31 & 87 & 32 & 42 & +0.59 & 138 & 36 & 79 & +1.11 & 84 & 9 & 14 & 16 & 0.93 & 27.0 & 10.0 \\
+R1-Distill-Qwen-14B & chat & 59 & 69 & 86 & 32 & 37 & \textbf{-0.69} & 135 & 68 & 72 & \textbf{+0.40} & 88 & 10 & 5 & 11 & 0.96 & 29.5 & 5.0 \\
+Mistral-7B-Inst-v0.3 & bare & 52 & 77 & 75 & 7 & 18 & -2.67 & 123 & 34 & 39 & -0.57 & 74 & 0 & 5 & 10 & 0.99 & 0.0 & 0.0 \\
+Mistral-7B-Inst-v0.3 & chat & 43 & 86 & 67 & 3 & 15 & \textbf{-3.68} & 122 & 33 & 41 & \textbf{+3.53} & 73 & 0 & 13 & 13 & 0.98 & 8.0 & 0.0 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
