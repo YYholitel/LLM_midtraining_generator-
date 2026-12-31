@@ -2,6 +2,15 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2026-12-31 15:40:37+08:00] 修复 Stage 3 探针表与论证（公开 Final-L Ridge vs u_L 落差与模板共享边界），并升级无泄漏 LOTO/LODO 与中点白化 LDA 探针脚本
+
+更新 tab_stage3_layer.tex 与 05_mechanism_mitigation.tex 透明报告固定最终层 Final-L Ridge (20.0-55.8%) 与纯配对差方向 u_L (5.0-10.8%) 的巨大落差，消除选层乐观偏差并揭示模板干扰子空间抑制机制；在 run_gpu_supplement.py 中实现严格零模板重叠的 24 折 LOTO、6 折 LODO、7 折 MATH-500 LOSO 及 Woodbury 中点白化 LDA 探针并通过离线单测，同步更新 Overleaf ZIP。
+
+- **Changed files:**
+  - `M` `benchmark/reasoning_control_bench/run_gpu_supplement.py`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `M` `paper/tables/tab_stage3_layer.tex`
+
 ## [2026-12-31 15:29:46+08:00] 补齐 4 项本地补充实验（Bootstrap 95% CI、中点方差分解、Null-Anchor 跨题干预、冻结 MATH-500-100 外部集）并合入 ICML 2027 论文附录
 
 新增 run_local_supplements.py 基于 A100 原始日志完成 5000 次配对 Bootstrap 95% CI、6 域与整数/分数分层、5 折中点方差分解（长度仅解释 6.6%、模板 76.2%、去偏后仍留 7.26 pp 跨题残差）及 Null-Anchor 跨题排序无混淆干预测试（r=0.056-0.291，R_cross 仅动 -0.07~+0.24 pp）；构造 SHA-256 冻结 MATH-500-100 外部真题集与 15 分钟 GPU 读出干预脚本；将全部新结果写入正文与附录 A-C 并更新 veridrift_icml2027_overleaf.zip。

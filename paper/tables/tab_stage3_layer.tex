@@ -1,24 +1,24 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\caption{\textbf{Stage 3 supervised probing.} Peak five-fold joint success over layers is a within-suite diagnostic. Final-layer cosine compares the mean paired difference direction with the vocabulary contrast. A small cosine alone does not identify a causal mechanism.}
+\setlength{\tabcolsep}{3.8pt}
+\caption{\textbf{Stage 3 supervised probing across all 10 models.} We report peak 5-fold joint accuracy across layers alongside fixed final-layer ($L$) Global Ridge and pure within-pair difference-direction ($u_L$) joint accuracy (zero layer-selection optimism). On \textsc{MultiStep-120}, fixed final-layer Ridge matches the peak on 8/10 models (20.0--55.8\%), whereas $u_L$ collapses to 5.0--10.8\%, showing that high in-suite Ridge accuracy depends on suppressing seen-template midpoint directions rather than aligning $u_L$ alone.}
 \label{tab:stage3_layer}
-\resizebox{\textwidth}{!}{\begin{tabular}{l|rrrr|rrrr}
+\resizebox{\textwidth}{!}{\begin{tabular}{l|rrrrr|rrrrr}
 \toprule
- & \multicolumn{4}{c|}{\textbf{Original-100}} & \multicolumn{4}{c}{\textbf{MultiStep-120}} \\
-\textbf{Model} & \textbf{Logit I@0} & \textbf{Peak Probe} & \textbf{Peak Rk} & \textbf{$\cos(u,W)$} & \textbf{Logit I@0} & \textbf{Peak Probe} & \textbf{Peak Rk} & \textbf{$\cos(u,W)$} \\
+ & \multicolumn{5}{c|}{\textbf{Original-100}} & \multicolumn{5}{c}{\textbf{MultiStep-120}} \\
+\textbf{Model} & \textbf{Logit I@0} & \textbf{Peak Ridge} & \textbf{Final-$L$ Ridge} & \textbf{Final-$L$ $u_L$} & \textbf{$\cos(u,W)$} & \textbf{Logit I@0} & \textbf{Peak Ridge} & \textbf{Final-$L$ Ridge} & \textbf{Final-$L$ $u_L$} & \textbf{$\cos(u,W)$} \\
 \midrule
-Qwen3-1.7B-Base & 20.0\% & \textbf{75.0\%} & 92.0\% & +0.136 & 5.8\% & \textbf{27.5\%} & 75.8\% & +0.083 \\
-Qwen3-4B-Base & 0.0\% & \textbf{87.0\%} & 94.0\% & +0.115 & 2.5\% & \textbf{35.8\%} & 79.2\% & +0.027 \\
-Qwen3-8B-Base & 0.0\% & \textbf{89.0\%} & 96.0\% & +0.101 & 3.3\% & \textbf{40.8\%} & 83.3\% & +0.045 \\
-Qwen3-8B-Instruct & 18.0\% & \textbf{91.0\%} & 95.0\% & +0.126 & 10.8\% & \textbf{30.8\%} & 76.7\% & +0.103 \\
-Qwen3-14B-Instruct & 48.0\% & \textbf{91.0\%} & 95.0\% & +0.103 & 0.0\% & \textbf{55.8\%} & 81.7\% & +0.110 \\
-Qwen2.5-Math-7B-Inst & 27.0\% & \textbf{84.0\%} & 94.0\% & +0.172 & 9.2\% & \textbf{28.3\%} & 73.3\% & +0.128 \\
-R1-Distill-Qwen-7B & 0.0\% & \textbf{84.0\%} & 94.0\% & +0.101 & 2.5\% & \textbf{30.8\%} & 76.7\% & \textbf{+0.006} \\
-R1-Distill-Llama-8B & 0.0\% & \textbf{80.0\%} & 88.0\% & +0.043 & 0.0\% & \textbf{20.8\%} & 67.5\% & +0.040 \\
-R1-Distill-Qwen-14B & 32.0\% & \textbf{88.0\%} & 93.0\% & +0.104 & 7.5\% & \textbf{42.5\%} & 78.3\% & +0.092 \\
-Mistral-7B-Inst-v0.3 & 7.0\% & \textbf{73.0\%} & 84.0\% & +0.136 & 0.0\% & \textbf{20.0\%} & 75.0\% & +0.062 \\
+Qwen3-1.7B-Base & 20.0\% & 75.0\% & \textbf{75.0\%} & 28.0\% & +0.136 & 5.8\% & 27.5\% & \textbf{27.5\%} & 8.3\% & +0.083 \\
+Qwen3-4B-Base & 0.0\% & 87.0\% & \textbf{84.0\%} & 57.0\% & +0.115 & 2.5\% & 35.8\% & \textbf{35.8\%} & 8.3\% & +0.027 \\
+Qwen3-8B-Base & 0.0\% & 89.0\% & \textbf{86.0\%} & 42.0\% & +0.101 & 3.3\% & 40.8\% & \textbf{40.8\%} & 5.8\% & +0.045 \\
+Qwen3-8B-Instruct & 18.0\% & 91.0\% & \textbf{85.0\%} & 39.0\% & +0.126 & 10.8\% & 30.8\% & \textbf{30.8\%} & 6.7\% & +0.103 \\
+Qwen3-14B-Instruct & 48.0\% & 91.0\% & \textbf{91.0\%} & 50.0\% & +0.103 & 0.0\% & 55.8\% & \textbf{55.8\%} & 10.0\% & +0.110 \\
+Qwen2.5-Math-7B-Inst & 27.0\% & 84.0\% & \textbf{79.0\%} & 66.0\% & +0.172 & 9.2\% & 28.3\% & \textbf{27.5\%} & 9.2\% & +0.128 \\
+R1-Distill-Qwen-7B & 0.0\% & 84.0\% & \textbf{84.0\%} & 39.0\% & +0.101 & 2.5\% & 30.8\% & \textbf{30.8\%} & 10.0\% & \textbf{+0.006} \\
+R1-Distill-Llama-8B & 0.0\% & 80.0\% & \textbf{68.0\%} & 45.0\% & +0.043 & 0.0\% & 20.8\% & 9.2\% & 10.0\% & +0.040 \\
+R1-Distill-Qwen-14B & 32.0\% & 88.0\% & \textbf{87.0\%} & 41.0\% & +0.104 & 7.5\% & 42.5\% & \textbf{42.5\%} & 10.8\% & +0.092 \\
+Mistral-7B-Inst-v0.3 & 7.0\% & 73.0\% & \textbf{73.0\%} & 16.0\% & +0.136 & 0.0\% & 20.0\% & \textbf{20.0\%} & 5.0\% & +0.062 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
