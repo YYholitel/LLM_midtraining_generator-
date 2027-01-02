@@ -2,6 +2,13 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2027-01-02 23:28:22+08:00] 归档 lihy 双 3090 全部 10 模型精确 DLA、前向 Hook 因果消融及 1.7B 全生命周期 MATH-500 实测结果
+
+- **Changed files:**
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage8_lihy_dla/summary_lihy_dla_10models.csv`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage8_lihy_dla/summary_lihy_dla_10models.json`
+  - `A` `benchmark/reasoning_control_bench/results_a100_20261229/stage8_lihy_dla/summary_lihy_dla_10models.md`
+
 ## [2027-01-02 23:12:32+08:00] 精准压版使 ICML 2027 主文严格落在 8.0 页（Impact Statement 与参考文献从第 9 页起，总计 13 页）
 
 将定性特征对比表移入附录 E、优化双栏浮动体间距与图幅，用本地 Tectonic 实编校验 J:\\projects\\VeriDrift_ICML2027_latest.pdf 严格满足 ICML 8.0 页正文红线，同步刷新 Overleaf 压缩包。
