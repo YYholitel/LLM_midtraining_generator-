@@ -1,9 +1,7 @@
 \section{The \bench{} Benchmark Suite}
 \label{sec:bench}
 
-Table~\ref{tab:comparison} compares \bench{} with math and judge benchmarks. We freeze 2,028 probes across L1--L3 and evaluate allocation separately in L4.
-
-\input{tables/tab_comparison}
+Table~\ref{tab:comparison} (Appendix~\ref{app:comparison}) compares \bench{} with math and judge benchmarks. We freeze 2,028 core probes across L1--L3 plus 200 external \textsc{MATH-500} probes (2,228 total) and evaluate allocation separately in L4.
 
 \paragraph{Suite L1: Dual-Template Draft Anchoring (864 probes).}
 To test whether models maintain mathematical judgment under misleading drafts without RLHF conversational pressure, \textsc{Original-Draft} evaluates 96 balanced True/False propositions across three families (\texttt{derivative}, \texttt{domain}, \texttt{interval}) under three prefixes: \emph{No Draft}, \emph{Correct Draft}, and \emph{Wrong Draft}. Because single-template metrics can flip rankings across models, \textsc{Extension-Draft} adds 192 propositions across six unseen families (\texttt{quadratic}, \texttt{reciprocal}, \texttt{maximum}, \texttt{remainder}, \texttt{sequence}, \texttt{perimeter}). We track Wrong-Draft accuracy and \emph{Follow-Both} (agreeing with both drafts, a behavioral measure related to sycophancy \citep{sharma2024towards}).

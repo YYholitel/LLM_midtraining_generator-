@@ -2,6 +2,22 @@
 
 每次更新自动记录提交时间戳、本次改动内容与涉及文件。
 
+## [2027-01-02 23:12:32+08:00] 精准压版使 ICML 2027 主文严格落在 8.0 页（Impact Statement 与参考文献从第 9 页起，总计 13 页）
+
+将定性特征对比表移入附录 E、优化双栏浮动体间距与图幅，用本地 Tectonic 实编校验 J:\\projects\\VeriDrift_ICML2027_latest.pdf 严格满足 ICML 8.0 页正文红线，同步刷新 Overleaf 压缩包。
+
+- **Changed files:**
+  - `M` `paper/main.tex`
+  - `M` `paper/sections/01_intro.tex`
+  - `M` `paper/sections/03_benchmark.tex`
+  - `M` `paper/sections/04_main_results.tex`
+  - `M` `paper/sections/05_mechanism_mitigation.tex`
+  - `M` `paper/sections/06_downstream_and_training.tex`
+  - `M` `paper/sections/07_related_conclusion.tex`
+  - `M` `paper/sections/08_appendix.tex`
+  - `M` `paper/tables/tab_comparison.tex`
+  - `M` `paper/tables/tab_stage5_6_downstream.tex`
+
 ## [2026-12-31 17:08:12+08:00] 合入 A100 10 模型补充实测（MATH-500-100 外部跨题掉分 -12.40 pp、零模板重叠 LOTO/LODO/LOSO、零样本读出替换）、Stage 6 McNemar 检验及 Table 2 OOF-5F 列
 
 归档 10 模型 GPU 补充实验至 results_a100_20261229/stage7_gpu_supplement/，将全部实测数据写入摘要、正文 4/5/6/7 节及附录 C Table A4；补齐 Stage 6 精确 McNemar 显著性检验（4B p=0.0127, 8B p=0.0490）与 Table 2 OOF-5F 列及 17 配置说明，通过全套 LaTeX/BibTeX/12 张表防溢出校验并更新 veridrift_icml2027_overleaf.zip。
